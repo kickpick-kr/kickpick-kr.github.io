@@ -204,7 +204,7 @@ a { color: var(--blue-ink); }
   max-width: 960px;
   min-width: 0;
   margin: 0 auto;
-  padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  padding: 10px 16px calc(36px + env(safe-area-inset-bottom));
 }
 .wrap > * { min-width: 0; max-width: 100%; }
 .panel { min-width: 0; max-width: 100%; }
@@ -219,8 +219,8 @@ a { color: var(--blue-ink); }
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  margin: 0 0 14px;
-  padding: 2px 0 14px;
+  margin: 0 0 8px;
+  padding: 0 0 8px;
   border-bottom: 1px solid var(--line);
   background: transparent;
 }
@@ -234,46 +234,41 @@ a { color: var(--blue-ink); }
   border-radius: 2px;
   background: #34B57B;
 }
+.hero-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .hero .hero-sub {
   display: inline-block;
-  margin: 0 0 6px;
-  padding: 3px 9px 2px;
+  margin: 0;
+  padding: 3px 8px 2px;
   border-radius: 6px;
   background: var(--blue-tint);
   color: var(--blue-ink);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1.35;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   white-space: nowrap;
 }
 .hero h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: 25px;
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.05;
   letter-spacing: -0.04em;
   color: var(--blue-ink);
 }
-.hero .hero-desc {
-  margin: 7px 0 0;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
+.hero .hero-tagline {
+  margin: 5px 0 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
   color: var(--body);
-  overflow-wrap: anywhere;
+  word-break: keep-all;
 }
-.hero .hero-desc .hero-kw {
+.hero .hero-tagline b {
   color: var(--blue-ink);
   font-weight: 800;
-  letter-spacing: -0.01em;
-}
-.hero .hero-meta {
-  margin: 3px 0 0;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--muted);
+  letter-spacing: -0.02em;
 }
 
 /* ---------- 연령 3분할 세그먼트 ---------- */
@@ -284,10 +279,10 @@ a { color: var(--blue-ink); }
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  margin: 0 0 12px;
-  padding: 4px;
+  margin: 0 0 6px;
+  padding: 3px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 11px;
   background: var(--fill);
 }
 .age-btn {
@@ -301,7 +296,7 @@ a { color: var(--blue-ink); }
   background: transparent;
   color: var(--quiet);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -310,7 +305,7 @@ a { color: var(--blue-ink); }
 }
 .age-btn:hover { color: var(--blue-ink); }
 .age-btn.active { background: var(--blue-fill); color: var(--on-blue); box-shadow: 0 1px 2px rgba(27, 127, 83, 0.28); }
-.age-note { margin: -2px 2px 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.age-note { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .age-summary {
   margin: 0 0 10px;
   padding: 10px 12px;
@@ -350,7 +345,7 @@ a { color: var(--blue-ink); }
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   border-bottom: 1px solid var(--line);
 }
 .tab {
@@ -358,7 +353,7 @@ a { color: var(--blue-ink); }
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  min-height: 46px;
+  min-height: 40px;
   padding: 0 2px;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -390,17 +385,21 @@ a { color: var(--blue-ink); }
 /* ---------- 범례 ---------- */
 .legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin: 0 2px 12px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 2px 6px;
   min-width: 0;
-  max-width: 100%;
-  font-size: 12.5px;
-  line-height: 1.45;
+  max-width: calc(100% - 4px);
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
   color: var(--muted);
+  white-space: nowrap;
 }
-.legend-item { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; }
-.dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+.legend-item { display: inline-flex; align-items: center; gap: 4px; min-width: 0; flex: 0 0 auto; font-size: 11px; white-space: nowrap; }
+.dot { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; }
 .dot.green { background: #1F8A5B; }
 .dot.blue { background: #2563EB; }
 .dot.amber { background: #D97706; }
@@ -411,12 +410,12 @@ a { color: var(--blue-ink); }
 }
 
 /* ---------- 섹션 제목 · 통계 카드 ---------- */
-.section-head { margin: 0 0 10px; min-width: 0; max-width: 100%; }
+.section-head { margin: 0 0 6px; min-width: 0; max-width: 100%; }
 .section-head h2 {
   position: relative;
-  margin: 0 0 5px;
-  padding-left: 12px;
-  font-size: 19px;
+  margin: 0 0 2px;
+  padding-left: 11px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.32;
   letter-spacing: -0.025em;
@@ -433,7 +432,7 @@ a { color: var(--blue-ink); }
   border-radius: 2px;
   background: var(--accent);
 }
-.section-head p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.section-head p { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .sub-h {
   position: relative;
   margin: 20px 2px 8px;
@@ -456,18 +455,18 @@ a { color: var(--blue-ink); }
 }
 .group-title { margin: 14px 2px 6px; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-ink); }
 .group-title span { margin-left: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.region-head { grid-column: 1 / -1; margin: 16px 2px 0; color: var(--accent-ink); letter-spacing: -0.02em; }
+.region-head { grid-column: 1 / -1; margin: 4px 2px 0; padding-left: 8px; font-size: 12.5px; line-height: 1.3; color: var(--accent-ink); letter-spacing: -0.02em; }
 .region-head:first-child { margin-top: 0; }
 .region-head span { margin-left: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 .stat {
   min-width: 0;
@@ -475,17 +474,17 @@ a { color: var(--blue-ink); }
   background: var(--card);
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 11px 11px 10px;
+  border-radius: 9px;
+  padding: 7px 8px 7px;
 }
 .stat:nth-child(1) { border-top-color: #34B57B; }
 .stat:nth-child(2) { border-top-color: #60A5FA; }
 .stat:nth-child(3) { border-top-color: #F59E0B; }
-.stat-num { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
+.stat-num { font-size: 20px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
 .stat:nth-child(1) .stat-num { color: #1F8A5B; }
 .stat:nth-child(2) .stat-num { color: #2563EB; }
 .stat:nth-child(3) .stat-num { color: #D97706; }
-.stat-num span { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 2px; letter-spacing: 0; }
+.stat-num span { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 2px; letter-spacing: 0; }
 @media (prefers-color-scheme: dark) {
   .stat:nth-child(1) { border-top-color: #34D399; }
   .stat:nth-child(2) { border-top-color: #60A5FA; }
@@ -494,17 +493,18 @@ a { color: var(--blue-ink); }
   .stat:nth-child(2) .stat-num { color: #60A5FA; }
   .stat:nth-child(3) .stat-num { color: #FBBF24; }
 }
-.stat-label { margin-top: 4px; font-size: 12.5px; font-weight: 500; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+.stat-label { margin-top: 1px; font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.stats-kpi .stat-label { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- 검색 · 칩 · 지역 ---------- */
-.controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; min-width: 0; max-width: 100%; }
+.controls { display: flex; flex-direction: column; gap: 7px; margin-bottom: 7px; min-width: 0; max-width: 100%; }
 .search-wrap { position: relative; display: flex; align-items: center; width: 100%; min-width: 0; max-width: 100%; }
 .search-wrap .search { padding-right: 52px; }
 .search {
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   padding: 0 14px 0 40px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -550,24 +550,35 @@ a { color: var(--blue-ink); }
 .chips, .region-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
   max-width: 100%;
   width: 100%;
-  padding: 2px 0 4px;
+  padding: 0 0 2px;
 }
-.region-bar { margin: 0 0 8px; }
+/* 지역 칩: 360px 첫 화면에서 한 줄 슬림 가로 스트립 (2026-12-28) */
+.region-bar {
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin: 0 0 3px;
+  padding: 0 0 2px;
+}
+.region-bar::-webkit-scrollbar { display: none; }
 .region-bar:empty { display: none; }
 .chip {
   flex: 0 0 auto;
   min-height: 44px;
-  padding: 0 13px;
+  padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--card);
   color: var(--quiet);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -577,7 +588,7 @@ a { color: var(--blue-ink); }
 .chip:hover { border-color: var(--blue-line); color: var(--blue-ink); }
 .chip.active { background: var(--blue-tint); border-color: var(--blue); color: var(--blue-ink); font-weight: 700; }
 .region-chip { font-weight: 700; }
-.chip-hint { margin: -4px 2px 8px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.chip-hint { margin: -2px 2px 4px; font-size: 11.5px; line-height: 1.4; letter-spacing: -0.02em; color: var(--muted); }
 .search-note { margin: -4px 2px 8px; font-size: 12.5px; line-height: 1.5; font-weight: 600; color: var(--blue-ink); }
 .search-note[hidden] { display: none; }
 .list-meta {
@@ -585,12 +596,12 @@ a { color: var(--blue-ink); }
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 2px 10px;
-  margin: 2px 2px 10px;
+  gap: 2px 8px;
+  margin: 0 2px 5px;
   min-width: 0;
   max-width: 100%;
-  font-size: 12.5px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.35;
   color: var(--muted);
 }
 .list-meta .sched-legend { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; white-space: nowrap; }
@@ -1130,15 +1141,17 @@ body.modal-open { overflow: hidden; }
 .site-foot p { margin: 0; }
 .site-foot strong { color: var(--text); }
 .site-foot a { text-decoration: none; }
+.site-foot .foot-basis { margin-top: 4px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="hero-sub">KICKPICK</p>
-    <h1>킥픽</h1>
-    <p class="hero-desc">전국 <b class="hero-kw">1,075팀</b>(U-12 510 · U-15 343 · U-18 222) · 대회 · 회비 · 원정 가이드</p>
-    <p class="hero-meta">유소년 축구 정보의 집 · 2026-12-27 공개 자료 기준</p>
+    <div class="hero-top">
+      <p class="hero-sub">KICKPICK</p>
+      <h1>킥픽</h1>
+    </div>
+    <p class="hero-tagline">전국 유소년 축구 <b>팀 · 회비 · 대회</b> 한눈에</p>
   </header>
 
   <div class="age-switch" role="group" aria-label="연령대 한 번에 전환">
@@ -1157,33 +1170,27 @@ body.modal-open { overflow: hidden; }
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="media">테스트·방송</button>
   </div>
 
-  <div class="legend" aria-label="포인트 색상 안내">
-    <span class="legend-item"><span class="dot green"></span>우승 · 공식 회비 · 전액지원 · 모집중</span>
-    <span class="legend-item"><span class="dot blue"></span>준우승 · 예정 · 주요 대회</span>
-    <span class="legend-item"><span class="dot amber"></span>제보 · 상시 · 기숙사</span>
-  </div>
-
   <section id="panel-teams" class="panel">
     <div class="region-bar" id="teamRegionChips" role="group" aria-label="지역 선택"></div>
-    <p class="chip-hint" id="teamRegionHint">지역 버튼을 누르면 그 지역만 보여요. 선택한 버튼을 다시 누르면 조건이 풀려요(전체 지역). 검색하면 지역·유형과 상관없이 현재 연령 전체에서 찾아요.</p>
+    <p class="chip-hint" id="teamRegionHint">← 옆으로 넘겨 더 보기 · 다시 누르면 전체</p>
 
     <div id="teamsBlockU12" class="age-block">
       <div class="section-head">
         <h2>전국 U-12 클럽·프로유스·학교팀 510곳</h2>
-        <p>초등 U-12 팀·클럽 카드만 모았습니다. 위 <b>지역</b> 칩으로 지역을 고르고, <b>클럽·학교·구단유스</b> 구분 칩으로 유형을 골라 볼 수 있어요. 초등 대회 순위는 <b>대회 순위</b> 탭, U-12 회비 안내는 <b>회비 비교</b> 탭에서 따로 봅니다. 카드를 누르면 상세 정보가 펼쳐져요.</p>
+        <p>카드를 누르면 상세 정보가 펼쳐져요.</p>
       </div>
-      <div class="stats">
+      <div class="stats stats-kpi">
         <div class="stat">
           <div class="stat-num">510<span>곳</span></div>
-          <div class="stat-label">서울75·인천36·경기167·강원24·충청52·전북16·전남12·광주10·경북20·대구15·울산14·부산27·경남27·제주15</div>
+          <div class="stat-label">전체 등록 팀</div>
         </div>
         <div class="stat">
           <div class="stat-num">29<span>곳</span></div>
-          <div class="stat-label">구단유스(프로 유스·프로 산하) · 클럽 428곳 · 학교 53곳</div>
+          <div class="stat-label">구단유스</div>
         </div>
         <div class="stat">
           <div class="stat-num">2<span>/510</span></div>
-          <div class="stat-label">월 회비 숫자 공개(구단 안내·언론 보도)</div>
+          <div class="stat-label">회비 공개</div>
         </div>
       </div>
 
@@ -1193,12 +1200,17 @@ body.modal-open { overflow: hidden; }
           <button class="search-clear" type="button" id="u12SearchClear" aria-label="U-12 검색어 지우기" hidden>✕</button>
         </div>
         <div class="chips" id="u12Chips"></div>
-        <p class="chip-hint" id="u12ChipHint">유형 버튼을 누르면 그 유형만 보여요. 선택한 버튼을 다시 누르면 조건이 풀려요. 검색하면 지역·유형과 상관없이 U-12 전체에서 찾아요.</p>
+        <p class="chip-hint" id="u12ChipHint">다시 누르면 전체 유형</p>
       </div>
       <p class="search-note" id="u12SearchNote" hidden></p>
       <div class="list-meta">
         <span id="u12CountText">510개 팀 표시 중</span>
-        <span>공개 확인 자료만 · 학생·학부모 실명 제외</span>
+        <span>공개 확인 자료만 · 실명 제외</span>
+      </div>
+      <div class="legend" aria-label="포인트 색상 안내">
+        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
       </div>
       <div class="grid" id="u12Grid"></div>
       <div class="more-wrap" id="u12More"></div>
@@ -1215,20 +1227,20 @@ body.modal-open { overflow: hidden; }
     <div id="teamsBlockU15" class="age-block">
       <div class="section-head">
         <h2>U-15 중등 팀·클럽 343곳</h2>
-        <p>중등 U-15 팀·클럽 카드만 모았습니다. 위 <b>지역</b> 칩으로 지역을 고르고, <b>클럽·학교·구단유스</b> 구분 칩으로 유형을 골라 볼 수 있어요. 중등 대회 순위는 <b>대회 순위</b> 탭, U-15 회비 표는 <b>회비 비교</b> 탭에서 따로 봅니다. 카드를 누르면 상세 정보가 펼쳐져요.</p>
+        <p>카드를 누르면 상세 정보가 펼쳐져요.</p>
       </div>
-      <div class="stats">
+      <div class="stats stats-kpi">
         <div class="stat">
           <div class="stat-num">343<span>곳</span></div>
-          <div class="stat-label">인천23·서울53·경기102·충청38·영남81·호남26·강원11·제주9</div>
+          <div class="stat-label">전체 등록 팀</div>
         </div>
         <div class="stat">
           <div class="stat-num">62<span>/343</span></div>
-          <div class="stat-label">2026 왕중왕전 64강 진출</div>
+          <div class="stat-label">왕중왕전 64강</div>
         </div>
         <div class="stat">
           <div class="stat-num">2<span>곳</span></div>
-          <div class="stat-label">월 회비 숫자 공개(공시·공고) · 커뮤니티 참고 66곳</div>
+          <div class="stat-label">회비 공개</div>
         </div>
       </div>
 
@@ -1238,12 +1250,17 @@ body.modal-open { overflow: hidden; }
           <button class="search-clear" type="button" id="searchClear" aria-label="U-15 검색어 지우기" hidden>✕</button>
         </div>
         <div class="chips" id="chips"></div>
-        <p class="chip-hint" id="u15ChipHint">유형 버튼을 누르면 그 유형만 보여요. 선택한 버튼을 다시 누르면 조건이 풀려요. <b>기숙사·합숙</b> 버튼으로 기숙사·합숙 운영 팀만 모아 볼 수 있어요. 검색하면 지역·유형과 상관없이 U-15 전체에서 찾아요.</p>
+        <p class="chip-hint" id="u15ChipHint"><b>기숙사·합숙</b>은 해당 팀만 · 다시 누르면 전체</p>
       </div>
       <p class="search-note" id="u15SearchNote" hidden></p>
       <div class="list-meta">
         <span id="countText">343개 팀 표시 중</span>
-        <span>공개 확인분 + 익명 참고치 구분 표시</span>
+        <span>공개 확인 + 참고치 구분</span>
+      </div>
+      <div class="legend" aria-label="포인트 색상 안내">
+        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -1270,20 +1287,20 @@ body.modal-open { overflow: hidden; }
     <div id="teamsBlockU18" class="age-block" hidden>
       <div class="section-head">
         <h2>전국 U-18 고등 팀·클럽 222곳</h2>
-        <p>고등 U-18 팀·클럽·구단유스 카드만 모았습니다. 2026년 전국 고등부 대회(춘계·문체부장관배·백운기·부산MBC·무학기·금석배·KFA회장배·금강대기·문체부장관기·추계·대통령금배·청룡기·백록기·왕중왕전·K리그 U18 챔피언십·K리그 주니어)와 경기 지역 대회·고등리그 공개 대진표, 공개 팀 인스타그램을 기준으로 정리했습니다. 위 <b>지역</b> 칩으로 지역을 고르고, <b>클럽·학교·구단유스</b> 구분 칩으로 유형을 골라 볼 수 있어요. 카드를 누르면 상세 정보가 펼쳐져요.</p>
+        <p>카드를 누르면 상세 정보가 펼쳐져요.</p>
       </div>
-      <div class="stats">
+      <div class="stats stats-kpi">
         <div class="stat">
           <div class="stat-num">222<span>곳</span></div>
-          <div class="stat-label">서울40·인천7·경기69·강원9·충청21·전라20·경상50·제주6</div>
+          <div class="stat-label">전체 등록 팀</div>
         </div>
         <div class="stat">
           <div class="stat-num">28<span>곳</span></div>
-          <div class="stat-label">구단유스(프로 유스·K리그 U18) · 클럽 107곳 · 학교 87곳</div>
+          <div class="stat-label">구단유스</div>
         </div>
         <div class="stat">
           <div class="stat-num">88<span>/222</span></div>
-          <div class="stat-label">익명 회비 참고치 있음 · 월 회비 공개 0곳(비공개·제보 필요)</div>
+          <div class="stat-label">회비 참고치</div>
         </div>
       </div>
 
@@ -1293,12 +1310,17 @@ body.modal-open { overflow: hidden; }
           <button class="search-clear" type="button" id="u18SearchClear" aria-label="U-18 검색어 지우기" hidden>✕</button>
         </div>
         <div class="chips" id="u18Chips"></div>
-        <p class="chip-hint" id="u18ChipHint">유형 버튼을 누르면 그 유형만 보여요. 선택한 버튼을 다시 누르면 조건이 풀려요. <b>기숙사·합숙</b> 버튼으로 기숙사·합숙 운영 팀만 모아 볼 수 있어요. 검색하면 지역·유형과 상관없이 U-18 전체에서 찾아요.</p>
+        <p class="chip-hint" id="u18ChipHint"><b>기숙사·합숙</b>은 해당 팀만 · 다시 누르면 전체</p>
       </div>
       <p class="search-note" id="u18SearchNote" hidden></p>
       <div class="list-meta">
         <span id="u18CountText">222개 팀 표시 중</span>
-        <span>공개 확인 자료만 · 학생·학부모 실명 제외</span>
+        <span>공개 확인 자료만 · 실명 제외</span>
+      </div>
+      <div class="legend" aria-label="포인트 색상 안내">
+        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
       </div>
       <div class="grid" id="u18Grid"></div>
       <div class="more-wrap" id="u18More"></div>
@@ -1324,6 +1346,11 @@ body.modal-open { overflow: hidden; }
   </section>
 
   <section id="panel-tournaments" class="panel" hidden>
+    <div class="legend" aria-label="포인트 색상 안내">
+        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
+      </div>
     <div class="age-empty-card">
       <div class="age-empty-title">U-18 고등 대회 순위 자료는 다음 단계 준비 중이에요</div>
       <p class="age-empty-desc">U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비 비교</b> 탭에서 볼 수 있어요. U-12·U-15 대회 순위는 연령 스위치를 <b>U-12 초등</b>·<b>U-15 중등</b>으로 바꾸면 바로 볼 수 있어요. U-18 대회 일정과 테스트·모집·방송도 함께 볼 수 있어요.</p>
@@ -1337,7 +1364,7 @@ body.modal-open { overflow: hidden; }
     <div id="tourBlockU12" class="age-block">
       <div class="section-head">
         <h2>2026 초등(U-12) 주요 대회 순위</h2>
-        <p>2026 시즌 전국·지역 초등 주요 대회의 우승·준우승·4강 공개 확인분. 화랑대기·금석배처럼 수준별 그룹·스플릿으로 운영되는 대회는 그룹별 우승팀이 여럿입니다.</p>
+        <p>2026 시즌 초등 주요 대회 우승·준우승·4강 공개 확인분.</p>
       </div>
       <div class="list-meta">
         <span id="u12TourCount">10개 대회 표시 중</span>
@@ -1349,7 +1376,7 @@ body.modal-open { overflow: hidden; }
     <div id="tourBlockU15" class="age-block">
       <div class="section-head">
         <h2>2026 중등(U-15·U-14) 주요 대회 순위</h2>
-        <p>2026 시즌 전국·지역 중등(U-15·U-14) 주요 대회의 우승·준우승·4강·8강·개인상 공개 확인분. 카드의 링크로 출처를 열 수 있습니다.</p>
+        <p>2026 시즌 중등 주요 대회 우승·준우승·4강·8강 공개 확인분.</p>
       </div>
       <div class="list-meta">
         <span id="tourCount">9개 대회 표시 중</span>
@@ -1364,11 +1391,16 @@ body.modal-open { overflow: hidden; }
   <section id="panel-fees" class="panel" hidden>
     <div class="section-head">
       <h2>회비 비교</h2>
-      <p>위 <b>지역</b> 칩으로 지역을 고르면 그 지역 팀의 회비·전액지원만 보여 드립니다. U-12 초등은 전액지원·무료·공개 회비 안내를 맨 위에, U-15 중등은 공식 공시·공개 공고 숫자와 커뮤니티 참고를 라벨로 구분해 따로 표시합니다. U-18 고등은 공개 공시 숫자가 확인된 팀이 없어 '비공개 (제보 필요)'와 커뮤니티 참고를 구분해 보여 드립니다. 단위는 월 기준입니다.</p>
+      <p>지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준.</p>
     </div>
 
     <div class="region-bar" id="feeRegionChips" role="group" aria-label="회비 지역 선택"></div>
-    <p class="chip-hint" id="feeRegionHint">지역 버튼을 누르면 그 지역만 보여요. 선택한 버튼을 다시 누르면 조건이 풀려요(전체 지역).</p>
+    <p class="chip-hint" id="feeRegionHint">다시 누르면 전체 지역</p>
+    <div class="legend" aria-label="포인트 색상 안내">
+        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
+      </div>
 
     <div id="feeBlockU12" class="age-block">
       <h3 class="sub-h">U-12 초등 회비 · 전액지원·무료 안내</h3>
@@ -1466,12 +1498,17 @@ body.modal-open { overflow: hidden; }
 
     <div class="controls">
       <div class="chips" id="mediaChips"></div>
-      <p class="chip-hint" id="mediaChipHint">버튼을 누르면 그 종류만 보여요. 선택한 버튼을 다시 누르면 조건이 풀려요(전체 보기).</p>
+      <p class="chip-hint" id="mediaChipHint">다시 누르면 전체 보기</p>
     </div>
     <div class="list-meta">
       <span id="mediaCountText">22건 표시 중</span>
       <span>공개 확인 자료만 · 추측·미확인은 표기</span>
     </div>
+    <div class="legend" aria-label="포인트 색상 안내">
+        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
+      </div>
 
     <div class="grid" id="mediaGrid"></div>
 
@@ -1557,7 +1594,7 @@ body.modal-open { overflow: hidden; }
   <section id="panel-away" class="panel" hidden>
     <div class="section-head">
       <h2>원정 가이드 — 전국 대표 유소년 대회 개최지 18곳</h2>
-      <p>대회 원정에 필요한 <b>숙소·맛집·관광 명소·경기장 주소</b>를 한 곳에 모았습니다. 도시 카드를 누르면 경기장 주소와 지도 링크, 가족·선수단 숙소, 아이와 먹기 좋은 맛집, 경기 사이·끝나고 들르기 좋은 명소, 원정 꿀팁이 펼쳐져요.</p>
+      <p>대회 원정에 필요한 <b>숙소·맛집·명소·경기장 주소</b>를 도시별로 모았습니다. 카드를 누르면 펼쳐져요.</p>
     </div>
     <div class="wc-card" id="wcCard">
       <button class="wc-head" type="button" id="wcToggle" aria-expanded="false" aria-controls="wcPanel" onclick="toggleWinterChecklist()">
@@ -1601,7 +1638,7 @@ body.modal-open { overflow: hidden; }
         <button class="search-clear" type="button" id="awaySearchClear" aria-label="원정 가이드 검색어 지우기" hidden>✕</button>
       </div>
       <div class="chips" id="awayChips" role="group" aria-label="원정 가이드 지역 선택"></div>
-      <p class="chip-hint" id="awayChipHint">지역 버튼을 누르면 그 지역 대회장만 보여요. 선택한 버튼을 다시 누르면 조건이 풀려요(전체). 검색하면 지역과 상관없이 전체 대회장에서 찾아요.</p>
+      <p class="chip-hint" id="awayChipHint">다시 누르면 전체</p>
     </div>
     <p class="search-note" id="awaySearchNote" hidden></p>
     <div class="list-meta">
@@ -1636,6 +1673,7 @@ body.modal-open { overflow: hidden; }
 
   <footer class="site-foot">
     <p><strong>킥픽(KICKPICK)</strong> — 유소년 축구 정보의 집</p>
+    <p class="foot-basis">전국 1,075팀(U-12 510 · U-15 343 · U-18 222) · 대회 · 회비 · 원정 가이드 · 2026-12-27 공개 자료 기준</p>
     <p>문의·제보: <a class="btn-link ext ext-ig" href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr<span class="ext-ic" aria-hidden="true">↗</span></a></p>
   </footer>
 </div>
