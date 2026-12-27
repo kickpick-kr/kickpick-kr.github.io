@@ -497,16 +497,13 @@ a { color: var(--blue-strong); }
 .search-clear:active { transform: translateY(-50%) scale(.94); }
 .chips, .region-bar {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
   min-width: 0;
   max-width: 100%;
   width: 100%;
   padding: 2px 0 4px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
-.chips::-webkit-scrollbar, .region-bar::-webkit-scrollbar { display: none; }
 .region-bar { margin: 0 0 8px; }
 .region-bar:empty { display: none; }
 .chip {
