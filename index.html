@@ -44,6 +44,22 @@
   --blue-bg: #E8F1FE;
   --red: #B42318;
   --red-bg: #FDECEB;
+  --ext-ig-bg: #FDF2F6;
+  --ext-ig-fg: #B4235A;
+  --ext-ig-bd: #F2C6D8;
+  --ext-ig-hv: #FBE4EF;
+  --ext-map-bg: #EEF6FF;
+  --ext-map-fg: #1557A0;
+  --ext-map-bd: #C4DCF8;
+  --ext-map-hv: #E2EFFF;
+  --ext-yt-bg: #FEF2F2;
+  --ext-yt-fg: #B42318;
+  --ext-yt-bd: #FECACA;
+  --ext-yt-hv: #FDE6E6;
+  --ext-src-bg: #ECF6F1;
+  --ext-src-fg: #1B5E45;
+  --ext-src-bd: #BFE0CF;
+  --ext-src-hv: #DFF0E7;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -65,6 +81,22 @@
     --blue-bg: rgba(147, 180, 255, 0.17);
     --red: #FF9B92;
     --red-bg: rgba(255, 155, 146, 0.17);
+    --ext-ig-bg: rgba(244, 143, 177, 0.14);
+    --ext-ig-fg: #FFB6CF;
+    --ext-ig-bd: rgba(244, 143, 177, 0.36);
+    --ext-ig-hv: rgba(244, 143, 177, 0.24);
+    --ext-map-bg: rgba(147, 180, 255, 0.14);
+    --ext-map-fg: #B0CCFF;
+    --ext-map-bd: rgba(147, 180, 255, 0.38);
+    --ext-map-hv: rgba(147, 180, 255, 0.24);
+    --ext-yt-bg: rgba(255, 155, 146, 0.13);
+    --ext-yt-fg: #FFADA6;
+    --ext-yt-bd: rgba(255, 155, 146, 0.36);
+    --ext-yt-hv: rgba(255, 155, 146, 0.23);
+    --ext-src-bg: rgba(107, 224, 174, 0.13);
+    --ext-src-fg: #8FE9C3;
+    --ext-src-bd: rgba(107, 224, 174, 0.36);
+    --ext-src-hv: rgba(107, 224, 174, 0.23);
   }
 }
 * { box-sizing: border-box; }
@@ -307,6 +339,7 @@ body {
 .btn-link {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
@@ -314,9 +347,26 @@ body {
   background: var(--card);
   color: var(--text);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.25;
   text-decoration: none;
+  transition: transform .12s, box-shadow .12s, background-color .12s, border-color .12s, color .12s;
 }
+.btn-link:hover { background: var(--fill); }
+.btn-link:active { transform: scale(.97); }
+/* ---- 외부 링크 pill 버튼 (2026-12-27): 용도별 색상 + ↗ 아이콘 + 눌림 피드백 ---- */
+.btn-link.ext { box-shadow: 0 1px 2px rgba(23, 33, 28, 0.05); }
+.btn-link.ext .ext-ic { font-size: 12.5px; font-weight: 800; line-height: 1; margin-left: 1px; }
+.btn-link.ext-ig { background: var(--ext-ig-bg); border-color: var(--ext-ig-bd); color: var(--ext-ig-fg); }
+.btn-link.ext-ig:hover { background: var(--ext-ig-hv); }
+.btn-link.ext-map { background: var(--ext-map-bg); border-color: var(--ext-map-bd); color: var(--ext-map-fg); }
+.btn-link.ext-map:hover { background: var(--ext-map-hv); }
+.btn-link.ext-yt { background: var(--ext-yt-bg); border-color: var(--ext-yt-bd); color: var(--ext-yt-fg); }
+.btn-link.ext-yt:hover { background: var(--ext-yt-hv); }
+.btn-link.ext-web { background: var(--ext-src-bg); border-color: var(--ext-src-bd); color: var(--ext-src-fg); }
+.btn-link.ext-web:hover { background: var(--ext-src-hv); }
+.btn-link.ext:hover { box-shadow: 0 2px 8px rgba(23, 33, 28, 0.12); }
+.btn-link.ext:active { transform: scale(.97); }
 .info-card { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 16px; }
 .info-card h2 { margin: 0 0 10px; font-size: 17px; letter-spacing: -0.01em; }
 .info-list { display: flex; flex-direction: column; gap: 8px; }
@@ -336,9 +386,11 @@ body {
   background: var(--key);
   color: var(--on-key);
   padding: 0 18px;
-  transition: transform 120ms ease-out;
+  transition: transform .12s, box-shadow .12s, background-color .12s;
 }
 .cta:active { transform: scale(.97); }
+.cta:not(.sub):hover { filter: brightness(.96); box-shadow: 0 2px 10px rgba(27, 94, 69, 0.26); }
+.cta .ext-ic { font-size: 13px; font-weight: 800; line-height: 1; margin-left: 5px; }
 .cta.sub { background: var(--card); color: var(--text); border: 1px solid var(--line); }
 .empty { text-align: center; padding: 36px 16px; color: var(--quiet); font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
 .empty::before { content: "⚽"; display: block; font-size: 26px; line-height: 1.2; margin-bottom: 8px; }
@@ -571,7 +623,7 @@ button.cta { font-family: inherit; cursor: pointer; }
 .pl-meta { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--quiet); }
 .pl-note { margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
 .pl-item .links { margin-top: 6px; }
-.pl-item .btn-link { min-height: 44px; padding: 0 12px; background: var(--card); }
+.pl-item .btn-link { min-height: 44px; padding: 0 12px; }
 .away-extra { margin-top: 8px; background: var(--fill); border-radius: 14px; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: var(--quiet); }
 .away-extra strong { color: var(--text); }
 .away-tip { margin-top: 14px; background: var(--green-bg); border-radius: 14px; padding: 12px 13px; font-size: 14px; line-height: 1.6; color: var(--text); }
@@ -661,7 +713,7 @@ body.modal-open { overflow: hidden; }
 .site-foot { margin: 26px 4px 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--quiet); }
 .site-foot p { margin: 0; }
 .site-foot strong { color: var(--text); }
-.site-foot a { color: var(--key); font-weight: 700; text-decoration: none; }
+.site-foot a { text-decoration: none; }
 
 </style>
 </head>
@@ -1169,7 +1221,7 @@ body.modal-open { overflow: hidden; }
 
   <footer class="site-foot">
     <p><strong>킥픽(KICKPICK)</strong> — 유소년 축구 정보의 집</p>
-    <p>문의·제보: <a href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr</a></p>
+    <p>문의·제보: <a class="btn-link ext ext-ig" href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr<span class="ext-ic" aria-hidden="true">↗</span></a></p>
   </footer>
 </div>
 
@@ -1181,7 +1233,7 @@ body.modal-open { overflow: hidden; }
     <p class="report-desc">틀린 정보나 새 정보는 인스타그램 <strong>@kickpick.kr</strong> DM으로 보내 주세요. 확인 후 바로 업데이트합니다.</p>
     <p class="report-detail" id="reportDetail"></p>
     <div class="report-actions">
-      <a class="cta" href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr 열기</a>
+      <a class="cta" href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr 열기<span class="ext-ic" aria-hidden="true">↗</span></a>
       <button class="cta sub" type="button" id="reportClose">닫기</button>
     </div>
   </div>
@@ -43232,6 +43284,53 @@ function esc(s) {
   });
 }
 
+/* ---- 외부 링크 pill 버튼 (2026-12-27): 용도별 색상 + ↗ 아이콘 ---- */
+function extKind(url) {
+  const u = String(url || "").toLowerCase();
+  if (u.indexOf("instagram.com") !== -1) return "ext-ig";
+  if (u.indexOf("youtube.com") !== -1 || u.indexOf("youtu.be") !== -1) return "ext-yt";
+  if (u.indexOf("map.naver.com") !== -1 || u.indexOf("naver.me") !== -1 || u.indexOf("maps.google.") !== -1 || u.indexOf("google.com/maps") !== -1 || u.indexOf("place.map.kakao.com") !== -1 || u.indexOf("map.kakao.com") !== -1) return "ext-map";
+  return "ext-web";
+}
+function extHost(url) {
+  const m = String(url || "").match(/^https?:\/\/([^\/?#]+)/i);
+  return m ? m[1].replace(/^www\./i, "") : "출처";
+}
+function extLink(url, label) {
+  return '<a class="btn-link ext ' + extKind(url) + '" href="' + esc(String(url || "").trim()) + '" target="_blank" rel="noopener">' + esc(label) + '<span class="ext-ic" aria-hidden="true">↗</span></a>';
+}
+function telLink(phone) {
+  return '<a class="btn-link tel" href="tel:' + esc(phone) + '">전화 ' + esc(phone) + "</a>";
+}
+/* 카드 안에 그대로 보이던 텍스트 URL은 아래 깔끔한 링크 버튼으로 대신하고, 설명글에서는 URL·'출처:' 껍데기만 정리 */
+function srcText(v) {
+  let s = String(v == null ? "" : v);
+  if (s.indexOf("http") === -1) return s;
+  s = s.replace(/출처:\s*https?:\/\/\S+(?:\s*·\s*https?:\/\/\S+)*/g, " ");
+  s = s.replace(/\s*·\s*https?:\/\/\S+/g, " ");
+  s = s.replace(/https?:\/\/\S+/g, " ");
+  s = s.split(/\s+·\s+/).map(function (p) { return p.replace(/\s+/g, " ").trim(); }).filter(Boolean).join(" · ");
+  s = s.replace(/([.!?])\s*·\s*/g, "$1 ");
+  s = s.replace(/\s+([.,)])/g, "$1").replace(/\(\s*\)/g, "");
+  s = s.replace(/\s+/g, " ").trim();
+  return s;
+}
+/* 설명글에만 있던 출처 URL(링크 버튼 목록에 없는 것)은 도메인 라벨 버튼으로 보완 */
+function inlineSrcLinks(t) {
+  const have = {};
+  (t.links || []).forEach(function (l) { have[String(l.url || "").trim()] = 1; });
+  if (t.instagram) have["https://www.instagram.com/" + String(t.instagram).replace(/^@/, "") + "/"] = 1;
+  const extra = [];
+  const text = String(t.detailResult || "") + " " + String(t.feeDetail || "");
+  const re = /https?:\/\/\S+/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const u = m[0].trim();
+    if (!have[u]) { have[u] = 1; extra.push(extLink(u, extHost(u))); }
+  }
+  return extra.join("");
+}
+
 /* 전액지원·무료 팀 요약줄 민트 배지 (2026-12-27): 공개된 '전액·무료' 지원 팀만 짧은 라벨로 강조 */
 function teamFeePill(t) {
   const s = String(t.feeShort || "");
@@ -43423,10 +43522,11 @@ function showMore(which) {
 function teamCardU15(t) {
   const isOpen = openSet.has(t.id);
   const linksHtml = [
-    t.phone ? '<a class="btn-link" href="tel:' + esc(t.phone) + '">전화 ' + esc(t.phone) + "</a>" : "",
+    t.phone ? telLink(t.phone) : "",
     t.instagram && !(t.links || []).some(function (l) { return String(l.url).indexOf("instagram.com/" + String(t.instagram).replace(/^@/, "") + "/") !== -1; })
-      ? '<a class="btn-link" href="https://www.instagram.com/' + esc(String(t.instagram).replace(/^@/, "")) + '/" target="_blank" rel="noopener">인스타그램 ' + esc(t.instagram) + "</a>" : "",
-    t.links.map(function (l) { return '<a class="btn-link" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("")
+      ? extLink("https://www.instagram.com/" + String(t.instagram).replace(/^@/, "") + "/", "인스타그램 " + t.instagram) : "",
+    t.links.map(function (l) { return extLink(l.url, l.label); }).join(""),
+    inlineSrcLinks(t)
   ].filter(Boolean).join("");
   const reportBox = t.report
     ? '<div><div class="kv-k">커뮤니티 참고</div><div class="kv-label">' + esc(REPORT_LABEL) + '</div><div class="kv-v">' + esc(t.report) + "</div></div>"
@@ -43442,8 +43542,8 @@ function teamCardU15(t) {
         '<span class="tc-line">' + teamFeeSpan(t, feeCls) + '<span class="tc-dot">·</span><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
       "</button>" +
       '<div class="detail"><div class="detail-box">' +
-        '<div><div class="kv-k">2026 주요 성적 상세</div><div class="kv-v">' + esc(t.detailResult) + "</div></div>" +
-        '<div><div class="kv-k">월 회비 (공식 공시·공고 기준)</div><div class="kv-v">' + esc(t.feeDetail) + "</div></div>" +
+        '<div><div class="kv-k">2026 주요 성적 상세</div><div class="kv-v">' + esc(srcText(t.detailResult)) + "</div></div>" +
+        '<div><div class="kv-k">월 회비 (공식 공시·공고 기준)</div><div class="kv-v">' + esc(srcText(t.feeDetail)) + "</div></div>" +
         reportBox +
         '<div><div class="kv-k">기숙사·합숙</div><div class="kv-v">' + esc(t.dorm) + "</div></div>" +
         '<div><div class="kv-k">연계 학교 / 팀 주소</div><div class="kv-v">' + esc(t.school) + "</div></div>" +
@@ -43508,7 +43608,7 @@ function tourCard(t, ageTag) {
     }).join("");
     return '<div class="t-group"><div class="t-group-name">' + esc(g.label) + "</div>" + rows + "</div>";
   }).join("");
-  const links = t.links.map(function (l) { return '<a class="btn-link" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("");
+  const links = t.links.map(function (l) { return extLink(l.url, l.label); }).join("");
   const tagHtml = ageTag ? '<span class="tag ' + ageTag.cls + '">' + esc(ageTag.text) + "</span>" : "";
   const extra = (t.note ? '<div class="t-note">' + esc(t.note) + "</div>" : "") + (links ? '<div class="links">' + links + "</div>" : "");
   const detailsHtml = extra
@@ -43611,7 +43711,7 @@ function renderFeeRegionChips() {
 }
 
 function feePublicCard(f) {
-  const links = f.links.map(function (l) { return '<a class="btn-link" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("");
+  const links = f.links.map(function (l) { return extLink(l.url, l.label); }).join("");
   return '<div class="fee-card">' +
     '<div class="fee-name">' + esc(f.name) + '</div>' +
     '<div class="fee-kind">' + esc(f.kind) + "</div>" +
@@ -43754,10 +43854,11 @@ function matchU12Team(t, q) {
 function teamCardU12(t) {
   const isOpen = u12OpenSet.has(t.id);
   const linksHtml = [
-    t.phone ? '<a class="btn-link" href="tel:' + esc(t.phone) + '">전화 ' + esc(t.phone) + "</a>" : "",
+    t.phone ? telLink(t.phone) : "",
     t.instagram && !(t.links || []).some(function (l) { return String(l.url).indexOf("instagram.com/" + String(t.instagram).replace(/^@/, "") + "/") !== -1; })
-      ? '<a class="btn-link" href="https://www.instagram.com/' + esc(String(t.instagram).replace(/^@/, "")) + '/" target="_blank" rel="noopener">인스타그램 ' + esc(t.instagram) + "</a>" : "",
-    t.links.map(function (l) { return '<a class="btn-link" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("")
+      ? extLink("https://www.instagram.com/" + String(t.instagram).replace(/^@/, "") + "/", "인스타그램 " + t.instagram) : "",
+    t.links.map(function (l) { return extLink(l.url, l.label); }).join(""),
+    inlineSrcLinks(t)
   ].filter(Boolean).join("");
   const feeTagBox = t.feeTag
     ? '<div><div class="kv-k">회비 출처</div><div class="kv-label' + ((t.feeTag.indexOf("구단") !== -1 || t.feeTag.indexOf("공시") !== -1) ? " official" : "") + '">' + esc(t.feeTag) + "</div></div>"
@@ -43773,8 +43874,8 @@ function teamCardU12(t) {
         '<span class="tc-line">' + teamFeeSpan(t, u12FeeCls) + '<span class="tc-dot">·</span><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
       "</button>" +
       '<div class="detail"><div class="detail-box">' +
-        '<div><div class="kv-k">2026 주요 성적 상세</div><div class="kv-v">' + esc(t.detailResult) + "</div></div>" +
-        '<div><div class="kv-k">월 회비</div><div class="kv-v">' + esc(t.feeDetail) + "</div></div>" +
+        '<div><div class="kv-k">2026 주요 성적 상세</div><div class="kv-v">' + esc(srcText(t.detailResult)) + "</div></div>" +
+        '<div><div class="kv-k">월 회비</div><div class="kv-v">' + esc(srcText(t.feeDetail)) + "</div></div>" +
         feeTagBox +
         '<div><div class="kv-k">연계 학교 / 주소</div><div class="kv-v">' + esc(t.school) + "</div></div>" +
         '<div><div class="kv-k">훈련장소</div><div class="kv-v">' + esc(t.ground) + "</div></div>" +
@@ -43856,10 +43957,11 @@ function matchU18Team(t, q) {
 function teamCardU18(t) {
   const isOpen = u18OpenSet.has(t.id);
   const linksHtml = [
-    t.phone ? '<a class="btn-link" href="tel:' + esc(t.phone) + '">전화 ' + esc(t.phone) + "</a>" : "",
+    t.phone ? telLink(t.phone) : "",
     t.instagram && !(t.links || []).some(function (l) { return String(l.url).indexOf("instagram.com/" + String(t.instagram).replace(/^@/, "") + "/") !== -1; })
-      ? '<a class="btn-link" href="https://www.instagram.com/' + esc(String(t.instagram).replace(/^@/, "")) + '/" target="_blank" rel="noopener">인스타그램 ' + esc(t.instagram) + "</a>" : "",
-    t.links.map(function (l) { return '<a class="btn-link" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("")
+      ? extLink("https://www.instagram.com/" + String(t.instagram).replace(/^@/, "") + "/", "인스타그램 " + t.instagram) : "",
+    t.links.map(function (l) { return extLink(l.url, l.label); }).join(""),
+    inlineSrcLinks(t)
   ].filter(Boolean).join("");
   const reportBox = t.report
     ? '<div><div class="kv-k">커뮤니티 참고</div><div class="kv-label">' + esc(REPORT_LABEL) + '</div><div class="kv-v">' + esc(t.report) + "</div></div>"
@@ -43875,8 +43977,8 @@ function teamCardU18(t) {
         '<span class="tc-line">' + teamFeeSpan(t, feeCls) + '<span class="tc-dot">·</span><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
       "</button>" +
       '<div class="detail"><div class="detail-box">' +
-        '<div><div class="kv-k">2026 주요 성적·출전 상세</div><div class="kv-v">' + esc(t.detailResult) + "</div></div>" +
-        '<div><div class="kv-k">월 회비 (공식 공시·공고 기준)</div><div class="kv-v">' + esc(t.feeDetail) + " · " + esc(t.feeShort) + "</div></div>" +
+        '<div><div class="kv-k">2026 주요 성적·출전 상세</div><div class="kv-v">' + esc(srcText(t.detailResult)) + "</div></div>" +
+        '<div><div class="kv-k">월 회비 (공식 공시·공고 기준)</div><div class="kv-v">' + esc(srcText(t.feeDetail)) + " · " + esc(t.feeShort) + "</div></div>" +
         reportBox +
         '<div><div class="kv-k">기숙사·합숙</div><div class="kv-v">' + esc(t.dorm) + "</div></div>" +
         '<div><div class="kv-k">연계 학교 / 팀 주소</div><div class="kv-v">' + esc(t.school) + "</div></div>" +
@@ -44019,7 +44121,7 @@ function renderMedia() {
   }
   grid.innerHTML = filtered.map(function (m) {
     const st = MEDIA_STATUS[m.status];
-    const linksHtml = m.links.map(function (l) { return '<a class="btn-link" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("");
+    const linksHtml = m.links.map(function (l) { return extLink(l.url, l.label); }).join("");
     const whenK = "qk-" + (MEDIA_POINT[m.status] || "neutral");
     return '<div class="m-card" data-cat="' + m.cat + '" data-status="' + m.status + '">' +
       '<div class="row-top">' +
@@ -46243,9 +46345,10 @@ function schedCard(t) {
   const addrText = t.address ? t.address : "경기장 주소 공개 확인 필요";
   const dateCls = t.status === "confirmed" ? "qk-green" : "qk-amber";
   const venueCls = t.status === "confirmed" ? "qk-green" : "qk-amber-v";
-  const links = ['<a class="btn-link" href="' + t.mapUrl + '" target="_blank" rel="noopener">네이버 지도에서 열기</a>'];
-  if (t.kakaoUrl) links.push('<a class="btn-link" href="' + t.kakaoUrl + '" target="_blank" rel="noopener">카카오맵 장소</a>');
-  t.sources.forEach(function (s) { links.push('<a class="btn-link" href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>"); });
+  const links = [];
+  if (t.mapUrl) links.push(extLink(t.mapUrl, "네이버 지도에서 열기"));
+  if (t.kakaoUrl) links.push(extLink(t.kakaoUrl, "카카오맵 장소"));
+  t.sources.forEach(function (s) { links.push(extLink(s.url, s.label)); });
   const basis = t.confirmedBasis ? '<div><strong>확인 근거</strong> ' + esc(t.confirmedBasis) + "</div>" : "";
   const meta = (t.hosts ? '<div><strong>주최·주관</strong> ' + esc(t.hosts) + "</div>" : "") +
     (t.teams ? '<div><strong>참가 규모</strong> ' + esc(t.teams) + "</div>" : "") + basis +
@@ -50560,7 +50663,7 @@ const awayOpenSet = new Set();
 
 function awayLinksHtml(links) {
   return (links || []).map(function (l) {
-    return '<a class="btn-link" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
+    return extLink(l.url, l.label);
   }).join("");
 }
 
