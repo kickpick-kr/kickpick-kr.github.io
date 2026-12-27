@@ -556,19 +556,18 @@ a { color: var(--blue-ink); }
   width: 100%;
   padding: 0 0 2px;
 }
-/* 지역 칩: 360px 첫 화면에서 한 줄 슬림 가로 스트립 (2026-12-28) */
-.region-bar {
+/* 지역·유형 칩: 360px 첫 화면에서 한 줄 슬림 가로 스트립 (2026-12-28) */
+.region-bar, .chips {
   flex-wrap: nowrap;
-  gap: 6px;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  margin: 0 0 3px;
-  padding: 0 0 2px;
 }
-.region-bar::-webkit-scrollbar { display: none; }
+.region-bar::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
+.region-bar { gap: 6px; margin: 0 0 3px; padding: 0 0 2px; }
 .region-bar:empty { display: none; }
+.chips:empty { display: none; }
 .chip {
   flex: 0 0 auto;
   min-height: 44px;
