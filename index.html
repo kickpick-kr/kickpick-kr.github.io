@@ -715,14 +715,160 @@ body.modal-open { overflow: hidden; }
 .site-foot strong { color: var(--text); }
 .site-foot a { text-decoration: none; }
 
+
+/* ---- 브랜드 타이틀 색감·굵기 위계 (2026-12-27): 딥민트 기준 + 탭별 포인트 ---- */
+:root {
+  --title-mint: #1B5E45;
+  --title-amber: #9A5800;
+  --title-blue: #1557A0;
+  --title-teal: #0F6B6E;
+  --title-rose: #B4235A;
+  --title-ink: #1B2A24;
+  --label-ink: #3E4E46;
+  --tab-idle: #2F3A35;
+  --hero-tint: #EDF5F0;
+  --hero-line: #C9E0D3;
+  --stat-line: rgba(27, 94, 69, 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --title-mint: #7FE0B4;
+    --title-amber: #F6BE7A;
+    --title-blue: #93B4FF;
+    --title-teal: #7FE0E0;
+    --title-rose: #FFB6CF;
+    --title-ink: #EAF3EE;
+    --label-ink: #C6D3CC;
+    --tab-idle: #D3DED8;
+    --hero-tint: rgba(127, 224, 180, 0.10);
+    --hero-line: rgba(127, 224, 180, 0.30);
+    --stat-line: rgba(127, 224, 180, 0.24);
+  }
+}
+/* 히어로: 은은한 딥민트 틴트 카드 + 상단 라인 + 브랜드 아이브로우 배지 */
+.hero {
+  margin: 0 0 16px;
+  padding: 16px 16px 15px;
+  border: 1px solid var(--hero-line);
+  border-top: 4px solid var(--title-mint);
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--hero-tint) 0%, var(--card) 82%);
+  box-shadow: 0 1px 2px rgba(23, 33, 28, 0.04);
+}
+.hero .hero-sub {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 8px;
+  padding: 4px 11px 4px 9px;
+  border: 1px solid var(--hero-line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--title-mint);
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  color: var(--title-mint);
+}
+.hero .hero-desc { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.55; color: var(--quiet); }
+.hero .hero-desc .hero-kw { color: var(--title-mint); font-weight: 800; letter-spacing: -0.01em; }
+.hero .hero-meta { margin: 5px 0 0; font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--faint); }
+/* 탭 섹션 제목: 탭별 포인트 컬러 + 좌측 얇은 컬러 바 */
+.section-head h2 {
+  position: relative;
+  margin: 0 0 5px;
+  padding-left: 14px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--title-mint);
+}
+.section-head h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 4px;
+  border-radius: 999px;
+  background: currentColor;
+}
+#panel-teams .section-head h2 { color: var(--title-mint); }
+#panel-fees .section-head h2 { color: var(--title-amber); }
+#panel-schedule .section-head h2 { color: var(--title-blue); }
+#panel-tournaments .section-head h2 { color: var(--title-mint); }
+#panel-media .section-head h2 { color: var(--title-rose); }
+#panel-away .section-head h2 { color: var(--title-teal); }
+#panel-media .m-title { color: var(--title-rose); font-weight: 700; }
+#panel-media .info-card h2, #panel-fees .info-card h2, #panel-tournaments .info-card h2 { color: var(--title-mint); font-weight: 800; }
+#panel-media .age-empty-title, #panel-tournaments .age-empty-title { font-weight: 700; color: var(--title-mint); }
+#panel-media .age-empty-title { color: var(--title-rose); }
+/* 소제목(h3) */
+h3, .sub-h { font-weight: 700; color: var(--title-mint); }
+.sub-h { font-size: 16.5px; letter-spacing: -0.015em; }
+.sub-h::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 999px; background: currentColor; vertical-align: 0.12em; }
+/* 카드/소구획 제목: 팀명·도시명·구장명·체크리스트 제목 */
+.team-name { font-weight: 700; color: var(--title-ink); }
+.region-head { font-weight: 700; color: var(--title-mint); }
+.region-head span { font-weight: 600; color: var(--quiet); }
+.away-city { font-weight: 800; color: var(--title-teal); }
+.away-sec-title { font-weight: 700; color: var(--title-teal); }
+.away-sec-title span { font-weight: 600; color: var(--quiet); }
+.sched-next { border-top: 4px solid var(--title-blue); background: linear-gradient(180deg, var(--blue-bg) 0%, var(--card) 72%); }
+.sched-next-head { font-weight: 800; color: var(--title-blue); }
+.sched-next-name { font-weight: 700; color: var(--title-ink); }
+.wc-title { color: var(--title-mint); }
+.wc-sum { color: var(--title-ink); font-weight: 800; }
+.wc-gtitle { font-weight: 700; color: var(--title-mint); }
+.wc-tips strong { color: var(--title-mint); font-weight: 800; }
+.info-row strong { color: var(--title-ink); font-weight: 700; }
+/* 항목 라벨·칩·배지 */
+.kv-k, .quick-k { font-weight: 600; color: var(--label-ink); letter-spacing: 0.005em; }
+.stat-label { font-weight: 500; color: var(--quiet); }
+.tag, .report-badge { font-weight: 600; }
+/* 통계 카드 숫자: 포인트 컬러 + 800 */
+.stats .stat { position: relative; overflow: hidden; }
+.stats .stat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--title-mint); }
+.stats .stat:nth-child(2)::before { background: var(--title-blue); }
+.stats .stat:nth-child(3)::before { background: var(--title-amber); }
+.stats .stat:nth-child(1) .stat-num { color: var(--title-mint); }
+.stats .stat:nth-child(2) .stat-num { color: var(--title-blue); }
+.stats .stat:nth-child(3) .stat-num { color: var(--title-amber); }
+.stat-num { font-weight: 800; }
+.stat-num span { font-weight: 600; color: var(--label-ink); }
+/* D-Day·전액지원 배지 */
+.dday { background: var(--title-mint); color: var(--on-key); font-weight: 800; box-shadow: 0 1px 4px rgba(27, 94, 69, 0.18); }
+.dday.today { background: var(--title-rose); color: var(--on-key); }
+.tc-fee.free { color: var(--title-mint); background: var(--green-bg); font-weight: 800; border: 1px solid var(--stat-line); }
+/* 탭·칩·연령 버튼: 비활성 글씨 또렷하게, hover 딥민트 */
+.tab { color: var(--tab-idle); font-weight: 700; }
+.tab:hover { color: var(--title-mint); border-color: var(--title-mint); }
+.tab.active { color: var(--on-key); background: var(--key); border-color: var(--key); }
+.age-btn { color: var(--tab-idle); font-weight: 700; }
+.age-btn:hover { color: var(--title-mint); }
+.age-btn.active { color: var(--on-key); background: var(--key); }
+.chip { color: var(--tab-idle); font-weight: 600; }
+.chip:hover { color: var(--title-mint); border-color: var(--title-mint); }
+.chip.active { color: var(--on-key); background: var(--key); }
+.notice { font-weight: 500; border-left: 4px solid var(--title-amber); }
+.kv-v { font-weight: 400; }
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <h1>킥픽</h1>
     <p class="hero-sub">⚽ KICKPICK · 유소년 축구 정보의 집</p>
-    <p class="hero-desc">전국 1,075팀(U-12 510 · U-15 343 · U-18 222) · 대회 · 회비 · 원정 가이드</p>
+    <h1>킥픽</h1>
+    <p class="hero-desc">전국 <b class="hero-kw">1,075팀</b>(U-12 510 · U-15 343 · U-18 222) · 대회 · 회비 · 원정 가이드</p>
     <p class="hero-meta">2026-12-27 공개 자료 기준</p>
   </div>
 
@@ -1280,7 +1426,8 @@ const TEAMS = [
         "label": "구단 홈페이지",
         "url": "https://gwanakfc.com/"
       }
-    ]
+    ],
+    "instagram": "@gwanak.fc_u15"
   },
   {
     "id": "n15-001",
@@ -3625,7 +3772,8 @@ const TEAMS = [
         "label": "인천광역시축구협회 대회 공지",
         "url": "http://www.icfa.or.kr/home/index.php"
       }
-    ]
+    ],
+    "instagram": "@namdong_united"
   },
   {
     "id": "donggwang",
@@ -5207,7 +5355,8 @@ const TEAMS = [
         "label": "2026 금강대기 중등 U14 유스컵 대진표",
         "url": "https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-Middle-School-U14-Youth-Cup-Tournament-Bracket"
       }
-    ]
+    ],
+    "instagram": "@pnc_football_u15"
   },
   {
     "id": "n15-052",
@@ -13140,7 +13289,8 @@ const TEAMS = [
         "label": "조인KFA 팀블로그",
         "url": "https://www.joinkfa.com/service/portal/teamBlogPortal.jsp"
       }
-    ]
+    ],
+    "instagram": "@seoulsaltfc_u15"
   },
   {
     "id": "jf15-005",
@@ -13397,7 +13547,8 @@ const TEAMS = [
         "label": "조인KFA 팀블로그",
         "url": "https://www.joinkfa.com/service/portal/teamBlogPortal.jsp"
       }
-    ]
+    ],
+    "instagram": "@isfc_u15_official"
   },
   {
     "id": "jf15-012",
@@ -13802,7 +13953,8 @@ const TEAMS = [
         "label": "조인KFA 팀블로그",
         "url": "https://www.joinkfa.com/service/portal/teamBlogPortal.jsp"
       }
-    ]
+    ],
+    "instagram": "@jk_footballclub_u_15"
   },
   {
     "id": "jf15-023",
@@ -15285,7 +15437,8 @@ const U12_TEAMS = [
         "label": "관악저널 창단식 기사",
         "url": "https://www.xn--zb0b20fnzw5rc.kr/19526"
       }
-    ]
+    ],
+    "instagram": "@gwanak.fc_u12"
   },
   {
     "id": "seoul-samseon-u12",
@@ -15410,7 +15563,8 @@ const U12_TEAMS = [
         "label": "2026 화랑대기 1차 U12 대진표",
         "url": "https://soccer.all-lab.kr/entry/2026-1st-Hwarangdaegi-National-Youth-Soccer-Tournament-U12-Bracket-Group-Assignments"
       }
-    ]
+    ],
+    "instagram": "@gal.hyun.u12"
   },
   {
     "id": "n12-003",
@@ -15728,7 +15882,8 @@ const U12_TEAMS = [
         "label": "2026 화랑대기 2차 U12 대진표",
         "url": "https://soccer.all-lab.kr/entry/2026-2nd-Hwarangdaegi-National-Youth-Soccer-Tournament-U12"
       }
-    ]
+    ],
+    "instagram": "@kangyongfc"
   },
   {
     "id": "n12-013",
@@ -17309,7 +17464,8 @@ const U12_TEAMS = [
         "label": "2026 화랑대기 2차 U12 대진표",
         "url": "https://soccer.all-lab.kr/entry/2026-2nd-Hwarangdaegi-National-Youth-Soccer-Tournament-U12"
       }
-    ]
+    ],
+    "instagram": "@namdong_united"
   },
   {
     "id": "ic-duppak-u12",
@@ -18145,7 +18301,8 @@ const U12_TEAMS = [
         "label": "2026 화랑대기 1차 U12 대진표",
         "url": "https://soccer.all-lab.kr/entry/2026-1st-Hwarangdaegi-National-Youth-Soccer-Tournament-U12-Bracket-Group-Assignments"
       }
-    ]
+    ],
+    "instagram": "@god_of_soccer_fc"
   },
   {
     "id": "ic-fog-u12",
@@ -22487,7 +22644,8 @@ const U12_TEAMS = [
         "label": "2026 화랑대기 1차 U12 대진표",
         "url": "https://soccer.all-lab.kr/entry/2026-1st-Hwarangdaegi-National-Youth-Soccer-Tournament-U12-Bracket-Group-Assignments"
       }
-    ]
+    ],
+    "instagram": "@seosuwonfc_u12"
   },
   {
     "id": "seongnam-u12",
@@ -22741,7 +22899,8 @@ const U12_TEAMS = [
         "label": "2026 화랑대기 2차 U12 대진표",
         "url": "https://soccer.all-lab.kr/entry/2026-2nd-Hwarangdaegi-National-Youth-Soccer-Tournament-U12"
       }
-    ]
+    ],
+    "instagram": "@osansegyofc"
   },
   {
     "id": "gg-yongin-teamstar-u12",
@@ -24182,7 +24341,8 @@ const U12_TEAMS = [
         "label": "조인KFA 팀블로그",
         "url": "https://www.joinkfa.com/service/portal/teamBlogPortal.jsp"
       }
-    ]
+    ],
+    "instagram": "@daejeon_hwajeong_fc"
   },
   {
     "id": "cc-deokseong-elem-u12",
@@ -24704,7 +24864,8 @@ const U12_TEAMS = [
         "label": "2026 무령왕배 축구 페스티벌 U12 조편성",
         "url": "https://soccer.all-lab.kr/entry/2026-King-Muryeong-Cup-Soccer-Festival-Tournament-Bracket-Groupings-and-Match-Schedule"
       }
-    ]
+    ],
+    "instagram": "@soccer_u12"
   },
   {
     "id": "n12-204",
@@ -24926,7 +25087,8 @@ const U12_TEAMS = [
         "label": "2026 화랑대기 1차 U12 대진표",
         "url": "https://soccer.all-lab.kr/entry/2026-1st-Hwarangdaegi-National-Youth-Soccer-Tournament-U12-Bracket-Group-Assignments"
       }
-    ]
+    ],
+    "instagram": "@cts_u12"
   },
   {
     "id": "n12-199",
@@ -27757,7 +27919,8 @@ const U12_TEAMS = [
         "label": "2026 화랑대기 2차 U12 대진표",
         "url": "https://soccer.all-lab.kr/entry/2026-2nd-Hwarangdaegi-National-Youth-Soccer-Tournament-U12"
       }
-    ]
+    ],
+    "instagram": "@Gangseo_fc_u12.15.18"
   },
   {
     "id": "n12-251",
@@ -30584,7 +30747,8 @@ const U12_TEAMS = [
         "label": "조인KFA 팀블로그",
         "url": "https://www.joinkfa.com/service/portal/teamBlogPortal.jsp"
       }
-    ]
+    ],
+    "instagram": "@gyeonggi_yonsei_fc_official"
   },
   {
     "id": "jf12-038",
@@ -31143,7 +31307,8 @@ const U12_TEAMS = [
         "label": "조인KFA 팀블로그",
         "url": "https://www.joinkfa.com/service/portal/teamBlogPortal.jsp"
       }
-    ]
+    ],
+    "instagram": "@fck_footballclub2014"
   },
   {
     "id": "jf12-055",
@@ -31306,7 +31471,8 @@ const U12_TEAMS = [
         "label": "조인KFA 팀블로그",
         "url": "https://www.joinkfa.com/service/portal/teamBlogPortal.jsp"
       }
-    ]
+    ],
+    "instagram": "@gwangjufc_youth"
   },
   {
     "id": "jf12-060",
@@ -32305,7 +32471,8 @@ const U18_TEAMS = [
         "label": "2026 K리그 U17 챔피언십 대진표·결과",
         "url": "https://soccer.all-lab.kr/entry/2026-K-League-U-17-Championship-Bracket"
       }
-    ]
+    ],
+    "instagram": "@incheonutd_youth"
   },
   {
     "id": "pro-gimpo",
@@ -32399,7 +32566,8 @@ const U18_TEAMS = [
         "label": "2026 K리그 U17 챔피언십 대진표·결과",
         "url": "https://soccer.all-lab.kr/entry/2026-K-League-U-17-Championship-Bracket"
       }
-    ]
+    ],
+    "instagram": "@fc_anyang.youth"
   },
   {
     "id": "pro-hwaseong",
@@ -32536,7 +32704,8 @@ const U18_TEAMS = [
         "label": "2026 K리그 U17 챔피언십 대진표·결과",
         "url": "https://soccer.all-lab.kr/entry/2026-K-League-U-17-Championship-Bracket"
       }
-    ]
+    ],
+    "instagram": "@bucheonfc1995_youth"
   },
   {
     "id": "pro-ansan",
@@ -32780,7 +32949,8 @@ const U18_TEAMS = [
         "label": "2026 K리그 U17 챔피언십 대진표·결과",
         "url": "https://soccer.all-lab.kr/entry/2026-K-League-U-17-Championship-Bracket"
       }
-    ]
+    ],
+    "instagram": "@gangwon_fc_youth"
   },
   {
     "id": "pro-daejeon",
@@ -32976,7 +33146,8 @@ const U18_TEAMS = [
         "label": "조인KFA 팀블로그",
         "url": "https://www.joinkfa.com/service/portal/teamBlogPortal.jsp"
       }
-    ]
+    ],
+    "instagram": "@chfc_youth"
   },
   {
     "id": "pro-gwangju",
@@ -33027,7 +33198,8 @@ const U18_TEAMS = [
         "label": "2026 K리그 U17 챔피언십 대진표·결과",
         "url": "https://soccer.all-lab.kr/entry/2026-K-League-U-17-Championship-Bracket"
       }
-    ]
+    ],
+    "instagram": "@gwangjufc_youth"
   },
   {
     "id": "pro-jeonnam",
@@ -39115,7 +39287,8 @@ const U18_TEAMS = [
         "label": "2026 금석배 고등학생 U17 유스컵 대진표·결과",
         "url": "https://soccer.all-lab.kr/entry/2026-%EA%B8%88%EC%84%9D%EB%B0%B0-%EA%B3%A0%EB%93%B1%ED%95%99%EC%83%9D-U17-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C"
       }
-    ]
+    ],
+    "instagram": "@sintaein_football_u15u18"
   },
   {
     "id": "jeolla-iri",
@@ -42075,7 +42248,8 @@ const U18_TEAMS = [
         "label": "조인KFA 팀블로그",
         "url": "https://www.joinkfa.com/service/portal/teamBlogPortal.jsp"
       }
-    ]
+    ],
+    "instagram": "@pulsenine_fc"
   },
   {
     "id": "jf18-014",
