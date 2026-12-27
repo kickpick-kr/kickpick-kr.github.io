@@ -66,6 +66,20 @@
   --accent-tint: #E7F6EE;
   --accent-line: #BBE0CC;
   --shadow: 0 1px 2px rgba(15, 36, 26, 0.04);
+  /* 팀 카드 '상세 보기' 클릭 유도 (2026-12-27) */
+  --cta-bg: #E7F6EE;
+  --cta-bg-hover: #D5EFE2;
+  --cta-ink: #157347;
+  --cta-line: #BBE0CC;
+  --cta-line-hover: #34B57B;
+  --cta-open-bg: #1B7F53;
+  --cta-open-ink: #FFFFFF;
+  --cta-open-line: #1B7F53;
+  --card-hover-bg: #F8FCFA;
+  --card-hover-line: #34B57B;
+  --hint-bg: #F4FAF6;
+  --hint-line: #D9EAE0;
+  --hint-ink: #5B7368;
   /* 외부 링크 pill */
   --ext-ig-bg: #FDF2F8; --ext-ig-fg: #BE185D; --ext-ig-bd: #FBCFE8;
   --ext-map-bg: #EFF6FF; --ext-map-fg: #1D4ED8; --ext-map-bd: #BFDBFE;
@@ -121,6 +135,19 @@
     --red: #FCA5A5;
     --red-bg: rgba(248, 113, 113, 0.18);
     --shadow: none;
+    --cta-bg: rgba(110, 231, 183, 0.14);
+    --cta-bg-hover: rgba(110, 231, 183, 0.24);
+    --cta-ink: #A7F3D0;
+    --cta-line: rgba(110, 231, 183, 0.42);
+    --cta-line-hover: #6EE7B7;
+    --cta-open-bg: #6EE7B7;
+    --cta-open-ink: #0B1A13;
+    --cta-open-line: #6EE7B7;
+    --card-hover-bg: #1A2E24;
+    --card-hover-line: #6EE7B7;
+    --hint-bg: #1E3329;
+    --hint-line: #2C4639;
+    --hint-ink: #9DB5A9;
     --ext-ig-bg: rgba(244, 114, 182, 0.15); --ext-ig-fg: #F9A8D4; --ext-ig-bd: rgba(244, 114, 182, 0.42);
     --ext-map-bg: rgba(96, 165, 250, 0.15); --ext-map-fg: #93C5FD; --ext-map-bd: rgba(96, 165, 250, 0.42);
     --ext-yt-bg: rgba(248, 113, 113, 0.15); --ext-yt-fg: #FCA5A5; --ext-yt-bd: rgba(248, 113, 113, 0.42);
@@ -579,9 +606,15 @@ a { color: var(--blue-ink); }
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
 }
 .team-card.open { border-color: var(--blue-line); box-shadow: 0 1px 3px rgba(31, 138, 91, 0.12); }
+/* 카드 터치 피드백 (2026-12-27): hover/active 시 보더 #34B57B + 배경 #F8FCFA */
+@media (hover: hover) {
+  .team-card:hover { border-color: var(--card-hover-line); background: var(--card-hover-bg); }
+  .team-card:not(.open):hover .tc-cta { background: var(--cta-bg-hover); border-color: var(--cta-line-hover); }
+}
+.team-card:active { border-color: var(--card-hover-line); background: var(--card-hover-bg); }
 .team-head {
   display: block;
   width: 100%;
@@ -597,11 +630,56 @@ a { color: var(--blue-ink); }
   cursor: pointer;
 }
 .team-head:active { transform: scale(.995); }
+.team-head:active .tc-cta { transform: scale(.97); }
 .tc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; min-width: 0; }
 .tc-title { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
 .tc-side { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
-.tc-chev { flex: 0 0 auto; color: var(--accent-ink); transition: transform 160ms ease-out; }
-.team-card.open .tc-chev { transform: rotate(180deg); }
+/* 요약부 하단 1줄 바: 좌측 힌트 태그(실제 있는 항목만 최대 2개) + 우측 '상세 보기 ⌄' 파스텔 민트 pill (펼치면 '접기 ⌃') */
+.tc-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  min-width: 0;
+  max-width: 100%;
+}
+.tc-hints { display: flex; align-items: center; gap: 4px; flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.tc-hint {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: 2px 6px 3px;
+  border: 1px solid var(--hint-line);
+  border-radius: 5px;
+  background: var(--hint-bg);
+  color: var(--hint-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.tc-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 10px 5px 12px;
+  border: 1px solid var(--cta-line);
+  border-radius: 999px;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out, transform 120ms ease-out;
+}
+.tc-cta-chev { flex: 0 0 auto; transition: transform 160ms ease-out; }
+.team-card.open .tc-cta-chev { transform: rotate(180deg); }
+.team-card.open .tc-cta { background: var(--cta-open-bg); border-color: var(--cta-open-line); color: var(--cta-open-ink); }
 .team-name { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
 .team-sub { margin-top: 2px; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--accent-ink); }
 .tc-line { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; min-width: 0; max-width: 100%; font-size: 13px; line-height: 1.45; color: var(--muted); }
@@ -43723,6 +43801,32 @@ function dormTagHtml(t) {
   return ' <span class="dorm-mini ' + (s === "비합숙" ? "neutral" : "amber") + '">' + esc(s) + "</span>";
 }
 
+/* ---- 팀 카드 '상세 보기' 클릭 유도 (2026-12-27) ----
+   · 요약부 하단 좌측: 카드 안에 실제로 있는 항목만 짧은 힌트 태그로 최대 2개 (없으면 '상세 정보')
+   · 요약부 하단 우측: 파스텔 민트 pill '상세 보기 ⌄' ↔ 펼치면 '접기 ⌃' */
+function teamCtaHints(t) {
+  const out = [];
+  const links = t.links || [];
+  const hasInsta = !!t.instagram || links.some(function (l) { return String(l.url || "").toLowerCase().indexOf("instagram.com") !== -1; });
+  if (hasInsta) out.push("인스타");
+  if (!kvIsUnknown(t.coach)) out.push("감독");
+  if (!kvIsUnknown(t.phone) || !kvIsUnknown(t.contact)) out.push("연락처");
+  if (t.feePublic === true || /[0-9]/.test(String(t.feeShort || "")) || /[0-9]/.test(String(t.report || ""))) out.push("회비");
+  if (dormTagText(t) === "기숙사·합숙") out.push("기숙사");
+  if (!kvIsUnknown(t.ground)) out.push("훈련장소");
+  return out.slice(0, 2);
+}
+function teamCtaHtml(t, isOpen) {
+  const hints = teamCtaHints(t);
+  const hintHtml = hints.length
+    ? hints.map(function (h) { return '<span class="tc-hint">' + esc(h) + "</span>"; }).join("")
+    : '<span class="tc-hint">상세 정보</span>';
+  return '<span class="tc-cta-row"><span class="tc-hints">' + hintHtml + "</span>" +
+    '<span class="tc-cta">' + (isOpen ? "접기" : "상세 보기") +
+    '<svg class="tc-cta-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+    "</span></span>";
+}
+
 const FILTERS = {
   all: function () { return true; },
   seoul: function (t) { return t.regionGroup === "seoul"; },
@@ -43939,9 +44043,10 @@ function teamCardU15(t) {
       '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleCard(\'' + t.id + '\')">' +
         '<span class="tc-top">' +
           '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + dormTagHtml(t) + "</span></span>" +
-          '<span class="tc-side"><span class="tag ' + t.badge.cls + '">' + esc(t.badge.text) + '</span><svg class="tc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>' +
+          '<span class="tc-side"><span class="tag ' + t.badge.cls + '">' + esc(t.badge.text) + '</span></span>' +
         "</span>" +
         '<span class="tc-line">' + teamFeeSpan(t, feeCls) + '<span class="tc-dot">·</span><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
+        teamCtaHtml(t, isOpen) +
       "</button>" +
       '<div class="detail"><div class="detail-box kv-grid">' +
         teamDetailHtml([
@@ -44270,9 +44375,10 @@ function teamCardU12(t) {
       '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleU12Card(\'' + t.id + '\')">' +
         '<span class="tc-top">' +
           '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + dormTagHtml(t) + "</span></span>" +
-          '<span class="tc-side"><span class="tag ' + t.badge.cls + '">' + esc(t.badge.text) + '</span><svg class="tc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>' +
+          '<span class="tc-side"><span class="tag ' + t.badge.cls + '">' + esc(t.badge.text) + '</span></span>' +
         "</span>" +
         '<span class="tc-line">' + teamFeeSpan(t, u12FeeCls) + '<span class="tc-dot">·</span><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
+        teamCtaHtml(t, isOpen) +
       "</button>" +
       '<div class="detail"><div class="detail-box kv-grid">' +
         teamDetailHtml([
@@ -44372,9 +44478,10 @@ function teamCardU18(t) {
       '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleU18Card(\'' + t.id + '\')">' +
         '<span class="tc-top">' +
           '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + dormTagHtml(t) + "</span></span>" +
-          '<span class="tc-side"><span class="tag ' + t.badge.cls + '">' + esc(t.badge.text) + '</span><svg class="tc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>' +
+          '<span class="tc-side"><span class="tag ' + t.badge.cls + '">' + esc(t.badge.text) + '</span></span>' +
         "</span>" +
         '<span class="tc-line">' + teamFeeSpan(t, feeCls) + '<span class="tc-dot">·</span><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
+        teamCtaHtml(t, isOpen) +
       "</button>" +
       '<div class="detail"><div class="detail-box kv-grid">' +
         teamDetailHtml([
