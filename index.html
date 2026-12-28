@@ -767,7 +767,7 @@ a { color: var(--blue-ink); }
 }
 
 /* ---------- 펼친 팀 카드: 2칸 압축 그리드 + 항목별 컬러 포인트 ---------- */
-.detail { display: none; padding: 0 10px 10px; min-width: 0; max-width: 100%; }
+.detail { display: none; padding: 0 12px 12px; min-width: 0; max-width: 100%; }
 .team-card.open .detail { display: block; animation: detailIn 180ms ease-out; }
 @keyframes detailIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
@@ -777,15 +777,15 @@ a { color: var(--blue-ink); }
   display: block;
   min-width: 0;
   max-width: 100%;
-  padding: 8px;
+  padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 11px;
   background: var(--fill-2);
 }
 .detail-box.kv-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 9px;
   align-items: stretch;
 }
 .kv-item {
@@ -793,22 +793,22 @@ a { color: var(--blue-ink); }
   max-width: 100%;
   background: var(--card);
   border: 1px solid var(--line-soft);
-  border-radius: 8px;
-  padding: 7px 9px 8px;
+  border-radius: 9px;
+  padding: 9px 10px 10px;
 }
 .kv-item.wide { grid-column: 1 / -1; }
 .kv-k {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin: 0 0 3px;
-  padding: 2px 7px 2px 6px;
+  margin: 0 0 4px;
+  padding: 3px 8px 3px 7px;
   border-radius: 5px;
   background: var(--fill);
   color: var(--quiet);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: 0.005em;
   white-space: nowrap;
   max-width: 100%;
@@ -823,13 +823,13 @@ a { color: var(--blue-ink); }
 .kv-k.k-alumni { background: var(--kv-alumni-bg); color: var(--kv-alumni-tx); --dot-c: var(--kv-alumni-dot); }
 .kv-k.k-dorm { background: var(--kv-dorm-bg); color: var(--kv-dorm-tx); --dot-c: var(--kv-dorm-dot); }
 .kv-k.k-report { background: var(--kv-report-bg); color: var(--kv-report-tx); --dot-c: var(--kv-report-dot); }
-.kv-v { font-size: 13.5px; font-weight: 400; line-height: 1.5; color: var(--body); overflow-wrap: anywhere; }
+.kv-v { font-size: 14px; font-weight: 400; line-height: 1.55; color: var(--body); overflow-wrap: anywhere; }
 .kv-v .kv-label {
   display: inline-block;
-  margin: 0 4px 2px 0;
-  padding: 2px 7px;
+  margin: 0 4px 3px 0;
+  padding: 3px 8px;
   border-radius: 5px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
   background: #FEF3C7;
@@ -844,15 +844,15 @@ a { color: var(--blue-ink); }
 .kv-miss {
   grid-column: 1 / -1;
   margin: 0;
-  padding: 5px 8px;
-  border-radius: 6px;
-  background: var(--fill);
-  color: var(--quiet);
-  font-size: 11.5px;
-  line-height: 1.45;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #EEF2EF;
+  color: #4B6358;
+  font-size: 12px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.kv-miss b { margin-right: 4px; color: var(--blue-ink); font-weight: 700; }
+.kv-miss b { margin-right: 4px; color: var(--quiet); font-weight: 700; }
 .kv-miss .kv-miss-list { color: var(--quiet); }
 
 /* ---------- 외부 링크 버튼 (슬림 컬러 pill + ↗) ---------- */
@@ -869,9 +869,9 @@ a { color: var(--blue-ink); }
   border-radius: 8px;
   background: var(--card);
   color: var(--body);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
   text-decoration: none;
   transition: background-color .12s, border-color .12s, color .12s, transform .12s;
 }
@@ -1180,6 +1180,60 @@ body.modal-open { overflow: hidden; }
 .site-foot strong { color: var(--text); }
 .site-foot a { text-decoration: none; }
 .site-foot .foot-basis { margin-top: 4px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+
+/* ---------- 2026-12-28 첫 화면 검색·신뢰 우선 + 회비·기숙사 배지 + 상세 가독성 ---------- */
+.team-search-row { display: flex; flex-direction: column; min-width: 0; max-width: 100%; margin: 0 0 7px; }
+.team-search-row .search-wrap[hidden] { display: none; }
+.team-search-row .search { min-height: 48px; border-color: var(--blue-line); font-size: 15.5px; font-weight: 600; }
+.team-search-row .search::placeholder { font-weight: 500; }
+.team-type-row { min-width: 0; max-width: 100%; margin: 0 0 5px; }
+.team-type-row .chips { margin: 0; }
+.team-type-row .chips[hidden] { display: none !important; }
+.region-bar .chip.dorm-chip { border-color: var(--blue-line); font-weight: 800; }
+.region-bar .chip.dorm-chip.active { background: var(--blue-fill); border-color: var(--blue-fill); color: var(--on-blue); }
+.trust-line { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; margin: 0 2px 9px; min-width: 0; max-width: 100%; }
+.trust-pill { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 9px 3px 7px; border: 1px solid var(--blue-line); border-radius: 999px; background: var(--blue-tint); color: var(--blue-ink); font-size: 11.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; white-space: nowrap; }
+.trust-check { font-size: 11px; font-weight: 800; }
+.trust-date { font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+.example-wrap { margin: 0 0 10px; min-width: 0; max-width: 100%; }
+.example-wrap:empty { display: none; }
+.ex-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 5px; margin: 0 2px 6px; min-width: 0; }
+.ex-badge { flex: 0 0 auto; display: inline-block; padding: 2px 7px 3px; border-radius: 999px; background: var(--blue-fill); color: var(--on-blue); font-size: 10.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; white-space: nowrap; }
+.ex-lead { flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--accent-ink); letter-spacing: -0.02em; }
+.ex-close { flex: 0 0 auto; min-height: 32px; padding: 0 8px; border: 1px solid var(--blue-line); border-radius: 999px; background: var(--card); color: var(--blue-ink); font-family: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+.ex-close:active { transform: scale(.96); }
+.team-card.example { border-color: var(--blue-line); box-shadow: 0 2px 8px rgba(31, 138, 91, 0.10); }
+
+.tc-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; min-width: 0; max-width: 100%; }
+.tc-badge { display: inline-block; min-width: 0; max-width: 100%; padding: 2px 8px 3px; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.45; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.tc-badge .tb-k { display: inline-block; margin-right: 3px; font-size: 10.5px; font-weight: 800; opacity: .85; }
+.tc-badge.fee.public, .tc-badge.fee.free { background: var(--green-bg); color: var(--green); font-weight: 800; }
+.tc-badge.fee.report { background: var(--amber-bg); color: var(--amber); font-weight: 800; }
+.tc-badge.fee.muted, .tc-badge.dorm.off, .tc-badge.dorm.unknown { background: #EEF2EF; color: #4B6358; font-weight: 600; }
+.tc-badge.dorm.on { background: var(--kv-dorm-bg); color: var(--kv-dorm-tx); font-weight: 800; }
+.tc-line { margin-top: 5px; }
+
+.dorm-empty strong { display: block; margin-bottom: 4px; font-size: 14.5px; font-weight: 800; line-height: 1.4; color: var(--text); }
+.dorm-empty p { margin: 0 auto; max-width: 300px; }
+.dorm-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.dorm-empty-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--blue-line); border-radius: 10px; background: var(--blue-tint); color: var(--blue-ink); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.dorm-empty-btn:active { transform: scale(.97); }
+
+.about-details { margin-top: 10px; border-top: 1px solid var(--line); min-width: 0; max-width: 100%; }
+.about-details > summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--blue-ink); cursor: pointer; list-style: none; }
+.about-details > summary::-webkit-details-marker { display: none; }
+.about-details[open] > summary .md-chev { transform: rotate(180deg); }
+.about-body { padding: 2px 0 6px; min-width: 0; }
+.about-sum { margin: 0 2px 8px; padding: 8px 10px; border-radius: 8px; background: var(--fill); color: var(--body); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.about-title { margin: 10px 2px 6px; font-size: 13.5px; font-weight: 800; color: var(--accent-ink); }
+.about-body .foot-note { margin-top: 8px; }
+.ex-close:focus-visible, .dorm-empty-btn:focus-visible, .about-details > summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  .tc-badge.fee.muted, .tc-badge.dorm.off, .tc-badge.dorm.unknown { background: #1C2D25; color: #9DB5A9; }
+  .kv-miss { background: #1C2D25; color: #9DB5A9; }
+  .kv-miss b { color: #9DB5A9; }
+}
 </style>
 </head>
 <body>
@@ -1211,49 +1265,55 @@ body.modal-open { overflow: hidden; }
   </div>
 
   <section id="panel-teams" class="panel">
-    <div class="region-bar" id="teamRegionChips" role="group" aria-label="지역 선택"></div>
-    <p class="chip-hint" id="teamRegionHint">← 옆으로 넘겨 더 보기 · 다시 누르면 전체</p>
+    <div class="team-search-row">
+      <div class="search-wrap" id="u12SearchWrap">
+        <input id="u12Search" class="search" type="search" placeholder="팀명·지역·감독·훈련장 검색" aria-label="U-12 팀 검색">
+        <button class="search-clear" type="button" id="u12SearchClear" aria-label="U-12 검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="search-wrap" id="u15SearchWrap" hidden>
+        <input id="search" class="search" type="search" placeholder="팀명·지역·감독·성적 검색" aria-label="U-15 팀 검색">
+        <button class="search-clear" type="button" id="searchClear" aria-label="U-15 검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="search-wrap" id="u18SearchWrap" hidden>
+        <input id="u18Search" class="search" type="search" placeholder="팀명·지역·감독·성적·인스타 검색" aria-label="U-18 팀 검색">
+        <button class="search-clear" type="button" id="u18SearchClear" aria-label="U-18 검색어 지우기" hidden>✕</button>
+      </div>
+    </div>
+    <div class="region-bar" id="teamRegionChips" role="group" aria-label="지역·기숙사 빠른 필터"></div>
+    <p class="chip-hint" id="teamRegionHint">기숙사·지역 칩을 누르면 바로 걸러요 · 다시 누르면 해제</p>
+    <div class="team-type-row" role="group" aria-label="유형 필터">
+      <div class="chips" id="u12Chips"></div>
+      <div class="chips" id="chips" hidden></div>
+      <div class="chips" id="u18Chips" hidden></div>
+    </div>
+    <div class="trust-line" role="note" aria-label="자료 신뢰 기준">
+      <span class="trust-pill"><span class="trust-check" aria-hidden="true">✓</span> 공개 자료만 · 추측 없이 · 출처 확인 가능</span>
+      <span class="trust-date">2026-12-28 기준</span>
+    </div>
 
     <div id="teamsBlockU12" class="age-block">
-      <div class="section-head">
-        <h2>전국 U-12 클럽·프로유스·학교팀 510곳</h2>
-        <p>카드를 누르면 상세 정보가 펼쳐져요.</p>
-      </div>
-      <div class="stats stats-kpi">
-        <div class="stat">
-          <div class="stat-num">510<span>곳</span></div>
-          <div class="stat-label">전체 등록 팀</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">29<span>곳</span></div>
-          <div class="stat-label">구단유스</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">2<span>/510</span></div>
-          <div class="stat-label">회비 공개</div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <div class="search-wrap">
-          <input id="u12Search" class="search" type="search" placeholder="팀명, 지역(화성·춘천·진주 등), 감독, 훈련장 검색">
-          <button class="search-clear" type="button" id="u12SearchClear" aria-label="U-12 검색어 지우기" hidden>✕</button>
-        </div>
-        <div class="chips" id="u12Chips"></div>
-        <p class="chip-hint" id="u12ChipHint">다시 누르면 전체 유형</p>
-      </div>
       <p class="search-note" id="u12SearchNote" hidden></p>
+      <div class="example-wrap" id="u12Example"></div>
       <div class="list-meta">
         <span id="u12CountText">510개 팀 표시 중</span>
         <span>공개 확인 자료만 · 실명 제외</span>
       </div>
+      <div class="grid" id="u12Grid"></div>
+      <div class="more-wrap" id="u12More"></div>
+
       <div class="legend" aria-label="포인트 색상 안내">
         <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
         <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
         <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
       </div>
-      <div class="grid" id="u12Grid"></div>
-      <div class="more-wrap" id="u12More"></div>
+
+      <details class="about-details">
+        <summary><span>U-12 자료 안내 · 출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <div class="about-body">
+          <p class="about-sum">등록 510곳 · 구단유스 29곳 · 회비 공개 2곳 · 2026-12-28 기준</p>
+          <p class="foot-note">※ 2026-12-28 기준 공개 자료(대회 결과 기사·협회·구단·학교 홈페이지·축고 공개 모집 공고·언론 보도·팀 공개 인스타그램 프로필)만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했고, 학생·학부모 이름과 주관적 평판은 넣지 않았습니다.</p>
+        </div>
+      </details>
 
       <div class="cta-row">
         <button class="cta" type="button" data-report="빠진 U-12 팀 제보하기" data-report-detail="팀명 / 지역 / 클럽·학교·구단유스 / 근거 링크">빠진 U-12 팀 제보하기</button>
@@ -1261,119 +1321,76 @@ body.modal-open { overflow: hidden; }
         <button class="cta sub" type="button" onclick="setTab('fees')">U-12 회비 안내 보기</button>
       </div>
 
-      <p class="foot-note">※ 2026-12-28 기준 공개 자료(대회 결과 기사·협회·구단·학교 홈페이지·축고 공개 모집 공고·언론 보도·팀 공개 인스타그램 프로필)만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했고, 학생·학부모 이름과 주관적 평판은 넣지 않았습니다.</p>
     </div>
 
     <div id="teamsBlockU15" class="age-block">
-      <div class="section-head">
-        <h2>U-15 중등 팀·클럽 343곳</h2>
-        <p>카드를 누르면 상세 정보가 펼쳐져요.</p>
-      </div>
-      <div class="stats stats-kpi">
-        <div class="stat">
-          <div class="stat-num">343<span>곳</span></div>
-          <div class="stat-label">전체 등록 팀</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">62<span>/343</span></div>
-          <div class="stat-label">왕중왕전 64강</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">2<span>곳</span></div>
-          <div class="stat-label">회비 공개</div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <div class="search-wrap">
-          <input id="search" class="search" type="search" placeholder="팀명, 지역(목동·안동·천안 등), 감독, 성적 검색">
-          <button class="search-clear" type="button" id="searchClear" aria-label="U-15 검색어 지우기" hidden>✕</button>
-        </div>
-        <div class="chips" id="chips"></div>
-        <p class="chip-hint" id="u15ChipHint"><b>기숙사·합숙</b>은 해당 팀만 · 다시 누르면 전체</p>
-      </div>
       <p class="search-note" id="u15SearchNote" hidden></p>
+      <div class="example-wrap" id="u15Example"></div>
       <div class="list-meta">
         <span id="countText">343개 팀 표시 중</span>
         <span>공개 확인 + 참고치 구분</span>
       </div>
+      <div class="grid" id="grid"></div>
+      <div class="more-wrap" id="u15More"></div>
+
       <div class="legend" aria-label="포인트 색상 안내">
         <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
         <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
         <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
       </div>
 
-      <div class="grid" id="grid"></div>
-      <div class="more-wrap" id="u15More"></div>
-
-      <div class="info-card">
-        <h2>왜 한 곳에 모아야 할까? (현재 4곳 분산)</h2>
-        <div class="info-list">
-          <div class="info-row"><strong>네이버 카페 (초/중/고 유소년 축구선수 학부모)</strong>약 4.8만 명 규모지만 가입 없이는 글 열람이 안 됨.</div>
-          <div class="info-row"><strong>다음 카페 (축구선수 학부모연합회)</strong>일부 공개 글이 있으나 회비·합숙 정보는 옛날 댓글 몇 줄에 흩어져 있음.</div>
-          <div class="info-row"><strong>조인KFA (joinkfa.com)</strong>공식 대진·결과 기준이지만 회비·기숙사·훈련장 정보는 없음.</div>
-          <div class="info-row"><strong>넥스트플레이어 (앱 전용)</strong>경기 결과·영상 중심이며 웹은 소개만 있고 생활·비용 정보는 없음.</div>
+      <details class="about-details">
+        <summary><span>U-15 자료 안내 · 출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <div class="about-body">
+          <p class="about-sum">등록 343곳 · 왕중왕전 64강 62곳 · 회비 공개 2곳 · 2026-12-28 기준</p>
+          <p class="about-title">왜 한 곳에 모아야 할까? (4곳 분산)</p>
+          <div class="info-list">
+            <div class="info-row"><strong>네이버 카페 (유소년 축구선수 학부모)</strong>약 4.8만 명 규모지만 가입 없이는 글 열람이 안 됨.</div>
+            <div class="info-row"><strong>다음 카페 (축구선수 학부모연합회)</strong>일부 공개 글이 있으나 회비·합숙 정보는 옛 댓글에 흩어져 있음.</div>
+            <div class="info-row"><strong>조인KFA (joinkfa.com)</strong>공식 대진·결과 기준이지만 회비·기숙사·훈련장 정보는 없음.</div>
+            <div class="info-row"><strong>넥스트플레이어 (앱 전용)</strong>경기 결과·영상 중심, 생활·비용 정보는 없음.</div>
+          </div>
+          <p class="foot-note">※ 성적·감독·출신 선수·공시 회비는 공개 기사·협회 공지·학교 공시·구단 홈페이지·공개 모집 공고만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했습니다. 백마중 월 회비는 2026년 12월 학교 홈페이지 공시(급식 0일 기준), 관악FC는 축고 모집 공고(2026-12-25 확인) 기준입니다. 해시태그·주관적 시설 평판·개인 실명은 넣지 않았습니다.</p>
         </div>
-      </div>
+      </details>
 
       <div class="cta-row">
         <button class="cta" type="button" data-report="빠진 U-15 팀 제보하기" data-report-detail="팀명 / 지역 / 학교·클럽 / 근거 링크">빠진 U-15 팀 제보하기</button>
         <button class="cta sub" type="button" data-report="팀 회비·감독·정보 제보하기" data-report-detail="팀명 / 월 회비 / 훈련장소 / 감독 / 성적">팀 회비·감독·정보 제보하기</button>
       </div>
 
-      <p class="foot-note">※ 성적·감독·출신 선수·공시 회비는 공개 기사·협회 공지·학교 공시·구단 홈페이지·공개 모집 공고만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했습니다. 백마중 월 회비는 2026년 12월 학교 홈페이지 공시(급식 0일 기준)이며, 관악FC는 축고 모집 공고(2026-12-25 확인) 기준입니다. 해시태그·주관적 시설 평판·개인 실명은 넣지 않았습니다.</p>
     </div>
 
     <div id="teamsBlockU18" class="age-block" hidden>
-      <div class="section-head">
-        <h2>전국 U-18 고등 팀·클럽 222곳</h2>
-        <p>카드를 누르면 상세 정보가 펼쳐져요.</p>
-      </div>
-      <div class="stats stats-kpi">
-        <div class="stat">
-          <div class="stat-num">222<span>곳</span></div>
-          <div class="stat-label">전체 등록 팀</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">28<span>곳</span></div>
-          <div class="stat-label">구단유스</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">88<span>/222</span></div>
-          <div class="stat-label">회비 참고치</div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <div class="search-wrap">
-          <input id="u18Search" class="search" type="search" placeholder="팀명, 지역(광양·대건고 등), 감독, 성적·인스타 검색">
-          <button class="search-clear" type="button" id="u18SearchClear" aria-label="U-18 검색어 지우기" hidden>✕</button>
-        </div>
-        <div class="chips" id="u18Chips"></div>
-        <p class="chip-hint" id="u18ChipHint"><b>기숙사·합숙</b>은 해당 팀만 · 다시 누르면 전체</p>
-      </div>
       <p class="search-note" id="u18SearchNote" hidden></p>
+      <div class="example-wrap" id="u18Example"></div>
       <div class="list-meta">
         <span id="u18CountText">222개 팀 표시 중</span>
         <span>공개 확인 자료만 · 실명 제외</span>
       </div>
+      <div class="grid" id="u18Grid"></div>
+      <div class="more-wrap" id="u18More"></div>
+
       <div class="legend" aria-label="포인트 색상 안내">
         <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
         <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
         <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
       </div>
-      <div class="grid" id="u18Grid"></div>
-      <div class="more-wrap" id="u18More"></div>
 
-      <div class="info-card">
-        <h2>U-18 자료, 어디서 확인했나?</h2>
-        <div class="info-list">
-          <div class="info-row"><strong>2026 전국 고등부 대회 공개 대진표 (soccer.all-lab.kr)</strong>춘계·문체부장관배·백운기·부산MBC·무학기·금석배·KFA회장배·금강대기·문체부장관기·추계·대통령금배·청룡기·백록기·왕중왕전·K리그 U18 챔피언십·경기 꿈나무대회·고등리그 서울/인천·U17 유스컵 공개 대진표에 이름이 오른 팀.</div>
-          <div class="info-row"><strong>K리그 주니어 U18 (K리그 공식 홈페이지 공개 일정)</strong>2026시즌 K리그 주니어 U18 27개 구단 유스(FC서울·대구·전북·광주·울산HD·수원삼성·인천·성남·충북청주·경남·부산·포항·강원·전남·제주SK·서울이랜드·김포·FC안양·화성FC·수원FC·부천·용인FC·충남아산·안산그리너스·김천상무·대전하나·천안시티).</div>
-          <div class="info-row"><strong>KFA 2026년 팀 등록현황 (2026.08.07 기준)</strong>남자 U-18 등록 팀은 학교 96·클럽 102, 합계 198팀. 이 사이트에는 공개 대진표·공개 프로필·조인KFA 팀블로그·넥스트플레이어로 확인된 222팀을 실었고, 나머지는 공개 근거가 확인되면 추가합니다.</div>
-          <div class="info-row"><strong>공개 팀 인스타그램 (11곳)</strong>@uhdfc_youth(울산HD) · @jeonbuk1994_youth(전북현대) · @jdfc_youth_official(전남드래곤즈) · @sfc.minimag(성남FC) · @gimpo_center(김포축구센터) · @gj_fc__u18(광진FC) · @ansanfc_u18(안산FC) · @cheongsong_u18_official(청송FC) · @cheonan_football_u18(천안축구센터) · @sj_sportsclub2026(경북 SJ스포츠클럽) · @kyungshin_hs_official_(경신고).</div>
+      <details class="about-details">
+        <summary><span>U-18 자료 안내 · 출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <div class="about-body">
+          <p class="about-sum">등록 222곳 · 구단유스 28곳 · 회비 참고치 88곳 · 2026-12-28 기준</p>
+          <p class="about-title">U-18 자료, 어디서 확인했나?</p>
+          <div class="info-list">
+            <div class="info-row"><strong>2026 전국 고등부 대회 공개 대진표 (soccer.all-lab.kr)</strong>춘계·문체부장관배·백운기·부산MBC·금석배·KFA회장배·왕중왕전·K리그 U18 챔피언십·U17 유스컵 등 공개 대진표에 이름이 오른 팀.</div>
+            <div class="info-row"><strong>K리그 주니어 U18 (K리그 공식 홈페이지 공개 일정)</strong>2026시즌 K리그 주니어 U18 27개 구단 유스(FC서울·전북·울산HD·수원삼성·인천·성남·전남·제주SK·김포·FC안양 등).</div>
+            <div class="info-row"><strong>KFA 2026년 팀 등록현황 (2026.08.07 기준)</strong>남자 U-18 등록 팀은 학교 96·클럽 102, 합계 198팀. 공개 대진표·공개 프로필·조인KFA 팀블로그·넥스트플레이어로 확인된 222팀을 실었고, 나머지는 공개 근거가 확인되면 추가합니다.</div>
+            <div class="info-row"><strong>공개 팀 인스타그램 (11곳)</strong>@uhdfc_youth(울산HD) · @jeonbuk1994_youth · @jdfc_youth_official · @sfc.minimag · @gimpo_center · @gj_fc__u18 · @ansanfc_u18 · @cheongsong_u18_official · @cheonan_football_u18 · @sj_sportsclub2026 · @kyungshin_hs_official_.</div>
+          </div>
+          <p class="foot-note">※ 2026-12-28 기준 공개 자료(2026 고등부 전국·지역대회 대진표, K리그 공개 일정, 구단·팀 공개 인스타그램, 언론 보도)만 반영했습니다. 공개되지 않은 월 회비는 추측 없이 '비공개 (제보 필요)'로 표시하고, 학부모 익명 참고치는 카드 안에 출처 라벨과 함께 따로 표기했습니다. 학생·학부모 실명과 주관적 평판 문구는 넣지 않았습니다.</p>
         </div>
-      </div>
+      </details>
 
       <div class="cta-row">
         <button class="cta" type="button" data-report="빠진 U-18 팀 제보하기" data-report-detail="팀명 / 지역 / 학교·클럽·구단유스 / 근거 링크">빠진 U-18 팀 제보하기</button>
@@ -1381,7 +1398,6 @@ body.modal-open { overflow: hidden; }
         <button class="cta sub" type="button" onclick="setTab('fees')">U-18 회비 참고치 보기</button>
       </div>
 
-      <p class="foot-note">※ 2026-12-28 기준 공개 자료(2026 고등부 전국·지역대회 대진표, K리그 공개 일정, 구단·팀 공개 인스타그램, 언론 보도)만 반영했습니다. 공개되지 않은 월 회비는 추측 없이 '비공개 (제보 필요)'로 표시하고, 학부모 익명 참고치는 카드 안에 출처 라벨과 함께 따로 표기했습니다. 학생·학부모 실명과 주관적 평판 문구는 넣지 않았습니다.</p>
     </div>
   </section>
 
@@ -43955,8 +43971,6 @@ function teamCtaHints(t) {
   if (hasInsta) out.push("인스타");
   if (!kvIsUnknown(t.coach)) out.push("감독");
   if (!kvIsUnknown(t.phone) || !kvIsUnknown(t.contact)) out.push("연락처");
-  if (t.feePublic === true || /[0-9]/.test(String(t.feeShort || "")) || /[0-9]/.test(String(t.report || ""))) out.push("회비");
-  if (dormTagText(t) === "기숙사·합숙") out.push("기숙사");
   if (!kvIsUnknown(t.ground)) out.push("훈련장소");
   return out.slice(0, 2);
 }
@@ -43969,6 +43983,36 @@ function teamCtaHtml(t, isOpen) {
     '<span class="tc-cta">' + (isOpen ? "접기" : "상세 보기") +
     '<svg class="tc-cta-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
     "</span></span>";
+}
+
+/* ---- 접힌 카드 요약부 회비·기숙사 배지 (2026-12-28) ----
+   · 데이터에 있는 값만 그대로 배지로 보여 준다(추정·가공 0).
+   · 공개 숫자·전액지원 = 민트그린 / 커뮤니티 참고 = 앰버 / 미확인 = 연회색 작게. */
+function dormState(t) {
+  if (!t || !t.dormKnown) return "";
+  const d = String(t.dorm || "");
+  if (!d || d.indexOf("미확인") === 0) return "";
+  if (d.indexOf("비합숙") === 0) return "off";
+  if (/클럽하우스|기숙|합숙|숙소/.test(d)) return "on";
+  if (d.indexOf("비합숙") !== -1) return "off";
+  return "";
+}
+function dormHas(t) { return dormState(t) === "on"; }
+function teamBadgesHtml(t) {
+  const pill = teamFeePill(t);
+  const fs = String(t.feeShort || "").trim();
+  let fee;
+  if (pill) fee = '<span class="tc-badge fee free"><span class="tb-k">회비</span>' + esc(pill) + "</span>";
+  else if (t.feePublic && fs && !/^비공개/.test(fs)) fee = '<span class="tc-badge fee public"><span class="tb-k">회비</span>' + esc(fs) + "</span>";
+  else if (t.report) fee = '<span class="tc-badge fee report"><span class="tb-k">회비</span>참고 수치</span>';
+  else if (fs && !/^비공개/.test(fs) && !/^미확인/.test(fs)) fee = '<span class="tc-badge fee public"><span class="tb-k">회비</span>' + esc(fs) + "</span>";
+  else fee = '<span class="tc-badge fee muted">회비 미확인</span>';
+  const ds = dormState(t);
+  let dorm;
+  if (ds === "on") dorm = '<span class="tc-badge dorm on">기숙사·합숙</span>';
+  else if (ds === "off") dorm = '<span class="tc-badge dorm off">비합숙</span>';
+  else dorm = '<span class="tc-badge dorm unknown">기숙사 미확인</span>';
+  return fee + dorm;
 }
 
 const FILTERS = {
@@ -43996,7 +44040,7 @@ const CHIPS = [
 
 function renderChips() {
   const box = document.getElementById("chips");
-  box.innerHTML = CHIPS.map(function (c) {
+  box.innerHTML = CHIPS.filter(function (c) { return c.key !== "dorm" && c.key !== "fee"; }).map(function (c) {
     const n = TEAMS.filter(function (t) { return (activeRegion === "all" || teamRegionKey(t) === activeRegion) && FILTERS[c.key](t); }).length;
     const on = activeFilter === c.key;
     return '<button class="chip' + (on ? " active" : "") + '" type="button" data-filter="' + c.key + '">' + esc(c.label) + " " + n + "</button>";
@@ -44038,15 +44082,31 @@ function activeTeamTotal() {
   return n;
 }
 
+function activeDormFilterKey() {
+  if (activeAge === "u18") return activeU18Filter;
+  if (activeAge === "u15") return activeFilter;
+  return activeU12Filter;
+}
+function activeDormCount() {
+  let n = 0;
+  if (activeAge === "all" || activeAge === "u12") n += U12_TEAMS.filter(dormHas).length;
+  if (activeAge === "all" || activeAge === "u15") n += TEAMS.filter(dormHas).length;
+  if (activeAge === "all" || activeAge === "u18") n += U18_TEAMS.filter(dormHas).length;
+  return n;
+}
 function renderTeamRegionChips() {
   const box = document.getElementById("teamRegionChips");
   if (!box) return;
-  box.innerHTML = regionChipsHtml(teamRegionCount);
+  const dormOn = activeDormFilterKey() === "dorm";
+  const dormChip = '<button class="chip dorm-chip' + (dormOn ? " active" : "") + '" type="button" data-dorm="1" aria-pressed="' + (dormOn ? "true" : "false") + '">기숙사 ' + activeDormCount() + "</button>";
+  box.innerHTML = dormChip + regionChipsHtml(teamRegionCount);
   const hint = document.getElementById("teamRegionHint");
   if (hint) {
-    hint.textContent = activeRegion === "all"
-      ? "← 옆으로 넘겨 더 보기 · 다시 누르면 전체"
-      : (REGION_LABELS[activeRegion] || "") + " 선택됨 · 다시 누르면 전체";
+    hint.textContent = dormOn
+      ? "기숙사·합숙 팀만 보는 중 · 다시 누르면 해제"
+      : activeRegion === "all"
+        ? "← 옆으로 넘기기 · 다시 누르면 해제"
+        : (REGION_LABELS[activeRegion] || "") + " 선택됨 · 다시 누르면 전체";
   }
 }
 
@@ -44147,6 +44207,7 @@ function setRegion(key, opts) {
 function matchTeam(t, q) {
   if (!q) {
     if (activeRegion !== "all" && teamRegionKey(t) !== activeRegion) return false;
+    if (activeFilter === "dorm") return dormHas(t);
     return FILTERS[activeFilter](t);
   }
   const linkText = (t.links || []).map(function (l) { return l.label; }).join(" ");
@@ -44218,8 +44279,9 @@ function teamDetailHtml(items) {
   return html;
 }
 
-function teamCardU15(t) {
-  const isOpen = openSet.has(t.id);
+function teamCardU15(t, opt) {
+  const ex = !!(opt && opt.example);
+  const isOpen = ex ? !!exampleOpen.u15 : openSet.has(t.id);
   const linksHtml = [
     t.phone ? telLink(t.phone) : "",
     t.instagram && !(t.links || []).some(function (l) { return String(l.url).indexOf("instagram.com/" + String(t.instagram).replace(/^@/, "") + "/") !== -1; })
@@ -44229,13 +44291,14 @@ function teamCardU15(t) {
   ].filter(Boolean).join("");
   const feeCls = t.feeMuted ? "" : (/[0-9]/.test(t.feeShort) ? " money" : "");
   return '' +
-    '<div class="team-card' + (isOpen ? " open" : "") + '" data-id="' + t.id + '">' +
-      '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleCard(\'' + t.id + '\')">' +
+    '<div class="team-card' + (isOpen ? " open" : "") + (ex ? " example" : "") + '" data-id="' + (ex ? "example-u15" : t.id) + '">' +
+      '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="' + (ex ? "toggleExample('u15')" : "toggleCard('" + t.id + "')") + '">' +
         '<span class="tc-top">' +
-          '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + dormTagHtml(t) + "</span></span>" +
+          '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
           '<span class="tc-side"><span class="tag ' + t.badge.cls + '">' + esc(t.badge.text) + '</span></span>' +
         "</span>" +
-        '<span class="tc-line">' + teamFeeSpan(t, feeCls) + '<span class="tc-dot">·</span><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
+        '<span class="tc-badges">' + teamBadgesHtml(t) + "</span>" +
+        '<span class="tc-line"><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
         teamCtaHtml(t, isOpen) +
       "</button>" +
       '<div class="detail"><div class="detail-box kv-grid">' +
@@ -44277,6 +44340,8 @@ function renderTeams() {
   const shown = filtered.slice(0, u15Limit);
   applyTeamCountText(document.getElementById("countText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching);
   renderSearchNote("u15SearchNote", searching, activeRegion, activeFilter, "U-15");
+  const exBox = document.getElementById("u15Example");
+  if (exBox) exBox.innerHTML = exampleVisibleFor("u15", q, activeRegion, activeFilter) ? exampleCardHtml("u15") : "";
   const grid = document.getElementById("grid");
   const more = document.getElementById("u15More");
   if (!filtered.length) {
@@ -44531,7 +44596,7 @@ const U12_CHIPS = [
 
 function renderU12Chips() {
   const box = document.getElementById("u12Chips");
-  box.innerHTML = U12_CHIPS.map(function (c) {
+  box.innerHTML = U12_CHIPS.filter(function (c) { return c.key !== "fee"; }).map(function (c) {
     const n = U12_TEAMS.filter(function (t) { return (activeRegion === "all" || teamRegionKey(t) === activeRegion) && U12_FILTERS[c.key](t); }).length;
     const on = activeU12Filter === c.key;
     return '<button class="chip' + (on ? " active" : "") + '" type="button" data-u12filter="' + c.key + '">' + esc(c.label) + " " + n + "</button>";
@@ -44541,6 +44606,7 @@ function renderU12Chips() {
 function matchU12Team(t, q) {
   if (!q) {
     if (activeRegion !== "all" && teamRegionKey(t) !== activeRegion) return false;
+    if (activeU12Filter === "dorm") return dormHas(t);
     return U12_FILTERS[activeU12Filter](t);
   }
   const linkText = (t.links || []).map(function (l) { return l.label; }).join(" ");
@@ -44548,8 +44614,9 @@ function matchU12Team(t, q) {
   return hay.indexOf(q) !== -1;
 }
 
-function teamCardU12(t) {
-  const isOpen = u12OpenSet.has(t.id);
+function teamCardU12(t, opt) {
+  const ex = !!(opt && opt.example);
+  const isOpen = ex ? !!exampleOpen.u12 : u12OpenSet.has(t.id);
   const linksHtml = [
     t.phone ? telLink(t.phone) : "",
     t.instagram && !(t.links || []).some(function (l) { return String(l.url).indexOf("instagram.com/" + String(t.instagram).replace(/^@/, "") + "/") !== -1; })
@@ -44559,13 +44626,14 @@ function teamCardU12(t) {
   ].filter(Boolean).join("");
   const u12FeeCls = t.feeMuted ? "" : (/[0-9]/.test(t.feeShort) ? ((!t.feeTag || t.feeTag.indexOf("구단") !== -1 || t.feeTag.indexOf("공시") !== -1) ? " money" : " report-v") : "");
   return '' +
-    '<div class="team-card' + (isOpen ? " open" : "") + '" data-id="' + t.id + '">' +
-      '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleU12Card(\'' + t.id + '\')">' +
+    '<div class="team-card' + (isOpen ? " open" : "") + (ex ? " example" : "") + '" data-id="' + (ex ? "example-u12" : t.id) + '">' +
+      '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="' + (ex ? "toggleExample('u12')" : "toggleU12Card('" + t.id + "')") + '">' +
         '<span class="tc-top">' +
-          '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + dormTagHtml(t) + "</span></span>" +
+          '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
           '<span class="tc-side"><span class="tag ' + t.badge.cls + '">' + esc(t.badge.text) + '</span></span>' +
         "</span>" +
-        '<span class="tc-line">' + teamFeeSpan(t, u12FeeCls) + '<span class="tc-dot">·</span><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
+        '<span class="tc-badges">' + teamBadgesHtml(t) + "</span>" +
+        '<span class="tc-line"><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
         teamCtaHtml(t, isOpen) +
       "</button>" +
       '<div class="detail"><div class="detail-box kv-grid">' +
@@ -44591,10 +44659,18 @@ function renderU12Teams() {
   const shown = filtered.slice(0, u12Limit);
   applyTeamCountText(document.getElementById("u12CountText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching);
   renderSearchNote("u12SearchNote", searching, activeRegion, activeU12Filter, "U-12");
+  const exBox = document.getElementById("u12Example");
+  if (exBox) exBox.innerHTML = exampleVisibleFor("u12", q, activeRegion, activeU12Filter) ? exampleCardHtml("u12") : "";
   const grid = document.getElementById("u12Grid");
   const more = document.getElementById("u12More");
   if (!filtered.length) {
-    grid.innerHTML = '<div class="empty">조건에 맞는 U-12 팀이 없어요. 검색어나 필터·지역을 바꿔 보세요.</div>';
+    if (activeU12Filter === "dorm" && !searching) {
+      const n15 = TEAMS.filter(dormHas).length;
+      const n18 = U18_TEAMS.filter(dormHas).length;
+      grid.innerHTML = '<div class="empty dorm-empty"><strong>U-12는 통학 위주 · U-15/U-18 기숙사 보기</strong><p>기숙사·합숙 정보가 확인된 U-12 팀은 아직 없어요. 아래에서 U-15·U-18 기숙사 팀을 바로 볼 수 있어요.</p><div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="showDormAge(\'u15\')">U-15 기숙사 보기 (' + n15 + '곳)</button><button class="dorm-empty-btn" type="button" onclick="showDormAge(\'u18\')">U-18 기숙사 보기 (' + n18 + '곳)</button></div></div>';
+    } else {
+      grid.innerHTML = '<div class="empty">조건에 맞는 U-12 팀이 없어요. 검색어나 필터·지역을 바꿔 보세요.</div>';
+    }
     if (more) more.innerHTML = "";
     return;
   }
@@ -44632,7 +44708,7 @@ const U18_CHIPS = [
 function renderU18Chips() {
   const box = document.getElementById("u18Chips");
   if (!box) return;
-  box.innerHTML = U18_CHIPS.map(function (c) {
+  box.innerHTML = U18_CHIPS.filter(function (c) { return c.key !== "dorm"; }).map(function (c) {
     const n = U18_TEAMS.filter(function (t) { return (activeRegion === "all" || teamRegionKey(t) === activeRegion) && U18_FILTERS[c.key](t); }).length;
     const on = activeU18Filter === c.key;
     return '<button class="chip' + (on ? " active" : "") + '" type="button" data-u18filter="' + c.key + '">' + esc(c.label) + " " + n + "</button>";
@@ -44642,6 +44718,7 @@ function renderU18Chips() {
 function matchU18Team(t, q) {
   if (!q) {
     if (activeRegion !== "all" && teamRegionKey(t) !== activeRegion) return false;
+    if (activeU18Filter === "dorm") return dormHas(t);
     return U18_FILTERS[activeU18Filter](t);
   }
   const linkText = (t.links || []).map(function (l) { return l.label; }).join(" ");
@@ -44649,8 +44726,9 @@ function matchU18Team(t, q) {
   return hay.indexOf(q) !== -1;
 }
 
-function teamCardU18(t) {
-  const isOpen = u18OpenSet.has(t.id);
+function teamCardU18(t, opt) {
+  const ex = !!(opt && opt.example);
+  const isOpen = ex ? !!exampleOpen.u18 : u18OpenSet.has(t.id);
   const linksHtml = [
     t.phone ? telLink(t.phone) : "",
     t.instagram && !(t.links || []).some(function (l) { return String(l.url).indexOf("instagram.com/" + String(t.instagram).replace(/^@/, "") + "/") !== -1; })
@@ -44660,13 +44738,14 @@ function teamCardU18(t) {
   ].filter(Boolean).join("");
   const feeCls = t.feeMuted ? "" : (/[0-9]/.test(t.feeShort) ? " money" : "");
   return '' +
-    '<div class="team-card' + (isOpen ? " open" : "") + '" data-id="' + t.id + '">' +
-      '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleU18Card(\'' + t.id + '\')">' +
+    '<div class="team-card' + (isOpen ? " open" : "") + (ex ? " example" : "") + '" data-id="' + (ex ? "example-u18" : t.id) + '">' +
+      '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="' + (ex ? "toggleExample('u18')" : "toggleU18Card('" + t.id + "')") + '">' +
         '<span class="tc-top">' +
-          '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + dormTagHtml(t) + "</span></span>" +
+          '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
           '<span class="tc-side"><span class="tag ' + t.badge.cls + '">' + esc(t.badge.text) + '</span></span>' +
         "</span>" +
-        '<span class="tc-line">' + teamFeeSpan(t, feeCls) + '<span class="tc-dot">·</span><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
+        '<span class="tc-badges">' + teamBadgesHtml(t) + "</span>" +
+        '<span class="tc-line"><span class="tc-res">' + esc(t.summaryResult) + "</span></span>" +
         teamCtaHtml(t, isOpen) +
       "</button>" +
       '<div class="detail"><div class="detail-box kv-grid">' +
@@ -44695,6 +44774,8 @@ function renderU18Teams() {
   const countEl = document.getElementById("u18CountText");
   applyTeamCountText(countEl, activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching);
   renderSearchNote("u18SearchNote", searching, activeRegion, activeU18Filter, "U-18");
+  const exBox = document.getElementById("u18Example");
+  if (exBox) exBox.innerHTML = exampleVisibleFor("u18", q, activeRegion, activeU18Filter) ? exampleCardHtml("u18") : "";
   const grid = document.getElementById("u18Grid");
   const more = document.getElementById("u18More");
   if (!grid) return;
@@ -44729,6 +44810,55 @@ function toggleU18Card(id) {
   if (u18OpenSet.has(id)) u18OpenSet.delete(id);
   else u18OpenSet.add(id);
   renderU18Teams();
+}
+
+/* ===== 대표 예시 팀 카드 (2026-12-28 첫 화면 개편) =====
+   · 검색어·지역·유형 필터가 모두 비어 있을 때만, 각 연령의 대표 팀 1곳을 펼친 카드로 미리 보여준다.
+   · 데이터는 기존 U12_TEAMS / TEAMS / U18_TEAMS 에서 id 로 그대로 가져온다(추가·가공 0). */
+var exampleOpen = { u12: true, u15: true, u18: true };
+var exampleClosed = { u12: false, u15: false, u18: false };
+function exampleTeamFor(age) {
+  if (age === "u12") { for (var i = 0; i < U12_TEAMS.length; i++) if (U12_TEAMS[i].id === "gwanak-u12") return U12_TEAMS[i]; }
+  if (age === "u15") { for (var j = 0; j < TEAMS.length; j++) if (TEAMS[j].id === "gwanak") return TEAMS[j]; }
+  if (age === "u18") { for (var k = 0; k < U18_TEAMS.length; k++) if (U18_TEAMS[k].id === "pro-ulsan") return U18_TEAMS[k]; }
+  return null;
+}
+function exampleCardHtml(age) {
+  const t = exampleTeamFor(age);
+  if (!t) return "";
+  let card = "";
+  if (age === "u12") card = teamCardU12(t, { example: true });
+  else if (age === "u15") card = teamCardU15(t, { example: true });
+  else card = teamCardU18(t, { example: true });
+  return '<div class="ex-head"><span class="ex-badge">미리보기 예시</span><span class="ex-lead">이런 정보를 한곳에서 비교해요</span><button class="ex-close" type="button" onclick="closeExample(\'' + age + '\')">전체 팀 보기</button></div>' + card;
+}
+function toggleExample(age) {
+  if (age !== "u12" && age !== "u15" && age !== "u18") return;
+  exampleOpen[age] = !exampleOpen[age];
+  if (age === "u12") renderU12Teams();
+  else if (age === "u15") renderTeams();
+  else renderU18Teams();
+}
+function closeExample(age) {
+  if (age !== "u12" && age !== "u15" && age !== "u18") return;
+  exampleClosed[age] = true;
+  if (age === "u12") renderU12Teams();
+  else if (age === "u15") renderTeams();
+  else renderU18Teams();
+  scrollToTeamListHeaderSoon();
+}
+function exampleVisibleFor(age, q, regionKey, filterKey) {
+  return q === "" && regionKey === "all" && filterKey === "all" && !exampleClosed[age];
+}
+function showDormAge(age) {
+  if (age !== "u15" && age !== "u18") return;
+  setAge(age);
+  resetSearchInput("search");
+  resetSearchInput("u18Search");
+  if (age === "u15") { activeFilter = "dorm"; renderChips(); renderTeams(); }
+  else { activeU18Filter = "dorm"; renderU18Chips(); renderU18Teams(); }
+  renderTeamRegionChips();
+  scrollToTeamListHeaderSoon();
 }
 
 function u18FeeEntries() {
@@ -44911,7 +45041,9 @@ function applyAgeToPanels() {
   [
     ["teamsBlockU12", showU12], ["teamsBlockU15", showU15], ["teamsBlockU18", showU18],
     ["tourBlockU12", showU12], ["tourBlockU15", showU15],
-    ["feeBlockU12", showU12], ["feeBlockU15", showU15], ["feeBlockU18", showU18]
+    ["feeBlockU12", showU12], ["feeBlockU15", showU15], ["feeBlockU18", showU18],
+    ["u12SearchWrap", showU12], ["u15SearchWrap", showU15], ["u18SearchWrap", showU18],
+    ["u12Chips", showU12], ["chips", showU15], ["u18Chips", showU18]
   ].forEach(function (pair) {
     const el = document.getElementById(pair[0]);
     if (el) el.hidden = !pair[1];
@@ -44971,6 +45103,7 @@ document.getElementById("chips").addEventListener("click", function (e) {
   u15Limit = PAGE_FIRST;
   resetSearchInput("search");
   renderChips();
+  renderTeamRegionChips();
   renderTeams();
 });
 
@@ -44982,6 +45115,7 @@ document.getElementById("u12Chips").addEventListener("click", function (e) {
   u12Limit = PAGE_FIRST;
   resetSearchInput("u12Search");
   renderU12Chips();
+  renderTeamRegionChips();
   renderU12Teams();
 });
 
@@ -44993,10 +45127,35 @@ document.getElementById("u18Chips").addEventListener("click", function (e) {
   u18Limit = PAGE_FIRST;
   resetSearchInput("u18Search");
   renderU18Chips();
+  renderTeamRegionChips();
   renderU18Teams();
 });
 
 document.getElementById("teamRegionChips").addEventListener("click", function (e) {
+  const dormBtn = e.target.closest(".dorm-chip");
+  if (dormBtn) {
+    resetSearchInput("search");
+    resetSearchInput("u12Search");
+    resetSearchInput("u18Search");
+    if (activeAge === "u18") {
+      activeU18Filter = activeU18Filter === "dorm" ? "all" : "dorm";
+      u18Limit = PAGE_FIRST;
+      renderU18Chips();
+      renderU18Teams();
+    } else if (activeAge === "u15") {
+      activeFilter = activeFilter === "dorm" ? "all" : "dorm";
+      u15Limit = PAGE_FIRST;
+      renderChips();
+      renderTeams();
+    } else {
+      activeU12Filter = activeU12Filter === "dorm" ? "all" : "dorm";
+      u12Limit = PAGE_FIRST;
+      renderU12Chips();
+      renderU12Teams();
+    }
+    renderTeamRegionChips();
+    return;
+  }
   const btn = e.target.closest(".region-chip");
   if (!btn) return;
   const key = btn.dataset.region;
