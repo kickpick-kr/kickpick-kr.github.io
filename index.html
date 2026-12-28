@@ -234,21 +234,23 @@ a { color: var(--blue-ink); }
   border-radius: 2px;
   background: #34B57B;
 }
-.hero-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hero-top { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: nowrap; }
 .hero .hero-sub {
   display: inline-block;
+  flex: 0 0 auto;
   margin: 0;
-  padding: 3px 8px 2px;
+  padding: 2px 6px 2px;
   border-radius: 6px;
   background: var(--blue-tint);
   color: var(--blue-ink);
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 700;
   line-height: 1.35;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   white-space: nowrap;
 }
 .hero h1 {
+  flex: 0 0 auto;
   margin: 0;
   font-size: 25px;
   font-weight: 800;
@@ -256,14 +258,27 @@ a { color: var(--blue-ink); }
   letter-spacing: -0.04em;
   color: var(--blue-ink);
 }
+.hero .hero-desc {
+  flex: 0 0 auto;
+  margin: 0;
+  padding-left: 7px;
+  border-left: 1px solid var(--blue-line);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--blue-ink);
+  white-space: nowrap;
+}
 .hero .hero-tagline {
   margin: 5px 0 0;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -0.02em;
   color: var(--body);
   word-break: keep-all;
+  text-wrap: balance;
 }
 .hero .hero-tagline b {
   color: var(--blue-ink);
@@ -605,6 +620,18 @@ a { color: var(--blue-ink); }
 }
 .list-meta .sched-legend { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; white-space: nowrap; }
 .list-meta .sched-legend .dot { display: inline-block; margin-right: 1px; }
+.list-meta { scroll-margin-top: 10px; }
+.region-sel {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 2px 7px 3px;
+  border: 1px solid var(--blue-line);
+  border-radius: 6px;
+  background: var(--blue-tint);
+  color: var(--blue-ink);
+  font-weight: 800;
+  white-space: nowrap;
+}
 
 /* ---------- 카드 그리드 · 팀 카드 ---------- */
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; min-width: 0; max-width: 100%; }
@@ -1149,8 +1176,9 @@ body.modal-open { overflow: hidden; }
     <div class="hero-top">
       <p class="hero-sub">KICKPICK</p>
       <h1>킥픽</h1>
+      <p class="hero-desc">전국 유소년 축구 정보 허브</p>
     </div>
-    <p class="hero-tagline">전국 유소년 축구 <b>팀 · 회비 · 대회</b> 한눈에</p>
+    <p class="hero-tagline">우리 아이 맞는 <b>팀·회비·대회</b>, 한 곳에서 비교하고 찾으세요</p>
   </header>
 
   <div class="age-switch" role="group" aria-label="연령대 한 번에 전환">
@@ -43935,6 +43963,12 @@ function renderTeamRegionChips() {
   const box = document.getElementById("teamRegionChips");
   if (!box) return;
   box.innerHTML = regionChipsHtml(teamRegionCount);
+  const hint = document.getElementById("teamRegionHint");
+  if (hint) {
+    hint.textContent = activeRegion === "all"
+      ? "← 옆으로 넘겨 더 보기 · 다시 누르면 전체"
+      : (REGION_LABELS[activeRegion] || "") + " 선택됨 · 다시 누르면 전체";
+  }
 }
 
 function teamNameSortKey(t) {
@@ -43973,7 +44007,46 @@ function teamGridHtml(shown, filtered, cardFn, regionKey) {
   return html;
 }
 
-function setRegion(key) {
+function teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching) {
+  if (!searching && regionKey !== "all") {
+    const label = esc(REGION_LABELS[regionKey] || regionKey);
+    const badge = '<span class="region-sel">' + label + " (" + regionTotal + ")</span> ";
+    if (filteredCount === 0) return badge + "조건에 맞는 팀 없음";
+    if (filteredCount === regionTotal) return badge + shownCount + "개 표시";
+    return badge + filteredCount + "개 팀 중 " + shownCount + "개 표시";
+  }
+  return filteredCount === shownCount
+    ? filteredCount + "개 팀 표시 중"
+    : filteredCount + "개 팀 중 " + shownCount + "개 표시";
+}
+
+function applyTeamCountText(el, regionKey, regionTotal, filteredCount, shownCount, searching) {
+  if (!el) return;
+  el.innerHTML = teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching);
+}
+
+function scrollToTeamListHeader() {
+  if (currentTab !== "teams") return;
+  const blockId = activeAge === "u15" ? "teamsBlockU15" : activeAge === "u18" ? "teamsBlockU18" : "teamsBlockU12";
+  const block = document.getElementById(blockId);
+  let target = null;
+  if (block && typeof block.querySelector === "function") target = block.querySelector(".list-meta");
+  if (!target) target = document.getElementById("teamRegionChips");
+  if (!target || typeof target.scrollIntoView !== "function") return;
+  try {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    try { target.scrollIntoView(true); } catch (e2) {}
+  }
+}
+
+function scrollToTeamListHeaderSoon() {
+  const run = function () { scrollToTeamListHeader(); };
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
+  else run();
+}
+
+function setRegion(key, opts) {
   if (key !== "all" && REGION_ORDER.indexOf(key) === -1) return;
   activeRegion = key;
   u15Limit = PAGE_FIRST;
@@ -43989,6 +44062,7 @@ function setRegion(key) {
   renderU18Teams();
   renderFees();
   try { sessionStorage.setItem("ysh-region", key); } catch (e) {}
+  if (opts && opts.scrollToTeams) scrollToTeamListHeaderSoon();
 }
 
 function matchTeam(t, q) {
@@ -44122,9 +44196,7 @@ function renderTeams() {
   const searching = q.length > 0;
   const filtered = sortTeamsByRegion(TEAMS.filter(function (t) { return matchTeam(t, q); }));
   const shown = filtered.slice(0, u15Limit);
-  document.getElementById("countText").textContent = filtered.length === shown.length
-    ? filtered.length + "개 팀 표시 중"
-    : filtered.length + "개 팀 중 " + shown.length + "개 표시";
+  applyTeamCountText(document.getElementById("countText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching);
   renderSearchNote("u15SearchNote", searching, activeRegion, activeFilter, "U-15");
   const grid = document.getElementById("grid");
   const more = document.getElementById("u15More");
@@ -44438,9 +44510,7 @@ function renderU12Teams() {
   const searching = q.length > 0;
   const filtered = sortTeamsByRegion(U12_TEAMS.filter(function (t) { return matchU12Team(t, q); }));
   const shown = filtered.slice(0, u12Limit);
-  document.getElementById("u12CountText").textContent = filtered.length === shown.length
-    ? filtered.length + "개 팀 표시 중"
-    : filtered.length + "개 팀 중 " + shown.length + "개 표시";
+  applyTeamCountText(document.getElementById("u12CountText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching);
   renderSearchNote("u12SearchNote", searching, activeRegion, activeU12Filter, "U-12");
   const grid = document.getElementById("u12Grid");
   const more = document.getElementById("u12More");
@@ -44544,9 +44614,7 @@ function renderU18Teams() {
   const filtered = sortTeamsByRegion(U18_TEAMS.filter(function (t) { return matchU18Team(t, q); }));
   const shown = filtered.slice(0, u18Limit);
   const countEl = document.getElementById("u18CountText");
-  if (countEl) countEl.textContent = filtered.length === shown.length
-    ? filtered.length + "개 팀 표시 중"
-    : filtered.length + "개 팀 중 " + shown.length + "개 표시";
+  applyTeamCountText(countEl, activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching);
   renderSearchNote("u18SearchNote", searching, activeRegion, activeU18Filter, "U-18");
   const grid = document.getElementById("u18Grid");
   const more = document.getElementById("u18More");
@@ -44815,7 +44883,8 @@ document.getElementById("teamRegionChips").addEventListener("click", function (e
   resetSearchInput("search");
   resetSearchInput("u12Search");
   resetSearchInput("u18Search");
-  setRegion(activeRegion === key ? "all" : key);
+  const next = activeRegion === key ? "all" : key;
+  setRegion(next, { scrollToTeams: next !== "all" });
 });
 
 document.getElementById("feeRegionChips").addEventListener("click", function (e) {
@@ -51517,5 +51586,6 @@ renderWinterChecklist();
   window.openKickpickReport = openReport;
 })();
 </script>
+<script data-goatcounter="https://kickpick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
