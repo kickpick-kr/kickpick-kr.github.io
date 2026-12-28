@@ -766,7 +766,7 @@ a { color: var(--blue-ink); }
   .hero::after { background: #6EE7B7; }
 }
 
-/* ---------- 펼친 팀 카드: 2칸 압축 그리드 + 항목별 컬러 포인트 ---------- */
+/* ---------- 펼친 팀 카드: 1열 통일 그리드 + 항목별 컬러 포인트 ---------- */
 .detail { display: none; padding: 0 12px 12px; min-width: 0; max-width: 100%; }
 .team-card.open .detail { display: block; animation: detailIn 180ms ease-out; }
 @keyframes detailIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
@@ -784,7 +784,7 @@ a { color: var(--blue-ink); }
 }
 .detail-box.kv-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 9px;
   align-items: stretch;
 }
@@ -826,7 +826,7 @@ a { color: var(--blue-ink); }
 .kv-v { font-size: 14px; font-weight: 400; line-height: 1.55; color: var(--body); overflow-wrap: anywhere; }
 .kv-v .kv-label {
   display: inline-block;
-  margin: 0 4px 3px 0;
+  margin: 0 0 6px 0;
   padding: 3px 8px;
   border-radius: 5px;
   font-size: 12px;
@@ -836,6 +836,8 @@ a { color: var(--blue-ink); }
   color: #B45309;
   white-space: normal;
 }
+.kv-v .kv-label:last-child { margin-bottom: 0; }
+.kv-v .kv-txt { display: block; }
 .kv-v .kv-label.official { background: #DCFCE7; color: #047857; }
 @media (prefers-color-scheme: dark) {
   .kv-v .kv-label { background: rgba(251, 191, 36, 0.16); color: #FCD34D; }
@@ -44306,7 +44308,7 @@ function teamCardU15(t, opt) {
       '<div class="detail"><div class="detail-box kv-grid">' +
         teamDetailHtml([
           { key: "result", text: t.detailResult },
-          t.report ? { key: "report", text: t.report, html: '<span class="kv-label">' + esc(REPORT_LABEL) + "</span>" + esc(srcText(t.report)), plain: t.report } : null,
+          t.report ? { key: "report", text: t.report, html: '<span class="kv-label">' + esc(REPORT_LABEL) + '</span><span class="kv-txt">' + esc(srcText(t.report)) + "</span>", plain: t.report } : null,
           { key: "fee", text: t.feeDetail },
           { key: "coach", text: t.coach },
           { key: "ground", text: t.ground },
@@ -44766,7 +44768,7 @@ function teamCardU18(t, opt) {
       '<div class="detail"><div class="detail-box kv-grid">' +
         teamDetailHtml([
           { key: "result", text: t.detailResult },
-          t.report ? { key: "report", text: t.report, html: '<span class="kv-label">' + esc(REPORT_LABEL) + "</span>" + esc(srcText(t.report)), plain: t.report } : null,
+          t.report ? { key: "report", text: t.report, html: '<span class="kv-label">' + esc(REPORT_LABEL) + '</span><span class="kv-txt">' + esc(srcText(t.report)) + "</span>", plain: t.report } : null,
           { key: "fee", text: srcText(t.feeDetail) + " · " + t.feeShort },
           { key: "coach", text: t.coach },
           { key: "ground", text: t.ground },
