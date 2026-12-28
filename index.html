@@ -99,8 +99,8 @@
 }
 /* 탭(패널)별 포인트 컬러 — 글자(accent-ink) 4.5:1+, 바(accent)는 파스텔 포인트 */
 #panel-teams       { --accent: #1F8A5B; --accent-ink: #157347; --accent-tint: #E7F6EE; --accent-line: #BBE0CC; }
-#panel-league      { --accent: #D97706; --accent-ink: #B45309; --accent-tint: #FEF3C7; --accent-line: #FDE68A; }
-#leagueViewRank    { --accent: #0D9488; --accent-ink: #0F766E; --accent-tint: #CCFBF1; --accent-line: #99F6E4; }
+#panel-schedule    { --accent: #D97706; --accent-ink: #B45309; --accent-tint: #FEF3C7; --accent-line: #FDE68A; }
+#panel-rank        { --accent: #0D9488; --accent-ink: #0F766E; --accent-tint: #CCFBF1; --accent-line: #99F6E4; }
 #panel-fees        { --accent: #0E9F6E; --accent-ink: #157347; --accent-tint: #E7F6EE; --accent-line: #BBE0CC; }
 #panel-away        { --accent: #0284C7; --accent-ink: #0369A1; --accent-tint: #E0F2FE; --accent-line: #BAE6FD; }
 #panel-recruit     { --accent: #DB2777; --accent-ink: #BE185D; --accent-tint: #FCE7F3; --accent-line: #FBCFE8; }
@@ -165,8 +165,8 @@
     --kv-report-dot: #9DB5A9; --kv-report-tx: #C9DCD2; --kv-report-bg: #1E3329;
   }
   #panel-teams       { --accent: #6EE7B7; --accent-ink: #A7F3D0; --accent-tint: rgba(110, 231, 183, 0.14); --accent-line: rgba(110, 231, 183, 0.42); }
-  #panel-league      { --accent: #FBBF24; --accent-ink: #FCD34D; --accent-tint: rgba(251, 191, 36, 0.14); --accent-line: rgba(251, 191, 36, 0.42); }
-  #leagueViewRank    { --accent: #2DD4BF; --accent-ink: #5EEAD4; --accent-tint: rgba(45, 212, 191, 0.15); --accent-line: rgba(45, 212, 191, 0.42); }
+  #panel-schedule    { --accent: #FBBF24; --accent-ink: #FCD34D; --accent-tint: rgba(251, 191, 36, 0.14); --accent-line: rgba(251, 191, 36, 0.42); }
+  #panel-rank        { --accent: #2DD4BF; --accent-ink: #5EEAD4; --accent-tint: rgba(45, 212, 191, 0.15); --accent-line: rgba(45, 212, 191, 0.42); }
   #panel-fees        { --accent: #6EE7B7; --accent-ink: #A7F3D0; --accent-tint: rgba(110, 231, 183, 0.14); --accent-line: rgba(110, 231, 183, 0.42); }
   #panel-away        { --accent: #38BDF8; --accent-ink: #7DD3FC; --accent-tint: rgba(56, 189, 248, 0.14); --accent-line: rgba(56, 189, 248, 0.42); }
   #panel-recruit     { --accent: #F472B6; --accent-ink: #F9A8D4; --accent-tint: rgba(244, 114, 182, 0.15); --accent-line: rgba(244, 114, 182, 0.42); }
@@ -357,10 +357,10 @@ a { color: var(--blue-ink); }
 .age-empty-btn:active { transform: scale(.97); }
 .age-empty-btn.sub { background: var(--card); color: var(--text); border: 1px solid var(--line); }
 
-/* ---------- 6개 탭: 얇은 라인 탭 (3×2 모바일 · 6×1 데스크톱) ---------- */
+/* ---------- 7개 탭: 얇은 라인 탭 (4+3 모바일 · 7×1 데스크톱) · 2026-12-28 개편 ---------- */
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -373,64 +373,36 @@ a { color: var(--blue-ink); }
   min-width: 0;
   max-width: 100%;
   min-height: 40px;
-  padding: 0 2px;
+  padding: 0 1px;
   border: 0;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   background: transparent;
   color: var(--muted);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
   cursor: pointer;
   transition: color 120ms ease-out, border-color 120ms ease-out;
 }
-.tab:nth-child(-n+3) { box-shadow: 0 1px 0 var(--line-soft); }
+.tab:nth-child(-n+4) { grid-column: span 3; box-shadow: 0 1px 0 var(--line-soft); }
+.tab:nth-child(n+5) { grid-column: span 4; }
 .tab:hover { color: var(--blue-ink); }
 .tab.active { color: var(--blue-ink); border-bottom-color: var(--blue); box-shadow: none; }
-.tab:nth-child(-n+3).active { box-shadow: 0 1px 0 var(--blue); }
+.tab:nth-child(-n+4).active { box-shadow: 0 1px 0 var(--blue); }
 @media (max-width: 370px) {
-  .tab { font-size: 13px; letter-spacing: -0.03em; }
+  .tab { font-size: 12.5px; letter-spacing: -0.035em; }
   .age-btn { font-size: 13px; letter-spacing: -0.02em; }
 }
 @media (min-width: 640px) {
-  .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .tab:nth-child(-n+3) { box-shadow: none; }
-  .tab:nth-child(-n+3).active { box-shadow: none; }
+  .tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .tab, .tab:nth-child(-n+4), .tab:nth-child(n+5) { grid-column: auto; }
+  .tab { font-size: 13.5px; letter-spacing: -0.02em; }
+  .tab:nth-child(-n+4) { box-shadow: none; }
+  .tab:nth-child(-n+4).active { box-shadow: none; }
 }
-
-/* ---------- 대회·리그 서브 스위치 (일정 | 순위) · 2026-12-28 6탭 개편 ---------- */
-.league-seg {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  margin: 0 0 10px;
-  padding: 4px;
-  background: var(--blue-tint);
-  border: 1px solid var(--blue-line);
-  border-radius: 12px;
-}
-.seg-btn {
-  min-width: 0;
-  min-height: 40px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  cursor: pointer;
-  transition: background 120ms ease-out, color 120ms ease-out, transform 120ms ease-out;
-}
-.seg-btn:hover { color: var(--blue-ink); }
-.seg-btn.active { background: var(--blue-fill); color: var(--on-blue); box-shadow: 0 1px 2px rgba(15, 36, 26, 0.12); }
-.seg-btn:active { transform: scale(.97); }
-.seg-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 /* ---------- 범례 ---------- */
 .legend {
@@ -1231,7 +1203,8 @@ body.modal-open { overflow: hidden; }
   <div class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="teams">팀·클럽</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비 비교</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="league">대회·리그</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">대회 일정</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">대회 순위</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away">원정 가이드</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="recruit">모집·캠프</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="channel">유튜브·채널</button>
@@ -1503,11 +1476,7 @@ body.modal-open { overflow: hidden; }
     </div>
   </section>
 
-  <section id="panel-league" class="panel" hidden>
-    <div class="league-seg" id="leagueSeg" role="tablist" aria-label="대회·리그 보기 전환">
-      <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-leagueview="schedule">일정</button>
-      <button class="seg-btn" type="button" role="tab" aria-selected="false" data-leagueview="rank">순위</button>
-    </div>
+  <section id="panel-schedule" class="panel" hidden>
     <div id="leagueViewSchedule" class="subview">
       <div class="sched-next" id="schedNext" aria-live="polite"></div>
       <div class="stats">
@@ -1564,7 +1533,10 @@ body.modal-open { overflow: hidden; }
 
       <p class="foot-note">※ 2026-12-26 기준 공개 자료(대한축구협회 공문·언론 보도·대회 안내·지도 검색)만 반영했습니다. 2026년 12월 대회(강화스포츠클럽회장배 12.5~6, 수려한 합천 초등축구 스토브리그 12.18~22 등)는 이미 종료되어 다음 시기 예상으로 안내했습니다. 날짜가 확정되지 않은 대회는 '예상'으로 표시했으니 확정 날짜로 오해하지 마세요. 초등 저학년(U-10) 페스티벌과 여자부 대회는 이 탭 범위(U-12·U-15·U-18)에서 제외했습니다.</p>
     </div>
-    <div id="leagueViewRank" class="subview" hidden>
+  </section>
+
+  <section id="panel-rank" class="panel" hidden>
+    <div id="leagueViewRank" class="subview">
       <div class="legend" aria-label="포인트 색상 안내">
           <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
           <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
@@ -1572,10 +1544,10 @@ body.modal-open { overflow: hidden; }
         </div>
       <div class="age-empty-card">
         <div class="age-empty-title">U-18 고등 대회 순위 자료는 다음 단계 준비 중이에요</div>
-        <p class="age-empty-desc">U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비 비교</b> 탭에서 볼 수 있어요. U-12·U-15 대회 순위는 연령 스위치를 <b>U-12 초등</b>·<b>U-15 중등</b>으로 바꾸면 바로 볼 수 있어요. U-18 대회 일정은 위 <b>일정</b> 스위치, 모집·캠프·방송은 <b>모집·캠프</b>·<b>유튜브·채널</b> 탭에서 볼 수 있어요.</p>
+        <p class="age-empty-desc">U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비 비교</b> 탭에서 볼 수 있어요. U-12·U-15 대회 순위는 연령 스위치를 <b>U-12 초등</b>·<b>U-15 중등</b>으로 바꾸면 바로 볼 수 있어요. U-18 대회 일정은 <b>대회 일정</b> 탭, 모집·캠프·방송은 <b>모집·캠프</b>·<b>유튜브·채널</b> 탭에서 볼 수 있어요.</p>
         <div class="age-empty-actions">
           <button class="age-empty-btn" type="button" onclick="setTab('teams')">U-18 팀·클럽 보기</button>
-          <button class="age-empty-btn sub" type="button" onclick="setTab('league');setLeagueView('schedule')">U-18 대회 일정 보기</button>
+          <button class="age-empty-btn sub" type="button" onclick="setTab('schedule')">U-18 대회 일정 보기</button>
           <button class="age-empty-btn sub" type="button" onclick="setTab('recruit')">U-18 모집·캠프 보기</button>
         </div>
       </div>
@@ -44915,25 +44887,10 @@ document.querySelectorAll(".tab").forEach(function (b) {
   });
 });
 
-/* ===== 대회·리그 서브 스위치 (일정 | 순위) · 2026-12-28 6탭 개편 ===== */
-let activeLeagueView = "schedule";
+/* ===== 대회 일정·순위 분리 탭 · 2026-12-28 7탭 개편 (setLeagueView 는 예전 호출 호환용) ===== */
 function setLeagueView(view) {
-  view = view === "rank" ? "rank" : "schedule";
-  activeLeagueView = view;
-  document.querySelectorAll("#leagueSeg .seg-btn").forEach(function (b) {
-    const on = b.dataset.leagueview === view;
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-selected", on ? "true" : "false");
-  });
-  const sv = document.getElementById("leagueViewSchedule");
-  const rv = document.getElementById("leagueViewRank");
-  if (sv) sv.hidden = view !== "schedule";
-  if (rv) rv.hidden = view !== "rank";
-  try { sessionStorage.setItem("ysh-leagueview", view); } catch (e) {}
+  setTab(view === "rank" ? "rank" : "schedule");
 }
-document.querySelectorAll("#leagueSeg .seg-btn").forEach(function (b) {
-  b.addEventListener("click", function () { setLeagueView(b.dataset.leagueview); });
-});
 
 function applyAgeToPanels() {
   const u18 = activeAge === "u18";
@@ -47400,16 +47357,17 @@ renderSchedChips();
 renderSchedule();
 
 try {
-  const TAB_ALIASES = { schedule: "league", tournaments: "league", media: "recruit" };
+  const LEGACY_TABS = { league: "schedule", tournaments: "rank", media: "recruit" };
   const savedRaw = sessionStorage.getItem("ysh-tab");
   let saved = savedRaw === "u12" ? "teams" : savedRaw;
-  if (saved && TAB_ALIASES[saved]) {
-    if (saved === "tournaments") setLeagueView("rank");
-    saved = TAB_ALIASES[saved];
+  if (saved === "league") {
+    let lv = null;
+    try { lv = sessionStorage.getItem("ysh-leagueview"); } catch (e2) {}
+    saved = lv === "rank" ? "rank" : "schedule";
+  } else if (saved && LEGACY_TABS[saved]) {
+    saved = LEGACY_TABS[saved];
   }
   if (saved && document.getElementById("panel-" + saved)) setTab(saved);
-  const savedView = sessionStorage.getItem("ysh-leagueview");
-  if (savedView) setLeagueView(savedView);
   const savedAge = sessionStorage.getItem("ysh-age");
   if (savedAge && savedAge !== "all" && AGE_KEYS.indexOf(savedAge) !== -1) setAge(savedAge);
   const savedRegion = sessionStorage.getItem("ysh-region");
