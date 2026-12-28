@@ -99,11 +99,12 @@
 }
 /* 탭(패널)별 포인트 컬러 — 글자(accent-ink) 4.5:1+, 바(accent)는 파스텔 포인트 */
 #panel-teams       { --accent: #1F8A5B; --accent-ink: #157347; --accent-tint: #E7F6EE; --accent-line: #BBE0CC; }
-#panel-tournaments { --accent: #0D9488; --accent-ink: #0F766E; --accent-tint: #CCFBF1; --accent-line: #99F6E4; }
+#panel-league      { --accent: #D97706; --accent-ink: #B45309; --accent-tint: #FEF3C7; --accent-line: #FDE68A; }
+#leagueViewRank    { --accent: #0D9488; --accent-ink: #0F766E; --accent-tint: #CCFBF1; --accent-line: #99F6E4; }
 #panel-fees        { --accent: #0E9F6E; --accent-ink: #157347; --accent-tint: #E7F6EE; --accent-line: #BBE0CC; }
-#panel-schedule    { --accent: #D97706; --accent-ink: #B45309; --accent-tint: #FEF3C7; --accent-line: #FDE68A; }
 #panel-away        { --accent: #0284C7; --accent-ink: #0369A1; --accent-tint: #E0F2FE; --accent-line: #BAE6FD; }
-#panel-media       { --accent: #DB2777; --accent-ink: #BE185D; --accent-tint: #FCE7F3; --accent-line: #FBCFE8; }
+#panel-recruit     { --accent: #DB2777; --accent-ink: #BE185D; --accent-tint: #FCE7F3; --accent-line: #FBCFE8; }
+#panel-channel     { --accent: #DB2777; --accent-ink: #BE185D; --accent-tint: #FCE7F3; --accent-line: #FBCFE8; }
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -164,11 +165,12 @@
     --kv-report-dot: #9DB5A9; --kv-report-tx: #C9DCD2; --kv-report-bg: #1E3329;
   }
   #panel-teams       { --accent: #6EE7B7; --accent-ink: #A7F3D0; --accent-tint: rgba(110, 231, 183, 0.14); --accent-line: rgba(110, 231, 183, 0.42); }
-  #panel-tournaments { --accent: #2DD4BF; --accent-ink: #5EEAD4; --accent-tint: rgba(45, 212, 191, 0.15); --accent-line: rgba(45, 212, 191, 0.42); }
+  #panel-league      { --accent: #FBBF24; --accent-ink: #FCD34D; --accent-tint: rgba(251, 191, 36, 0.14); --accent-line: rgba(251, 191, 36, 0.42); }
+  #leagueViewRank    { --accent: #2DD4BF; --accent-ink: #5EEAD4; --accent-tint: rgba(45, 212, 191, 0.15); --accent-line: rgba(45, 212, 191, 0.42); }
   #panel-fees        { --accent: #6EE7B7; --accent-ink: #A7F3D0; --accent-tint: rgba(110, 231, 183, 0.14); --accent-line: rgba(110, 231, 183, 0.42); }
-  #panel-schedule    { --accent: #FBBF24; --accent-ink: #FCD34D; --accent-tint: rgba(251, 191, 36, 0.14); --accent-line: rgba(251, 191, 36, 0.42); }
   #panel-away        { --accent: #38BDF8; --accent-ink: #7DD3FC; --accent-tint: rgba(56, 189, 248, 0.14); --accent-line: rgba(56, 189, 248, 0.42); }
-  #panel-media       { --accent: #F472B6; --accent-ink: #F9A8D4; --accent-tint: rgba(244, 114, 182, 0.15); --accent-line: rgba(244, 114, 182, 0.42); }
+  #panel-recruit     { --accent: #F472B6; --accent-ink: #F9A8D4; --accent-tint: rgba(244, 114, 182, 0.15); --accent-line: rgba(244, 114, 182, 0.42); }
+  #panel-channel     { --accent: #F472B6; --accent-ink: #F9A8D4; --accent-tint: rgba(244, 114, 182, 0.15); --accent-line: rgba(244, 114, 182, 0.42); }
 }
 
 /* ---------- 기본 ---------- */
@@ -332,8 +334,10 @@ a { color: var(--blue-ink); }
   line-height: 1.5;
 }
 .age-empty-card { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px 16px; text-align: center; }
-.panel.age-empty > *:not(.age-empty-card) { display: none !important; }
-.panel.age-empty > .age-empty-card { display: block; }
+.subview { min-width: 0; max-width: 100%; }
+.subview[hidden] { display: none; }
+.subview.age-empty > *:not(.age-empty-card) { display: none !important; }
+.subview.age-empty > .age-empty-card { display: block; }
 .age-empty-title { font-size: 16.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
 .age-empty-desc { margin: 6px auto 0; max-width: 440px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
 .age-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
@@ -396,6 +400,37 @@ a { color: var(--blue-ink); }
   .tab:nth-child(-n+3) { box-shadow: none; }
   .tab:nth-child(-n+3).active { box-shadow: none; }
 }
+
+/* ---------- 대회·리그 서브 스위치 (일정 | 순위) · 2026-12-28 6탭 개편 ---------- */
+.league-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 0 10px;
+  padding: 4px;
+  background: var(--blue-tint);
+  border: 1px solid var(--blue-line);
+  border-radius: 12px;
+}
+.seg-btn {
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: background 120ms ease-out, color 120ms ease-out, transform 120ms ease-out;
+}
+.seg-btn:hover { color: var(--blue-ink); }
+.seg-btn.active { background: var(--blue-fill); color: var(--on-blue); box-shadow: 0 1px 2px rgba(15, 36, 26, 0.12); }
+.seg-btn:active { transform: scale(.97); }
+.seg-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 /* ---------- 범례 ---------- */
 .legend {
@@ -1196,10 +1231,10 @@ body.modal-open { overflow: hidden; }
   <div class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="teams">팀·클럽</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비 비교</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">대회 일정</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="tournaments">대회 순위</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="league">대회·리그</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away">원정 가이드</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="media">테스트·방송</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="recruit">모집·캠프</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="channel">유튜브·채널</button>
   </div>
 
   <section id="panel-teams" class="panel">
@@ -1377,49 +1412,6 @@ body.modal-open { overflow: hidden; }
     </div>
   </section>
 
-  <section id="panel-tournaments" class="panel" hidden>
-    <div class="legend" aria-label="포인트 색상 안내">
-        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
-        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
-        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
-      </div>
-    <div class="age-empty-card">
-      <div class="age-empty-title">U-18 고등 대회 순위 자료는 다음 단계 준비 중이에요</div>
-      <p class="age-empty-desc">U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비 비교</b> 탭에서 볼 수 있어요. U-12·U-15 대회 순위는 연령 스위치를 <b>U-12 초등</b>·<b>U-15 중등</b>으로 바꾸면 바로 볼 수 있어요. U-18 대회 일정과 테스트·모집·방송도 함께 볼 수 있어요.</p>
-      <div class="age-empty-actions">
-        <button class="age-empty-btn" type="button" onclick="setTab('teams')">U-18 팀·클럽 보기</button>
-        <button class="age-empty-btn sub" type="button" onclick="setTab('schedule')">U-18 대회 일정 보기</button>
-        <button class="age-empty-btn sub" type="button" onclick="setTab('media')">테스트·모집·방송 보기</button>
-      </div>
-    </div>
-
-    <div id="tourBlockU12" class="age-block">
-      <div class="section-head">
-        <h2>2026 초등(U-12) 주요 대회 순위</h2>
-        <p>2026 시즌 초등 주요 대회 우승·준우승·4강 공개 확인분.</p>
-      </div>
-      <div class="list-meta">
-        <span id="u12TourCount">10개 대회 표시 중</span>
-        <span>U-12 초등 · 팀 카드 없음</span>
-      </div>
-      <div class="grid" id="u12TourGrid"></div>
-    </div>
-
-    <div id="tourBlockU15" class="age-block">
-      <div class="section-head">
-        <h2>2026 중등(U-15·U-14) 주요 대회 순위</h2>
-        <p>2026 시즌 중등 주요 대회 우승·준우승·4강·8강 공개 확인분.</p>
-      </div>
-      <div class="list-meta">
-        <span id="tourCount">9개 대회 표시 중</span>
-        <span>U-15 중등 · 팀 카드 없음</span>
-      </div>
-      <div class="grid" id="tourGrid"></div>
-    </div>
-
-    <p class="foot-note">※ 공개 기사·협회 공지·결과 정리 자료를 대조해 정리했습니다. 일부 대회는 4강·3위 상세나 그룹 결승 점수가 공개되지 않아 '공개 확인 안 됨'으로 표기했습니다. 화랑대기·금석배는 수준별 그룹·스플릿 운영이라 '우승'이 그룹별로 여러 팀이며 각 팀·구단 보도 표현을 그대로 적었습니다(초등). 소년체전 준우승은 결과 정리 사이트 오기('경기삼성블루윙즈')를 구단·언론 보도 기준 '수원삼성 U15(매탄중)'으로 바로잡았습니다.</p>
-  </section>
-
   <section id="panel-fees" class="panel" hidden>
     <div class="section-head">
       <h2>회비 비교</h2>
@@ -1511,122 +1503,114 @@ body.modal-open { overflow: hidden; }
     </div>
   </section>
 
-  <section id="panel-media" class="panel" hidden>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-num">44<span>개</span></div>
-        <div class="stat-label">테스트·모집 26 · 유튜브·방송 8 · 캠프·오디션 10</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">19<span>건</span></div>
-        <div class="stat-label">지금 지원 가능 — 모집중 15 · 상시 4</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">16<span>건</span></div>
-        <div class="stat-label">마감(참고) — 다음 모집 시기·조건 참고용 (드림캠 2026 대회·선발전 포함)</div>
-      </div>
+  <section id="panel-league" class="panel" hidden>
+    <div class="league-seg" id="leagueSeg" role="tablist" aria-label="대회·리그 보기 전환">
+      <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-leagueview="schedule">일정</button>
+      <button class="seg-btn" type="button" role="tab" aria-selected="false" data-leagueview="rank">순위</button>
     </div>
-
-    <div class="age-summary" id="mediaAgeSummary" aria-live="polite"></div>
-
-    <div class="controls">
-      <div class="chips" id="mediaChips"></div>
-      <p class="chip-hint" id="mediaChipHint">다시 누르면 전체 보기</p>
-    </div>
-    <div class="list-meta">
-      <span id="mediaCountText">22건 표시 중</span>
-      <span>공개 확인 자료만 · 추측·미확인은 표기</span>
-    </div>
-    <div class="legend" aria-label="포인트 색상 안내">
-        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
-        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
-        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
+    <div id="leagueViewSchedule" class="subview">
+      <div class="sched-next" id="schedNext" aria-live="polite"></div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">63<span>개</span></div>
+          <div class="stat-label">2027 주요 대회<br><span style="white-space:nowrap">2026.12~2027</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">17<span>개</span></div>
+          <div class="stat-label">일정 확정 — 대한축구협회 공문·공식 발표</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">49<span>/63</span></div>
+          <div class="stat-label">경기장 주소 공개 확인 (지도 링크 포함)</div>
+        </div>
       </div>
 
-    <div class="grid" id="mediaGrid"></div>
-
-    <div class="info-card">
-      <h2>직접 찾아볼 때 쓰는 공식 창구</h2>
-      <div class="info-list">
-        <div class="info-row"><strong>축고 (chukgo.kr/recruitments)</strong>전국 초·중·고 클럽·학교팀 공개 모집글 목록(유료 홍보 포함). 지역·연령 필터로 골라 볼 수 있음.</div>
-        <div class="info-row"><strong>K리그 구단 홈페이지 공지사항</strong>프로 유스 공개 테스트는 구단 홈페이지 '공지사항'에 올라옴. 다음 해 팀 공지는 주로 9~11월에 많고, 용인FC처럼 상시 접수하는 곳도 있음.</div>
-        <div class="info-row"><strong>학교 홈페이지 축구부 게시판</strong>학교 체육특기자 선발 계획은 중학교 홈페이지 '축구부' 게시판에 공고됨(예: 백마중·광명중).</div>
-        <div class="info-row"><strong>유튜브 채널 공지·커뮤니티 탭</strong>스타라이즈·드림캠 탑팀·더유스필드·엄브로 고다지드림처럼 방송·영상 채널에서 선발전을 공지하는 경우가 있음.</div>
+      <div class="controls">
+        <div class="search-wrap">
+          <input id="schedSearch" class="search" type="search" placeholder="대회명, 지역(영덕·평창 등), 경기장 검색">
+          <button class="search-clear" type="button" id="schedSearchClear" aria-label="대회 일정 검색어 지우기" hidden>✕</button>
+        </div>
+        <div class="chips" id="schedChips"></div>
+        <p class="chip-hint" id="schedChipHint">빠른 순 · 버튼 다시 누르면 조건 풀림(확정+예상) · 검색은 전체 일정에서</p>
       </div>
-    </div>
-
-    <div class="cta-row">
-      <button class="cta" type="button" data-report="새로운 테스트·모집 일정 제보하기" data-report-detail="팀명 / 대상 학년 / 일정 / 링크">새로운 테스트·모집 일정 제보하기</button>
-      <button class="cta sub" type="button" data-report="방송·캠프 정보 제보하기" data-report-detail="채널·캠프명 / 링크 / 간단한 설명">방송·캠프 정보 제보하기</button>
-    </div>
-
-    <details class="more-details guide-details">
-      <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
-      <div class="more-body"><p class="guide-note">2026-12-26 공개 자료 기준입니다. 구단·학교·팀 공식 공지, 축고 공개 공고, 방송사·언론 보도만 반영했고 로그인·비공개 카페는 보지 않았습니다. <strong>모집중·상시</strong>는 지금 확인된 공고, <strong>마감(참고)</strong>는 이미 끝난 일정이지만 다음 모집 시기와 조건을 가늠하는 참고용입니다. 회비·일정·대상은 지원 전에 공식 공지나 팀에 다시 확인하세요.</p></div>
-    </details>
-
-    <p class="foot-note">※ 공개 확인된 자료만 반영했습니다. 마감된 공고는 '마감(참고)'로 표시했고, 선발 시기·조건은 해마다 달라질 수 있습니다. 2027년 중1이 되는 경우 U-15·중등부 공고와 해당 학교 체육특기자 공고를 함께 보세요. FC서울 아카데미 공고는 모집 기간이 공지 이미지 안에 있어 본문 기준으로는 기간 미확인으로 표기했습니다.</p>
-  </section>
-  <section id="panel-schedule" class="panel" hidden>
-    <div class="sched-next" id="schedNext" aria-live="polite"></div>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-num">61<span>개</span></div>
-        <div class="stat-label">2027 주요 대회<br><span style="white-space:nowrap">2026.12~2027</span></div>
+      <p class="search-note" id="schedSearchNote" hidden></p>
+      <div class="list-meta">
+        <span id="schedCountText">8개 대회 표시 중</span>
+        <span class="sched-legend"><span class="dot green"></span>확정 · <span class="dot amber"></span>예상 · <span class="dot blue"></span>연령</span>
       </div>
-      <div class="stat">
-        <div class="stat-num">17<span>개</span></div>
-        <div class="stat-label">일정 확정 — 대한축구협회 공문·공식 발표</div>
+
+      <div id="schedGrid"></div>
+
+      <div class="info-card">
+        <h2>대회 일정 읽는 법</h2>
+        <div class="info-list">
+          <div class="info-row"><strong>D-N 배지</strong>다가오는 확정 대회가 시작되기까지 남은 날을 오늘 기준으로 자동 계산한 표시입니다. 예: D-11은 11일 뒤 시작, 시작일 당일은 D-DAY, 이미 시작했으면 '진행 중'으로 표시합니다. 일정이 확정된 대회만 D-N이 붙습니다.</div>
+          <div class="info-row"><strong>일정 확정 (초록)</strong>대한축구협회 공문(2026-12-01)·공식 발표, 개최 협약으로 날짜와 개최지가 확인된 대회. 예: 2027 중등 동계 5개 대회(2.13~2.28), 제58회 KFA 전국고등학교 축구대회(남해), 제56회 전국소년체육대회(제주), 제108회 전국체육대회(화성).</div>
+          <div class="info-row"><strong>예상 (노랑)</strong>날짜가 아직 확정 발표되지 않아 전년도(2026) 일정을 기준으로 적었거나 KFA 유스축구팀 일정(안)(2026-11-18)에 실린 대회. 고등부 5~7월 대회, 화랑대기·금석배 초등, K리그 유스 챔피언십, 중등 하계 대회 등이 여기에 해당합니다.</div>
+          <div class="info-row"><strong>경기장 주소</strong>공개 지도(카카오맵·네이버 지도 검색)와 대회 보도·공지에서 확인된 도로명주소입니다. 지번만 확인된 곳은 '(지번)'으로 표시했고, 주소가 확인되지 않은 곳은 '공개 확인 필요'로 두고 지도 검색 링크만 붙였습니다.</div>
+          <div class="info-row"><strong>직접 확인하는 공식 창구</strong>대한축구협회 유스축구팀 공지 · 각 시도축구협회 게시판(예: 경기도축구협회·울산축구협회) · K리그 공식 홈페이지 유스 일정 · 주최 지자체(시·군 체육회) 공지.</div>
+        </div>
       </div>
-      <div class="stat">
-        <div class="stat-num">47<span>/61</span></div>
-        <div class="stat-label">경기장 주소 공개 확인 (지도 링크 포함)</div>
+
+      <div class="cta-row">
+        <button class="cta" type="button" data-report="대회 일정·경기장 제보하기" data-report-detail="대회명 / 일정 / 경기장 / 주소">대회 일정·경기장 제보하기</button>
+        <button class="cta sub" type="button" data-report="대회 일정 정보 제보하기" data-report-detail="대회명 / 일정 / 주최 / 근거 링크">대회 일정 정보 제보하기</button>
       </div>
-    </div>
 
-    <div class="controls">
-      <div class="search-wrap">
-        <input id="schedSearch" class="search" type="search" placeholder="대회명, 지역(영덕·평창 등), 경기장 검색">
-        <button class="search-clear" type="button" id="schedSearchClear" aria-label="대회 일정 검색어 지우기" hidden>✕</button>
+      <details class="more-details sched-guide">
+        <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <div class="more-body"><p class="guide-note">2026-12-26 공개 자료 기준입니다. <strong>확정</strong>은 대한축구협회 공문·공식 발표·대회 개최 협약으로 확인된 일정, <strong>예상</strong>은 전년도(2026) 기준 또는 KFA 유스축구팀 일정(안)으로 발표된 날짜입니다. 확정 대회도 장소·일정이 변경될 수 있으니 참가 전 주최 측 공지(대한축구협회·시도축구협회·K리그)를 다시 확인하세요. 목록은 오늘 기준으로 <strong>가장 빨리 시작하는 대회부터</strong> 순서대로 정리했고, 일정이 확정되지 않은 <strong>일정 미정</strong>·<strong>연간·상시</strong> 대회는 맨 아래에 따로 모았습니다.</p></div>
+      </details>
+
+      <p class="foot-note">※ 2026-12-26 기준 공개 자료(대한축구협회 공문·언론 보도·대회 안내·지도 검색)만 반영했습니다. 2026년 12월 대회(강화스포츠클럽회장배 12.5~6, 수려한 합천 초등축구 스토브리그 12.18~22 등)는 이미 종료되어 다음 시기 예상으로 안내했습니다. 날짜가 확정되지 않은 대회는 '예상'으로 표시했으니 확정 날짜로 오해하지 마세요. 초등 저학년(U-10) 페스티벌과 여자부 대회는 이 탭 범위(U-12·U-15·U-18)에서 제외했습니다.</p>
+    </div>
+    <div id="leagueViewRank" class="subview" hidden>
+      <div class="legend" aria-label="포인트 색상 안내">
+          <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+          <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+          <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
+        </div>
+      <div class="age-empty-card">
+        <div class="age-empty-title">U-18 고등 대회 순위 자료는 다음 단계 준비 중이에요</div>
+        <p class="age-empty-desc">U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비 비교</b> 탭에서 볼 수 있어요. U-12·U-15 대회 순위는 연령 스위치를 <b>U-12 초등</b>·<b>U-15 중등</b>으로 바꾸면 바로 볼 수 있어요. U-18 대회 일정은 위 <b>일정</b> 스위치, 모집·캠프·방송은 <b>모집·캠프</b>·<b>유튜브·채널</b> 탭에서 볼 수 있어요.</p>
+        <div class="age-empty-actions">
+          <button class="age-empty-btn" type="button" onclick="setTab('teams')">U-18 팀·클럽 보기</button>
+          <button class="age-empty-btn sub" type="button" onclick="setTab('league');setLeagueView('schedule')">U-18 대회 일정 보기</button>
+          <button class="age-empty-btn sub" type="button" onclick="setTab('recruit')">U-18 모집·캠프 보기</button>
+        </div>
       </div>
-      <div class="chips" id="schedChips"></div>
-      <p class="chip-hint" id="schedChipHint">빠른 순 · 버튼 다시 누르면 조건 풀림(확정+예상) · 검색은 전체 일정에서</p>
-    </div>
-    <p class="search-note" id="schedSearchNote" hidden></p>
-    <div class="list-meta">
-      <span id="schedCountText">8개 대회 표시 중</span>
-      <span class="sched-legend"><span class="dot green"></span>확정 · <span class="dot amber"></span>예상 · <span class="dot blue"></span>연령</span>
-    </div>
 
-    <div id="schedGrid"></div>
-
-    <div class="info-card">
-      <h2>대회 일정 읽는 법</h2>
-      <div class="info-list">
-        <div class="info-row"><strong>D-N 배지</strong>다가오는 확정 대회가 시작되기까지 남은 날을 오늘 기준으로 자동 계산한 표시입니다. 예: D-11은 11일 뒤 시작, 시작일 당일은 D-DAY, 이미 시작했으면 '진행 중'으로 표시합니다. 일정이 확정된 대회만 D-N이 붙습니다.</div>
-        <div class="info-row"><strong>일정 확정 (초록)</strong>대한축구협회 공문(2026-12-01)·공식 발표, 개최 협약으로 날짜와 개최지가 확인된 대회. 예: 2027 중등 동계 5개 대회(2.13~2.28), 제58회 KFA 전국고등학교 축구대회(남해), 제56회 전국소년체육대회(제주), 제108회 전국체육대회(화성).</div>
-        <div class="info-row"><strong>예상 (노랑)</strong>날짜가 아직 확정 발표되지 않아 전년도(2026) 일정을 기준으로 적었거나 KFA 유스축구팀 일정(안)(2026-11-18)에 실린 대회. 고등부 5~7월 대회, 화랑대기·금석배 초등, K리그 유스 챔피언십, 중등 하계 대회 등이 여기에 해당합니다.</div>
-        <div class="info-row"><strong>경기장 주소</strong>공개 지도(카카오맵·네이버 지도 검색)와 대회 보도·공지에서 확인된 도로명주소입니다. 지번만 확인된 곳은 '(지번)'으로 표시했고, 주소가 확인되지 않은 곳은 '공개 확인 필요'로 두고 지도 검색 링크만 붙였습니다.</div>
-        <div class="info-row"><strong>직접 확인하는 공식 창구</strong>대한축구협회 유스축구팀 공지 · 각 시도축구협회 게시판(예: 경기도축구협회·울산축구협회) · K리그 공식 홈페이지 유스 일정 · 주최 지자체(시·군 체육회) 공지.</div>
+      <div id="tourBlockU12" class="age-block">
+        <div class="section-head">
+          <h2>2026 초등(U-12) 주요 대회 순위</h2>
+          <p>2026 시즌 초등 주요 대회 우승·준우승·4강 공개 확인분.</p>
+        </div>
+        <div class="list-meta">
+          <span id="u12TourCount">10개 대회 표시 중</span>
+          <span>U-12 초등 · 팀 카드 없음</span>
+        </div>
+        <div class="grid" id="u12TourGrid"></div>
       </div>
+
+      <div id="tourBlockU15" class="age-block">
+        <div class="section-head">
+          <h2>2026 중등(U-15·U-14) 주요 대회 순위</h2>
+          <p>2026 시즌 중등 주요 대회 우승·준우승·4강·8강 공개 확인분.</p>
+        </div>
+        <div class="list-meta">
+          <span id="tourCount">9개 대회 표시 중</span>
+          <span>U-15 중등 · 팀 카드 없음</span>
+        </div>
+        <div class="grid" id="tourGrid"></div>
+      </div>
+
+      <p class="foot-note">※ 공개 기사·협회 공지·결과 정리 자료를 대조해 정리했습니다. 일부 대회는 4강·3위 상세나 그룹 결승 점수가 공개되지 않아 '공개 확인 안 됨'으로 표기했습니다. 화랑대기·금석배는 수준별 그룹·스플릿 운영이라 '우승'이 그룹별로 여러 팀이며 각 팀·구단 보도 표현을 그대로 적었습니다(초등). 소년체전 준우승은 결과 정리 사이트 오기('경기삼성블루윙즈')를 구단·언론 보도 기준 '수원삼성 U15(매탄중)'으로 바로잡았습니다.</p>
     </div>
-
-    <div class="cta-row">
-      <button class="cta" type="button" data-report="대회 일정·경기장 제보하기" data-report-detail="대회명 / 일정 / 경기장 / 주소">대회 일정·경기장 제보하기</button>
-      <button class="cta sub" type="button" data-report="대회 일정 정보 제보하기" data-report-detail="대회명 / 일정 / 주최 / 근거 링크">대회 일정 정보 제보하기</button>
-    </div>
-
-    <details class="more-details sched-guide">
-      <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
-      <div class="more-body"><p class="guide-note">2026-12-26 공개 자료 기준입니다. <strong>확정</strong>은 대한축구협회 공문·공식 발표·대회 개최 협약으로 확인된 일정, <strong>예상</strong>은 전년도(2026) 기준 또는 KFA 유스축구팀 일정(안)으로 발표된 날짜입니다. 확정 대회도 장소·일정이 변경될 수 있으니 참가 전 주최 측 공지(대한축구협회·시도축구협회·K리그)를 다시 확인하세요. 목록은 오늘 기준으로 <strong>가장 빨리 시작하는 대회부터</strong> 순서대로 정리했고, 일정이 확정되지 않은 <strong>일정 미정</strong>·<strong>연간·상시</strong> 대회는 맨 아래에 따로 모았습니다.</p></div>
-    </details>
-
-    <p class="foot-note">※ 2026-12-26 기준 공개 자료(대한축구협회 공문·언론 보도·대회 안내·지도 검색)만 반영했습니다. 2026년 12월 대회(강화스포츠클럽회장배 12.5~6, 수려한 합천 초등축구 스토브리그 12.18~22 등)는 이미 종료되어 다음 시기 예상으로 안내했습니다. 날짜가 확정되지 않은 대회는 '예상'으로 표시했으니 확정 날짜로 오해하지 마세요. 초등 저학년(U-10) 페스티벌과 여자부 대회는 이 탭 범위(U-12·U-15·U-18)에서 제외했습니다.</p>
   </section>
 
   <section id="panel-away" class="panel" hidden>
     <div class="section-head">
-      <h2>원정 가이드 — 전국 대표 유소년 대회 개최지 18곳</h2>
+      <h2>원정 가이드 — 전국 대표 유소년 대회 개최지 19곳</h2>
       <p>대회 원정에 필요한 <b>숙소·맛집·명소·경기장 주소</b>를 도시별로 모았습니다. 카드를 누르면 펼쳐져요.</p>
     </div>
     <div class="wc-card" id="wcCard">
@@ -1653,16 +1637,16 @@ body.modal-open { overflow: hidden; }
     </div>
     <div class="stats stats-kpi stats-kpi-wrap">
       <div class="stat">
-        <div class="stat-num">18<span>곳</span></div>
+        <div class="stat-num">19<span>곳</span></div>
         <div class="stat-label">대표 대회 개최지</div>
       </div>
       <div class="stat">
-        <div class="stat-num">90<span>곳</span></div>
+        <div class="stat-num">95<span>곳</span></div>
         <div class="stat-label">가족·선수단 숙소</div>
       </div>
       <div class="stat">
-        <div class="stat-num">90<span>곳</span></div>
-        <div class="stat-label">맛집 · 명소 36 · 팁 18</div>
+        <div class="stat-num">95<span>곳</span></div>
+        <div class="stat-label">맛집 · 명소 38 · 팁 19</div>
       </div>
     </div>
     <div class="controls">
@@ -1675,7 +1659,7 @@ body.modal-open { overflow: hidden; }
     </div>
     <p class="search-note" id="awaySearchNote" hidden></p>
     <div class="list-meta">
-      <span id="awayCountText">18곳 대회장 표시 중</span>
+      <span id="awayCountText">19곳 대회장 표시 중</span>
       <span>2026-12-28 지도·공개 자료 기준</span>
     </div>
 
@@ -1687,6 +1671,7 @@ body.modal-open { overflow: hidden; }
         <div class="info-row"><strong>거리 표기</strong>경기장 좌표와 장소 좌표 사이의 직선거리입니다. 실제 도로 이동 거리·시간은 더 길 수 있어요.</div>
         <div class="info-row"><strong>숙소·맛집·명소</strong>카카오맵·구글맵에 등록된 실제 장소의 이름·주소·지도 링크만 실었습니다. 가격·영업시간·예약·주차는 지도 링크에서 확인하세요.</div>
         <div class="info-row"><strong>제천 · 드림캠</strong>제천축구센터·신동축구센터(제천시 북부로 1860, 신동)에서 드림캠 유소년 축구대회 1차(2026.3.6~3.8)·2차(2026.6.12~6.14, 약 2,000명)가 열렸고, 드림캠 탑팀 U10·U11 최종 선발전은 제천축구센터 3구장 A·B구장에서 열렸어요. 2027년 드림캠 선발전·대회 일정은 2026-12-28 기준 미공개입니다.</div>
+        <div class="info-row"><strong>동해 · 웰빙레포츠타운</strong>동해 웰빙레포츠타운 축구전용구장(동해시 덕골길 10)에서 2026년 전국 유소년축구 동계 스토브리그(2.9~2.13·동해시축구협회 주관)가 열렸고, 전국 중학교 동계 스토브리그 축구대회(1.5~1.27·13개 팀 570명)도 웰빙레포츠타운 축구장 일대에서 열렸어요. 2027년 일정은 2026-12-28 기준 미공개입니다.</div>
       </div>
     </div>
 
@@ -1697,12 +1682,120 @@ body.modal-open { overflow: hidden; }
 
     <details class="more-details guide-details">
       <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
-      <div class="more-body"><p class="guide-note">2026-12-28 기준입니다. 숙소·맛집·명소는 카카오맵·구글맵 장소 검색에서 실제로 확인된 이름·주소·지도 링크만 실었고, 거리는 경기장 좌표와의 <strong>직선거리</strong>입니다. 양양·남해·창녕·순천·구례·강진 6개 도시를 더해 18개 도시·도시별 숙소 5곳·맛집 5곳·명소 2곳으로 확장했습니다(기존 12개 도시 항목은 그대로 유지). 신규 6개 도시 일정은 한국유소년축구교육원·지자체 보도·대회 안내로 확인했습니다. 드림캠 관련 일정은 제천시 '2026년 스포츠대회 일정'·JD뉴스·미디어유스 보도로 확인했으며, <strong>2027년 드림캠 선발전·대회 일정은 아직 공개되지 않았습니다</strong>.</p></div>
+      <div class="more-body"><p class="guide-note">2026-12-28 기준입니다. 숙소·맛집·명소는 카카오맵·구글맵 장소 검색에서 실제로 확인된 이름·주소·지도 링크만 실었고, 거리는 경기장 좌표와의 <strong>직선거리</strong>입니다. 양양·남해·창녕·순천·구례·강진 6개 도시에 이어 강원 동해를 19번째 도시로 더해 19개 도시·도시별 숙소 5곳·맛집 5곳·명소 2곳입니다(기존 18개 도시 항목은 그대로 유지). 동해는 2026년 전국 중학교 동계 스토브리그(1.5~1.27)·전국 유소년축구 동계 스토브리그(2.9~2.13) 보도 기준이고 2027년 일정은 아직 공개되지 않았습니다. 신규 6개 도시 일정은 한국유소년축구교육원·지자체 보도·대회 안내로 확인했습니다. 드림캠 관련 일정은 제천시 '2026년 스포츠대회 일정'·JD뉴스·미디어유스 보도로 확인했으며, <strong>2027년 드림캠 선발전·대회 일정은 아직 공개되지 않았습니다</strong>.</p></div>
     </details>
 
-    <p class="foot-note">※ 2026-12-28 기준 카카오맵·구글맵 장소 검색 결과와 공개 기사·지자체 공지를 정리했습니다. 숙소·식당의 영업 여부·가격·영업시간은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요. 양양(2027 동계전지훈련)·남해(보물섬컵)·창녕(중등축구리그 왕중왕전)·순천(순천만국가정원배)·구례(노고단배)·강진(강진청자배) 일정·개최지는 대회 공지와 지자체 보도 기준입니다. 드림캠 2026년 일정은 제천시 '2026년 스포츠대회 일정'(jecheon.go.kr)·JD뉴스(2026-06-05)·미디어유스(2026-10-13) 기준이며, 2027년 드림캠 선발전·대회 일정은 아직 미공개입니다.</p>
+    <p class="foot-note">※ 2026-12-28 기준 카카오맵·구글맵 장소 검색 결과와 공개 기사·지자체 공지를 정리했습니다. 숙소·식당의 영업 여부·가격·영업시간은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요. 양양(2027 동계전지훈련)·남해(보물섬컵)·창녕(중등축구리그 왕중왕전)·순천(순천만국가정원배)·구례(노고단배)·강진(강진청자배) 일정·개최지는 대회 공지와 지자체 보도 기준입니다. 동해는 2026년 전국 중학교 동계 스토브리그(1.5~1.27·동해시축구협회·13개 팀 570명)·전국 유소년축구 동계 스토브리그(2.9~2.13·웰빙레포츠타운 축구전용구장) 보도 기준이며 2027년 일정은 미공개입니다. 드림캠 2026년 일정은 제천시 '2026년 스포츠대회 일정'(jecheon.go.kr)·JD뉴스(2026-06-05)·미디어유스(2026-10-13) 기준이며, 2027년 드림캠 선발전·대회 일정은 아직 미공개입니다.</p>
   </section>
 
+  <section id="panel-recruit" class="panel" hidden>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">36<span>개</span></div>
+        <div class="stat-label">테스트·모집 26 · 캠프·오디션 10</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">19<span>건</span></div>
+        <div class="stat-label">지금 지원 가능 — 모집중 15 · 상시 4</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">17<span>건</span></div>
+        <div class="stat-label">마감(참고) 16 · 예정 1 — 다음 모집 시기·조건 참고용</div>
+      </div>
+    </div>
+
+    <div class="age-summary" id="recruitAgeSummary" aria-live="polite"></div>
+
+    <div class="controls">
+      <div class="chips" id="recruitChips"></div>
+      <p class="chip-hint" id="recruitChipHint">누르면 그 상태만 보기 · 다시 누르면 전체</p>
+    </div>
+    <div class="list-meta">
+      <span id="recruitCountText">31건 표시 중</span>
+      <span>공개 확인 자료만 · 추측·미확인은 표기</span>
+    </div>
+    <div class="legend" aria-label="포인트 색상 안내">
+        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
+      </div>
+
+    <div class="grid" id="recruitGrid"></div>
+
+    <div class="info-card">
+      <h2>직접 찾아볼 때 쓰는 공식 창구</h2>
+      <div class="info-list">
+        <div class="info-row"><strong>축고 (chukgo.kr/recruitments)</strong>전국 초·중·고 클럽·학교팀 공개 모집글 목록(유료 홍보 포함). 지역·연령 필터로 골라 볼 수 있음.</div>
+        <div class="info-row"><strong>K리그 구단 홈페이지 공지사항</strong>프로 유스 공개 테스트는 구단 홈페이지 '공지사항'에 올라옴. 다음 해 팀 공지는 주로 9~11월에 많고, 용인FC처럼 상시 접수하는 곳도 있음.</div>
+        <div class="info-row"><strong>학교 홈페이지 축구부 게시판</strong>학교 체육특기자 선발 계획은 중학교 홈페이지 '축구부' 게시판에 공고됨(예: 백마중·광명중).</div>
+        <div class="info-row"><strong>유튜브 채널 공지·커뮤니티 탭</strong>스타라이즈·드림캠 탑팀·더유스필드·엄브로 고다지드림처럼 방송·영상 채널에서 선발전을 공지하는 경우가 있음.</div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="cta" type="button" data-report="새로운 테스트·모집 일정 제보하기" data-report-detail="팀명 / 대상 학년 / 일정 / 링크">새로운 테스트·모집 일정 제보하기</button>
+      <button class="cta sub" type="button" data-report="캠프·오디션 정보 제보하기" data-report-detail="캠프·오디션명 / 대상 학년 / 일정 / 링크">캠프·오디션 정보 제보하기</button>
+    </div>
+
+    <details class="more-details guide-details">
+      <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+      <div class="more-body"><p class="guide-note">2026-12-26 공개 자료 기준입니다. 구단·학교·팀 공식 공지, 축고 공개 공고, 방송사·언론 보도만 반영했고 로그인·비공개 카페는 보지 않았습니다. <strong>모집중·상시</strong>는 지금 확인된 공고, <strong>마감(참고)·예정</strong>은 다음 모집 시기와 조건을 가늠하는 참고용입니다. 회비·일정·대상은 지원 전에 공식 공지나 팀에 다시 확인하세요.</p></div>
+    </details>
+
+    <p class="foot-note">※ 공개 확인된 자료만 반영했습니다. 마감된 공고는 '마감(참고)'로 표시했고, 선발 시기·조건은 해마다 달라질 수 있습니다. 2027년 중1이 되는 경우 U-15·중등부 공고와 해당 학교 체육특기자 공고를 함께 보세요. FC서울 아카데미 공고는 모집 기간이 공지 이미지 안에 있어 본문 기준으로는 기간 미확인으로 표기했습니다.</p>
+  </section>
+
+  <section id="panel-channel" class="panel" hidden>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">8<span>개</span></div>
+        <div class="stat-label">유튜브·방송 채널</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5<span>개</span></div>
+        <div class="stat-label">전 연령 공통 채널</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3<span>개</span></div>
+        <div class="stat-label">중·고등 2 · 초등 1 전용</div>
+      </div>
+    </div>
+
+    <div class="age-summary" id="channelAgeSummary" aria-live="polite"></div>
+
+    <div class="legend" aria-label="포인트 색상 안내">
+        <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+        <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+        <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
+      </div>
+    <div class="list-meta">
+      <span id="channelCountText">6건 표시 중</span>
+      <span>공개 확인 자료만 · 연령 스위치에 맞춰 표시</span>
+    </div>
+
+    <div class="grid" id="channelGrid"></div>
+
+    <div class="info-card">
+      <h2>유튜브·방송 채널 보는 법</h2>
+      <div class="info-list">
+        <div class="info-row"><strong>구독자·영상 수</strong>2026-12-26 공개 시점의 유튜브 채널 정보 기준입니다. 채널 사정에 따라 바뀔 수 있어요.</div>
+        <div class="info-row"><strong>연령별 표시</strong>연령 스위치(U-12 초등·U-15 중등·U-18 고등)에 따라 해당 연령이 볼 수 있는 채널만 골라 보여 줍니다. 전 연령 공통 채널은 모든 연령에 표시돼요.</div>
+        <div class="info-row"><strong>유튜브 채널 공지·커뮤니티 탭</strong>스타라이즈·드림캠 탑팀·더유스필드·엄브로 고다지드림처럼 방송·영상 채널에서 선발전을 공지하는 경우가 있음.</div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="cta" type="button" data-report="유소년 축구 유튜브·방송 채널 제보하기" data-report-detail="채널명 / 링크 / 어떤 내용인지">유튜브·방송 채널 제보하기</button>
+      <button class="cta sub" type="button" data-report="방송 채널 정보 제보하기" data-report-detail="채널명 / 링크 / 간단한 설명">방송 채널 정보 제보하기</button>
+    </div>
+
+    <details class="more-details guide-details">
+      <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+      <div class="more-body"><p class="guide-note">2026-12-26 공개 자료 기준입니다. 유튜브·방송사 공식 채널과 공개 기사만 반영했습니다. 구독자·영상 수는 확인 시점 기준이라 달라질 수 있고, 채널이 공개한 선발전·캠프 공지는 각 채널 공지 탭에서 최신 내용을 다시 확인하세요.</p></div>
+    </details>
+
+    <p class="foot-note">※ 유튜브·방송 채널은 공개 채널 정보(구독자·영상 수·개설 연도)를 확인 시점 기준으로 정리했습니다. 채널의 선발전·캠프 공지는 방송·영상 채널에서 공지하는 경우가 있어 방영 시기·조건은 달라질 수 있습니다.</p>
+  </section>
 
   <footer class="site-foot">
     <p><strong>킥픽(KICKPICK)</strong> — 유소년 축구 정보의 집</p>
@@ -44711,60 +44804,95 @@ function ageMatches(ages, age) {
   return ages.indexOf("all") !== -1 || ages.indexOf(age) !== -1;
 }
 
-let activeMediaFilter = "test";
+let activeRecruitFilter = "all";
 
-function mediaAgeScoped() {
-  return MEDIA_ITEMS.filter(function (m) { return ageMatches(m.ages, activeAge); });
+/* 6탭 개편 (2026-12-28): 모집·캠프 = 테스트·모집 + 캠프·오디션(상태 칩 필터) / 유튜브·채널 = 유튜브·방송만 */
+const RECRUIT_STATUS_FILTERS = {
+  all: function () { return true; },
+  open: function (m) { return m.status === "open"; },
+  always: function (m) { return m.status === "always"; },
+  soon: function (m) { return m.status === "soon"; },
+  closed: function (m) { return m.status === "closed"; }
+};
+
+const RECRUIT_CHIPS = [
+  { key: "open", label: "모집중" },
+  { key: "always", label: "상시" },
+  { key: "soon", label: "예정" },
+  { key: "closed", label: "마감(참고)" }
+];
+
+function recruitAgeScoped() {
+  return MEDIA_ITEMS.filter(function (m) { return m.cat !== "media" && ageMatches(m.ages, activeAge); });
 }
 
-function renderMediaChips() {
-  const box = document.getElementById("mediaChips");
-  const scoped = mediaAgeScoped();
-  box.innerHTML = MEDIA_CHIPS.map(function (c) {
-    const n = scoped.filter(MEDIA_FILTERS[c.key]).length;
-    const on = activeMediaFilter === c.key;
-    return '<button class="chip' + (on ? " active" : "") + '" type="button" data-mediafilter="' + c.key + '">' + esc(c.label) + " " + n + "</button>";
+function channelAgeScoped() {
+  return MEDIA_ITEMS.filter(function (m) { return m.cat === "media" && ageMatches(m.ages, activeAge); });
+}
+
+function mediaCard(m) {
+  const st = MEDIA_STATUS[m.status];
+  const linksHtml = m.links.map(function (l) { return extLink(l.url, l.label); }).join("");
+  const whenK = "qk-" + (MEDIA_POINT[m.status] || "neutral");
+  return '<div class="m-card" data-cat="' + m.cat + '" data-status="' + m.status + '">' +
+    '<div class="row-top">' +
+      '<div><div class="m-title">' + esc(m.title) + '</div><div class="m-sub">' + esc(m.target) + " · " + esc(m.where) + "</div></div>" +
+      '<span class="tag ' + st.cls + '">' + esc(st.text) + "</span>" +
+    "</div>" +
+    '<div class="quick-grid">' +
+      '<div class="quick-item wide' + (m.status === "open" ? " m-open" : "") + '"><div class="quick-k ' + whenK + '">' + (m.cat === "media" ? "활동" : "일정") + '</div><div class="quick-v">' + esc(m.when) + "</div></div>" +
+    "</div>" +
+    '<details class="more-details"><summary><span>설명·링크 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary><div class="more-body">' +
+      '<div class="m-desc">' + esc(m.desc) + "</div>" +
+      (linksHtml ? '<div class="links">' + linksHtml + "</div>" : "") +
+    "</div></details>" +
+  "</div>";
+}
+
+function renderRecruitChips() {
+  const box = document.getElementById("recruitChips");
+  if (!box) return;
+  const scoped = recruitAgeScoped();
+  box.innerHTML = RECRUIT_CHIPS.map(function (c) {
+    const n = scoped.filter(function (m) { return m.status === c.key; }).length;
+    const on = activeRecruitFilter === c.key;
+    return '<button class="chip' + (on ? " active" : "") + '" type="button" data-recruitfilter="' + c.key + '">' + esc(c.label) + " " + n + "</button>";
   }).join("");
 }
 
-function renderMediaSummary(filtered) {
-  const box = document.getElementById("mediaAgeSummary");
-  if (!box) return;
-  const recruit = filtered.filter(function (m) { return m.cat === "test" || m.cat === "camp"; }).length;
-  const broadcast = filtered.filter(function (m) { return m.cat === "media"; }).length;
-  const scope = activeAge === "all" ? "전체 연령" : AGE_LABELS[activeAge];
-  const chip = MEDIA_CHIPS.filter(function (c) { return c.key === activeMediaFilter; })[0];
-  const chipNote = activeMediaFilter === "all" ? "" : " · " + esc(chip ? chip.label : "") + "만";
-  box.innerHTML = "<strong>" + esc(scope) + "</strong> 모집·캠프 " + recruit + "건 · 공통·방송 " + broadcast + "건" + chipNote;
-}
-
-function renderMedia() {
-  const filtered = mediaAgeScoped().filter(MEDIA_FILTERS[activeMediaFilter]);
-  document.getElementById("mediaCountText").textContent = filtered.length + "건 표시 중";
-  renderMediaSummary(filtered);
-  const grid = document.getElementById("mediaGrid");
+function renderRecruit() {
+  const scoped = recruitAgeScoped();
+  const filtered = scoped.filter(RECRUIT_STATUS_FILTERS[activeRecruitFilter] || RECRUIT_STATUS_FILTERS.all);
+  const cnt = document.getElementById("recruitCountText");
+  if (cnt) cnt.textContent = filtered.length + "건 표시 중";
+  const sum = document.getElementById("recruitAgeSummary");
+  if (sum) {
+    const chip = RECRUIT_CHIPS.filter(function (c) { return c.key === activeRecruitFilter; })[0];
+    const chipNote = activeRecruitFilter === "all" ? "" : " · " + esc(chip ? chip.label : "") + "만";
+    sum.innerHTML = "<strong>" + esc(AGE_LABELS[activeAge]) + "</strong> 모집·캠프 " + scoped.length + "건" + chipNote;
+  }
+  const grid = document.getElementById("recruitGrid");
+  if (!grid) return;
   if (!filtered.length) {
     grid.innerHTML = '<div class="empty">조건에 맞는 항목이 없어요. 필터를 바꿔 보세요.</div>';
     return;
   }
-  grid.innerHTML = filtered.map(function (m) {
-    const st = MEDIA_STATUS[m.status];
-    const linksHtml = m.links.map(function (l) { return extLink(l.url, l.label); }).join("");
-    const whenK = "qk-" + (MEDIA_POINT[m.status] || "neutral");
-    return '<div class="m-card" data-cat="' + m.cat + '" data-status="' + m.status + '">' +
-      '<div class="row-top">' +
-        '<div><div class="m-title">' + esc(m.title) + '</div><div class="m-sub">' + esc(m.target) + " · " + esc(m.where) + "</div></div>" +
-        '<span class="tag ' + st.cls + '">' + esc(st.text) + "</span>" +
-      "</div>" +
-      '<div class="quick-grid">' +
-        '<div class="quick-item wide' + (m.status === "open" ? " m-open" : "") + '"><div class="quick-k ' + whenK + '">' + (m.cat === "media" ? "활동" : "일정") + '</div><div class="quick-v">' + esc(m.when) + "</div></div>" +
-      "</div>" +
-      '<details class="more-details"><summary><span>설명·링크 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary><div class="more-body">' +
-        '<div class="m-desc">' + esc(m.desc) + "</div>" +
-        (linksHtml ? '<div class="links">' + linksHtml + "</div>" : "") +
-      "</div></details>" +
-    "</div>";
-  }).join("");
+  grid.innerHTML = filtered.map(mediaCard).join("");
+}
+
+function renderChannel() {
+  const scoped = channelAgeScoped();
+  const cnt = document.getElementById("channelCountText");
+  if (cnt) cnt.textContent = scoped.length + "건 표시 중";
+  const sum = document.getElementById("channelAgeSummary");
+  if (sum) sum.innerHTML = "<strong>" + esc(AGE_LABELS[activeAge]) + "</strong> 유튜브·방송 " + scoped.length + "건 · 공개 확인 자료만";
+  const grid = document.getElementById("channelGrid");
+  if (!grid) return;
+  if (!scoped.length) {
+    grid.innerHTML = '<div class="empty">이 연령에 해당하는 유튜브·방송 채널이 없어요. 연령 스위치를 바꿔 보세요.</div>';
+    return;
+  }
+  grid.innerHTML = scoped.map(mediaCard).join("");
 }
 
 function setTab(name) {
@@ -44787,9 +44915,29 @@ document.querySelectorAll(".tab").forEach(function (b) {
   });
 });
 
+/* ===== 대회·리그 서브 스위치 (일정 | 순위) · 2026-12-28 6탭 개편 ===== */
+let activeLeagueView = "schedule";
+function setLeagueView(view) {
+  view = view === "rank" ? "rank" : "schedule";
+  activeLeagueView = view;
+  document.querySelectorAll("#leagueSeg .seg-btn").forEach(function (b) {
+    const on = b.dataset.leagueview === view;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  const sv = document.getElementById("leagueViewSchedule");
+  const rv = document.getElementById("leagueViewRank");
+  if (sv) sv.hidden = view !== "schedule";
+  if (rv) rv.hidden = view !== "rank";
+  try { sessionStorage.setItem("ysh-leagueview", view); } catch (e) {}
+}
+document.querySelectorAll("#leagueSeg .seg-btn").forEach(function (b) {
+  b.addEventListener("click", function () { setLeagueView(b.dataset.leagueview); });
+});
+
 function applyAgeToPanels() {
   const u18 = activeAge === "u18";
-  ["panel-tournaments"].forEach(function (id) {
+  ["leagueViewRank"].forEach(function (id) {
     const p = document.getElementById(id);
     if (!p || !p.classList) return;
     p.classList.toggle("age-empty", u18);
@@ -44846,8 +44994,9 @@ function setAge(age) {
   renderU12Teams();
   renderU18Teams();
   renderFees();
-  renderMediaChips();
-  renderMedia();
+  renderRecruitChips();
+  renderRecruit();
+  renderChannel();
   renderSchedChips();
   renderSchedule();
   try { sessionStorage.setItem("ysh-age", age); } catch (e) {}
@@ -44911,13 +45060,13 @@ document.getElementById("feeRegionChips").addEventListener("click", function (e)
   setRegion(activeRegion === key ? "all" : key);
 });
 
-document.getElementById("mediaChips").addEventListener("click", function (e) {
+document.getElementById("recruitChips").addEventListener("click", function (e) {
   const btn = e.target.closest(".chip");
   if (!btn) return;
-  const key = btn.dataset.mediafilter;
-  activeMediaFilter = activeMediaFilter === key ? "all" : key;
-  renderMediaChips();
-  renderMedia();
+  const key = btn.dataset.recruitfilter;
+  activeRecruitFilter = activeRecruitFilter === key ? "all" : key;
+  renderRecruitChips();
+  renderRecruit();
 });
 
 renderChips();
@@ -44931,8 +45080,9 @@ renderFees();
 renderU12Teams();
 renderU18Teams();
 renderU12Tournaments();
-renderMediaChips();
-renderMedia();
+renderRecruitChips();
+renderRecruit();
+renderChannel();
 applyAgeToPanels();
 
 /* ===== 대회 일정 탭 (2026-12-26 추가) ===== */
@@ -45028,6 +45178,40 @@ const SCHEDULE = [
    {
     "label": "필드매니저 2027 일정",
     "url": "https://fieldmanager.kr/tournaments/"
+   }
+  ]
+ },
+ {
+  "id": "s-donghae-ms-winter",
+  "name": "전국 중학교 동계 스토브리그 축구대회",
+  "ages": [
+   "U-15"
+  ],
+  "status": "expected",
+  "date": "2027.01.05 ~ 01.27 (예상)",
+  "sort": "2027-01-05",
+  "month": "2027-01",
+  "monthLabel": "2027년 1월",
+  "region": "강원 동해",
+  "venue": "동해 웰빙레포츠타운 축구전용구장 일대 (2026년 대회 기준)",
+  "address": "강원특별자치도 동해시 덕골길 10",
+  "addrKind": "road",
+  "venueNote": "2026년 대회: 1.5~1.27 · 동해시축구협회 주최·주관 · 13개 팀 570명",
+  "hosts": "동해시축구협회",
+  "teams": "중학교(U-15) 13개 팀 570명 (2026년 기준)",
+  "confirmedBasis": "",
+  "note": "2027 일정 발표 전 · 예년 기준 (2026년 1.5~1.27 개최)",
+  "mapQuery": "동해웰빙레포츠타운 축구전용경기장",
+  "mapUrl": "https://map.naver.com/p/search/%EB%8F%99%ED%95%B4%EC%9B%B0%EB%B9%99%EB%A0%88%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9A%B4%20%EC%B6%95%EA%B5%AC%EC%A0%84%EC%9A%A9%EA%B2%BD%EA%B8%B0%EC%9E%A5",
+  "kakaoUrl": "https://place.map.kakao.com/11512549",
+  "sources": [
+   {
+    "label": "스포츠서울 2026-01-06",
+    "url": "https://www.sportsseoul.com/news/read/1575881"
+   },
+   {
+    "label": "뉴스핌 2026-01-06",
+    "url": "https://www.newspim.com/news/view/20260106000621"
    }
   ]
  },
@@ -45434,6 +45618,36 @@ const SCHEDULE = [
    {
     "label": "동계 스토브리그 일정 정리(붐 풋볼)",
     "url": "https://blog.naver.com/boomfootball/224511739947"
+   }
+  ]
+ },
+ {
+  "id": "s-donghae-youth-winter",
+  "name": "전국 유소년축구 동계 스토브리그",
+  "ages": [
+   "U-12"
+  ],
+  "status": "expected",
+  "date": "2027.02.09 ~ 02.13 (예상)",
+  "sort": "2027-02-09",
+  "month": "2027-02",
+  "monthLabel": "2027년 2월",
+  "region": "강원 동해",
+  "venue": "동해 웰빙레포츠타운 축구전용구장",
+  "address": "강원특별자치도 동해시 덕골길 10",
+  "addrKind": "road",
+  "venueNote": "2026년 대회: 2.9~2.13 · 동해시축구협회 주관 · 웰빙레포츠타운 축구전용구장",
+  "hosts": "동해시축구협회",
+  "teams": "유소년(U-12) (2026년 기준)",
+  "confirmedBasis": "",
+  "note": "2027 일정 발표 전 · 예년 기준 (2026년 2.9~2.13 개최)",
+  "mapQuery": "동해웰빙레포츠타운 축구전용경기장",
+  "mapUrl": "https://map.naver.com/p/search/%EB%8F%99%ED%95%B4%EC%9B%B0%EB%B9%99%EB%A0%88%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9A%B4%20%EC%B6%95%EA%B5%AC%EC%A0%84%EC%9A%A9%EA%B2%BD%EA%B8%B0%EC%9E%A5",
+  "kakaoUrl": "https://place.map.kakao.com/11512549",
+  "sources": [
+   {
+    "label": "강원일보 2026-02-08",
+    "url": "https://www.kwnews.co.kr/article/202602082094163"
    }
   ]
  },
@@ -47186,16 +47400,23 @@ renderSchedChips();
 renderSchedule();
 
 try {
+  const TAB_ALIASES = { schedule: "league", tournaments: "league", media: "recruit" };
   const savedRaw = sessionStorage.getItem("ysh-tab");
-  const saved = savedRaw === "u12" ? "teams" : savedRaw;
+  let saved = savedRaw === "u12" ? "teams" : savedRaw;
+  if (saved && TAB_ALIASES[saved]) {
+    if (saved === "tournaments") setLeagueView("rank");
+    saved = TAB_ALIASES[saved];
+  }
   if (saved && document.getElementById("panel-" + saved)) setTab(saved);
+  const savedView = sessionStorage.getItem("ysh-leagueview");
+  if (savedView) setLeagueView(savedView);
   const savedAge = sessionStorage.getItem("ysh-age");
   if (savedAge && savedAge !== "all" && AGE_KEYS.indexOf(savedAge) !== -1) setAge(savedAge);
   const savedRegion = sessionStorage.getItem("ysh-region");
   if (savedRegion && (savedRegion === "all" || REGION_ORDER.indexOf(savedRegion) !== -1)) setRegion(savedRegion);
 } catch (e) {}
 /* ===== 원정 가이드 탭 (2026-12-27 추가 · 2026-12-27 확장) =====
-   대회장 18곳: 경기장(주소·지도 링크) + 숙소 5 + 맛집 5 + 명소 2 + 원정 꿀팁.
+   대회장 19곳: 경기장(주소·지도 링크) + 숙소 5 + 맛집 5 + 명소 2 + 원정 꿀팁. (2026-12-28 강원 동해 추가)
    거리 = 대표 경기장 좌표와 장소 좌표의 직선거리(하버사인). */
 const AWAY_GUIDES = [
  {
@@ -51355,6 +51576,237 @@ const AWAY_GUIDES = [
    }
   ],
   "tip": "강진청자배는 강진종합운동장·청자구장(군동면) 등에서 열려요. 경기장 바로 옆 청자골종가집이 직선 1km 안이고, 강진읍 호텔·식당가도 직선 1~2km 거리예요."
+ },
+ {
+  "id": "away-donghae",
+  "city": "동해",
+  "regionLabel": "강원 동해",
+  "area": "강원",
+  "tournament": "전국 중학교 동계 스토브리그 · 전국 유소년축구 동계 스토브리그 (동해시축구협회 · 예년 기준)",
+  "venue": {
+   "name": "동해 웰빙레포츠타운 축구전용구장",
+   "address": "강원특별자치도 동해시 덕골길 10",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EB%8F%99%ED%95%B4%EC%9B%B0%EB%B9%99%EB%A0%88%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9A%B4%20%EC%B6%95%EA%B5%AC%EC%A0%84%EC%9A%A9%EA%B2%BD%EA%B8%B0%EC%9E%A5"
+    },
+    {
+     "label": "카카오맵",
+     "url": "https://place.map.kakao.com/11512549"
+    }
+   ]
+  },
+  "venueExtra": "동해웰빙레포츠타운 내 축구전용경기장(카카오맵 등록명 '동해웰빙레포츠타운 축구전용경기장') · 2026년 전국 유소년축구 동계 스토브리그(2.9~2.13)가 열린 구장 · 카카오맵 등록 전화 033-539-3560",
+  "stays": [
+   {
+    "name": "뉴동해관광호텔",
+    "kind": "호텔",
+    "address": "강원특별자치도 동해시 평릉길 1",
+    "dist": "경기장에서 직선 약 900m",
+    "note": "동해종합버스터미널 도보 1분 · 무료 주차 300대 · 온돌 객실",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%89%B4%EB%8F%99%ED%95%B4%EA%B4%80%EA%B4%91%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=11065564792009649776&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "아이체크호텔",
+    "kind": "호텔",
+    "address": "강원특별자치도 동해시 한섬로 133-9",
+    "dist": "경기장에서 직선 약 1.4km",
+    "note": "천곡동 — 한섬해변 도보 5~7분 · 무료 조식(07~09시)·무료 주차",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%95%84%EC%9D%B4%EC%B2%B4%ED%81%AC%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16428507346626448215&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "동해오션시티레지던스호텔",
+    "kind": "레지던스 호텔",
+    "address": "강원특별자치도 동해시 한섬로 136-4",
+    "dist": "경기장에서 직선 약 1.5km",
+    "note": "천곡동 2021년 개관 117실 · 온돌 객실 · 무료 주차(만차 시 외부 공용주차장)",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%8F%99%ED%95%B4%EC%98%A4%EC%85%98%EC%8B%9C%ED%8B%B0%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=12463694622523278753&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "동해보양온천컨벤션호텔",
+    "kind": "온천 컨벤션호텔",
+    "address": "강원특별자치도 동해시 동해대로 6285",
+    "dist": "경기장에서 직선 약 8.4km",
+    "note": "망상동 — 국민보양온천·온천수 수영장 보유 · 망상해수욕장 인근 · 무료 주차",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%8F%99%ED%95%B4%EB%B3%B4%EC%96%91%EC%98%A8%EC%B2%9C%EC%BB%A8%EB%B2%A4%EC%85%98%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=7077632730256387167&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "추암펜션",
+    "kind": "펜션",
+    "address": "강원특별자치도 동해시 추암택지길 19",
+    "dist": "경기장에서 직선 약 6.7km",
+    "note": "추암동 — 추암 촛대바위 도보 5분 · 객실 취사시설 · 주차 가능(도보 3분 무료주차장)",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B6%94%EC%95%94%ED%8E%9C%EC%85%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=377487660963157668&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "묵호물회 본점",
+    "kind": "물회·회덮밥",
+    "address": "강원특별자치도 동해시 샘실3길 24",
+    "dist": "경기장에서 직선 약 450m",
+    "note": "경기장에서 직선 450m — 어린이 계란볶음밥(4,000원) 메뉴 있음",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%AC%B5%ED%98%B8%EB%AC%BC%ED%9A%8C%20%EB%B3%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=15430471718453501347&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "홍대포 본점",
+    "kind": "해천탕·해물닭한마리",
+    "address": "강원특별자치도 동해시 감추로 6-1",
+    "dist": "경기장에서 직선 약 1.6km",
+    "note": "문어·해물 가득 해천탕 — 유아의자·단체석 있음",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%ED%8F%AC%20%EB%B3%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3393242476327945766&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "초당쫄면순두부",
+    "kind": "쫄면순두부",
+    "address": "강원특별자치도 동해시 해안로 515-1",
+    "dist": "경기장에서 직선 약 3.1km",
+    "note": "묵호역 맞은편 — 단일 메뉴(10,000원) · 밥 무한리필 · 화요일 휴무",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B4%88%EB%8B%B9%EC%AB%84%EB%A9%B4%EC%88%9C%EB%91%90%EB%B6%80"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=13044243233902565122&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "칠형제곰치국",
+    "kind": "곰치국",
+    "address": "강원특별자치도 동해시 일출로 131-1",
+    "dist": "경기장에서 직선 약 4.3km",
+    "note": "묵호항 곰치국 — 가자미조림·해물칼국수·회덮밥, 08~15시 영업",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B9%A0%ED%98%95%EC%A0%9C%EA%B3%B0%EC%B9%98%EA%B5%AD"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=10210729998102569942&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "다이버구이",
+    "kind": "생선구이·조개구이",
+    "address": "강원특별자치도 동해시 일출로 89",
+    "dist": "경기장에서 직선 약 4.0km",
+    "note": "묵호항 철판 생선구이(1인 15,000원) — 월요일 휴무",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EB%B2%84%EA%B5%AC%EC%9D%B4"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5825543513103114696&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "도째비골 스카이밸리",
+    "desc": "높이 59m 스카이워크·스카이사이클·자이언트슬라이드 — 묵호 바다 조망",
+    "address": "강원특별자치도 동해시 묵호진동 2-109",
+    "dist": "경기장에서 직선 약 4.4km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%8F%84%EC%A7%B8%EB%B9%84%EA%B3%A8%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%B0%B8%EB%A6%AC"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3219618928604922392&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "추암 촛대바위",
+    "desc": "바다 위로 솟은 촛대 모양 기암 — 일출 명소",
+    "address": "강원특별자치도 동해시 촛대바위길 28",
+    "dist": "경기장에서 직선 약 6.7km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B6%94%EC%95%94%20%EC%B4%9B%EB%8C%80%EB%B0%94%EC%9C%84"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=7860461698800836760&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "동해 동계 대회는 1~2월 해안 바닷바람이 차가워요 — 핫팩·방한장갑·긴 패딩을 챙기세요. 경기장(덕골길 10)에서 동해종합버스터미널 옆 뉴동해관광호텔(직선 0.9km)과 천곡동 아이체크호텔·오션시티레지던스호텔(1.4~1.5km)이라 이동이 짧고, 묵호 물회·곰치국 식당가는 4km 안팎이에요. 겨울 난방·주차는 예약 전 지도 링크에서 확인하세요."
  }
 ];
 
