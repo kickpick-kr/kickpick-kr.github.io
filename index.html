@@ -1203,7 +1203,7 @@ body.modal-open { overflow: hidden; }
   <div class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="teams">팀·클럽</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비 비교</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">대회 일정</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">리그·대회일정</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">대회 순위</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away">원정 가이드</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="recruit">모집·캠프</button>
@@ -1497,7 +1497,7 @@ body.modal-open { overflow: hidden; }
       <div class="controls">
         <div class="search-wrap">
           <input id="schedSearch" class="search" type="search" placeholder="대회명, 지역(영덕·평창 등), 경기장 검색">
-          <button class="search-clear" type="button" id="schedSearchClear" aria-label="대회 일정 검색어 지우기" hidden>✕</button>
+          <button class="search-clear" type="button" id="schedSearchClear" aria-label="리그·대회일정 검색어 지우기" hidden>✕</button>
         </div>
         <div class="chips" id="schedChips"></div>
         <p class="chip-hint" id="schedChipHint">빠른 순 · 버튼 다시 누르면 조건 풀림(확정+예상) · 검색은 전체 일정에서</p>
@@ -1511,7 +1511,7 @@ body.modal-open { overflow: hidden; }
       <div id="schedGrid"></div>
 
       <div class="info-card">
-        <h2>대회 일정 읽는 법</h2>
+        <h2>리그·대회일정 읽는 법</h2>
         <div class="info-list">
           <div class="info-row"><strong>D-N 배지</strong>다가오는 확정 대회가 시작되기까지 남은 날을 오늘 기준으로 자동 계산한 표시입니다. 예: D-11은 11일 뒤 시작, 시작일 당일은 D-DAY, 이미 시작했으면 '진행 중'으로 표시합니다. 일정이 확정된 대회만 D-N이 붙습니다.</div>
           <div class="info-row"><strong>일정 확정 (초록)</strong>대한축구협회 공문(2026-12-01)·지자체 공식 공지·개최 협약·언론 공개 대진표로 날짜가 확인된 대회. 예: 2027 중등 동계 5개 대회(2.13~2.28), 남해 초등부 동계 스토브리그(1.7~1.23), 여수 초등부 동계전지훈련(1.20~1.30), 통영 동계 축구 스토브리그(12.21~2.15), 제58회 KFA 전국고등학교 축구대회(남해), 제56회 전국소년체육대회(제주), 제108회 전국체육대회(화성).</div>
@@ -1544,10 +1544,10 @@ body.modal-open { overflow: hidden; }
         </div>
       <div class="age-empty-card">
         <div class="age-empty-title">U-18 고등 대회 순위 자료는 다음 단계 준비 중이에요</div>
-        <p class="age-empty-desc">U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비 비교</b> 탭에서 볼 수 있어요. U-12·U-15 대회 순위는 연령 스위치를 <b>U-12 초등</b>·<b>U-15 중등</b>으로 바꾸면 바로 볼 수 있어요. U-18 대회 일정은 <b>대회 일정</b> 탭, 모집·캠프·방송은 <b>모집·캠프</b>·<b>유튜브·채널</b> 탭에서 볼 수 있어요.</p>
+        <p class="age-empty-desc">U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비 비교</b> 탭에서 볼 수 있어요. U-12·U-15 대회 순위는 연령 스위치를 <b>U-12 초등</b>·<b>U-15 중등</b>으로 바꾸면 바로 볼 수 있어요. U-18 대회 일정은 <b>리그·대회일정</b> 탭, 모집·캠프·방송은 <b>모집·캠프</b>·<b>유튜브·채널</b> 탭에서 볼 수 있어요.</p>
         <div class="age-empty-actions">
           <button class="age-empty-btn" type="button" onclick="setTab('teams')">U-18 팀·클럽 보기</button>
-          <button class="age-empty-btn sub" type="button" onclick="setTab('schedule')">U-18 대회 일정 보기</button>
+          <button class="age-empty-btn sub" type="button" onclick="setTab('schedule')">U-18 리그·대회일정 보기</button>
           <button class="age-empty-btn sub" type="button" onclick="setTab('recruit')">U-18 모집·캠프 보기</button>
         </div>
       </div>
