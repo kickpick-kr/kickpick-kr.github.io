@@ -340,13 +340,14 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 .quick-card {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
   gap: 8px;
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  padding: 14px 13px 13px;
+  min-height: 62px;
+  padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--card);
@@ -363,19 +364,19 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 .q-ic {
   flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--em-tint);
   color: var(--em);
 }
-.q-ic svg { width: 21px; height: 21px; stroke: var(--em); }
-.q-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 100%; }
-.q-title { font-size: 15.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
-.q-sub { font-size: 12.5px; font-weight: 600; line-height: 1.35; color: var(--faint); overflow-wrap: anywhere; }
+.q-ic svg { width: 18px; height: 18px; stroke: var(--em); }
+.q-txt { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; min-width: 0; max-width: 100%; }
+.q-title { font-size: 14px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
+.q-sub { font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--faint); overflow-wrap: anywhere; }
 
 /* ---------- 필터 버튼 + 기준 보기(접힘) ---------- */
 .filter-bar {
@@ -434,6 +435,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
   width: 100%;
   min-height: 44px;
   padding: 6px 12px;
@@ -463,6 +465,9 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 .criteria-text { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
 .criteria-text b { color: var(--text); font-weight: 700; }
+.info-ic { width: 15px; height: 15px; flex: 0 0 auto; }
+.md-ttl { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.fee-criteria { margin: 0 0 12px; }
 .criteria-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 8px; }
 .filter-panel {
   margin: 0 0 12px;
@@ -549,7 +554,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   scrollbar-width: none;
 }
 .chips::-webkit-scrollbar, .region-bar::-webkit-scrollbar { display: none; }
-.region-bar { margin: 0 0 4px; }
+.region-bar { margin: 0 0 4px; flex-wrap: wrap; row-gap: 8px; overflow-x: visible; overflow-y: visible; -webkit-overflow-scrolling: auto; }
 .region-bar:empty { display: none; }
 .chips:empty { display: none; }
 .chip {
@@ -1285,11 +1290,11 @@ body.modal-open { overflow: hidden; }
     <div class="quick-actions" role="navigation" aria-label="빠른 메뉴">
       <button class="quick-card" type="button" data-quick="teams" onclick="quickGo('teams')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <span class="q-txt"><span class="q-title">우리 지역 팀 찾기</span><span class="q-sub">1,075팀 · U-12/15/18</span></span>
+        <span class="q-txt"><span class="q-title">우리 지역 팀 찾기</span><span class="q-sub">1,075팀 · 초·중·고</span></span>
       </button>
       <button class="quick-card" type="button" data-quick="fees" onclick="quickGo('fees')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h4"/></svg></span>
-        <span class="q-txt"><span class="q-title">회비·기숙사 비교</span><span class="q-sub">공개·참고 금액 한눈에</span></span>
+        <span class="q-txt"><span class="q-title">회비·기숙사 비교</span><span class="q-sub">공개·참고 한눈에</span></span>
       </button>
       <button class="quick-card" type="button" data-quick="schedule" onclick="quickGo('schedule')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
@@ -1306,7 +1311,7 @@ body.modal-open { overflow: hidden; }
         <span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><span>필터</span><span class="filter-sum" id="filterSummary">지역·유형</span><span class="filter-badge" id="filterBadge" hidden>0</span>
       </button>
       <details class="criteria-details" id="criteriaDetails">
-        <summary>? 기준 보기</summary>
+        <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
         <div class="criteria-body">
           <div class="trust-line" role="note" aria-label="자료 신뢰 기준">
             <span class="trust-pill"><span class="trust-check" aria-hidden="true">✓</span> 공개 자료만 · 추측 없이 · 출처 확인 가능</span>
@@ -1350,7 +1355,7 @@ body.modal-open { overflow: hidden; }
       </div>
 
       <details class="about-details">
-        <summary><span>U-12 자료 안내 · 출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
           <p class="about-sum">등록 510곳 · 구단유스 29곳 · 회비 공개 2곳(지원·장학 공개 포함 10곳) · 2026-12-29 기준</p>
           <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(2곳), 회비 비교 탭의 <b>회비·지원 공개 팀</b> = 전액지원·장학 등 지원 내용까지 공개된 팀(10곳)입니다. ※ 2026-12-29 기준 공개 자료(대회 결과 기사·협회·구단·학교 홈페이지·축고 공개 모집 공고·언론 보도·팀 공개 인스타그램 프로필)만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했고, 학생·학부모 이름·개인 연락처는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
@@ -1382,7 +1387,7 @@ body.modal-open { overflow: hidden; }
       </div>
 
       <details class="about-details">
-        <summary><span>U-15 자료 안내 · 출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
           <p class="about-sum">등록 343곳 · 왕중왕전 64강 62곳 · 회비 공개 2곳 · 커뮤니티 참고 66곳 · 2026-12-29 기준</p>
           <p class="about-title">왜 한 곳에 모아야 할까? (4곳 분산)</p>
@@ -1420,7 +1425,7 @@ body.modal-open { overflow: hidden; }
       </div>
 
       <details class="about-details">
-        <summary><span>U-18 자료 안내 · 출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
           <p class="about-sum">등록 222곳 · 구단유스 28곳 · 회비 공개 0곳 · 회비 참고치 88곳 · 2026-12-29 기준</p>
           <p class="about-title">U-18 자료, 어디서 확인했나?</p>
@@ -1446,8 +1451,16 @@ body.modal-open { overflow: hidden; }
   <section id="panel-fees" class="panel" hidden>
     <div class="section-head">
       <h2>회비 비교</h2>
-      <p>지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준. 집계 기준은 팀·클럽 탭과 같아요 — <b>회비 공개</b>는 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(U-12 2곳 · U-15 2곳 · U-18 0곳), <b>커뮤니티 참고</b>는 익명 제보·캡처·표 참고치가 있는 팀(U-15 66곳 · U-18 88곳)이고, 맨 위 <b>공식 공시·공개 공고</b> 카드는 공개 공고 원문 4건(그중 2건은 팀·클럽 목록에 없는 팀), 아래 <b>프로유스구단</b>·<b>일반 중학교·클럽</b> 목록은 학부모 커뮤니티 참고 행 수입니다.</p>
+      <p>공식 공시·공개 공고와 커뮤니티 참고를 구분한 월 회비</p>
     </div>
+    <details class="criteria-details fee-criteria" id="feeCriteriaDetails">
+      <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
+      <div class="criteria-body">
+        <p class="criteria-text">지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준. 집계 기준은 팀·클럽 탭과 같아요 — <b>회비 공개</b>는 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(U-12 2곳 · U-15 2곳 · U-18 0곳), <b>커뮤니티 참고</b>는 익명 제보·캡처·표 참고치가 있는 팀(U-15 66곳 · U-18 88곳)이고, 맨 위 <b>공식 공시·공개 공고</b> 카드는 공개 공고 원문 4건(그중 2건은 팀·클럽 목록에 없는 팀), 아래 <b>프로유스구단</b>·<b>일반 중학교·클럽</b> 목록은 학부모 커뮤니티 참고 행 수입니다.</p>
+        <p class="criteria-text">커뮤니티 참고는 <b>실제 변동 가능 · 공식 확인 필요</b>. 공식 공시(백마중 xlsx)·공개 공고(관악FC 축고)와 섞어 읽지 마세요.</p>
+        <p class="criteria-text">U-18 고등은 학교 공시·구단 공고로 <b>공개된 월 회비 숫자가 확인된 팀이 아직 없어(공식 공개 0곳)</b>, 팀 카드의 월 회비는 모두 '비공개 (제보 필요)'예요. 대신 아래 <b>커뮤니티 참고</b> 목록에 <b>88곳</b>(프로유스 17곳의 '월 회비 무료' 포함)이 있어요. 팀 카드의 '커뮤니티 참고' 항목과 같은 참고치이며, 공식 공시 숫자와 섞어 읽지 마세요.</p>
+      </div>
+    </details>
 
     <div class="region-bar" id="feeRegionChips" role="group" aria-label="회비 지역 선택"></div>
     <p class="chip-hint" id="feeRegionHint">다시 누르면 전체 지역</p>
@@ -1482,7 +1495,6 @@ body.modal-open { overflow: hidden; }
 
     <div id="feeBlockU15" class="age-block">
       <h3 class="sub-h">U-15 중등 회비 비교</h3>
-      <div class="notice">커뮤니티 참고는 <strong>실제 변동 가능 · 공식 확인 필요</strong>. 공식 공시(백마중 xlsx)·공개 공고(관악FC 축고)와 섞어 읽지 마세요.</div>
 
       <h3 class="sub-h" id="feePubHead">공식 공시·공개 공고로 확인된 월 회비 4건</h3>
       <div class="grid" id="feePublicGrid"></div>
@@ -1511,8 +1523,6 @@ body.modal-open { overflow: hidden; }
 
     <div id="feeBlockU18" class="age-block" hidden>
       <h3 class="sub-h">U-18 고등 회비 비교</h3>
-      <div class="notice">U-18 고등은 학교 공시·구단 공고로 <strong>공개된 월 회비 숫자가 확인된 팀이 아직 없어(공식 공개 0곳)</strong>, 팀 카드의 월 회비는 모두 '비공개 (제보 필요)'예요. 대신 아래 <strong>커뮤니티 참고</strong> 목록에 <strong>88곳</strong>(프로유스 17곳의 '월 회비 무료' 포함)이 있어요. 팀 카드의 '커뮤니티 참고' 항목과 같은 참고치이며, 공식 공시 숫자와 섞어 읽지 마세요.</div>
-
       <h3 class="sub-h">공식 공시·공개 공고로 확인된 월 회비</h3>
       <div class="empty">U-18 고등은 공개된 학교 공시·구단·학교 공고 회비 숫자가 아직 확인되지 않았어요. 팀·클럽 탭의 U-18 팀 카드 월 회비는 모두 '비공개 (제보 필요)'로 두었고, 아래 커뮤니티 참고 목록에 88곳의 참고치가 있어요.</div>
 
@@ -1589,7 +1599,7 @@ body.modal-open { overflow: hidden; }
       </div>
 
       <details class="more-details sched-guide">
-        <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="more-body"><p class="guide-note">2026-12-29 공개 자료 기준입니다. <strong>확정</strong>은 대한축구협회 공문·지자체 공지·대회 개최 협약·언론 공개 대진표로 확인된 일정, <strong>예상</strong>은 전년도(2026) 기준 또는 KFA 유스축구팀 일정(안)으로 발표된 날짜입니다. 확정 대회도 장소·일정이 변경될 수 있으니 참가 전 주최 측 공지(대한축구협회·시도축구협회·K리그)를 다시 확인하세요. 목록은 오늘 기준으로 <strong>가장 빨리 시작하는 대회부터</strong> 순서대로 정리했고, 일정이 확정되지 않은 <strong>일정 미정</strong>·<strong>연간·상시</strong> 대회는 맨 아래에 따로 모았습니다.</p></div>
       </details>
 
@@ -1638,7 +1648,10 @@ body.modal-open { overflow: hidden; }
         <div class="grid" id="tourGrid"></div>
       </div>
 
-      <p class="foot-note">※ 공개 기사·협회 공지·결과 정리 자료를 대조해 정리했습니다. 일부 대회는 4강·3위 상세나 그룹 결승 점수가 공개되지 않아 '공개 확인 안 됨'으로 표기했습니다. 화랑대기·금석배는 수준별 그룹·스플릿 운영이라 '우승'이 그룹별로 여러 팀이며 각 팀·구단 보도 표현을 그대로 적었습니다(초등). 소년체전 준우승은 결과 정리 사이트 오기('경기삼성블루윙즈')를 구단·언론 보도 기준 '수원삼성 U15(매탄중)'으로 바로잡았습니다.</p>
+      <details class="more-details guide-details">
+        <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <div class="more-body"><p class="guide-note">※ 공개 기사·협회 공지·결과 정리 자료를 대조해 정리했습니다. 일부 대회는 4강·3위 상세나 그룹 결승 점수가 공개되지 않아 '공개 확인 안 됨'으로 표기했습니다. 화랑대기·금석배는 수준별 그룹·스플릿 운영이라 '우승'이 그룹별로 여러 팀이며 각 팀·구단 보도 표현을 그대로 적었습니다(초등). 소년체전 준우승은 결과 정리 사이트 오기('경기삼성블루윙즈')를 구단·언론 보도 기준 '수원삼성 U15(매탄중)'으로 바로잡았습니다.</p></div>
+      </details>
     </div>
   </section>
 
@@ -1715,7 +1728,7 @@ body.modal-open { overflow: hidden; }
     </div>
 
     <details class="more-details guide-details">
-      <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+      <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
       <div class="more-body"><p class="guide-note">2026-12-29 기준입니다. 숙소·맛집·명소는 카카오맵·구글맵 장소 검색에서 실제로 확인된 이름·주소·지도 링크만 실었고, 거리는 경기장 좌표와의 <strong>직선거리</strong>입니다. 양양·남해·창녕·순천·구례·강진 6개 도시에 이어 강원 동해를 19번째 도시로 더해 19개 도시·도시별 숙소 5곳·맛집 5곳·명소 2곳입니다(기존 18개 도시 항목은 그대로 유지). 동해는 2026년 전국 중학교 동계 스토브리그(1.5~1.27)·전국 유소년축구 동계 스토브리그(2.9~2.13) 보도 기준이고 2027년 일정은 아직 공개되지 않았습니다. 신규 6개 도시 일정은 한국유소년축구교육원·지자체 보도·대회 안내로 확인했습니다. 드림캠 관련 일정은 제천시 '2026년 스포츠대회 일정'·JD뉴스·미디어유스 보도로 확인했으며, <strong>2027년 드림캠 선발전·대회 일정은 아직 공개되지 않았습니다</strong>.</p></div>
     </details>
 
@@ -1773,7 +1786,7 @@ body.modal-open { overflow: hidden; }
     </div>
 
     <details class="more-details guide-details">
-      <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+      <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
       <div class="more-body"><p class="guide-note">2026-12-26 공개 자료 기준입니다. 구단·학교·팀 공식 공지, 축고 공개 공고, 방송사·언론 보도만 반영했고 로그인·비공개 카페는 보지 않았습니다. <strong>모집중·상시</strong>는 지금 확인된 공고, <strong>마감(참고)·예정</strong>은 다음 모집 시기와 조건을 가늠하는 참고용입니다. 회비·일정·대상은 지원 전에 공식 공지나 팀에 다시 확인하세요.</p></div>
     </details>
 
@@ -1825,7 +1838,7 @@ body.modal-open { overflow: hidden; }
     </div>
 
     <details class="more-details guide-details">
-      <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+      <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
       <div class="more-body"><p class="guide-note">2026-12-26 공개 자료 기준입니다. 유튜브·방송사 공식 채널과 공개 기사만 반영했습니다. 구독자·영상 수는 확인 시점 기준이라 달라질 수 있고, 채널이 공개한 선발전·캠프 공지는 각 채널 공지 탭에서 최신 내용을 다시 확인하세요.</p></div>
     </details>
 
@@ -44156,7 +44169,7 @@ function renderTeamRegionChips() {
     hint.textContent = dormOn
       ? "기숙사·합숙 팀만 보는 중 · 다시 누르면 해제"
       : activeRegion === "all"
-        ? "← 옆으로 넘기기 · 다시 누르면 해제"
+        ? "기숙사·지역 칩을 누르면 바로 걸러요 · 다시 누르면 해제"
         : (REGION_LABELS[activeRegion] || "") + " 선택됨 · 다시 누르면 전체";
   }
   renderTeamFilterNote();
