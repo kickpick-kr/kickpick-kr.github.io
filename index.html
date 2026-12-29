@@ -479,6 +479,49 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .info-ic { width: 15px; height: 15px; flex: 0 0 auto; }
 .md-ttl { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .fee-criteria { margin: 0 0 12px; }
+
+/* ---------- 2026-12-29 UX6: 회비 공개팀만 토글 · 정보 출처 축소 · U-12 회비 요약표 · 모집 마감 접기 ---------- */
+.filter-bar { align-items: center; }
+.chip.fee-only-chip { min-height: 44px; padding: 0 11px; border-color: var(--em-line); font-size: 13px; }
+.chip.fee-only-chip .chip-n { margin-left: 4px; font-size: 12px; font-weight: 700; opacity: .8; }
+.chip.fee-only-chip.active { border-color: var(--em); }
+.filter-bar .criteria-details { flex: 0 0 auto; margin-left: auto; }
+.filter-bar .criteria-details[open] { flex: 1 1 100%; margin-left: 0; }
+.filter-bar .criteria-details > summary {
+  display: inline-flex;
+  width: auto;
+  justify-content: flex-end;
+  gap: 3px;
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--faint);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+.filter-bar .criteria-details > summary .info-ic { width: 12px; height: 12px; }
+.filter-bar .criteria-details[open] > summary { width: 100%; justify-content: flex-start; color: var(--em-ink); border: 0; background: transparent; font-weight: 700; }
+.fee-sum-card { margin-top: 8px; padding: 14px 14px 10px; }
+.fee-sum-card h2 { margin: 0 0 8px; font-size: 16px; }
+.fee-sum-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; line-height: 1.5; }
+.fee-sum-table th, .fee-sum-table td { padding: 7px 8px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: keep-all; }
+.fee-sum-table tr:last-child th, .fee-sum-table tr:last-child td { border-bottom: 0; }
+.fee-sum-table th { width: 36%; background: var(--fill-2); color: var(--muted); font-weight: 700; }
+.fee-sum-table td { color: var(--body); font-weight: 600; }
+.fee-sum-table td b { color: var(--em-dark); font-weight: 800; }
+.fee-sum-table .fs-sub { display: block; margin-top: 1px; font-size: 12px; font-weight: 500; line-height: 1.45; color: var(--faint); }
+.fee-long { margin-top: 8px; border-top: 0; }
+.fee-long > summary { color: var(--em-dark); }
+.fee-long .info-card { margin-top: 6px; padding: 14px; }
+.recruit-closed { margin-top: 12px; border-top: 1px solid var(--line); }
+.recruit-closed .grid { margin-top: 4px; }
+.recruit-closed .more-body { padding-bottom: 4px; }
 .criteria-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 8px; }
 .filter-panel {
   margin: 0 0 12px;
@@ -1366,6 +1409,7 @@ body.modal-open { overflow: hidden; }
       <button class="filter-toggle" type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel" onclick="toggleFilterPanel()">
         <span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><span>필터</span><span class="filter-sum" id="filterSummary">지역·유형</span><span class="filter-badge" id="filterBadge" hidden>0</span>
       </button>
+      <button class="chip fee-only-chip" type="button" id="feeOnlyToggle" aria-pressed="false" onclick="toggleFeeOnly()"><span>회비 공개팀만</span><span class="chip-n" id="feeOnlyCount">0</span></button>
       <details class="criteria-details" id="criteriaDetails">
         <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
         <div class="criteria-body">
@@ -1398,7 +1442,7 @@ body.modal-open { overflow: hidden; }
       <p class="search-note" id="u12SearchNote" hidden></p>
       <div class="example-wrap" id="u12Example"></div>
       <div class="list-meta">
-        <span id="u12CountText">전체 510개 팀 · 지역순 10개씩</span>
+        <span id="u12CountText">U-12 510개 팀 · 지역순 10개씩</span>
         <span>개인 연락처 제외 · 공개 확인 자료만</span>
       </div>
       <div class="grid" id="u12Grid"></div>
@@ -1430,7 +1474,7 @@ body.modal-open { overflow: hidden; }
       <p class="search-note" id="u15SearchNote" hidden></p>
       <div class="example-wrap" id="u15Example"></div>
       <div class="list-meta">
-        <span id="countText">전체 343개 팀 · 지역순 10개씩</span>
+        <span id="countText">U-15 343개 팀 · 지역순 10개씩</span>
         <span>공개 확인 + 참고치 구분</span>
       </div>
       <div class="grid" id="grid"></div>
@@ -1468,7 +1512,7 @@ body.modal-open { overflow: hidden; }
       <p class="search-note" id="u18SearchNote" hidden></p>
       <div class="example-wrap" id="u18Example"></div>
       <div class="list-meta">
-        <span id="u18CountText">전체 222개 팀 · 지역순 10개씩</span>
+        <span id="u18CountText">U-18 222개 팀 · 지역순 10개씩</span>
         <span>개인 연락처 제외 · 공개 확인 자료만</span>
       </div>
       <div class="grid" id="u18Grid"></div>
@@ -1529,6 +1573,13 @@ body.modal-open { overflow: hidden; }
 
     <div id="feeBlockU12" class="age-block">
       <h3 class="sub-h">U-12 초등 회비 · 전액지원·무료 안내</h3>
+      <div class="info-card fee-sum-card" id="u12FeeSummaryCard">
+        <h2>U-12 회비, 한눈에</h2>
+        <table class="fee-sum-table" id="u12FeeSummary" aria-label="U-12 회비 핵심 요약"></table>
+      </div>
+      <details class="more-details fee-long" id="u12FeeLong">
+        <summary><span class="md-ttl">긴 설명·지원 내용 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
+        <div class="more-body">
       <div class="info-card" id="u12FeeCard">
         <h2>U-12 회비, 어디까지 공개돼 있나?</h2>
         <div class="info-list">
@@ -1540,6 +1591,8 @@ body.modal-open { overflow: hidden; }
           <div class="info-row"><strong>학교팀·클럽팀 481곳</strong>공개된 회비 숫자 없음(축고 공개 공고 2곳은 '정보확인 필요'). 학부모 제보·공시 자료가 들어오면 U-15처럼 표로 정리합니다.</div>
         </div>
       </div>
+        </div>
+      </details>
       <h3 class="sub-h" id="u12FeeListTitle">전국 U-12 회비·지원 공개 팀 10곳</h3>
       <div id="u12FeeList"></div>
       <div class="notice" style="margin-top:12px">U-12 초등은 공개된 월 회비 숫자가 거의 없어, <strong>전액지원·무료 확인분과 공개된 회비 안내</strong>만 따로 모았습니다. U-15 중등 회비 표와 섞지 않고 위에 배치했습니다.</div>
@@ -1836,6 +1889,14 @@ body.modal-open { overflow: hidden; }
       </div>
 
     <div class="grid" id="recruitGrid"></div>
+
+    <details class="more-details recruit-closed" id="recruitClosed" hidden>
+      <summary><span class="md-ttl"><span>지난 마감·종료 <span id="recruitClosedCount">0</span>건 보기</span></span><span class="md-chev" aria-hidden="true">▾</span></summary>
+      <div class="more-body">
+        <div class="grid" id="recruitClosedGrid"></div>
+      </div>
+    </details>
+    <input id="recruitSearch" type="hidden" value="">
 
     <div class="info-card">
       <h2>직접 찾아볼 때 쓰는 공식 창구</h2>
@@ -44125,7 +44186,7 @@ function dormState(t) {
   return "";
 }
 function dormHas(t) { return dormState(t) === "on"; }
-function teamBadgesHtml(t) {
+function teamBadgesHtml(t, age) {
   const pill = teamFeePill(t);
   const fs = String(t.feeShort || "").trim();
   let fee;
@@ -44135,9 +44196,12 @@ function teamBadgesHtml(t) {
   else if (fs && !/^비공개/.test(fs) && !/^미확인/.test(fs)) fee = '<span class="tc-badge fee public"><span class="tb-k">회비</span>' + esc(fs) + "</span>";
   else fee = '<span class="tc-badge fee muted">회비 미확인</span>';
   const ds = dormState(t);
+  /* 2026-12-29 UX6: U-12 초등 카드에서는 '기숙사 미확인' 칸을 숨긴다(실제 기숙사 정보가 있는 예외 팀만 표시). U-15·U-18은 그대로. */
+  const isU12 = age === "u12" || (age == null && !("dormKnown" in t));
   let dorm;
   if (ds === "on") dorm = '<span class="tc-badge dorm on">기숙사·합숙</span>';
   else if (ds === "off") dorm = '<span class="tc-badge dorm off">비합숙</span>';
+  else if (isU12) dorm = "";
   else dorm = '<span class="tc-badge dorm unknown">기숙사 미확인</span>';
   return fee + dorm;
 }
@@ -44183,6 +44247,72 @@ const SEARCH_REGION_KEYS = { "서울": "seoul", "인천": "incheon", "경기": "
 
 function teamRegionKey(t) {
   return t.regionGroup === "honam" ? "jeolla" : t.regionGroup;
+}
+
+/* ===== 2026-12-29 UX6: '회비 공개팀만' 토글 + 팀 목록 우선 정렬 =====
+   teamFeeConfirmed = 카드에 공식 회비 숫자(feePublic) 또는 전액지원·무료·본인부담 등
+   확인된 회비·지원 안내(비공개·미확인·미징수 제외)가 있는 팀. */
+let feeConfirmedOnly = false;
+function teamFeeConfirmed(t) {
+  if (!t) return false;
+  if (teamFeePill(t)) return true;
+  const fs = String(t.feeShort || "").trim();
+  if (!fs) return false;
+  if (/^(비공개|미확인|미징수)/.test(fs)) return false;
+  return true;
+}
+function teamIsPro(t) {
+  return !!t && (t.typeGroup === "pro" || String(t.type || "").indexOf("프로") !== -1);
+}
+function teamPriority(t) {
+  if (teamFeeConfirmed(t)) return 0;
+  if (teamIsPro(t)) return 1;
+  return 2;
+}
+/* 같은 지역 안에서 ① 회비 공개·전액지원 확인팀 ② 프로 유스 ③ 일반 팀 → 이름순 */
+function sortTeamList(list) {
+  return list.slice().sort(function (a, b) {
+    const d = REGION_ORDER.indexOf(teamRegionKey(a)) - REGION_ORDER.indexOf(teamRegionKey(b));
+    if (d !== 0) return d;
+    const pa = teamPriority(a), pb = teamPriority(b);
+    if (pa !== pb) return pa - pb;
+    const ka = teamNameSortKey(a), kb = teamNameSortKey(b);
+    if (ka < kb) return -1;
+    if (ka > kb) return 1;
+    return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+  });
+}
+function activeAgeTeamList() {
+  if (activeAge === "u15") return TEAMS;
+  if (activeAge === "u18") return U18_TEAMS;
+  return U12_TEAMS;
+}
+function feeConfirmedCount() {
+  return activeAgeTeamList().filter(function (t) {
+    return (activeRegion === "all" || teamRegionKey(t) === activeRegion) && teamFeeConfirmed(t);
+  }).length;
+}
+function renderFeeOnlyToggle() {
+  const btn = document.getElementById("feeOnlyToggle");
+  if (!btn) return;
+  btn.classList.toggle("active", feeConfirmedOnly);
+  btn.setAttribute("aria-pressed", feeConfirmedOnly ? "true" : "false");
+  const n = document.getElementById("feeOnlyCount");
+  if (n) n.textContent = String(feeConfirmedCount());
+}
+function toggleFeeOnly() {
+  feeConfirmedOnly = !feeConfirmedOnly;
+  resetSearchInput("search");
+  resetSearchInput("u12Search");
+  resetSearchInput("u18Search");
+  u15Limit = PAGE_FIRST; u12Limit = PAGE_FIRST; u18Limit = PAGE_FIRST;
+  renderChips();
+  renderU12Chips();
+  renderU18Chips();
+  renderTeamRegionChips();
+  renderTeams();
+  renderU12Teams();
+  renderU18Teams();
 }
 
 function regionChipsHtml(countFn) {
@@ -44240,6 +44370,7 @@ function renderTeamRegionChips() {
         : (REGION_LABELS[activeRegion] || "") + " 선택됨 · 다시 누르면 전체";
   }
   renderTeamFilterNote();
+  renderFeeOnlyToggle();
 }
 
 /* 유형 필터가 걸려 있을 때: 지역 칩 숫자는 전체 기준임을 알리고, 커뮤니티 참고는 부분집합임을 설명한다. */
@@ -44247,6 +44378,11 @@ function renderTeamFilterNote() {
   const el = document.getElementById("teamFilterNote");
   if (!el) return;
   const fk = activeDormFilterKey();
+  if (feeConfirmedOnly) {
+    el.hidden = false;
+    el.textContent = "회비 공개팀만 = 공식 회비 숫자·전액지원·무료 등 확인된 회비·지원 안내가 있는 팀만 모은 필터예요 · 지역·유형 필터와 함께 적용돼요";
+    return;
+  }
   if (fk === "report") {
     el.hidden = false;
     el.textContent = "커뮤니티 참고 = 공식 확인이 아닌 익명 제보·캡처 참고치가 있는 일부 팀만 모은 필터예요 · 지역 칩 숫자는 전체 팀 기준";
@@ -44294,33 +44430,34 @@ function teamGridHtml(shown, filtered, cardFn, regionKey) {
   return html;
 }
 
-function teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal) {
-  /* 2026-12-29 배포 전 다듬기: 목록 상단 요약과 지역 제목 숫자가 겹쳐 보이지 않게
-     · 기본: "전체 510개 팀 · 지역순 10개씩"   · 아래 지역 제목: "서울 (75팀)"
-     · 지역 선택: "서울 (75팀) · 이름순 10개씩" · 검색: "검색 결과 15개 팀 중 10개 표시" */
+function teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal, ageLabel) {
+  /* 2026-12-29 UX6: 목록 상단 요약에 현재 연령을 항상 병기한다.
+     · 기본: "U-12 510개 팀 · 지역순 10개씩"   · 아래 지역 제목: "서울 (75팀)"
+     · 지역 선택: "U-12 서울 (75팀) · 이름순 10개씩" · 검색: "U-12 검색 결과 15개 팀 중 10개 표시" */
   const more = shownCount < filteredCount;
   const step = shownCount + "개씩";
+  const age = ageLabel ? ageLabel + " " : "";
   if (searching) {
-    return more
+    return age + (more
       ? "검색 결과 " + filteredCount + "개 팀 중 " + shownCount + "개 표시"
-      : "검색 결과 " + filteredCount + "개 팀 전체 표시";
+      : "검색 결과 " + filteredCount + "개 팀 전체 표시");
   }
   if (regionKey !== "all") {
     const label = esc(REGION_LABELS[regionKey] || regionKey);
-    const badge = '<span class="region-sel">' + label + " (" + regionTotal + "팀)</span>";
+    const badge = '<span class="region-sel">' + age + label + " (" + regionTotal + "팀)</span>";
     if (filteredCount === 0) return badge + " 조건에 맞는 팀 없음";
     if (filteredCount < regionTotal) return badge + " · 조건에 맞는 " + filteredCount + "개 팀" + (more ? " · 이름순 " + step : "");
     return badge + (more ? " · 이름순 " + step : " · 전체 표시");
   }
   if (ageTotal && filteredCount < ageTotal) {
-    return "조건에 맞는 " + filteredCount + "개 팀" + (more ? " · 지역순 " + step : "");
+    return age + "조건에 맞는 " + filteredCount + "개 팀" + (more ? " · 지역순 " + step : "");
   }
-  return "전체 " + (ageTotal || filteredCount) + "개 팀" + (more ? " · 지역순 " + step : " · 전체 표시");
+  return age + (ageTotal || filteredCount) + "개 팀" + (more ? " · 지역순 " + step : " · 전체 표시");
 }
 
-function applyTeamCountText(el, regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal) {
+function applyTeamCountText(el, regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal, ageLabel) {
   if (!el) return;
-  el.innerHTML = teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal);
+  el.innerHTML = teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal, ageLabel);
 }
 
 function scrollToTeamListHeader() {
@@ -44366,6 +44503,7 @@ function setRegion(key, opts) {
 function matchTeam(t, q) {
   if (!q) {
     if (activeRegion !== "all" && teamRegionKey(t) !== activeRegion) return false;
+    if (feeConfirmedOnly && !teamFeeConfirmed(t)) return false;
     if (activeFilter === "dorm") return dormHas(t);
     return FILTERS[activeFilter](t);
   }
@@ -44496,9 +44634,9 @@ function renderSearchNote(id, searching, regionKey, typeKey, ageLabel) {
 function renderTeams() {
   const q = String(document.getElementById("search").value || "").trim().toLowerCase();
   const searching = q.length > 0;
-  const filtered = sortTeamsByRegion(TEAMS.filter(function (t) { return matchTeam(t, q); }));
+  const filtered = sortTeamList(TEAMS.filter(function (t) { return matchTeam(t, q); }));
   const shown = filtered.slice(0, u15Limit);
-  applyTeamCountText(document.getElementById("countText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, TEAMS.length);
+  applyTeamCountText(document.getElementById("countText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, TEAMS.length, "U-15");
   renderSearchNote("u15SearchNote", searching, activeRegion, activeFilter, "U-15");
   const exBox = document.getElementById("u15Example");
   if (exBox) exBox.innerHTML = exampleVisibleFor("u15", q, activeRegion, activeFilter) ? exampleCardHtml("u15") : "";
@@ -44528,6 +44666,7 @@ function resetTeamFilters(age) {
   else if (age === "u18") { activeU18Filter = "all"; u18Limit = PAGE_FIRST; }
   else { activeFilter = "all"; u15Limit = PAGE_FIRST; }
   activeRegion = "all";
+  feeConfirmedOnly = false;
   try { sessionStorage.setItem("ysh-region", "all"); } catch (e) {}
   renderChips();
   renderU12Chips();
@@ -44547,6 +44686,7 @@ function resetSchedFilters() {
 }
 function resetRecruitFilters() {
   activeRecruitFilter = "all";
+  resetSearchInput("recruitSearch");
   renderRecruitChips();
   renderRecruit();
 }
@@ -44750,6 +44890,43 @@ function u12FeeRow(t) {
     (sub ? '<div class="fl-sub">' + esc(sub) + "</div>" : "") + "</div>";
 }
 
+/* U-12 회비 핵심 요약 표 (2026-12-29 UX6): 모든 숫자를 U12_TEAMS·u12FeeEntries()에서 직접 세어 표시 */
+function shortFeeName(t) {
+  let s = String((t && t.name) || "");
+  if (s.indexOf("→") !== -1) s = s.split("→").pop();
+  s = s.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s*유소년\s*축구단|\s*유소년축구단|\s*유소년\s*FC/g, " ").replace(/\s*U-?12\s*$/i, "").replace(/\s+/g, " ").trim();
+  return s;
+}
+function u12MonthFeeText(t) {
+  return String((t && t.feeShort) || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+}
+function renderU12FeeSummary() {
+  const box = document.getElementById("u12FeeSummary");
+  if (!box) return;
+  const all = U12_TEAMS;
+  const entries = u12FeeEntries();
+  const full = entries.filter(function (t) { return !!teamFeePill(t); });
+  const monthly = entries.filter(function (t) { return !!t.feePublic; });
+  const budget = entries.filter(function (t) { return String(t.feeDetail || "").indexOf("예산") !== -1; });
+  const rest = entries.filter(function (t) { return !teamFeePill(t) && !t.feePublic; });
+  const club = all.filter(function (t) { return t.typeGroup === "club"; }).length;
+  const school = all.filter(function (t) { return t.typeGroup === "school"; }).length;
+  const pro = all.filter(function (t) { return t.typeGroup === "pro"; }).length;
+  const noInfo = all.length - entries.length;
+  function sub(list, fn) { return list.map(fn || function (t) { return t.name; }).join(" · "); }
+  const rows = [
+    ["등록 U-12 팀", "<b>" + all.length + "곳</b><span class=\"fs-sub\">클럽 " + club + " · 학교 " + school + " · 프로 유스 " + pro + "</span>"],
+    ["회비·지원 안내 공개", "<b>" + entries.length + "곳</b><span class=\"fs-sub\">전액지원·무료 " + full.length + " · 월 회비 숫자 " + monthly.length + " · 지원·장학·본인부담 " + rest.length + "</span>"],
+    ["전액지원·무료 확인", "<b>" + full.length + "곳</b><span class=\"fs-sub\">" + esc(sub(full, shortFeeName)) + "</span>"],
+    ["월 회비 숫자 공개", "<b>" + monthly.length + "곳</b><span class=\"fs-sub\">" + esc(sub(monthly, function (t) { return shortFeeName(t) + " " + u12MonthFeeText(t); })) + "</span>"],
+    ["예산 문서 공개", "<b>" + budget.length + "곳</b><span class=\"fs-sub\">" + esc(sub(budget, shortFeeName)) + " (유소년회비 별도 편성 확인 · 월 회비 숫자는 비공개)</span>"],
+    ["회비·지원 안내 없음", "<b>" + noInfo + "곳</b><span class=\"fs-sub\">공개 자료가 확인되면 업데이트</span>"]
+  ];
+  box.innerHTML = "<tbody>" + rows.map(function (r) {
+    return "<tr><th scope=\"row\">" + esc(r[0]) + "</th><td>" + r[1] + "</td></tr>";
+  }).join("") + "</tbody>";
+}
+
 function renderU12FeeList() {
   const box = document.getElementById("u12FeeList");
   const title = document.getElementById("u12FeeListTitle");
@@ -44758,6 +44935,10 @@ function renderU12FeeList() {
   if (title) title.textContent = (activeRegion === "all" ? "전국" : REGION_LABELS[activeRegion]) + " U-12 회비·지원 공개 팀 " + entries.length + "곳";
   const card = document.getElementById("u12FeeCard");
   if (card) card.hidden = activeRegion !== "all";
+  const sumCard = document.getElementById("u12FeeSummaryCard");
+  if (sumCard) sumCard.hidden = activeRegion !== "all";
+  const longBox = document.getElementById("u12FeeLong");
+  if (longBox) longBox.hidden = activeRegion !== "all";
   if (!entries.length) {
     box.innerHTML = '<div class="empty">선택한 지역의 U-12 회비·지원 공개 팀이 아직 없어요. 다른 지역 버튼을 누르거나, 선택한 지역 버튼을 한 번 더 누르면 전체 지역을 볼 수 있어요.</div>';
     return;
@@ -44829,6 +45010,7 @@ function renderFees() {
   const anonFeeHead = document.getElementById("anonFeeHead");
   if (anonFeeHead) anonFeeHead.textContent = "일반 중학교·클럽 월 회비 " + ANON_GROUPS.reduce(function (n, g) { return n + g.items.length; }, 0) + "곳 (학부모 익명 참고치)";
 
+  renderU12FeeSummary();
   renderU12FeeList();
   renderU18Fees();
 }
@@ -44871,6 +45053,7 @@ function renderU12Chips() {
 function matchU12Team(t, q) {
   if (!q) {
     if (activeRegion !== "all" && teamRegionKey(t) !== activeRegion) return false;
+    if (feeConfirmedOnly && !teamFeeConfirmed(t)) return false;
     if (activeU12Filter === "dorm") return dormHas(t);
     return U12_FILTERS[activeU12Filter](t);
   }
@@ -44921,9 +45104,9 @@ function teamCardU12(t, opt) {
 function renderU12Teams() {
   const q = String(document.getElementById("u12Search").value || "").trim().toLowerCase();
   const searching = q.length > 0;
-  const filtered = sortTeamsByRegion(U12_TEAMS.filter(function (t) { return matchU12Team(t, q); }));
+  const filtered = sortTeamList(U12_TEAMS.filter(function (t) { return matchU12Team(t, q); }));
   const shown = filtered.slice(0, u12Limit);
-  applyTeamCountText(document.getElementById("u12CountText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U12_TEAMS.length);
+  applyTeamCountText(document.getElementById("u12CountText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U12_TEAMS.length, "U-12");
   renderSearchNote("u12SearchNote", searching, activeRegion, activeU12Filter, "U-12");
   const exBox = document.getElementById("u12Example");
   if (exBox) exBox.innerHTML = exampleVisibleFor("u12", q, activeRegion, activeU12Filter) ? exampleCardHtml("u12") : "";
@@ -44984,6 +45167,7 @@ function renderU18Chips() {
 function matchU18Team(t, q) {
   if (!q) {
     if (activeRegion !== "all" && teamRegionKey(t) !== activeRegion) return false;
+    if (feeConfirmedOnly && !teamFeeConfirmed(t)) return false;
     if (activeU18Filter === "dorm") return dormHas(t);
     return U18_FILTERS[activeU18Filter](t);
   }
@@ -45036,10 +45220,10 @@ function renderU18Teams() {
   const input = document.getElementById("u18Search");
   const q = String(input ? input.value : "").trim().toLowerCase();
   const searching = q.length > 0;
-  const filtered = sortTeamsByRegion(U18_TEAMS.filter(function (t) { return matchU18Team(t, q); }));
+  const filtered = sortTeamList(U18_TEAMS.filter(function (t) { return matchU18Team(t, q); }));
   const shown = filtered.slice(0, u18Limit);
   const countEl = document.getElementById("u18CountText");
-  applyTeamCountText(countEl, activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U18_TEAMS.length);
+  applyTeamCountText(countEl, activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U18_TEAMS.length, "U-18");
   renderSearchNote("u18SearchNote", searching, activeRegion, activeU18Filter, "U-18");
   const exBox = document.getElementById("u18Example");
   if (exBox) exBox.innerHTML = exampleVisibleFor("u18", q, activeRegion, activeU18Filter) ? exampleCardHtml("u18") : "";
@@ -45287,25 +45471,65 @@ function sortRecruitItems(list) {
     .sort(function (a, b) { return a.r !== b.r ? a.r - b.r : a.i - b.i; })
     .map(function (x) { return x.m; });
 }
+function recruitQuery() {
+  const inp = document.getElementById("recruitSearch");
+  return String(inp ? inp.value : "").trim().toLowerCase();
+}
+function matchMediaItem(m, q) {
+  const hay = [m.title, m.target, m.where, m.when, m.desc, (m.links || []).map(function (l) { return l.label; }).join(" ")].join(" ").toLowerCase();
+  return hay.indexOf(q) !== -1;
+}
 function renderRecruit() {
   renderRecruitMultiNote();
   const scoped = recruitAgeScoped();
-  const filtered = sortRecruitItems(scoped.filter(RECRUIT_STATUS_FILTERS[activeRecruitFilter] || RECRUIT_STATUS_FILTERS.all));
+  const q = recruitQuery();
+  const searching = q.length > 0;
+  const closedChip = activeRecruitFilter === "closed";
+  let filtered;
+  if (searching) filtered = sortRecruitItems(scoped.filter(function (m) { return matchMediaItem(m, q); }));
+  else filtered = sortRecruitItems(scoped.filter(RECRUIT_STATUS_FILTERS[activeRecruitFilter] || RECRUIT_STATUS_FILTERS.all));
+  /* 2026-12-29 UX6: 기본 화면에는 진행 중·모집 중·예정·상시만. 마감·종료는 접힌 아코디언으로.
+     · '마감(참고)' 칩을 누르면 마감·종료만 본문에 표시 · 검색 중에는 아코디언 자동 펼침 */
+  const live = (searching || !closedChip) ? filtered.filter(function (m) { return mediaStatusKey(m) !== "closed"; }) : filtered;
+  const closed = (searching || !closedChip) ? filtered.filter(function (m) { return mediaStatusKey(m) === "closed"; }) : [];
   const cnt = document.getElementById("recruitCountText");
-  if (cnt) cnt.textContent = filtered.length + "건 표시 중";
+  if (cnt) {
+    if (searching) cnt.textContent = "검색 결과 " + filtered.length + "건" + (closed.length ? " (지난 마감·종료 " + closed.length + "건 포함)" : "");
+    else if (closed.length) cnt.textContent = live.length + "건 표시 중 · 지난 마감·종료 " + closed.length + "건 접힘";
+    else cnt.textContent = filtered.length + "건 표시 중";
+  }
   const sum = document.getElementById("recruitAgeSummary");
   if (sum) {
     const chip = RECRUIT_CHIPS.filter(function (c) { return c.key === activeRecruitFilter; })[0];
     const chipNote = activeRecruitFilter === "all" ? "" : " · " + esc(chip ? chip.label : "") + "만";
-    sum.innerHTML = "<strong>" + esc(AGE_LABELS[activeAge]) + "</strong> 모집·캠프 " + scoped.length + "건" + chipNote;
+    sum.innerHTML = "<strong>" + esc(AGE_LABELS[activeAge]) + "</strong> 모집·캠프 " + scoped.length + "건" + (searching ? " · 검색 결과 " + filtered.length + "건" : chipNote);
+  }
+  const closedBox = document.getElementById("recruitClosed");
+  const closedGrid = document.getElementById("recruitClosedGrid");
+  const closedCount = document.getElementById("recruitClosedCount");
+  if (closedBox && closedGrid) {
+    if (closed.length) {
+      closedBox.hidden = false;
+      closedBox.open = searching;
+      if (closedCount) closedCount.textContent = String(closed.length);
+      closedGrid.innerHTML = closed.map(mediaCard).join("");
+    } else {
+      closedBox.hidden = true;
+      closedBox.open = false;
+      closedGrid.innerHTML = "";
+    }
   }
   const grid = document.getElementById("recruitGrid");
   if (!grid) return;
-  if (!filtered.length) {
-    grid.innerHTML = '<div class="empty">조건에 맞는 항목이 없어요. 필터를 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetRecruitFilters()">필터 초기화</button></div></div>';
+  if (!live.length) {
+    if (closed.length) {
+      grid.innerHTML = '<div class="empty">검색 결과는 모두 지난 마감·종료 공고예요. 아래 펼친 목록에서 확인하세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetRecruitFilters()">필터 초기화</button></div></div>';
+    } else {
+      grid.innerHTML = '<div class="empty">조건에 맞는 항목이 없어요. 필터를 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetRecruitFilters()">필터 초기화</button></div></div>';
+    }
     return;
   }
-  grid.innerHTML = filtered.map(mediaCard).join("");
+  grid.innerHTML = live.map(mediaCard).join("");
 }
 
 function renderChannel() {
@@ -53031,6 +53255,7 @@ var GLOBAL_SEARCH_PLACEHOLDERS = {
   teams: "팀명·지역(예: 서울, 양양) 검색",
   schedule: "대회명·지역·경기장 검색",
   rank: "대회명·팀·지역 검색 (예: 금강대기)",
+  recruit: "모집·캠프명·팀·지역 검색",
   away: "도시·대회·숙소·맛집 검색"
 };
 
@@ -53048,6 +53273,7 @@ function updateFilterUI() {
     if (!typeLabel && fk === "dorm") typeLabel = "기숙사·합숙";
   }
   var parts = [regionLabel, typeLabel].filter(Boolean);
+  if (feeConfirmedOnly) parts.push("회비 공개팀만");
   sum.textContent = parts.length ? parts.join(" · ") : "지역·유형";
   badge.hidden = parts.length === 0;
   badge.textContent = String(parts.length);
@@ -53086,12 +53312,13 @@ function globalSearchTargetId() {
   if (currentTab === "schedule") return "schedSearch";
   if (currentTab === "rank") return "rankSearch";
   if (currentTab === "away") return "awaySearch";
+  if (currentTab === "recruit") return "recruitSearch";
   if (activeAge === "u15") return "search";
   if (activeAge === "u18") return "u18Search";
   return "u12Search";
 }
 function globalSearchSupportsTab() {
-  return currentTab === "teams" || currentTab === "schedule" || currentTab === "rank" || currentTab === "away";
+  return currentTab === "teams" || currentTab === "schedule" || currentTab === "rank" || currentTab === "away" || currentTab === "recruit";
 }
 function runSearchFor(inputId) {
   if (inputId === "u12Search") { u12Limit = PAGE_FIRST; renderU12Teams(); }
@@ -53100,6 +53327,7 @@ function runSearchFor(inputId) {
   else if (inputId === "schedSearch") { renderSchedule(); }
   else if (inputId === "rankSearch") { renderTournaments(); renderU12Tournaments(); }
   else if (inputId === "awaySearch") { renderAway(); }
+  else if (inputId === "recruitSearch") { renderRecruit(); }
 }
 function syncGlobalSearchClear() {
   var g = document.getElementById("globalSearch");
@@ -53110,6 +53338,7 @@ function globalSearchPlaceholder() {
   if (currentTab === "schedule") return GLOBAL_SEARCH_PLACEHOLDERS.schedule;
   if (currentTab === "rank") return GLOBAL_SEARCH_PLACEHOLDERS.rank;
   if (currentTab === "away") return GLOBAL_SEARCH_PLACEHOLDERS.away;
+  if (currentTab === "recruit") return GLOBAL_SEARCH_PLACEHOLDERS.recruit;
   return GLOBAL_SEARCH_PLACEHOLDERS.teams;
 }
 function pushGlobalSearchToActiveInput() {
@@ -53136,7 +53365,7 @@ function onGlobalSearchInput() {
   var g = document.getElementById("globalSearch");
   if (!g) return;
   syncGlobalSearchClear();
-  if (!globalSearchSupportsTab()) setTab("teams");
+  if (!globalSearchSupportsTab()) setTab("teams", { noScroll: true });
   pushGlobalSearchToActiveInput();
 }
 function onHiddenSearchReset(inputId) {
@@ -53150,9 +53379,12 @@ function onHiddenSearchReset(inputId) {
 
 /* setTab / setAge 를 감싸서 통합검색·탭 전환 스크롤을 맞춘다(원래 함수는 그대로 호출). */
 var _v2OrigSetTab = setTab;
-setTab = function (name) {
+setTab = function (name, opts) {
+  var prevTab = currentTab;
   _v2OrigSetTab(name);
   syncGlobalSearch();
+  /* 다른 탭으로 바꿀 때만 맨 위로 (같은 탭 재클릭·검색 입력 중(opts.noScroll)에는 점프 금지) */
+  if (name !== prevTab && !(opts && opts.noScroll) && typeof window.__kickpickScrollTabTop === "function") window.__kickpickScrollTabTop();
 };
 var _v2OrigSetAge = setAge;
 setAge = function (age) {
@@ -53189,8 +53421,20 @@ renderTeamRegionChips = function () {
       try { window.scrollTo({ top: top, behavior: "smooth" }); } catch (e) { window.scrollTo(0, top); }
     }
   }
-  document.querySelectorAll(".tab").forEach(function (b) { b.addEventListener("click", scrollNavTop); });
   document.querySelectorAll(".age-btn").forEach(function (b) { b.addEventListener("click", scrollNavTop); });
+  /* 2026-12-29 UX6: 다른 탭으로 바꾸면 항상 페이지 맨 위로(즉시).
+     · 같은 탭 재클릭: setTab 래퍼에서 name !== prevTab로 거름
+     · 검색 입력 중 자동 탭 전환(onGlobalSearchInput): setTab(name, { noScroll: true })로 거름 */
+  window.__kickpickScrollTabTop = function () {
+    /* CSS scroll-behavior: smooth 를 잠시 꺼서 탭 전환은 즉시 맨 위로 */
+    var root = document.documentElement;
+    var prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    void root.offsetHeight; /* 스타일 반영을 강제한 뒤 즉시 상단으로 */
+    try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+    root.style.scrollBehavior = prevBehavior;
+    return true;
+  };
   updateFilterUI();
 })();
 
