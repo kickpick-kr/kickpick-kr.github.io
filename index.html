@@ -1115,6 +1115,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 /* ---------- 2027 서울 중등 리그 권역편성표 (2026-12-29) ---------- */
 .sl-wrap { margin: 2px 0 12px; min-width: 0; max-width: 100%; }
 .sl-wrap:empty { display: none; }
+.sl-stack { display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
+.sl-stack.u18-first #seoulLeagueCardU18 { order: -1; }
 .sl-card { min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--em); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
 .sl-sum { display: block; padding: 12px 14px; cursor: pointer; list-style: none; }
 .sl-sum::-webkit-details-marker { display: none; }
@@ -1602,7 +1604,10 @@ body.modal-open { overflow: hidden; }
 
   <section id="panel-schedule" class="panel" hidden>
     <div id="leagueViewSchedule" class="subview">
-      <div id="seoulLeagueCard" class="sl-wrap"></div>
+      <div id="seoulLeagueStack" class="sl-stack">
+        <div id="seoulLeagueCard" class="sl-wrap"></div>
+        <div id="seoulLeagueCardU18" class="sl-wrap"></div>
+      </div>
       <div class="sched-next" id="schedNext" aria-live="polite"></div>
       <div class="stats">
         <div class="stat">
@@ -45343,6 +45348,8 @@ function setLeagueView(view) {
 
 function applyAgeToPanels() {
   const u18 = activeAge === "u18";
+  const stack = document.getElementById("seoulLeagueStack");
+  if (stack && stack.classList) stack.classList.toggle("u18-first", u18);
   ["leagueViewRank"].forEach(function (id) {
     const p = document.getElementById(id);
     if (!p || !p.classList) return;
@@ -47816,8 +47823,60 @@ const SEOUL_LEAGUE_2027 = {
   ]
 };
 
-function seoulLeagueTotals() {
-  const regs = SEOUL_LEAGUE_2027.regions;
+/* 2027 전반기 전국 고등 축구리그 [서울] 권역편성표 — 2026-12-29 발표 · 4개 권역 35팀 (학교 21 · 클럽 14 · 홈경기 13팀)
+   원문: 2026.12.29 공개 편성표(서울특별시축구협회 · 한국축구신문 공개 자료) · 팀 배열 [팀명, 유형, 홈경기여부] */
+const SEOUL_U18_LEAGUE_2027 = {
+  publishDate: "2026-12-29",
+  regions: [
+    { no: 1, teams: [
+      ["보인고", "학교", true],
+      ["중대부고", "학교", true],
+      ["중앙고", "학교", true],
+      ["마곡시티FC", "클럽", true],
+      ["용문고", "학교", false],
+      ["영등포선유FCU18", "클럽", false],
+      ["인터서울U18", "클럽", false],
+      ["경신고", "학교", false],
+      ["광운인공지능고", "학교", false]
+    ] },
+    { no: 2, teams: [
+      ["서울공고", "학교", true],
+      ["노원SKD FC (U-18)", "클럽", true],
+      ["한양FCU18", "클럽", true],
+      ["JLFCU18", "클럽", false],
+      ["풋볼AU18", "클럽", false],
+      ["남강고", "학교", false],
+      ["경희고", "학교", false],
+      ["중경고", "학교", false],
+      ["대한FCU18", "클럽", false]
+    ] },
+    { no: 3, teams: [
+      ["영등포공고", "학교", true],
+      ["장훈고", "학교", true],
+      ["JP연세FCU18", "클럽", true],
+      ["대동세무고", "학교", false],
+      ["숭실고", "학교", false],
+      ["동대부고", "학교", false],
+      ["광진U-18", "클럽", false],
+      ["더풋볼AU18", "클럽", false],
+      ["배재고", "학교", false]
+    ] },
+    { no: 4, teams: [
+      ["여의도고", "학교", true],
+      ["상문고", "학교", true],
+      ["중동고", "학교", true],
+      ["JHLFCU18", "클럽", false],
+      ["동북고", "학교", false],
+      ["YC목동U18", "클럽", false],
+      ["NUFCU18", "클럽", false],
+      ["한양과학기술고", "학교", false]
+    ] }
+  ]
+};
+
+function seoulLeagueTotals(data) {
+  const d = data || SEOUL_LEAGUE_2027;
+  const regs = d.regions;
   let teams = 0, school = 0, home = 0;
   regs.forEach(function (r) {
     r.teams.forEach(function (t) { teams++; if (t[1] === "학교") school++; if (t[2]) home++; });
@@ -47846,22 +47905,35 @@ function seoulLeagueRegionHtml(r) {
   "</details>";
 }
 
-function renderSeoulLeague() {
-  const box = document.getElementById("seoulLeagueCard");
-  if (!box) return;
-  const st = seoulLeagueTotals();
-  box.innerHTML = '<details class="sl-card">' +
+function seoulLeagueCardHtml(data, opt) {
+  const st = seoulLeagueTotals(data);
+  return '<details class="sl-card">' +
     '<summary class="sl-sum">' +
-      '<span class="sl-eyebrow">새로 발표 · 2026.12.29</span>' +
-      '<span class="sl-title">2027 전국 중등 축구리그 <span class="sl-brk">[서울]</span> 권역편성표</span>' +
-      '<span class="sl-meta">U-15 중등 · ' + st.regions + "개 권역 " + st.teams + "팀 (학교 " + st.school + " · 클럽 " + st.club + ") · 홈경기 " + st.home + "팀</span>" +
+      '<span class="sl-eyebrow">' + esc(opt.eyebrow) + '</span>' +
+      '<span class="sl-title">' + opt.title + '</span>' +
+      '<span class="sl-meta">' + esc(opt.metaPrefix) + ' · ' + st.regions + "개 권역 " + st.teams + "팀 (학교 " + st.school + " · 클럽 " + st.club + ") · 홈경기 " + st.home + "팀</span>" +
       '<span class="sl-cta-row"><span class="sl-cta"><span class="sl-cta-closed">권역별 명단 보기</span><span class="sl-cta-open">명단 접기</span><span class="sl-chev" aria-hidden="true">▾</span></span></span>' +
     "</summary>" +
     '<div class="sl-body">' +
-      SEOUL_LEAGUE_2027.regions.map(seoulLeagueRegionHtml).join("") +
-      '<p class="sl-note">출처: 2026.12.29 공개 편성표(서울특별시축구협회 · 한국축구신문 공개 자료). <strong>홈경기팀(13팀)</strong>은 원문 편성표의 파란 음영 표시 기준입니다. 권역 편성은 변경될 수 있으니 경기 전 공식 공지에서 다시 확인하세요.</p>' +
+      data.regions.map(seoulLeagueRegionHtml).join("") +
+      '<p class="sl-note">출처: 2026.12.29 공개 편성표(서울특별시축구협회 · 한국축구신문 공개 자료). <strong>홈경기팀(' + st.home + '팀)</strong>은 원문 편성표의 파란 음영 표시 기준입니다. 권역 편성은 변경될 수 있으니 경기 전 공식 공지에서 다시 확인하세요.</p>' +
     "</div>" +
   "</details>";
+}
+
+function renderSeoulLeague() {
+  const box = document.getElementById("seoulLeagueCard");
+  if (box) box.innerHTML = seoulLeagueCardHtml(SEOUL_LEAGUE_2027, {
+    eyebrow: "새로 발표 · 2026.12.29",
+    title: '2027 전국 중등 축구리그 <span class="sl-brk">[서울]</span> 권역편성표',
+    metaPrefix: "U-15 중등"
+  });
+  const boxU18 = document.getElementById("seoulLeagueCardU18");
+  if (boxU18) boxU18.innerHTML = seoulLeagueCardHtml(SEOUL_U18_LEAGUE_2027, {
+    eyebrow: "새로 발표 · 2026.12.29",
+    title: '2027 전반기 전국 고등 축구리그 <span class="sl-brk">[서울]</span> 권역편성표',
+    metaPrefix: "U-18 고등"
+  });
 }
 
 const SCHED_STATUS = {
