@@ -236,7 +236,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .hero-search .search-clear { right: 4px; color: #4B5563; }
 .hero-search .search-clear[hidden] { display: none; }
 
-/* ---------- sticky 내비 (연령 스위치 + 1줄 가로 스크롤 탭) ---------- */
+/* ---------- sticky 내비 (연령 스위치 + 4+3 두 줄 그리드 탭 · 640px 이상 7×1) ---------- */
 .nav-bar {
   position: sticky;
   top: 0;
@@ -286,49 +286,57 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .age-btn.active { background: var(--em); color: #FFFFFF; font-weight: 800; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28); }
 .age-note { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .tabs {
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: stretch;
-  gap: 2px;
+  gap: 0;
   width: 100%;
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
   border-bottom: 0;
 }
-.tabs::-webkit-scrollbar { display: none; }
 .tab {
   position: relative;
-  flex: 0 0 auto;
+  grid-column: span 4;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 42px;
-  padding: 0 12px;
+  padding: 4px 2px;
   border: 0;
   background: transparent;
   color: #6B7280;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: color 120ms ease-out;
 }
+/* 모바일 4+3 두 줄 그리드 — 1~4번 탭 3/12씩 · 5~7번 탭 4/12씩 (가로 슬라이드 없음) */
+.tab:nth-child(-n+4) { grid-column: span 3; box-shadow: 0 1px 0 var(--line-soft); }
+.tab:nth-child(n+5) { grid-column: span 4; }
 .tab::after {
   content: "";
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 8px;
+  right: 8px;
   bottom: 0;
   height: 3px;
   border-radius: 3px 3px 0 0;
   background: transparent;
 }
-.tab.active { color: var(--text); font-weight: 800; }
+.tab.active { color: var(--text); font-weight: 800; box-shadow: none; }
+.tab:nth-child(-n+4).active { box-shadow: 0 1px 0 var(--em); }
 .tab.active::after { background: var(--em); }
+@media (max-width: 370px) {
+  .tab { font-size: 12.5px; letter-spacing: -0.035em; }
+}
 
 /* ---------- 퀵 액션 카드 2×2 ---------- */
 .quick-actions {
@@ -387,7 +395,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   margin: 0 0 12px;
   min-width: 0;
   max-width: 100%;
-  scroll-margin-top: 120px;
+  scroll-margin-top: 152px;
 }
 .filter-toggle {
   flex: 0 1 auto;
@@ -477,7 +485,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   background: var(--card);
   box-shadow: var(--shadow);
   min-width: 0;
-  scroll-margin-top: 120px;
+  scroll-margin-top: 152px;
 }
 .filter-panel[hidden] { display: none; }
 .filter-panel .chip-hint:last-child { margin-bottom: 0; }
@@ -542,19 +550,17 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 /* ---------- 칩 · 지역 ---------- */
 .chips, .region-bar {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 6px;
+  row-gap: 8px;
   min-width: 0;
   max-width: 100%;
   width: 100%;
   padding: 0 0 2px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  overflow-x: visible;
+  overflow-y: visible;
 }
-.chips::-webkit-scrollbar, .region-bar::-webkit-scrollbar { display: none; }
-.region-bar { margin: 0 0 4px; flex-wrap: wrap; row-gap: 8px; overflow-x: visible; overflow-y: visible; -webkit-overflow-scrolling: auto; }
+.region-bar { margin: 0 0 4px; }
 .region-bar:empty { display: none; }
 .chips:empty { display: none; }
 .chip {
@@ -591,7 +597,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   font-size: 13px;
   line-height: 1.4;
   color: var(--faint);
-  scroll-margin-top: 120px;
+  scroll-margin-top: 152px;
 }
 .list-meta > span:first-child { color: var(--quiet); font-weight: 700; }
 .list-meta .sched-legend { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
@@ -1228,7 +1234,11 @@ body.modal-open { overflow: hidden; }
 /* ---------- 넓은 화면 보정 ---------- */
 @media (min-width: 640px) {
   .quick-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .tabs { flex-wrap: wrap; }
+  .tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .tab, .tab:nth-child(-n+4), .tab:nth-child(n+5), .tab.active, .tab:nth-child(-n+4).active { grid-column: auto; box-shadow: none; }
+  .tab { padding: 4px 4px; font-size: 14px; letter-spacing: -0.02em; }
+  .tab::after { left: 12px; right: 12px; }
+  .filter-bar, .filter-panel, .list-meta { scroll-margin-top: 120px; }
   .report-actions .cta { flex: 1 1 170px; }
 }
 </style>
@@ -1260,13 +1270,13 @@ body.modal-open { overflow: hidden; }
   <p class="age-note" id="ageNote" aria-live="polite" hidden></p>
 
   <div class="tabs" role="tablist" aria-label="화면 전환">
-    <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="teams">팀·클럽</button>
+    <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="teams">팀·<wbr>클럽</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비 비교</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">리그·대회일정</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">리그·<wbr>대회일정</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">대회 순위</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away">원정 가이드</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="recruit">모집·캠프</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="channel">유튜브·채널</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="recruit">모집·<wbr>캠프</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="channel">유튜브·<wbr>채널</button>
   </div>
 
   </div>
@@ -1609,6 +1619,12 @@ body.modal-open { overflow: hidden; }
 
   <section id="panel-rank" class="panel" hidden>
     <div id="leagueViewRank" class="subview">
+      <div class="controls">
+        <div class="search-wrap">
+          <input id="rankSearch" class="search" type="search" placeholder="대회명·팀·지역 검색 (예: 금강대기)" aria-label="대회 순위 검색" autocomplete="off" enterkeyhint="search">
+          <button class="search-clear" type="button" id="rankSearchClear" aria-label="대회 순위 검색어 지우기" hidden>✕</button>
+        </div>
+      </div>
       <div class="legend" aria-label="포인트 색상 안내">
           <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
           <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
@@ -44515,16 +44531,52 @@ function tourCard(t, ageTag) {
   "</div>";
 }
 
+/* 2026-12-29 대회 순위 검색 — 대회명·지역·수상팀·개인상·지도자까지 부분 일치(대소문자·공백 무시) */
+function rankSearchQuery() {
+  const input = document.getElementById("rankSearch");
+  return String((input && input.value) || "").trim().toLowerCase().replace(/\s+/g, "");
+}
+function tourSearchHay(t) {
+  const parts = [t.name, t.period, t.note || ""];
+  (t.groups || []).forEach(function (g) {
+    parts.push(g.label || "");
+    (g.rows || []).forEach(function (r) { parts.push(r.rank || "", r.team || ""); });
+  });
+  return parts.join(" ").toLowerCase().replace(/\s+/g, "");
+}
+function matchTour(t, q) {
+  if (!q) return true;
+  return tourSearchHay(t).indexOf(q) !== -1;
+}
+function rankEmptyHtml(q) {
+  if (q) return '<div class="empty">검색 결과 없음<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetRankSearch()">검색 초기화</button></div></div>';
+  return '<div class="empty">표시할 대회 순위가 없어요.</div>';
+}
+function rankCountText(n, q) {
+  return q ? "검색 결과 " + n + "개 대회" : n + "개 대회 표시 중";
+}
 function renderTournaments() {
-  document.getElementById("tourGrid").innerHTML = TOURNAMENTS.map(function (t) { return tourCard(t, TOUR_AGE_TAG_U15); }).join("");
+  const q = rankSearchQuery();
+  const list = TOURNAMENTS.filter(function (t) { return matchTour(t, q); });
+  const grid = document.getElementById("tourGrid");
+  if (grid) grid.innerHTML = list.length ? list.map(function (t) { return tourCard(t, TOUR_AGE_TAG_U15); }).join("") : rankEmptyHtml(q);
   const c = document.getElementById("tourCount");
-  if (c) c.textContent = TOURNAMENTS.length + "개 대회 표시 중";
+  if (c) c.textContent = rankCountText(list.length, q);
 }
 
 function renderU12Tournaments() {
-  document.getElementById("u12TourGrid").innerHTML = U12_TOURNAMENTS.map(function (t) { return tourCard(t, TOUR_AGE_TAG_U12); }).join("");
+  const q = rankSearchQuery();
+  const list = U12_TOURNAMENTS.filter(function (t) { return matchTour(t, q); });
+  const grid = document.getElementById("u12TourGrid");
+  if (grid) grid.innerHTML = list.length ? list.map(function (t) { return tourCard(t, TOUR_AGE_TAG_U12); }).join("") : rankEmptyHtml(q);
   const c = document.getElementById("u12TourCount");
-  if (c) c.textContent = U12_TOURNAMENTS.length + "개 대회 표시 중";
+  if (c) c.textContent = rankCountText(list.length, q);
+}
+function onRankSearchInput() { renderTournaments(); renderU12Tournaments(); }
+function resetRankSearch() {
+  resetSearchInput("rankSearch");
+  renderTournaments();
+  renderU12Tournaments();
 }
 
 const FEE_REGION_KEYWORDS = [
@@ -52495,6 +52547,7 @@ document.getElementById("awayChips").addEventListener("click", function (e) {
 });
 
 bindSearchClear("awaySearch", "awaySearchClear", onAwaySearchInput);
+bindSearchClear("rankSearch", "rankSearchClear", onRankSearchInput);
 renderAwayChips();
 renderAway();
 
@@ -52705,6 +52758,7 @@ var filterPanelOpen = false;
 var GLOBAL_SEARCH_PLACEHOLDERS = {
   teams: "팀명·지역(예: 서울, 양양) 검색",
   schedule: "대회명·지역·경기장 검색",
+  rank: "대회명·팀·지역 검색 (예: 금강대기)",
   away: "도시·대회·숙소·맛집 검색"
 };
 
@@ -52758,19 +52812,21 @@ function quickGo(target) {
 
 function globalSearchTargetId() {
   if (currentTab === "schedule") return "schedSearch";
+  if (currentTab === "rank") return "rankSearch";
   if (currentTab === "away") return "awaySearch";
   if (activeAge === "u15") return "search";
   if (activeAge === "u18") return "u18Search";
   return "u12Search";
 }
 function globalSearchSupportsTab() {
-  return currentTab === "teams" || currentTab === "schedule" || currentTab === "away";
+  return currentTab === "teams" || currentTab === "schedule" || currentTab === "rank" || currentTab === "away";
 }
 function runSearchFor(inputId) {
   if (inputId === "u12Search") { u12Limit = PAGE_FIRST; renderU12Teams(); }
   else if (inputId === "search") { u15Limit = PAGE_FIRST; renderTeams(); }
   else if (inputId === "u18Search") { u18Limit = PAGE_FIRST; renderU18Teams(); }
   else if (inputId === "schedSearch") { renderSchedule(); }
+  else if (inputId === "rankSearch") { renderTournaments(); renderU12Tournaments(); }
   else if (inputId === "awaySearch") { renderAway(); }
 }
 function syncGlobalSearchClear() {
@@ -52780,6 +52836,7 @@ function syncGlobalSearchClear() {
 }
 function globalSearchPlaceholder() {
   if (currentTab === "schedule") return GLOBAL_SEARCH_PLACEHOLDERS.schedule;
+  if (currentTab === "rank") return GLOBAL_SEARCH_PLACEHOLDERS.rank;
   if (currentTab === "away") return GLOBAL_SEARCH_PLACEHOLDERS.away;
   return GLOBAL_SEARCH_PLACEHOLDERS.teams;
 }
