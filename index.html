@@ -13,16 +13,16 @@
 <meta property="og:title" content="킥픽(KICKPICK) — 유소년 축구 정보의 집">
 <meta property="og:description" content="전국 1,075개 초·중·고 축구팀 · 회비 · 대회 일정 · 원정 가이드">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://kickpick-kr.github.io/">
-<link rel="canonical" href="https://kickpick-kr.github.io/">
+<meta property="og:url" content="https://kickpick.kr/">
+<link rel="canonical" href="https://kickpick.kr/">
 <!-- 2026-12-27 공식 인스타그램 보강: U-12 +14 · U-15 +6 · U-18 +8 = 28팀 -->
-<meta property="og:image" content="https://kickpick-kr.github.io/og-image.png">
+<meta property="og:image" content="https://kickpick.kr/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="킥픽(KICKPICK) — 유소년 축구 정보의 집">
 <meta name="twitter:description" content="전국 1,075개 초·중·고 축구팀 · 회비 · 대회 일정 · 원정 가이드">
-<meta name="twitter:image" content="https://kickpick-kr.github.io/og-image.png">
+<meta name="twitter:image" content="https://kickpick.kr/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1221,6 +1221,7 @@ body.modal-open { overflow: hidden; }
 .dorm-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 .dorm-empty-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--blue-line); border-radius: 10px; background: var(--blue-tint); color: var(--blue-ink); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .dorm-empty-btn:active { transform: scale(.97); }
+.reset-inline { min-height: 32px; padding: 0 12px; margin-left: 4px; font-size: 12.5px; }
 
 .about-details { margin-top: 10px; border-top: 1px solid var(--line); min-width: 0; max-width: 100%; }
 .about-details > summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--blue-ink); cursor: pointer; list-style: none; }
@@ -1288,9 +1289,10 @@ body.modal-open { overflow: hidden; }
       <div class="chips" id="chips" hidden></div>
       <div class="chips" id="u18Chips" hidden></div>
     </div>
+    <p class="search-note" id="teamFilterNote" hidden></p>
     <div class="trust-line" role="note" aria-label="자료 신뢰 기준">
       <span class="trust-pill"><span class="trust-check" aria-hidden="true">✓</span> 공개 자료만 · 추측 없이 · 출처 확인 가능</span>
-      <span class="trust-date">2026-12-28 기준</span>
+      <span class="trust-date">2026-12-29 기준</span>
     </div>
 
     <div id="teamsBlockU12" class="age-block">
@@ -1298,7 +1300,7 @@ body.modal-open { overflow: hidden; }
       <div class="example-wrap" id="u12Example"></div>
       <div class="list-meta">
         <span id="u12CountText">510개 팀 표시 중</span>
-        <span>공개 확인 자료만 · 실명 제외</span>
+        <span>개인 연락처 제외 · 공개 확인 자료만</span>
       </div>
       <div class="grid" id="u12Grid"></div>
       <div class="more-wrap" id="u12More"></div>
@@ -1312,8 +1314,8 @@ body.modal-open { overflow: hidden; }
       <details class="about-details">
         <summary><span>U-12 자료 안내 · 출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
-          <p class="about-sum">등록 510곳 · 구단유스 29곳 · 회비 공개 2곳 · 2026-12-28 기준</p>
-          <p class="foot-note">※ 2026-12-28 기준 공개 자료(대회 결과 기사·협회·구단·학교 홈페이지·축고 공개 모집 공고·언론 보도·팀 공개 인스타그램 프로필)만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했고, 학생·학부모 이름과 주관적 평판은 넣지 않았습니다.</p>
+          <p class="about-sum">등록 510곳 · 구단유스 29곳 · 회비 공개 2곳(지원·장학 공개 포함 10곳) · 2026-12-29 기준</p>
+          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(2곳), 회비 비교 탭의 <b>회비·지원 공개 팀</b> = 전액지원·장학 등 지원 내용까지 공개된 팀(10곳)입니다. ※ 2026-12-29 기준 공개 자료(대회 결과 기사·협회·구단·학교 홈페이지·축고 공개 모집 공고·언론 보도·팀 공개 인스타그램 프로필)만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했고, 학생·학부모 이름·개인 연락처는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
         </div>
       </details>
 
@@ -1344,7 +1346,7 @@ body.modal-open { overflow: hidden; }
       <details class="about-details">
         <summary><span>U-15 자료 안내 · 출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
-          <p class="about-sum">등록 343곳 · 왕중왕전 64강 62곳 · 회비 공개 2곳 · 2026-12-28 기준</p>
+          <p class="about-sum">등록 343곳 · 왕중왕전 64강 62곳 · 회비 공개 2곳 · 커뮤니티 참고 66곳 · 2026-12-29 기준</p>
           <p class="about-title">왜 한 곳에 모아야 할까? (4곳 분산)</p>
           <div class="info-list">
             <div class="info-row"><strong>네이버 카페 (유소년 축구선수 학부모)</strong>약 4.8만 명 규모지만 가입 없이는 글 열람이 안 됨.</div>
@@ -1352,7 +1354,7 @@ body.modal-open { overflow: hidden; }
             <div class="info-row"><strong>조인KFA (joinkfa.com)</strong>공식 대진·결과 기준이지만 회비·기숙사·훈련장 정보는 없음.</div>
             <div class="info-row"><strong>넥스트플레이어 (앱 전용)</strong>경기 결과·영상 중심, 생활·비용 정보는 없음.</div>
           </div>
-          <p class="foot-note">※ 성적·감독·출신 선수·공시 회비는 공개 기사·협회 공지·학교 공시·구단 홈페이지·공개 모집 공고만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했습니다. 백마중 월 회비는 2026년 12월 학교 홈페이지 공시(급식 0일 기준), 관악FC는 축고 모집 공고(2026-12-25 확인) 기준입니다. 해시태그·주관적 시설 평판·개인 실명은 넣지 않았습니다.</p>
+          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고로 월 회비 숫자가 확인된 팀(2곳), <b>커뮤니티 참고</b> = 익명 제보·캡처·표 참고치가 있는 팀(66곳). 회비 비교 탭 1번의 공개 공고 4건에는 팀·클럽 목록에 없는 공개 공고 2건(평택시티즌FC·골클럽)이 함께 들어 있습니다. ※ 성적·감독·출신 선수·공시 회비는 공개 기사·협회 공지·학교 공시·구단 홈페이지·공개 모집 공고만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했습니다. 백마중 월 회비는 2026년 12월 학교 홈페이지 공시(급식 0일 기준), 관악FC는 축고 모집 공고(2026-12-25 확인) 기준입니다. 해시태그·주관적 시설 평판·개인 연락처(휴대전화·개인 이메일)는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
         </div>
       </details>
 
@@ -1368,7 +1370,7 @@ body.modal-open { overflow: hidden; }
       <div class="example-wrap" id="u18Example"></div>
       <div class="list-meta">
         <span id="u18CountText">222개 팀 표시 중</span>
-        <span>공개 확인 자료만 · 실명 제외</span>
+        <span>개인 연락처 제외 · 공개 확인 자료만</span>
       </div>
       <div class="grid" id="u18Grid"></div>
       <div class="more-wrap" id="u18More"></div>
@@ -1382,7 +1384,7 @@ body.modal-open { overflow: hidden; }
       <details class="about-details">
         <summary><span>U-18 자료 안내 · 출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
-          <p class="about-sum">등록 222곳 · 구단유스 28곳 · 회비 참고치 88곳 · 2026-12-28 기준</p>
+          <p class="about-sum">등록 222곳 · 구단유스 28곳 · 회비 공개 0곳 · 회비 참고치 88곳 · 2026-12-29 기준</p>
           <p class="about-title">U-18 자료, 어디서 확인했나?</p>
           <div class="info-list">
             <div class="info-row"><strong>2026 전국 고등부 대회 공개 대진표 (soccer.all-lab.kr)</strong>춘계·문체부장관배·백운기·부산MBC·금석배·KFA회장배·왕중왕전·K리그 U18 챔피언십·U17 유스컵 등 공개 대진표에 이름이 오른 팀.</div>
@@ -1390,7 +1392,7 @@ body.modal-open { overflow: hidden; }
             <div class="info-row"><strong>KFA 2026년 팀 등록현황 (2026.08.07 기준)</strong>남자 U-18 등록 팀은 학교 96·클럽 102, 합계 198팀. 공개 대진표·공개 프로필·조인KFA 팀블로그·넥스트플레이어로 확인된 222팀을 실었고, 나머지는 공개 근거가 확인되면 추가합니다.</div>
             <div class="info-row"><strong>공개 팀 인스타그램 (11곳)</strong>@uhdfc_youth(울산HD) · @jeonbuk1994_youth · @jdfc_youth_official · @sfc.minimag · @gimpo_center · @gj_fc__u18 · @ansanfc_u18 · @cheongsong_u18_official · @cheonan_football_u18 · @sj_sportsclub2026 · @kyungshin_hs_official_.</div>
           </div>
-          <p class="foot-note">※ 2026-12-28 기준 공개 자료(2026 고등부 전국·지역대회 대진표, K리그 공개 일정, 구단·팀 공개 인스타그램, 언론 보도)만 반영했습니다. 공개되지 않은 월 회비는 추측 없이 '비공개 (제보 필요)'로 표시하고, 학부모 익명 참고치는 카드 안에 출처 라벨과 함께 따로 표기했습니다. 학생·학부모 실명과 주관적 평판 문구는 넣지 않았습니다.</p>
+          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고로 월 회비 숫자가 확인된 팀(0곳), <b>회비 참고치</b> = 커뮤니티 참고치가 있는 팀(88곳, 프로유스 '월 회비 무료' 17곳 포함). ※ 2026-12-29 기준 공개 자료(2026 고등부 전국·지역대회 대진표, K리그 공개 일정, 구단·팀 공개 인스타그램, 언론 보도)만 반영했습니다. 공개되지 않은 월 회비는 추측 없이 '비공개 (제보 필요)'로 표시하고, 학부모 익명 참고치는 카드 안에 출처 라벨과 함께 따로 표기했습니다. 학생·학부모 실명·개인 연락처는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
         </div>
       </details>
 
@@ -1406,11 +1408,12 @@ body.modal-open { overflow: hidden; }
   <section id="panel-fees" class="panel" hidden>
     <div class="section-head">
       <h2>회비 비교</h2>
-      <p>지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준.</p>
+      <p>지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준. 집계 기준은 팀·클럽 탭과 같아요 — <b>회비 공개</b>는 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(U-12 2곳 · U-15 2곳 · U-18 0곳), <b>커뮤니티 참고</b>는 익명 제보·캡처·표 참고치가 있는 팀(U-15 66곳 · U-18 88곳)이고, 아래 1번은 공개 공고 원문 4건(그중 2건은 팀·클럽 목록에 없는 팀), 2·3번은 참고 행 수입니다.</p>
     </div>
 
     <div class="region-bar" id="feeRegionChips" role="group" aria-label="회비 지역 선택"></div>
     <p class="chip-hint" id="feeRegionHint">다시 누르면 전체 지역</p>
+    <p class="search-note" id="feeRegionNote" hidden></p>
     <div class="legend" aria-label="포인트 색상 안내">
         <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
         <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
@@ -1427,10 +1430,10 @@ body.modal-open { overflow: hidden; }
           <div class="info-row"><strong>관악FC U-12 (서울 관악·동작, KFA 1종 클럽)</strong>구단 홈페이지 회비표: 주 5회 3~6학년 월 40만원 · 주 4회 35만원 · 주 3회 30만원 · 주 2회 20만원(2027년 기준 학년). 관악·동작구 차량 픽업은 별도 비용 없음.</div>
           <div class="info-row"><strong>화성시 U12 (화성시축구협회 산하)</strong>한겨레 2024-07-04 보도 '화성시 U-12 팀(월 40만원)' — 지자체 지원을 받는 유소년팀 문맥. 공식 공고·공시 문서는 확인되지 않아 2026년 현재 금액 재확인 필요.</div>
           <div class="info-row"><strong>프로 유스 U-12 (울산HD·대전하나·FC서울·수원삼성·성남FC·강원FC·전북현대·제주SK·대구FC·전남드래곤즈·포항스틸러스)</strong>팀별 회비 공개 금액 없음. '프로축구 산하 유스팀에서는 선수에게 회비를 받지 않는다'는 일반 서술 보도(한겨레 2024-07-04)가 있으나 팀 개별 사실로 확인된 것은 아님.</div>
-          <div class="info-row"><strong>학교팀·클럽팀 479곳</strong>공개된 회비 숫자 없음(축고 공개 공고 2곳은 '정보확인 필요'). 학부모 제보·공시 자료가 들어오면 U-15처럼 표로 정리합니다.</div>
+          <div class="info-row"><strong>학교팀·클럽팀 481곳</strong>공개된 회비 숫자 없음(축고 공개 공고 2곳은 '정보확인 필요'). 학부모 제보·공시 자료가 들어오면 U-15처럼 표로 정리합니다.</div>
         </div>
       </div>
-      <h3 class="sub-h" id="u12FeeListTitle">전국 U-12 회비·지원 공개 팀 9곳</h3>
+      <h3 class="sub-h" id="u12FeeListTitle">전국 U-12 회비·지원 공개 팀 10곳</h3>
       <div id="u12FeeList"></div>
       <div class="notice" style="margin-top:12px">U-12 초등은 공개된 월 회비 숫자가 거의 없어, <strong>전액지원·무료 확인분과 공개된 회비 안내</strong>만 따로 모았습니다. U-15 중등 회비 표와 섞지 않고 위에 배치했습니다.</div>
       <div class="info-list" id="u12FeeNotes" style="margin-top:8px"></div>
@@ -1443,14 +1446,14 @@ body.modal-open { overflow: hidden; }
       <h3 class="sub-h">U-15 중등 회비 비교</h3>
       <div class="notice">커뮤니티 참고는 <strong>실제 변동 가능 · 공식 확인 필요</strong>. 공식 공시(백마중 xlsx)·공개 공고(관악FC 축고)와 섞어 읽지 마세요.</div>
 
-      <h3 class="sub-h">1. 공식 공시·공개 공고로 확인된 월 회비</h3>
+      <h3 class="sub-h" id="feePubHead">1. 공식 공시·공개 공고로 확인된 월 회비 4건</h3>
       <div class="grid" id="feePublicGrid"></div>
 
-      <h3 class="sub-h">2. 프로유스구단 U-15 회비·합숙 (2026.02.24 표)</h3>
+      <h3 class="sub-h" id="proFeeHead">2. 프로유스구단 U-15 회비·합숙 26곳 (2026.02.24 표)</h3>
       <p class="label-line">출처: 커뮤니티 참고 (실제 변동 가능 · 공식 확인 필요) · 단위: 만원</p>
       <div id="proFeeList"></div>
 
-      <h3 class="sub-h">3. 일반 중학교·클럽 월 회비 (학부모 익명 참고치)</h3>
+      <h3 class="sub-h" id="anonFeeHead">3. 일반 중학교·클럽 월 회비 60곳 (학부모 익명 참고치)</h3>
       <p class="label-line">출처: 커뮤니티 참고 (실제 변동 가능 · 공식 확인 필요) · 단위: 만원</p>
       <div id="anonFeeGroups"></div>
 
@@ -1470,12 +1473,12 @@ body.modal-open { overflow: hidden; }
 
     <div id="feeBlockU18" class="age-block" hidden>
       <h3 class="sub-h">U-18 고등 회비 비교</h3>
-      <div class="notice">U-18 고등은 학교 공시·구단 공고로 <strong>공개된 월 회비 숫자가 확인된 팀이 아직 없어</strong> 모든 팀이 '비공개 (제보 필요)'로 표시됩니다. 아래 2번은 커뮤니티 참고이며, 공식 공시 숫자와 섞어 읽지 마세요.</div>
+      <div class="notice">U-18 고등은 학교 공시·구단 공고로 <strong>공개된 월 회비 숫자가 확인된 팀이 아직 없어(공식 공개 0곳)</strong>, 팀 카드의 월 회비는 모두 '비공개 (제보 필요)'예요. 대신 아래 2번에 <strong>커뮤니티 참고 88곳</strong>(프로유스 17곳의 '월 회비 무료' 포함)이 있어요. 팀 카드의 '커뮤니티 참고' 항목과 같은 참고치이며, 공식 공시 숫자와 섞어 읽지 마세요.</div>
 
       <h3 class="sub-h">1. 공식 공시·공개 공고로 확인된 월 회비</h3>
-      <div class="empty">U-18 고등은 공개된 학교 공시·구단·학교 공고 회비 숫자가 아직 확인되지 않았어요. 팀·클럽 탭의 U-18 팀 카드 월 회비는 모두 '비공개 (제보 필요)'로 두었습니다.</div>
+      <div class="empty">U-18 고등은 공개된 학교 공시·구단·학교 공고 회비 숫자가 아직 확인되지 않았어요. 팀·클럽 탭의 U-18 팀 카드 월 회비는 모두 '비공개 (제보 필요)'로 두었고, 아래 2번 커뮤니티 참고에 88곳의 참고치가 있어요.</div>
 
-      <h3 class="sub-h">2. 커뮤니티 참고 (고등부 회비 캡처 2026-12-26 · 프로유스 표 2026.02.24)</h3>
+      <h3 class="sub-h" id="u18FeeHead">2. 커뮤니티 참고 88곳 (고등부 회비 캡처 2026-12-26 · 프로유스 표 2026.02.24)</h3>
       <p class="label-line">출처: 커뮤니티 참고 (실제 변동 가능 · 공식 확인 필요) · 단위: 만원</p>
       <div id="u18FeeList"></div>
 
@@ -1483,7 +1486,7 @@ body.modal-open { overflow: hidden; }
       <div class="info-list">
         <div class="info-row"><strong>프로유스 U18</strong>익명토론방 정리표(2026.02.24) 기준으로는 다수 구단 유스가 월 회비 무료·클럽하우스/교내 기숙이며 간식비·피복비를 별도로 부담하는 형태로 적혀 있습니다. 구단 공식 회비 안내가 확인된 것은 아닙니다.</div>
         <div class="info-row"><strong>일반 학교팀·클럽팀</strong>월 회비가 30만~120만원대까지 팀별로 차이가 크고, 피복비·대회비·동계비는 별도인 경우가 많습니다. 같은 팀이라도 작성 시점·제보자에 따라 숫자가 다를 수 있습니다.</div>
-        <div class="info-row"><strong>표기 원칙</strong>공개 공시·공고 숫자(현재 0곳)와 커뮤니티 참고(88곳)를 섞지 않았고, 개인 실명·닉네임·비방성 시설 평판 문구는 옮기지 않았습니다.</div>
+        <div class="info-row"><strong>표기 원칙</strong>공개 공시·공고 숫자(현재 0곳)와 커뮤니티 참고(88곳 · 프로유스 '월 회비 무료' 17곳 포함)를 섞지 않았고, 개인 연락처·실명·닉네임·비방성 시설 평판 문구는 옮기지 않았습니다.</div>
       </div>
       <div class="info-list" id="u18FeeNotes" style="margin-top:8px"></div>
 
@@ -1501,18 +1504,19 @@ body.modal-open { overflow: hidden; }
       <div class="sched-next" id="schedNext" aria-live="polite"></div>
       <div class="stats">
         <div class="stat">
-          <div class="stat-num">67<span>개</span></div>
+          <div class="stat-num">69<span>개</span></div>
           <div class="stat-label">2027 주요 대회<br><span style="white-space:nowrap">2026.12~2027</span></div>
         </div>
         <div class="stat">
-          <div class="stat-num">21<span>개</span></div>
+          <div class="stat-num">23<span>개</span></div>
           <div class="stat-label">일정 확정 — 대한축구협회 공문·공식 발표</div>
         </div>
         <div class="stat">
-          <div class="stat-num">52<span>/67</span></div>
+          <div class="stat-num">52<span>/69</span></div>
           <div class="stat-label">경기장 주소 공개 확인 (지도 링크 포함)</div>
         </div>
       </div>
+      <p class="chip-hint" id="schedMultiNote" style="margin:2px 2px 8px"></p>
 
       <div class="controls">
         <div class="search-wrap">
@@ -1548,10 +1552,10 @@ body.modal-open { overflow: hidden; }
 
       <details class="more-details sched-guide">
         <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
-        <div class="more-body"><p class="guide-note">2026-12-28 공개 자료 기준입니다. <strong>확정</strong>은 대한축구협회 공문·지자체 공지·대회 개최 협약·언론 공개 대진표로 확인된 일정, <strong>예상</strong>은 전년도(2026) 기준 또는 KFA 유스축구팀 일정(안)으로 발표된 날짜입니다. 확정 대회도 장소·일정이 변경될 수 있으니 참가 전 주최 측 공지(대한축구협회·시도축구협회·K리그)를 다시 확인하세요. 목록은 오늘 기준으로 <strong>가장 빨리 시작하는 대회부터</strong> 순서대로 정리했고, 일정이 확정되지 않은 <strong>일정 미정</strong>·<strong>연간·상시</strong> 대회는 맨 아래에 따로 모았습니다.</p></div>
+        <div class="more-body"><p class="guide-note">2026-12-29 공개 자료 기준입니다. <strong>확정</strong>은 대한축구협회 공문·지자체 공지·대회 개최 협약·언론 공개 대진표로 확인된 일정, <strong>예상</strong>은 전년도(2026) 기준 또는 KFA 유스축구팀 일정(안)으로 발표된 날짜입니다. 확정 대회도 장소·일정이 변경될 수 있으니 참가 전 주최 측 공지(대한축구협회·시도축구협회·K리그)를 다시 확인하세요. 목록은 오늘 기준으로 <strong>가장 빨리 시작하는 대회부터</strong> 순서대로 정리했고, 일정이 확정되지 않은 <strong>일정 미정</strong>·<strong>연간·상시</strong> 대회는 맨 아래에 따로 모았습니다.</p></div>
       </details>
 
-      <p class="foot-note">※ 2026-12-28 기준 공개 자료(대한축구협회 공문·언론 보도·대회 안내·지도 검색)만 반영했습니다. 2026년 12월에 끝난 대회(강화스포츠클럽회장배 12.5~6, 수려한 합천 초등축구 스토브리그 12.18~22 등)는 이미 종료되어 다음 시기 예상으로 안내했습니다. 날짜가 확정되지 않은 대회는 '예상'으로 표시했으니 확정 날짜로 오해하지 마세요. 초등 저학년(U-10) 페스티벌과 여자부 대회는 이 탭 범위(U-12·U-15·U-18)에서 제외했습니다.</p>
+      <p class="foot-note">※ 2026-12-29 기준 공개 자료(대한축구협회 공문·언론 보도·대회 안내·지도 검색)만 반영했습니다. 2026년 12월에 끝난 대회(강화스포츠클럽회장배 12.5~6, 수려한 합천 초등축구 스토브리그 12.18~22 등)는 이미 종료되어 다음 시기 예상으로 안내했습니다. 날짜가 확정되지 않은 대회는 '예상'으로 표시했으니 확정 날짜로 오해하지 마세요. 초등 저학년(U-10) 페스티벌과 여자부 대회는 이 탭 범위(U-12·U-15·U-18)에서 제외했습니다.</p>
     </div>
   </section>
 
@@ -1579,7 +1583,7 @@ body.modal-open { overflow: hidden; }
         </div>
         <div class="list-meta">
           <span id="u12TourCount">10개 대회 표시 중</span>
-          <span>U-12 초등 · 팀 카드 없음</span>
+          <span>U-12 초등 · 공개 결과 자료 기준</span>
         </div>
         <div class="grid" id="u12TourGrid"></div>
       </div>
@@ -1591,7 +1595,7 @@ body.modal-open { overflow: hidden; }
         </div>
         <div class="list-meta">
           <span id="tourCount">9개 대회 표시 중</span>
-          <span>U-15 중등 · 팀 카드 없음</span>
+          <span>U-15 중등 · 공개 결과 자료 기준</span>
         </div>
         <div class="grid" id="tourGrid"></div>
       </div>
@@ -1652,7 +1656,7 @@ body.modal-open { overflow: hidden; }
     <p class="search-note" id="awaySearchNote" hidden></p>
     <div class="list-meta">
       <span id="awayCountText">19곳 대회장 표시 중</span>
-      <span>2026-12-28 지도·공개 자료 기준</span>
+      <span>2026-12-29 지도·공개 자료 기준</span>
     </div>
 
     <div class="grid" id="awayGrid"></div>
@@ -1662,8 +1666,8 @@ body.modal-open { overflow: hidden; }
       <div class="info-list">
         <div class="info-row"><strong>거리 표기</strong>경기장 좌표와 장소 좌표 사이의 직선거리입니다. 실제 도로 이동 거리·시간은 더 길 수 있어요.</div>
         <div class="info-row"><strong>숙소·맛집·명소</strong>카카오맵·구글맵에 등록된 실제 장소의 이름·주소·지도 링크만 실었습니다. 가격·영업시간·예약·주차는 지도 링크에서 확인하세요.</div>
-        <div class="info-row"><strong>제천 · 드림캠</strong>제천축구센터·신동축구센터(제천시 북부로 1860, 신동)에서 드림캠 유소년 축구대회 1차(2026.3.6~3.8)·2차(2026.6.12~6.14, 약 2,000명)가 열렸고, 드림캠 탑팀 U10·U11 최종 선발전은 제천축구센터 3구장 A·B구장에서 열렸어요. 2027년 드림캠 선발전·대회 일정은 2026-12-28 기준 미공개입니다.</div>
-        <div class="info-row"><strong>동해 · 웰빙레포츠타운</strong>동해 웰빙레포츠타운 축구전용구장(동해시 덕골길 10)에서 2026년 전국 유소년축구 동계 스토브리그(2.9~2.13·동해시축구협회 주관)가 열렸고, 전국 중학교 동계 스토브리그 축구대회(1.5~1.27·13개 팀 570명)도 웰빙레포츠타운 축구장 일대에서 열렸어요. 2027년 일정은 2026-12-28 기준 미공개입니다.</div>
+        <div class="info-row"><strong>제천 · 드림캠</strong>제천축구센터·신동축구센터(제천시 북부로 1860, 신동)에서 드림캠 유소년 축구대회 1차(2026.3.6~3.8)·2차(2026.6.12~6.14, 약 2,000명)가 열렸고, 드림캠 탑팀 U10·U11 최종 선발전은 제천축구센터 3구장 A·B구장에서 열렸어요. 2027년 드림캠 선발전·대회 일정은 2026-12-29 기준 미공개입니다.</div>
+        <div class="info-row"><strong>동해 · 웰빙레포츠타운</strong>동해 웰빙레포츠타운 축구전용구장(동해시 덕골길 10)에서 2026년 전국 유소년축구 동계 스토브리그(2.9~2.13·동해시축구협회 주관)가 열렸고, 전국 중학교 동계 스토브리그 축구대회(1.5~1.27·13개 팀 570명)도 웰빙레포츠타운 축구장 일대에서 열렸어요. 2027년 일정은 2026-12-29 기준 미공개입니다.</div>
       </div>
     </div>
 
@@ -1674,10 +1678,10 @@ body.modal-open { overflow: hidden; }
 
     <details class="more-details guide-details">
       <summary><span>기준·안내 자세히 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary>
-      <div class="more-body"><p class="guide-note">2026-12-28 기준입니다. 숙소·맛집·명소는 카카오맵·구글맵 장소 검색에서 실제로 확인된 이름·주소·지도 링크만 실었고, 거리는 경기장 좌표와의 <strong>직선거리</strong>입니다. 양양·남해·창녕·순천·구례·강진 6개 도시에 이어 강원 동해를 19번째 도시로 더해 19개 도시·도시별 숙소 5곳·맛집 5곳·명소 2곳입니다(기존 18개 도시 항목은 그대로 유지). 동해는 2026년 전국 중학교 동계 스토브리그(1.5~1.27)·전국 유소년축구 동계 스토브리그(2.9~2.13) 보도 기준이고 2027년 일정은 아직 공개되지 않았습니다. 신규 6개 도시 일정은 한국유소년축구교육원·지자체 보도·대회 안내로 확인했습니다. 드림캠 관련 일정은 제천시 '2026년 스포츠대회 일정'·JD뉴스·미디어유스 보도로 확인했으며, <strong>2027년 드림캠 선발전·대회 일정은 아직 공개되지 않았습니다</strong>.</p></div>
+      <div class="more-body"><p class="guide-note">2026-12-29 기준입니다. 숙소·맛집·명소는 카카오맵·구글맵 장소 검색에서 실제로 확인된 이름·주소·지도 링크만 실었고, 거리는 경기장 좌표와의 <strong>직선거리</strong>입니다. 양양·남해·창녕·순천·구례·강진 6개 도시에 이어 강원 동해를 19번째 도시로 더해 19개 도시·도시별 숙소 5곳·맛집 5곳·명소 2곳입니다(기존 18개 도시 항목은 그대로 유지). 동해는 2026년 전국 중학교 동계 스토브리그(1.5~1.27)·전국 유소년축구 동계 스토브리그(2.9~2.13) 보도 기준이고 2027년 일정은 아직 공개되지 않았습니다. 신규 6개 도시 일정은 한국유소년축구교육원·지자체 보도·대회 안내로 확인했습니다. 드림캠 관련 일정은 제천시 '2026년 스포츠대회 일정'·JD뉴스·미디어유스 보도로 확인했으며, <strong>2027년 드림캠 선발전·대회 일정은 아직 공개되지 않았습니다</strong>.</p></div>
     </details>
 
-    <p class="foot-note">※ 2026-12-28 기준 카카오맵·구글맵 장소 검색 결과와 공개 기사·지자체 공지를 정리했습니다. 숙소·식당의 영업 여부·가격·영업시간은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요. 양양(2027 동계전지훈련)·남해(보물섬컵)·창녕(중등축구리그 왕중왕전)·순천(순천만국가정원배)·구례(노고단배)·강진(강진청자배) 일정·개최지는 대회 공지와 지자체 보도 기준입니다. 동해는 2026년 전국 중학교 동계 스토브리그(1.5~1.27·동해시축구협회·13개 팀 570명)·전국 유소년축구 동계 스토브리그(2.9~2.13·웰빙레포츠타운 축구전용구장) 보도 기준이며 2027년 일정은 미공개입니다. 드림캠 2026년 일정은 제천시 '2026년 스포츠대회 일정'(jecheon.go.kr)·JD뉴스(2026-06-05)·미디어유스(2026-10-13) 기준이며, 2027년 드림캠 선발전·대회 일정은 아직 미공개입니다.</p>
+    <p class="foot-note">※ 2026-12-29 기준 카카오맵·구글맵 장소 검색 결과와 공개 기사·지자체 공지를 정리했습니다. 숙소·식당의 영업 여부·가격·영업시간은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요. 양양(2027 동계전지훈련)·남해(보물섬컵)·창녕(중등축구리그 왕중왕전)·순천(순천만국가정원배)·구례(노고단배)·강진(강진청자배) 일정·개최지는 대회 공지와 지자체 보도 기준입니다. 동해는 2026년 전국 중학교 동계 스토브리그(1.5~1.27·동해시축구협회·13개 팀 570명)·전국 유소년축구 동계 스토브리그(2.9~2.13·웰빙레포츠타운 축구전용구장) 보도 기준이며 2027년 일정은 미공개입니다. 드림캠 2026년 일정은 제천시 '2026년 스포츠대회 일정'(jecheon.go.kr)·JD뉴스(2026-06-05)·미디어유스(2026-10-13) 기준이며, 2027년 드림캠 선발전·대회 일정은 아직 미공개입니다.</p>
   </section>
 
   <section id="panel-recruit" class="panel" hidden>
@@ -1695,6 +1699,7 @@ body.modal-open { overflow: hidden; }
         <div class="stat-label">마감(참고) 16 · 예정 1 — 다음 모집 시기·조건 참고용</div>
       </div>
     </div>
+    <p class="chip-hint" id="recruitMultiNote" style="margin:2px 2px 6px"></p>
 
     <div class="age-summary" id="recruitAgeSummary" aria-live="polite"></div>
 
@@ -1791,7 +1796,7 @@ body.modal-open { overflow: hidden; }
 
   <footer class="site-foot">
     <p><strong>킥픽(KICKPICK)</strong> — 유소년 축구 정보의 집</p>
-    <p class="foot-basis">전국 1,075팀(U-12 510 · U-15 343 · U-18 222) · 대회 · 회비 · 원정 가이드 · 2026-12-28 공개 자료 기준</p>
+    <p class="foot-basis">전국 1,075팀(U-12 510 · U-15 343 · U-18 222) · 대회 · 회비 · 원정 가이드 · 2026-12-29 공개 자료 기준</p>
     <p>문의·제보: <a class="btn-link ext ext-ig" href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr<span class="ext-ic" aria-hidden="true">↗</span></a></p>
   </footer>
 </div>
@@ -1840,7 +1845,7 @@ const TEAMS = [
     "report": "",
     "coach": "이승준",
     "alumni": "졸업생 진학: 서울 이랜드 FC U18, 경신고, 용문고, 숭실고 등(구단 홈페이지)",
-    "contact": "관악FC·지에이스포츠 070-4111-9696 · 모집문의 010-7924-9180 · lsunggen@gmail.com",
+    "contact": "관악FC·지에이스포츠 070-4111-9696 · 인스타그램 @gwanak.fc_u15",
     "phone": "070-4111-9696",
     "links": [
       {
@@ -2004,7 +2009,7 @@ const TEAMS = [
   },
   {
     "id": "jpyonsei",
-    "name": "서울JP연세FC U15",
+    "name": "서울 JP연세FC U15",
     "regionGroup": "seoul",
     "region": "서울",
     "typeGroup": "club",
@@ -3948,8 +3953,8 @@ const TEAMS = [
     "report": "월 55만원 · 간식 8",
     "coach": "미확인 (전문 GK코치 운영)",
     "alumni": "미확인",
-    "contact": "인천시축구협회 공지 · 인스타그램 @fc_hyunwoo · 수석코치 010-9167-2117 · GK코치 010-3929-2923",
-    "phone": "010-9167-2117",
+    "contact": "인천시축구협회 공지 · 인스타그램 @fc_hyunwoo",
+    "phone": "",
     "links": [
       {
         "label": "64강 결과 기사",
@@ -4027,7 +4032,7 @@ const TEAMS = [
     "report": "",
     "coach": "미확인 (AFC 라이선스 지도자 · 전문 GK코치 운영)",
     "alumni": "미확인",
-    "contact": "인천시축구협회 공지 · 032-466-1125 / 010-2470-4477 · 인스타그램 @msfc_u15",
+    "contact": "인천시축구협회 공지 · 032-466-1125 · 인스타그램 @msfc_u15",
     "phone": "032-466-1125",
     "links": [
       {
@@ -4105,13 +4110,13 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "계양유소년축구클럽 · 인천 계양구 (상세 주소 미확인)",
     "ground": "경인교육대학교 대운동장",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 인천계양유소년축구클럽 U15 · 선수모집 010-2926-0445 · 훈련장소 경인교육대학교 대운동장 · 전담 GK코치·전력분석코치. 하이라이트: 26년 제천의병 결승진출 / 중등(저)리그 준우승 / 계양U15 창단식.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 인천계양유소년축구클럽 U15 · 훈련장소 경인교육대학교 대운동장 · 전담 GK코치·전력분석코치. 하이라이트: 26년 제천의병 결승진출 / 중등(저)리그 준우승 / 계양U15 창단식.",
     "feeDetail": "공개 금액 없음(제보 필요).",
     "report": "",
     "coach": "미확인 (전담 GK코치·전력분석코치 운영)",
     "alumni": "미확인",
-    "contact": "선수모집 010-2926-0445 · 인스타그램 @gy__gyeyangu15",
-    "phone": "010-2926-0445",
+    "contact": "인스타그램 @gy__gyeyangu15",
+    "phone": "",
     "links": [
       {
         "label": "공식 인스타그램 @gy__gyeyangu15",
@@ -4221,13 +4226,13 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "인천동광중학교 · 인천 강화군 (상세 주소 미확인)",
     "ground": "본교 인조잔디구장 · 길상공설운동장 · 본교 실내체육관 · 양도 웨이트트레이닝장",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 인천동광중학교 축구부 · 중학교 최고의 훈련환경 · 동하계 피복비 전액지원 · 동하계 전지훈련 전액지원 · 동하계 전국대회 전액지원 · 강화군/교육청 전폭 지원 · 문의 010-4622-2945. 훈련장: 본교 인조잔디구장 / 길상공설운동장 / 본교 실내체육관 / 양도 웨이트트레이닝장.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 인천동광중학교 축구부 · 중학교 최고의 훈련환경 · 동하계 피복비 전액지원 · 동하계 전지훈련 전액지원 · 동하계 전국대회 전액지원 · 강화군/교육청 전폭 지원. 훈련장: 본교 인조잔디구장 / 길상공설운동장 / 본교 실내체육관 / 양도 웨이트트레이닝장.",
     "feeDetail": "동하계 피복비·전지훈련·전국대회 전액지원(공개 프로필). 월 회비 숫자 비공개.",
     "report": "",
     "coach": "사정민",
     "alumni": "미확인",
-    "contact": "010-4622-2945 · 인스타그램 @dongkwang.football.u15",
-    "phone": "010-4622-2945",
+    "contact": "인스타그램 @dongkwang.football.u15",
+    "phone": "",
     "links": [
       {
         "label": "공식 인스타그램 @dongkwang.football.u15",
@@ -6145,7 +6150,7 @@ const TEAMS = [
     "school": "백마중학교 · 경기 고양시 일산동구 강촌로 189",
     "ground": "미확인",
     "detailResult": "2026 울진 금강송 춘계 대게그룹 우승(결승 부산SAHA 4-1), 왕중왕전 16강(광성중 0-4 패), 영덕 추계 U15 백호그룹 준우승(결승 경주무산FC에 연장 3-4). 2025 왕중왕전 공동 3위.",
-    "feeDetail": "2026년 12월 학교 공시 xlsx 기준 1인당 월 795,230원 (인건비 729,820 + 운영비 88,820 + 정산분 23,410, 급식비 0원). 총원 37명, 특별장학생(GK 5명) 50% 감면 430,320원. 급식 있는 달엔 일 8,000원 추가.",
+    "feeDetail": "2026년 12월 학교 공시 xlsx 기준 1인당 월 795,230원 (인건비 729,820 + 운영비 88,820 − 10월 정산분 23,410, 급식비 0원 · 정산분은 차감). 총원 37명, 특별장학생 5명은 인건비 50% 감면으로 430,320원(364,910 + 운영비 88,820 − 정산분 23,410). 급식 있는 달엔 일 8,000원 추가.",
     "report": "",
     "coach": "김진수 (코치 최지용)",
     "alumni": "미확인",
@@ -7274,7 +7279,7 @@ const TEAMS = [
     "report": "월 60만원",
     "coach": "김민균",
     "alumni": "미확인",
-    "contact": "고양시축구협회 031-911-7091 · 아리FC · 같은 클럽 U-12 @ilsan_ari_u12 (강반석 감독 · 010-9068-9425)",
+    "contact": "고양시축구협회 031-911-7091 · 아리FC · 같은 클럽 U-12 @ilsan_ari_u12 (강반석 감독)",
     "phone": "031-911-7091",
     "links": [
       {
@@ -9605,7 +9610,7 @@ const TEAMS = [
     "report": "",
     "coach": "김경일 (코치 김태훈·안희준·박종호·김수환)",
     "alumni": "미확인 (감독은 장흥FC 전신 장흥중 출신)",
-    "contact": "천안시축구협회 041-571-0703 · 감독 010-7441-7141",
+    "contact": "천안시축구협회 041-571-0703",
     "phone": "041-571-0703",
     "links": [
       {
@@ -13578,7 +13583,7 @@ const TEAMS = [
   },
   {
     "id": "jf15-001",
-    "name": "서울GBFCU15",
+    "name": "서울 GBFC U15",
     "regionGroup": "seoul",
     "region": "서울",
     "typeGroup": "club",
@@ -15302,11 +15307,11 @@ const TOURNAMENTS = [
           { rank: "준우승", team: "서울목동중", cls: "run" },
           { rank: "4강", team: "서울장안중 (보인중에 PSO 3-5 패) · 나머지 1팀 공개 확인 안 됨" },
           { rank: "개인상", team: "MVP 이호연 · 우수선수 김태준 · 최다득점 남성찬 · 수비상 김민준 · GK상 지시온 (모두 2학년)" },
-          { rank: "지도자", team: "최우수지도상 김희승 감독 · 최우수지도장상 서상민 코치" }
+          { rank: "지도자", team: "최우수지도자상 김희승 감독 · 최우수지도자상 서상민 코치" }
         ]
       }
     ],
-    note: "보인중은 결승에서 페널티킥 위기를 막아내고 1-0 승리.",
+    note: "보인중은 결승에서 페널티킥 위기를 막아내고 1-0 승리. 지도자상 원문 표기(최우수지도상·최우수지도장상)는 표준 명칭 '최우수지도자상'으로 정리.",
     links: [
       { label: "서울동부신문 우승", url: "https://www.dongbunews.co.kr/news/articleView.html?idxno=2530" },
       { label: "우승 인터뷰", url: "https://nextteamnews.com/ko-kr/articles/63" }
@@ -15568,18 +15573,18 @@ const TOURNAMENTS = [
 const FEE_PUBLIC = [
   {
     name: "평택시티즌FC U-15",
-    kind: "K4 구단 산하 유소년 선수반 · 경기 평택 (허브 178곳 외 참고)",
+    kind: "K4 구단 산하 유소년 선수반 · 경기 평택 (허브 343곳 외 참고)",
     tag: "공개 공고",
     tagCls: "official",
     fee: "200,000",
     unit: "원 / 월",
     extra: "숙소: 공고 내용 없음",
-    note: "경기진 2026-11-06 기준. 중1·2 대상 주 5회(월·금 18시, 화~목 16:30). 피복비·대회 참가비 50% 지원(월 수업료 할인 아님). 테스트 후 입단. 문의 010-7452-2442. 지도자 서정현 총감독.",
+    note: "경기진 2026-11-06 기준. 중1·2 대상 주 5회(월·금 18시, 화~목 16:30). 피복비·대회 참가비 50% 지원(월 수업료 할인 아님). 테스트 후 입단. 지도자 서정현 총감독.",
     links: [{ label: "경기진 공고 정리", url: "https://ggzine.com/15873" }]
   },
   {
     name: "골클럽 U-15",
-    kind: "클럽 · 경기 포천 (허브 178곳 외 참고)",
+    kind: "클럽 · 경기 포천 (허브 343곳 외 참고)",
     tag: "공개 공고",
     tagCls: "official",
     fee: "300,000",
@@ -15590,7 +15595,7 @@ const FEE_PUBLIC = [
   },
   {
     name: "관악FC U-15",
-    kind: "클럽(KFA 1종) · 서울 관악 (허브 178곳 포함)",
+    kind: "클럽(KFA 1종) · 서울 관악 (허브 343곳 포함)",
     tag: "공개 공고 + 구단 안내",
     tagCls: "official",
     fee: "600,000",
@@ -15601,13 +15606,13 @@ const FEE_PUBLIC = [
   },
   {
     name: "경기백마중학교 축구부",
-    kind: "학교팀 · 경기 고양 일산 (허브 178곳 포함)",
+    kind: "학교팀 · 경기 고양 일산 (허브 343곳 포함)",
     tag: "학교 공시(xlsx)",
     tagCls: "official",
     fee: "795,230",
     unit: "원 / 월",
-    extra: "기숙사: 공시 항목 없음 · 특별장학생(GK 5명) 50% 감면 430,320원",
-    note: "2026년 12월 공시(급식 0일) 기준. 인건비 729,820 + 운영비 88,820 + 정산분 23,410, 급식비 0원. 급식 있는 달 8,000원/일 추가. 총원 37명.",
+    extra: "기숙사: 공시 항목 없음 · 특별장학생 5명은 인건비 50% 감면 430,320원",
+    note: "2026년 12월 공시(급식 0일) 기준. 인건비 729,820 + 운영비 88,820 − 10월 정산분 23,410 = 795,230원(정산분은 차감). 급식 있는 달 8,000원/일 추가. 총원 37명.",
     links: [{ label: "12월 회비 공시", url: "https://baekma-m.goegy.kr/baekma-m/na/ntt/selectNttInfo.do?mi=8737&bbsId=4526&nttSn=1244218" }]
   }
 ];
@@ -15852,7 +15857,7 @@ const U12_TEAMS = [
     "contact": "관악FC · 지에이스포츠",
     "phone": "070-4111-9696",
     "coach": "박상원",
-    "alumni": "미확인 — U-15 관악FC(허브 U-15 296곳 포함, 월 60만원)",
+    "alumni": "미확인 — U-15 관악FC(허브 U-15 343곳 포함, 월 60만원)",
     "links": [
       {
         "label": "구단 홈페이지 회비표",
@@ -16024,7 +16029,7 @@ const U12_TEAMS = [
   },
   {
     "id": "n12-004",
-    "name": "서울 FC서울풀굿코리아 U12",
+    "name": "서울 FC서울 풀굿코리아 U12",
     "regionGroup": "seoul",
     "region": "서울",
     "typeGroup": "pro",
@@ -17336,7 +17341,7 @@ const U12_TEAMS = [
     "school": "AAFC화랑 U12 · 서울 북부(노원·성북·강북·도봉·중랑)",
     "ground": "광운초등학교 운동장 (화~금 17:30~19:30, 토 15:00~17:00)",
     "contact": "박선민 감독 (축고 공개 모집 공고)",
-    "phone": "010-6774-7725",
+    "phone": "",
     "coach": "박선민 (코치 김태양·이근호)",
     "alumni": "미확인",
     "links": [
@@ -17940,12 +17945,12 @@ const U12_TEAMS = [
     "feeShort": "전액지원 (부평구청 운영팀)",
     "feeMuted": false,
     "feeTag": "출처: 공개 인스타그램 프로필 (2026-12-27 확인)",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 인천 부평구청 유소년 축구단(부평구청 운영팀 전액지원) · 1~5학년 선수 항시 모집 · 전문 축구선수 양성 · 장소 부평 신트리공원 · 훈련시간 월~토 16:00~18:00(화·목 19:00까지) · 상담 문의 010-9799-3166. 최근 글 'Good Bye 2026 부평구청 유소년 축구단 24기 졸업생'.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 인천 부평구청 유소년 축구단(부평구청 운영팀 전액지원) · 1~5학년 선수 항시 모집 · 전문 축구선수 양성 · 장소 부평 신트리공원 · 훈련시간 월~토 16:00~18:00(화·목 19:00까지). 최근 글 'Good Bye 2026 부평구청 유소년 축구단 24기 졸업생'.",
     "feeDetail": "부평구청 운영팀 전액지원(공개 프로필 표기). 월 회비 숫자는 공개되지 않음.",
     "school": "부평구청 유소년 축구단 · 인천 부평구 신트리공원",
     "ground": "부평 신트리공원 (월~토 16:00~18:00 · 화·목 19:00까지)",
-    "contact": "상담 문의 010-9799-3166 · 인스타그램 @bpgcfc · 네이버 블로그 '부평구청 유소년 축구단'",
-    "phone": "010-9799-3166",
+    "contact": "인스타그램 @bpgcfc · 네이버 블로그 '부평구청 유소년 축구단'",
+    "phone": "",
     "coach": "송찬호",
     "alumni": "미확인 (24기 졸업생 배출)",
     "links": [
@@ -18004,11 +18009,11 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 1종 엘리트 축구팀(인유서구U12) · 팀 전용구장 보유(축구장·풋살장·실내구장) · 엘리트선수 상시테스트 · 1종 주말리그 참가 · 인천유나이티드 아카데미 취미반 상시모집(5~14세) · 대표 032-544-2002 / 010-6481-0147 · 위치 인천 서구. 하이라이트: 24 주말리그 우승, 소년체전 동메달. 최근 글: 칠십리배 전승 우승.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 1종 엘리트 축구팀(인유서구U12) · 팀 전용구장 보유(축구장·풋살장·실내구장) · 엘리트선수 상시테스트 · 1종 주말리그 참가 · 인천유나이티드 아카데미 취미반 상시모집(5~14세) · 대표 032-544-2002 · 위치 인천 서구. 하이라이트: 24 주말리그 우승, 소년체전 동메달. 최근 글: 칠십리배 전승 우승.",
     "feeDetail": "공개 금액 없음.",
     "school": "인유서구U12 유소년축구단 · 인천 서구",
     "ground": "팀 전용구장 (축구장·풋살장·실내구장)",
-    "contact": "032-544-2002(대표) · 010-6481-0147 · 인스타그램 @i_u_seogu",
+    "contact": "032-544-2002(대표) · 인스타그램 @i_u_seogu",
     "phone": "032-544-2002",
     "coach": "유우람",
     "alumni": "미확인",
@@ -18076,11 +18081,11 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 인천 하나FC U12(구 인천 PSG부평) 엘리트 선수단 · 2027 시즌 선수 모집 중(입단 상담 DM) · 부평 실내·외 전용구장 · 월~금 16:00~ 훈련. 같은 클럽 HANA FC U15(@hanafc_u15 · 상담·대관 010-7939-1117 / 010-3114-9107) 운영. 2026 금강대기 전국 유소년 축구 페스티벌 U12(8.8~8.14 횡성) 7조 출전. 출처: https://soccer.all-lab.kr/entry/2026-Geumgang-daegi-National-Youth-Soccer-Festival-Match-Brackets-Groupings",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 인천 하나FC U12(구 인천 PSG부평) 엘리트 선수단 · 2027 시즌 선수 모집 중(입단 상담 DM) · 부평 실내·외 전용구장 · 월~금 16:00~ 훈련. 같은 클럽 HANA FC U15(@hanafc_u15) 운영. 2026 금강대기 전국 유소년 축구 페스티벌 U12(8.8~8.14 횡성) 7조 출전. 출처: https://soccer.all-lab.kr/entry/2026-Geumgang-daegi-National-Youth-Soccer-Festival-Match-Brackets-Groupings",
     "feeDetail": "공개 금액 없음.",
     "school": "인천 HANA FC (구 인천 PSG부평) · 인천 부평구 청천동 (실내·외 전용구장)",
     "ground": "부평 실내·외 전용구장 (월~금 16:00~)",
-    "contact": "인스타그램 DM @hanafc_u12 (전화번호 공개 없음 · U-15 문의 010-7939-1117)",
+    "contact": "인스타그램 DM @hanafc_u12 (전화번호 공개 없음)",
     "phone": "",
     "coach": "김충섭",
     "alumni": "미확인 — U-15 HANA FC U15",
@@ -18164,7 +18169,7 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 대한축구협회 전문1종 축구클럽 · U-12 선수반 상시 모집 / U-7~U-12 수시 테스트 · 실내·실외 전용구장 & 피지컬 센터 보유 · 개인레슨 & 그룹레슨. 자매 계정 @incheonnam_fc_youth(U-12)·@incheonnam_youth(유스) · 형제팀 인천남FC U15(@incheon_nam_u15 · 입단문의 010-5634-1090). K유스랭킹 2026.12.06 인천 U12 지역 5위(19승5무8패·1,137.1P) 언급.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 대한축구협회 전문1종 축구클럽 · U-12 선수반 상시 모집 / U-7~U-12 수시 테스트 · 실내·실외 전용구장 & 피지컬 센터 보유 · 개인레슨 & 그룹레슨. 자매 계정 @incheonnam_fc_youth(U-12)·@incheonnam_youth(유스) · 형제팀 인천남FC U15(@incheon_nam_u15). K유스랭킹 2026.12.06 인천 U12 지역 5위(19승5무8패·1,137.1P) 언급.",
     "feeDetail": "공개 금액 없음.",
     "school": "인천남FC 축구클럽 · 인천 (상세 주소 미확인)",
     "ground": "실내·실외 전용구장 · 피지컬 센터 보유 (주소 미확인)",
@@ -18417,8 +18422,8 @@ const U12_TEAMS = [
     "feeDetail": "공개 금액 없음.",
     "school": "인천 부평유소년 축구단 · 인천 부평구 (본점 부평동 915 · 부평점 부평동 377-10 · 산곡점 산곡동 99-33)",
     "ground": "미확인 (지점별 실내·외 훈련장 운영)",
-    "contact": "010-8814-1148 · 네이버 블로그 '부평유소년 축구클럽' · 유튜브 @bpjfootballclub2009",
-    "phone": "010-8814-1148",
+    "contact": "네이버 블로그 '부평유소년 축구클럽' · 유튜브 @bpjfootballclub2009",
+    "phone": "",
     "coach": "오치원",
     "alumni": "국가대표 안창민·노명종, 프로 박동휘·안창민·김민석·김군일 등(팀 게시물 표기) · 최근 5년 프로유스 진학 다수",
     "links": [
@@ -22733,12 +22738,12 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 김포GFA 유소년축구아카데미 · 문의 010-4023-3639 · 입단신청 Google Forms · 취미반·전문 엘리트 선수반 · 지역: 걸포동·운양동·장기동·구래동·마산동·마송·통진·양촌·양곡(인천·고양·일산). K유스랭킹 2026.12.06 전국 U11 2위 경기김포시GFAU12(18경기 17승1무1패·1,214.5P) 소개. 감독 보강(2026-12-27): 한국유소년축구교육원 팀 등록정보 김포GFA 감독 김상우.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 김포GFA 유소년축구아카데미 · 입단신청 Google Forms · 취미반·전문 엘리트 선수반 · 지역: 걸포동·운양동·장기동·구래동·마산동·마송·통진·양촌·양곡(인천·고양·일산). K유스랭킹 2026.12.06 전국 U11 2위 경기김포시GFAU12(18경기 17승1무1패·1,214.5P) 소개. 감독 보강(2026-12-27): 한국유소년축구교육원 팀 등록정보 김포GFA 감독 김상우.",
     "feeDetail": "공개 금액 없음.",
     "school": "김포GFA 유소년축구아카데미 · 경기 김포시",
     "ground": "미확인",
-    "contact": "010-4023-3639 · 인스타그램 @gimpo_gfa (입단 신청 Google Forms)",
-    "phone": "010-4023-3639",
+    "contact": "인스타그램 @gimpo_gfa (입단 신청 Google Forms)",
+    "phone": "",
     "coach": "김상우",
     "alumni": "미확인",
     "links": [
@@ -22773,12 +22778,12 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 김포PNCFC · U15 장학생 선발 · 문의 010-6552-5918(테스트 및 지원사항 문의) · 중등부 @pnc_football_u15 · 취미반 @pncfootballclub · 최근 글: 1~2학년 육성반 수업 시작 추가 모집(주 2~3회), 김포 관내 축구장·실내·실외 센터 운영, 차량 운행 가능, 문의 010-2345-0786.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 김포PNCFC · U15 장학생 선발 · 중등부 @pnc_football_u15 · 취미반 @pncfootballclub · 최근 글: 1~2학년 육성반 수업 시작 추가 모집(주 2~3회), 김포 관내 축구장·실내·실외 센터 운영, 차량 운행 가능.",
     "feeDetail": "공개 금액 없음.",
     "school": "김포 PNC 축구클럽 · 경기 김포시(김포한강신도시)",
     "ground": "김포 관내 축구장 · 실내·실외 센터",
-    "contact": "010-6552-5918(테스트·지원사항 문의) · 인스타그램 @gimpo_pncfc",
-    "phone": "010-6552-5918",
+    "contact": "인스타그램 @gimpo_pncfc",
+    "phone": "",
     "coach": "미확인",
     "alumni": "미확인",
     "links": [
@@ -23386,7 +23391,7 @@ const U12_TEAMS = [
     "feeDetail": "공개 금액 없음(인스타). 학원 정보(learns.academy) 기준 수업료 월 60,000~105,000원, 셔틀 있음 — 정확한 현재 금액은 문의 필요.",
     "school": "DPS 축구아카데미 · 경기 의정부시 오목로 126 2층",
     "ground": "미확인 (야외 정식 구장 이용 — 2021 블로그)",
-    "contact": "인스타그램 @dps_official.kr (전화번호 공개 없음 · 2021 블로그 문의 010-8260-7877)",
+    "contact": "인스타그램 @dps_official.kr (전화번호 공개 없음)",
     "phone": "",
     "coach": "최철순",
     "alumni": "미확인",
@@ -23418,12 +23423,12 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 의정부신곡사커스포츠클럽 · 의정부신곡FC(황희찬 선수 모교팀) · 유소년 선수반·취미반·성인팀·엘리트선수 레슨반 · 전문선수반 1~4학년 주3회·6회 / 5·6학년 주6회 · 문의 010-2744-6236 · 뭉찬2 46회 황희찬편 · 대한체육회 유튜브 TVUMZ 유망주발굴단.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 의정부신곡사커스포츠클럽 · 의정부신곡FC(황희찬 선수 모교팀) · 유소년 선수반·취미반·성인팀·엘리트선수 레슨반 · 전문선수반 1~4학년 주3회·6회 / 5·6학년 주6회 · 뭉찬2 46회 황희찬편 · 대한체육회 유튜브 TVUMZ 유망주발굴단.",
     "feeDetail": "공개 금액 없음.",
     "school": "의정부신곡사커스포츠클럽 · 경기 의정부시 신곡동",
     "ground": "미확인",
-    "contact": "010-2744-6236 · 인스타그램 @ujbsingok_fox",
-    "phone": "010-2744-6236",
+    "contact": "인스타그램 @ujbsingok_fox",
+    "phone": "",
     "coach": "김상석",
     "alumni": "황희찬(대한민국 축구 국가대표) 모교팀 표기",
     "links": [
@@ -23485,12 +23490,12 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "인스타 공개 프로필(2026-12-27): 일산아리FC x 고양ISFC · 강반석 감독 · 초등 엘리트 전문 · 초·중 엘리트 레슨 · 풍동 YMCA 축구장·풋살장 · 덕이동·성석동 실내센터 · 문의 010-9068-9425 · 유소년 취미반·심화반(@goyang_isfc). 같은 클럽 U-15 경기일산아리 U15 운영.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): 일산아리FC x 고양ISFC · 강반석 감독 · 초등 엘리트 전문 · 초·중 엘리트 레슨 · 풍동 YMCA 축구장·풋살장 · 덕이동·성석동 실내센터 · 유소년 취미반·심화반(@goyang_isfc). 같은 클럽 U-15 경기일산아리 U15 운영.",
     "feeDetail": "공개 금액 없음.",
     "school": "일산아리FC · 경기 고양시 일산 (풍동·덕이동·성석동)",
     "ground": "풍동 YMCA 축구장·풋살장 · 덕이동·성석동 실내센터",
-    "contact": "010-9068-9425 · 인스타그램 @ilsan_ari_u12",
-    "phone": "010-9068-9425",
+    "contact": "인스타그램 @ilsan_ari_u12",
+    "phone": "",
     "coach": "강반석 감독",
     "alumni": "미확인 — U-15 경기일산아리 U15",
     "links": [
@@ -23771,7 +23776,7 @@ const U12_TEAMS = [
     "feeMuted": true,
     "feeTag": "",
     "detailResult": "2026 화랑대기 2차(9.6~9.12) 2그룹 5조 '강원특별자치도민프로축구단 U12'로 참가. 2026 시즌 최종 성적 공개 확인 안 됨. 아카데미(2022 개관)는 취미반과 U12 선수반 운영.",
-    "feeDetail": "공개 금액 없음(아카데미 회원 가입 문의 010-8493-9994 / 033-262-4600).",
+    "feeDetail": "공개 금액 없음(아카데미 회원 가입 문의 033-262-4600).",
     "school": "강원FC 유소년 아카데미 · 강원 춘천시 동내면 거두리 726-1",
     "ground": "강원FC 유소년 아카데미 (실내·실외 구장 각 1면)",
     "contact": "강원FC 유스 아카데미",
@@ -23806,11 +23811,11 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "인스타 공개 프로필(2026-12-27): '강원FC U12 동해 AFC' · AFC 전문 축구 지도자 자격증 · 감독·선수부, 취미부, 유아부 · 250평 실내 축구센터 · 상담 문의 033-534-2016 / 010-2909-0416. ※ 프로 강원FC 유스 아카데미(춘천·033-262-4600)와는 별개의 동해 지역 축구교실 — 프로 산하 U-12와의 공식 관계는 공개 확인 필요.",
+    "detailResult": "인스타 공개 프로필(2026-12-27): '강원FC U12 동해 AFC' · AFC 전문 축구 지도자 자격증 · 감독·선수부, 취미부, 유아부 · 250평 실내 축구센터 · 상담 문의 033-534-2016. ※ 프로 강원FC 유스 아카데미(춘천·033-262-4600)와는 별개의 동해 지역 축구교실 — 프로 산하 U-12와의 공식 관계는 공개 확인 필요.",
     "feeDetail": "공개 금액 없음.",
     "school": "강원FC U12 동해 AFC · 강원 동해시",
     "ground": "250평 실내 축구센터",
-    "contact": "033-534-2016 · 010-2909-0416 · 인스타그램 @gangwon_fc_u12",
+    "contact": "033-534-2016 · 인스타그램 @gangwon_fc_u12",
     "phone": "033-534-2016",
     "coach": "미확인",
     "alumni": "미확인",
@@ -26224,12 +26229,12 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "2026 금석배 전국초등학생축구대회 U12 1위 그룹 우승(U11 1위 그룹 준우승). 2026 화랑대기 U12 1위 그룹 우승 — 6경기 6승 24득점 0실점(1·2차 전체 참가팀 중 유일한 전승·무실점 우승), U11 1위 그룹 준우승. 외부 지원 없이 독립 운영. 연락처 보강(2026-12-27): 전북축구협회 팀정보 전북전주JLFC축구단U12 감독 오주호·010-4491-7682·전북 전주시 덕진구 안덕원로 382 2층.",
+    "detailResult": "2026 금석배 전국초등학생축구대회 U12 1위 그룹 우승(U11 1위 그룹 준우승). 2026 화랑대기 U12 1위 그룹 우승 — 6경기 6승 24득점 0실점(1·2차 전체 참가팀 중 유일한 전승·무실점 우승), U11 1위 그룹 준우승. 외부 지원 없이 독립 운영. 연락처 보강(2026-12-27): 전북축구협회 팀정보 전북전주JLFC축구단U12 감독 오주호·전북 전주시 덕진구 안덕원로 382 2층.",
     "feeDetail": "공개 금액 없음.",
     "school": "전북 JLFC 축구단 (공개 대진표 JL축구단 표기) · 전북 전주시 덕진구 안덕원로 382 2층",
     "ground": "미확인",
-    "contact": "전북특별자치도축구협회 팀정보 010-4491-7682 (감독 오주호)",
-    "phone": "010-4491-7682",
+    "contact": "전북특별자치도축구협회 팀정보 (감독 오주호)",
+    "phone": "",
     "coach": "오주호",
     "alumni": "미확인",
     "links": [
@@ -26434,12 +26439,12 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "2026 화랑대기 전국유소년축구대회 2차 U12(9.6~9.12 경주) 6그룹 23조 출전. 출처: https://soccer.all-lab.kr/entry/2026-2nd-Hwarangdaegi-National-Youth-Soccer-Tournament-U12 연락처 보강(2026-12-27): 전북축구협회 팀정보 전북이리동풋볼스포츠클럽U12 감독 정상민·010-3299-4573·전북 익산시 동서로51길 57 (영등동, 이리동초등학교).",
+    "detailResult": "2026 화랑대기 전국유소년축구대회 2차 U12(9.6~9.12 경주) 6그룹 23조 출전. 출처: https://soccer.all-lab.kr/entry/2026-2nd-Hwarangdaegi-National-Youth-Soccer-Tournament-U12 연락처 보강(2026-12-27): 전북축구협회 팀정보 전북이리동풋볼스포츠클럽U12 감독 정상민·전북 익산시 동서로51길 57 (영등동, 이리동초등학교).",
     "feeDetail": "공개 금액 없음.",
     "school": "전북 익산시 동서로51길 57 (영등동, 이리동초등학교)",
     "ground": "미확인",
-    "contact": "전북특별자치도축구협회 팀정보 010-3299-4573 (감독 정상민)",
-    "phone": "010-3299-4573",
+    "contact": "전북특별자치도축구협회 팀정보 (감독 정상민)",
+    "phone": "",
     "coach": "정상민",
     "alumni": "미확인",
     "links": [
@@ -32020,12 +32025,12 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "2026 시즌 공개 팀 목록(조인KFA 팀블로그·넥스트플레이어)에서 등록 확인된 U-12 팀. 2026 대회 출전·성적은 공개 확인 안 됨. 출처: https://mobile.nextplayer.co.kr/club/2911?ageGroup=U12 · https://www.joinkfa.com/service/portal/teamBlogPortal.jsp 연락처 보강(2026-12-27): 전북축구협회 팀정보 전북전북유나이티드U12 감독 고영민·010-9443-7446·전북 전주시 덕진구 가재미로 45 (인후동1가).",
+    "detailResult": "2026 시즌 공개 팀 목록(조인KFA 팀블로그·넥스트플레이어)에서 등록 확인된 U-12 팀. 2026 대회 출전·성적은 공개 확인 안 됨. 출처: https://mobile.nextplayer.co.kr/club/2911?ageGroup=U12 · https://www.joinkfa.com/service/portal/teamBlogPortal.jsp 연락처 보강(2026-12-27): 전북축구협회 팀정보 전북전북유나이티드U12 감독 고영민·전북 전주시 덕진구 가재미로 45 (인후동1가).",
     "feeDetail": "공개 금액 없음.",
     "school": "지정 학교 없음(클럽) · 전북 전주시 덕진구 가재미로 45 (인후동1가)",
     "ground": "미확인",
-    "contact": "전북특별자치도축구협회 팀정보 010-9443-7446 (감독 고영민)",
-    "phone": "010-9443-7446",
+    "contact": "전북특별자치도축구협회 팀정보 (감독 고영민)",
+    "phone": "",
     "coach": "고영민",
     "alumni": "미확인",
     "links": [
@@ -37158,8 +37163,8 @@ const U18_TEAMS = [
     "report": "",
     "coach": "권진",
     "alumni": "미확인",
-    "contact": "코치 010-6420-5515 (팀 공개 프로필) · 유튜브 @gimpou18",
-    "phone": "010-6420-5515",
+    "contact": "유튜브 @gimpou18 (팀 공개 프로필)",
+    "phone": "",
     "links": [
       {
         "label": "제27회 백운기 전국 고등학교 축구대회 대진표·결과",
@@ -42257,7 +42262,7 @@ const U18_TEAMS = [
   },
   {
     "id": "jf18-002",
-    "name": "서울JP연세U18",
+    "name": "서울 JP연세 U18",
     "regionGroup": "seoul",
     "region": "서울",
     "typeGroup": "club",
@@ -43446,8 +43451,8 @@ const MEDIA_ITEMS = [
     title: "서울화랑U12 (AAFC화랑) U8·U10·U12",
     target: "초1~6 (U8·U10·U12) · 전 포지션",
     where: "서울 성북·노원 등 · 광운초등학교",
-    when: "수시 테스트(상시) · 게시 2027-12-31까지",
-    desc: "2027시즌 학년별 수시 모집·상시 테스트. 훈련은 화·수·목·금 17:30~19:30, 토 16:00~18:00(U8은 화·목·토, U10은 화·수·목·토, U12는 주 5회). 대한축구협회 1종 등록 클럽으로 춘계·하계 페스티벌·화랑대기와 전국 초등 축구리그 서울권역에 참가하고 인근지역 픽업은 협의 가능. 문의: 박선민 감독 010-6774-7725. 회비는 공개돼 있지 않음.",
+    when: "수시 테스트(상시) · 게시 종료일(참고) 2027-12-31",
+    desc: "2027시즌 학년별 수시 모집·상시 테스트. 훈련은 화·수·목·금 17:30~19:30, 토 16:00~18:00(U8은 화·목·토, U10은 화·수·목·토, U12는 주 5회). 대한축구협회 1종 등록 클럽으로 춘계·하계 페스티벌·화랑대기와 전국 초등 축구리그 서울권역에 참가하고 인근지역 픽업은 협의 가능. 문의는 공고 링크로. 회비는 공개돼 있지 않음.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/seoul/5fcc0359-a32d-42fa-8c37-0920690b8f78" }]
   },
   {
@@ -43456,8 +43461,8 @@ const MEDIA_ITEMS = [
     title: "넥서스 풋볼 U-15",
     target: "중1~3 (2012~2014년생) · GK·DF·MF·FW",
     where: "서울 노원 · 수락산공원 운동장",
-    when: "2027학년도 학년별 모집 · 게시 2027-06-17까지 · 별도 마감일 미등록",
-    desc: "2027학년도 모집: 중1(2014년생) 필드 2+GK 1, 중2(2013년생) 필드 2+GK 1, 중3(2012년생) 필드 2+GK 1 — 총 9명, GK 장학 혜택. 송호연 감독(독일 VfB Ginsheim·SV Wermelskirchen 플레잉코치 3년, 前 남양주 축구센터 U-15 수석코치). 주 5회 훈련(월·화·목·금 18~20시, 수 20~22시)과 주말 경기, 국내 고교·프로 산하 유스 및 미국 보딩스쿨·대학 진학 상담(GXM Sports). 문의 010-5913-9338. 회비 비공개.",
+    when: "2027학년도 학년별 모집 · 게시 종료일(참고) 2027-06-17 · 별도 마감일 미등록",
+    desc: "2027학년도 모집: 중1(2014년생) 필드 2+GK 1, 중2(2013년생) 필드 2+GK 1, 중3(2012년생) 필드 2+GK 1 — 총 9명, GK 장학 혜택. 송호연 감독(독일 VfB Ginsheim·SV Wermelskirchen 플레잉코치 3년, 前 남양주 축구센터 U-15 수석코치). 주 5회 훈련(월·화·목·금 18~20시, 수 20~22시)과 주말 경기, 국내 고교·프로 산하 유스 및 미국 보딩스쿨·대학 진학 상담(GXM Sports). 회비 비공개.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/seoul/a011b04b-5038-4c9f-bf2a-b548cbad1967" }]
   },
   {
@@ -43466,8 +43471,8 @@ const MEDIA_ITEMS = [
     title: "관악FC U-15",
     target: "중1·중2 (2026년 기준 중2 공격수·센터백 / 중1·예비중1)",
     where: "서울 관악 · 관악구민운동장·낙성대축구전용구장",
-    when: "모집 3명 · 게시 2027-12-12까지 · 주말 테스트 가능",
-    desc: "리빌딩 중인 U-15 선수반. 월 회비 60만원, 월 기숙사비 40만원(기숙사 있음). 훈련 18:00~20:00, 주 5회. 이승준 감독. 지방 지원자 환영·비밀보장, 주말 테스트 가능. 문의 010-7924-9180.",
+    when: "모집 3명 · 게시 종료일(참고) 2027-12-12 · 주말 테스트 가능",
+    desc: "리빌딩 중인 U-15 선수반. 월 회비 60만원, 월 기숙사비 40만원(기숙사 있음). 훈련 18:00~20:00, 주 5회. 이승준 감독. 지방 지원자 환영·비밀보장, 주말 테스트 가능.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/seoul/36e9f744-d498-494c-8876-a778b0520cea" }, { label: "구단 홈페이지", url: "https://gwanakfc.com/" }]
   },
   {
@@ -43487,7 +43492,7 @@ const MEDIA_ITEMS = [
     target: "초6·중1·중2 (U15) · 전 포지션",
     where: "경기 포천 · 포천축구공원",
     when: "모집 마감 2027-01-20 · 모집 15명",
-    desc: "월 회비 30만원, 숙소 생활 월 65만원(유니폼·대회비 미정), GK 회비 전액 면제. 전용구장·전용버스 픽업·자체 웨이트장·정기 피드백. 허진영 수석코치. 입단 상담·사전 훈련 체험 가능(사전 예약). 문의 010-2406-4129.",
+    desc: "월 회비 30만원, 숙소 생활 월 65만원(유니폼·대회비 미정), GK 회비 전액 면제. 전용구장·전용버스 픽업·자체 웨이트장·정기 피드백. 허진영 수석코치. 입단 상담·사전 훈련 체험 가능(사전 예약).",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/gyeonggi/c70c466d-cdb2-4843-9025-1187259563e2" }]
   },
   {
@@ -43496,8 +43501,8 @@ const MEDIA_ITEMS = [
     title: "JSSC스포츠클럽 U12·U15",
     target: "초1~중2 (U8·U10·U12·U15)",
     where: "서울 중랑 · 중랑구립운동장·상봉초등학교",
-    when: "게시 2027-11-01까지 · 별도 마감일 미등록 · 모집 10명",
-    desc: "상봉초 축구부를 기반으로 전환한 지정스포츠클럽. 2027년 중등부를 창단해 초등부와 함께 U-15 선수를 모집. 훈련은 월·수·금 17~19시, 화·목 16~18시. 김용회 감독(AFC/KFA B급). 월회비(교육비+운영회비) 외 추가 비용 없음 — 공고 표기에 월 '45'로 적혀 있어 단위·금액 확인 필요. 문의 010-6669-8740.",
+    when: "게시 종료일(참고) 2027-11-01 · 별도 마감일 미등록 · 모집 10명",
+    desc: "상봉초 축구부를 기반으로 전환한 지정스포츠클럽. 2027년 중등부를 창단해 초등부와 함께 U-15 선수를 모집. 훈련은 월·수·금 17~19시, 화·목 16~18시. 김용회 감독(AFC/KFA B급). 월회비(교육비+운영회비) 외 추가 비용 없음 — 공고 표기에 월 '45'로 적혀 있어 단위·금액 확인 필요.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/seoul/d828de45-1462-44db-87b3-c5cd92889a4e" }]
   },
   {
@@ -43516,8 +43521,8 @@ const MEDIA_ITEMS = [
     title: "기흥FC U12·U15",
     target: "초3~중3 (U12·U15)",
     where: "경기 용인 기흥 · 기흥레스피아 축구장",
-    when: "상시 테스트 · 게시 2027-03-13까지 · 월~토 18~20시",
-    desc: "U-15·U-12 선수반 상시 테스트. 박병주 감독(국가대표 출신)과 프로 출신 코치진·GK 코치. 기흥·동백·수지·동탄·수원·병점·화성·오산 등 차량 운행. 모집 8명. 문의 010-2287-8594. 회비 비공개.",
+    when: "상시 테스트 · 게시 종료일(참고) 2027-03-13 · 월~토 18~20시",
+    desc: "U-15·U-12 선수반 상시 테스트. 박병주 감독(국가대표 출신)과 프로 출신 코치진·GK 코치. 기흥·동백·수지·동탄·수원·병점·화성·오산 등 차량 운행. 모집 8명. 회비 비공개.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/gyeonggi/60128fc5-5b46-44ba-bfa6-d52182958b9f" }]
   },
   {
@@ -43526,7 +43531,7 @@ const MEDIA_ITEMS = [
     title: "경기동탄JFC U12",
     target: "초1~6 (U8·U10·U12)",
     where: "경기 화성 동탄",
-    when: "게시 2027-04-27까지 · 월~금",
+    when: "게시 종료일(참고) 2027-04-27 · 월~금",
     desc: "전학년 선수 모집. 일 2회 훈련으로 기본기를 다지고 팀 운영을 투명하게 공개한다는 공고.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/gyeonggi/0b069f2c-6729-4deb-9780-31446088fbe2" }]
   },
@@ -43536,7 +43541,7 @@ const MEDIA_ITEMS = [
     title: "킵플레잉FC U12",
     target: "초2·초3·초5 (5학년 DF·GK 우대)",
     where: "서울 강남",
-    when: "게시 2027-02-28까지 · 주 5회(5·6학년)",
+    when: "게시 종료일(참고) 2027-02-28 · 주 5회(5·6학년)",
     desc: "2027 시즌 선수 모집. 6·5학년은 주 5회 훈련, 5학년은 소수 모집(DF·GK 우대), 2·3학년은 집중 모집. 조수용 감독.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/seoul/7b32898e-9b86-42f2-aa2f-79958c00289e" }]
   },
@@ -43546,7 +43551,7 @@ const MEDIA_ITEMS = [
     title: "경기TOPFC U-12",
     target: "초1~6 (U8·U10·U12)",
     where: "경기 용인 수지 · 수지체육공원",
-    when: "게시 2027-12-09까지 · 월~금 16~18시 · 모집 10명",
+    when: "게시 종료일(참고) 2027-12-09 · 월~금 16~18시 · 모집 10명",
     desc: "개인 장점을 살리는 맞춤형 지도, 8인제 경기 기반 전술 지도, 훈련 후 선수별 피드백. 체험 훈련·입단 상담 진행. 노근민 지도자. 회비 비공개.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/gyeonggi/3ac5e0d6-527f-4db0-83c1-773540bcce0f" }]
   },
@@ -43556,7 +43561,7 @@ const MEDIA_ITEMS = [
     title: "서울NUFC 노원유나이티드 U12",
     target: "초1~6 (U8·U10·U12)",
     where: "서울 노원",
-    when: "게시 2027-03-11까지 · 월~금",
+    when: "게시 종료일(참고) 2027-03-11 · 월~금",
     desc: "성장과 진학을 바라는 선수를 모집하는 U12 선수 모집 공고.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/seoul/fa159112-590c-473f-a90f-b7f31fcdc237" }]
   },
@@ -43566,7 +43571,7 @@ const MEDIA_ITEMS = [
     title: "인천 MSK풋볼클럽 U12 엘리트 육성반",
     target: "초1~6 (U8·U10·U12)",
     where: "인천 서해구",
-    when: "게시 2027-04-29까지 · 월·화·목·금",
+    when: "게시 종료일(참고) 2027-04-29 · 월·화·목·금",
     desc: "2024년 창단, 전용 실내구장과 실외구장을 갖춘 엘리트 육성반. 김민수 감독.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/incheon/679a9d75-3354-4ac7-beed-86ff7ae6caaa" }]
   },
@@ -43577,7 +43582,7 @@ const MEDIA_ITEMS = [
     target: "초1~3·미취학 (U8·U10)",
     where: "서울 강서 · KBS스포츠월드 실외 풋살장 3면·실내구장",
     when: "모집 마감 2027-12-02 · 월~금 17~19시(주 3회 이상)",
-    desc: "입단 테스트 없음. 기본기·개인 기술 중심, 저학년부터 연습경기·대회 참가. 문의: 김승희 대표 010-3321-1742 / 김신철 감독 010-3007-3798.",
+    desc: "입단 테스트 없음. 기본기·개인 기술 중심, 저학년부터 연습경기·대회 참가. 문의는 공고 링크로.",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/seoul/193b7687-9eb5-40cc-8d2b-59dfbe474c04" }]
   },
   {
@@ -43586,7 +43591,7 @@ const MEDIA_ITEMS = [
     title: "킥스타FC (2027)",
     target: "초3~6 (3·4·5학년 모집) · 전 포지션",
     where: "경기 성남",
-    when: "게시 2027-02-01까지 · 월~토",
+    when: "게시 종료일(참고) 2027-02-01 · 월~토",
     desc: "해외 대회·글로벌 축구 캠프·국제 교류를 함께하는 팀. 3·4·5학년 선수 모집 공고(위 일정은 공고 게시 종료일).",
     links: [{ label: "축고 모집 공고", url: "https://chukgo.kr/recruitment/gyeonggi/13d5aa2e-a925-4de5-a0b4-295acdcbb3a3" }]
   },
@@ -43627,7 +43632,7 @@ const MEDIA_ITEMS = [
     target: "U8(2019·2020년생)·U9(2018년생)·U10(2017년생)",
     where: "울산 동구 서부구장 인조잔디구장",
     when: "서류 ~2026-12-02 18:00 · 실기 2026-12-05(토) 13~18시",
-    desc: "2026-11-24 공지. 구단 홈페이지 신청서 작성 후 이메일(kimminsuo@uhfc.co.kr) 제출. 문의 052-209-7132.",
+    desc: "2026-11-24 공지. 구단 홈페이지 신청서 작성 후 제출. 문의 052-209-7132.",
     links: [{ label: "울산 HD 공지", url: "https://www.uhdfc.com/board/board_view.php?buid=news_n&no_seq=59401&page=1&s_field=bd_title&s_value=" }]
   },
   {
@@ -43647,7 +43652,7 @@ const MEDIA_ITEMS = [
     target: "초2~5 (2015~2018년생)",
     where: "경기 김포 · 지정 훈련장 자가 이동",
     when: "접수 10/27~11/11 18:00 · 1차 11/15 · 2차 11/18~19 · 발표 11/20",
-    desc: "구단 공식 홈페이지 지원서를 작성해 이메일(gimpo_fc@naver.com)로 제출. 1차 공개테스트 후 합격자 대상 2차 합동훈련 테스트. 이종민 U-12 감독. 문의 031-997-9525.",
+    desc: "구단 공식 홈페이지 지원서를 작성해 제출. 1차 공개테스트 후 합격자 대상 2차 합동훈련 테스트. 이종민 U-12 감독. 문의 031-997-9525.",
     links: [{ label: "STN 뉴스 보도", url: "https://www.stnsports.co.kr/news/articleView.html?idxno=325019" }]
   },
   {
@@ -43657,7 +43662,7 @@ const MEDIA_ITEMS = [
     target: "U12 초3~5 / U15 초6 / U18 중3 (2026년 기준)",
     where: "경기 화성",
     when: "서류 9/28~10/12 15:00 → 실기 U18 10/18 · U15 10/24 · U12 10/25",
-    desc: "지원서류(입단 지원서·동의서·서약서)를 내려받아 이메일(hsfc2022@daum.net) 제출. 지정학교 없음·기숙사 및 합숙 숙소 미운영(개인별 통학). 문의 031-366-4076·4090.",
+    desc: "지원서류(입단 지원서·동의서·서약서)를 내려받아 제출. 지정학교 없음·기숙사 및 합숙 숙소 미운영(개인별 통학). 문의 031-366-4076·4090.",
     links: [{ label: "화성FC 공지", url: "https://www.hwaseongfc.com/news/notice.php?boardid=notice&category=&idx=153&mode=view&offset=&sk=&sw=" }]
   },
   {
@@ -43705,7 +43710,7 @@ const MEDIA_ITEMS = [
     ages: ["all"], // 초·중등 대회·U12·아카데미 전반
     title: "채진TV (@chaejin_tv)",
     target: "유소년 축구 중계·하이라이트·유소년 프로젝트 '스타라이즈'",
-    where: "유튜브 · 구독자 53.1K · 영상 1.1K",
+    where: "유튜브 · 구독자 5.31만 · 영상 1,100",
     when: "채널 (2017년 개설) · 최근 업로드: 스타라이즈 2기 EP.06",
     desc: "'The Home of Korean Youth Football'. 서울특별시축구협회장기 초·중등부 결승 등 각급 유소년 대회 중계·골 하이라이트, 해외 U12 친선전(호주 APRO FC 등), 위자드·DPS 아카데미 졸업 영상, 유소년 프로젝트 '스타라이즈'(2기 EP.06, 3기 우수선수 선발전 심사 피드백) 등을 올리는 채널.",
     links: [{ label: "채진TV 유튜브", url: "https://www.youtube.com/@chaejin_tv" }]
@@ -43715,7 +43720,7 @@ const MEDIA_ITEMS = [
     ages: ["u15", "u18"], // K리그 U14·U15·U17·U18
     title: "K LEAGUE YOUTH (@KLEAGUEYOUTH)",
     target: "K리그 주니어 · K리그 유스 챔피언십 공식 채널",
-    where: "유튜브 · 구독자 22.5K · 영상 964",
+    where: "유튜브 · 구독자 2.25만 · 영상 964",
     when: "채널 (2021년 개설)",
     desc: "K리그 U14·U15·U17·U18 챔피언십 결승·하이라이트, K리그 아시안 유스 챔피언십, K리그 유스 챔피언십 티저·우승 세리머니 등 프로 유스 공식 영상.",
     links: [{ label: "K LEAGUE YOUTH 유튜브", url: "https://www.youtube.com/@KLEAGUEYOUTH" }]
@@ -43725,7 +43730,7 @@ const MEDIA_ITEMS = [
     ages: ["all"], // 유소년 전반·엄브로 고다지드림 시리즈
     title: "고다지 GODZ (@godz_godz)",
     target: "유소년 축구 콘텐츠 · 엄브로 고다지드림 시리즈",
-    where: "유튜브 · 구독자 47.4K · 영상 294",
+    where: "유튜브 · 구독자 4.74만 · 영상 294",
     when: "채널 (2016년 개설)",
     desc: "유소년 스포츠 문화 브랜드. 전액 장학 해외 원정 '엄브로 고다지드림' 시리즈(2기 ROAD TO UMBRO CUP 등), 고다지 11대11 프로젝트, 유소년 원데이 클래스 등. 엄브로와 함께 고다지드림 선수를 매년 선발한다.",
     links: [{ label: "고다지 GODZ 유튜브", url: "https://www.youtube.com/@godz_godz" }]
@@ -43775,7 +43780,7 @@ const MEDIA_ITEMS = [
     ages: ["all"], // 축구 레슨·유소년 영재센터
     title: "이강TV (@TV-km3pt)",
     target: "축구 레슨 · 유소년 영재센터 콘텐츠",
-    where: "유튜브 · 구독자 112K · 영상 68",
+    where: "유튜브 · 구독자 11.2만 · 영상 68",
     when: "채널",
     desc: "이강 유튜브 채널. 개인 축구 레슨 문의(카카오톡 kang9209)와 '이강의 영재센터' 시리즈 등 유소년 선수 관련 영상을 올린다. ※ 최신 업로드 활동은 재확인 필요.",
     links: [{ label: "이강TV 유튜브", url: "https://www.youtube.com/@TV-km3pt" }]
@@ -43786,7 +43791,7 @@ const MEDIA_ITEMS = [
     title: "드림캠 탑팀 선발전 (U9·U10·U11)",
     target: "U9(초3)·U10(초4)·U11(초5)",
     where: "충북 제천시 제천축구센터 3구장 A·B구장 · 전국 공개",
-    when: "2026 선발전: 신청 10월 마감 → 1차 발표 10/28 17:00(위고 유튜브) → 최종 11/4 제천축구센터 3구장 A·B구장(U10·U11)·11/5(U9) · 2027 일정 미공개(2026-12-28 기준)",
+    when: "2026 선발전: 신청 10월 마감 → 1차 발표 10/28 17:00(위고 유튜브) → 최종 11/4 제천축구센터 3구장 A·B구장(U10·U11)·11/5(U9) · 2027 일정 미공개(2026-12-29 기준)",
     desc: "축구 전용 AI 카메라 '드림캠'이 여는 전국 선발전. 600석 규모가 조기 마감됐고, U11 심사위원에는 드림캠 탑팀 이천수 감독을 비롯해 16명의 지도자가 참여했다. 최종 선발전은 11월 4일 제천축구센터 3구장 A·B구장에서 열렸으며, U10 지도진은 토니 감독·윌리안 심사위원, U11 지도진은 신수진 수석코치가 맡았다. 선발 선수는 일본 FD 챌린지컵(4월)·스페인 Tarraco Cup(6월)·미국 유스 월드컵(7월) 참가. 선발전 현장은 위고 유튜브 라이브(카메라 10대)로 중계.",
     links: [{ label: "미디어유스 마감 기사", url: "https://www.mediayouth.kr/news/1008676" }, { label: "유스연합 최종 선발전", url: "https://www.youthassembly.kr/news/1021543" }, { label: "드림캠 유튜브", url: "https://www.youtube.com/@dreamcamofficial" }]
   },
@@ -43796,8 +43801,8 @@ const MEDIA_ITEMS = [
     title: "드림캠 유소년 축구대회 1차 (2026 · 제천)",
     target: "유소년 축구팀 · 참가 인원 약 2,000명",
     where: "충북 제천시 신동축구센터 (제천축구센터 · 북부로 1860)",
-    when: "2026-03-06 ~ 03-08 · 종료(참고) · 2027 일정 미공개(2026-12-28 기준)",
-    desc: "제천시 '2026년 스포츠대회 일정'에 실린 드림캠 유소년 축구대회 1차(3.6~3.8, 신동축구센터, 참가 약 2,000명). 같은 해 2차(6.12~14)와 함께 제천에서 열린 드림캠 유소년 대회예요. 2027년 대회·접수 일정은 2026-12-28 기준 공개되지 않았습니다.",
+    when: "2026-03-06 ~ 03-08 · 종료(참고) · 2027 일정 미공개(2026-12-29 기준)",
+    desc: "제천시 '2026년 스포츠대회 일정'에 실린 드림캠 유소년 축구대회 1차(3.6~3.8, 신동축구센터, 참가 약 2,000명). 같은 해 2차(6.12~14)와 함께 제천에서 열린 드림캠 유소년 대회예요. 2027년 대회·접수 일정은 2026-12-29 기준 공개되지 않았습니다.",
     links: [{ label: "제천시 2026 스포츠대회 일정", url: "https://www.jecheon.go.kr/www/contents.do?key=49922" }]
   },
   {
@@ -43806,8 +43811,8 @@ const MEDIA_ITEMS = [
     title: "제5회 드림캠 유소년 축구대회 2차 (2026 · 제천)",
     target: "유소년 축구팀 · 참가 인원 약 2,000명",
     where: "충북 제천시 신동축구센터 / 제천축구센터",
-    when: "2026-06-12 ~ 06-14 · 종료(참고) · 2027 일정 미공개(2026-12-28 기준)",
-    desc: "제5회 드림캠 유소년 축구대회 2차. 제천시 일정표에는 6.12~14 · 신동축구센터 · 약 2,000명으로, JD뉴스(2026-06-05)는 같은 기간 제천축구센터에서 2000여 명이 참가한다고 보도했어요. 2027년 대회·접수 일정은 2026-12-28 기준 공개되지 않았습니다.",
+    when: "2026-06-12 ~ 06-14 · 종료(참고) · 2027 일정 미공개(2026-12-29 기준)",
+    desc: "제5회 드림캠 유소년 축구대회 2차. 제천시 일정표에는 6.12~14 · 신동축구센터 · 약 2,000명으로, JD뉴스(2026-06-05)는 같은 기간 제천축구센터에서 2000여 명이 참가한다고 보도했어요. 2027년 대회·접수 일정은 2026-12-29 기준 공개되지 않았습니다.",
     links: [{ label: "JD뉴스코리아 2026-06-05", url: "https://www.jdnews.co.kr/news/view.php?bIdx=20179" }, { label: "제천시 2026 스포츠대회 일정", url: "https://www.jecheon.go.kr/www/contents.do?key=49922" }]
   },
   {
@@ -43816,8 +43821,8 @@ const MEDIA_ITEMS = [
     title: "드림캠 U11 전국 시도대항 (2026 성료)",
     target: "U11(초5) · 전국 시도 대표 유소년",
     where: "드림캠 주최 · 해설 동반 라이브 중계",
-    when: "2026-10 성료(미디어유스 2026-10-13 보도) · 다음 대회 일정 미공개(2026-12-28 기준)",
-    desc: "드림캠이 연 U11 전국 시도대항. 지역 이름을 걸고 모인 선수들이 한 팀으로 호흡을 맞췄고, 드림캠은 이 대회에서 해설위원을 동반한 첫 라이브 중계를 진행해 현장에 오지 못한 학부모·관계자도 경기를 볼 수 있었어요. 2027년 개최·모집 일정은 2026-12-28 기준 공개되지 않았습니다.",
+    when: "2026-10 성료(미디어유스 2026-10-13 보도) · 다음 대회 일정 미공개(2026-12-29 기준)",
+    desc: "드림캠이 연 U11 전국 시도대항. 지역 이름을 걸고 모인 선수들이 한 팀으로 호흡을 맞췄고, 드림캠은 이 대회에서 해설위원을 동반한 첫 라이브 중계를 진행해 현장에 오지 못한 학부모·관계자도 경기를 볼 수 있었어요. 2027년 개최·모집 일정은 2026-12-29 기준 공개되지 않았습니다.",
     links: [{ label: "미디어유스 2026-10-13", url: "https://www.mediayouth.kr/news/1011894" }]
   },
   {
@@ -43841,13 +43846,13 @@ const MEDIA_ITEMS = [
     links: [{ label: "넥스트팀뉴스 선발 소식", url: "https://nextteamnews.com/ko-kr/articles/77" }, { label: "고다지 유튜브", url: "https://www.youtube.com/@godz_godz" }]
   },
   {
-    id: "barca-korea", cat: "camp", status: "soon",
+    id: "barca-korea", cat: "camp", status: "soon", start: "2026-12-26", end: "2026-12-29",
     ages: ["all"], // 유소년 (연령 표기 없음)
     title: "바르샤 아카데미 코리아 FCB 캠프",
     target: "유소년 (FC바르셀로나 공인 코치진)",
     where: "수원 · 서울 · 영월",
-    when: "2026 겨울 FCB 캠프 수원 12/26~29 진행 중 · 다음 캠프 일정 미공개",
-    desc: "FC바르셀로나 공식 파트너 ALVI Sports가 운영하는 공식 캠프. FCB 공식 훈련 방법론과 공인 코치진, 캠프별 MVP 선정. 2027년 5월 23~28일 바르셀로나 '바르샤 아카데미 월드컵 2027'(요한 크루이프 스타디움)과 APAC 2026(방콕) 대회도 안내. 문의 010-9623-7557 · info@barcaacademycampskorea.kr.",
+    when: "2026 겨울 FCB 캠프 수원 12/26~29 진행 중 (오늘 종료) · 다음 캠프 일정 미공개",
+    desc: "FC바르셀로나 공식 파트너 ALVI Sports가 운영하는 공식 캠프. FCB 공식 훈련 방법론과 공인 코치진, 캠프별 MVP 선정. 2027년 5월 23~28일 바르셀로나 '바르샤 아카데미 월드컵 2027'(요한 크루이프 스타디움)과 APAC 2026(방콕) 대회도 안내. 문의는 공식 캠프 페이지로.",
     links: [{ label: "ALVI Sports FCB 캠프", url: "https://www.alvi-sports.com/ko/fc-barcelona" }]
   },
   {
@@ -43866,7 +43871,7 @@ const MEDIA_ITEMS = [
     title: "KP5 Global Sports — 스페인 유학",
     target: "미취학~고2 전 연령 · 스페인 현지 클럽 활동",
     where: "인천 부평 (문의) · 스페인 현지",
-    when: "일정 협의 · 게시 2027-11-09까지",
+    when: "일정 협의 · 게시 종료일(참고) 2027-11-09",
     desc: "훈련을 넘어 스페인 현지 클럽 활동과 공식 경기 경험을 목표로 하는 선수, 보호자 없이 현지에 체류하며 식사·생활·학업 적응 지원이 필요한 선수를 위한 프로그램. 축고 공개 모집글.",
     links: [{ label: "축고 공고", url: "https://chukgo.kr/recruitment/incheon/851854bd-6077-4668-8f03-8c1faa4b00e1" }]
   },
@@ -44055,6 +44060,8 @@ function renderChips() {
 const REGION_ORDER = ["seoul", "incheon", "gyeonggi", "gangwon", "chungcheong", "jeolla", "yeongnam", "jeju"];
 const REGION_LABELS = { seoul: "서울", incheon: "인천", gyeonggi: "경기", gangwon: "강원", chungcheong: "충청", jeolla: "전라", yeongnam: "경상", jeju: "제주" };
 let activeRegion = "all";
+/* 검색어가 지역명 1글자와 정확히 일치하면 부분 문자열(예: 거제주니어→제주) 대신 지역 필드로 정확 매칭한다. */
+const SEARCH_REGION_KEYS = { "서울": "seoul", "인천": "incheon", "경기": "gyeonggi", "강원": "gangwon", "충청": "chungcheong", "전라": "jeolla", "경상": "yeongnam", "제주": "jeju" };
 
 function teamRegionKey(t) {
   return t.regionGroup === "honam" ? "jeolla" : t.regionGroup;
@@ -44102,7 +44109,9 @@ function renderTeamRegionChips() {
   const box = document.getElementById("teamRegionChips");
   if (!box) return;
   const dormOn = activeDormFilterKey() === "dorm";
-  const dormChip = '<button class="chip dorm-chip' + (dormOn ? " active" : "") + '" type="button" data-dorm="1" aria-pressed="' + (dormOn ? "true" : "false") + '">기숙사 ' + activeDormCount() + "</button>";
+  const dormCount = activeDormCount();
+  const dormLabel = dormCount === 0 ? "기숙사 0 · 확인 중" : "기숙사 " + dormCount;
+  const dormChip = '<button class="chip dorm-chip' + (dormOn ? " active" : "") + '" type="button" data-dorm="1" aria-pressed="' + (dormOn ? "true" : "false") + '">' + dormLabel + "</button>";
   box.innerHTML = dormChip + regionChipsHtml(teamRegionCount);
   const hint = document.getElementById("teamRegionHint");
   if (hint) {
@@ -44111,6 +44120,24 @@ function renderTeamRegionChips() {
       : activeRegion === "all"
         ? "← 옆으로 넘기기 · 다시 누르면 해제"
         : (REGION_LABELS[activeRegion] || "") + " 선택됨 · 다시 누르면 전체";
+  }
+  renderTeamFilterNote();
+}
+
+/* 유형 필터가 걸려 있을 때: 지역 칩 숫자는 전체 기준임을 알리고, 커뮤니티 참고는 부분집합임을 설명한다. */
+function renderTeamFilterNote() {
+  const el = document.getElementById("teamFilterNote");
+  if (!el) return;
+  const fk = activeDormFilterKey();
+  if (fk === "report") {
+    el.hidden = false;
+    el.textContent = "커뮤니티 참고 = 공식 확인이 아닌 익명 제보·캡처 참고치가 있는 일부 팀만 모은 필터예요 · 지역 칩 숫자는 전체 팀 기준";
+  } else if (fk !== "all") {
+    el.hidden = false;
+    el.textContent = "지역 칩 숫자는 선택한 유형 필터와 상관없이 전체 팀 기준이에요";
+  } else {
+    el.hidden = true;
+    el.textContent = "";
   }
 }
 
@@ -44214,6 +44241,7 @@ function matchTeam(t, q) {
     if (activeFilter === "dorm") return dormHas(t);
     return FILTERS[activeFilter](t);
   }
+  if (SEARCH_REGION_KEYS[q]) return teamRegionKey(t) === SEARCH_REGION_KEYS[q];
   const linkText = (t.links || []).map(function (l) { return l.label; }).join(" ");
   const hay = [t.name, t.region, t.type, t.badge.text, t.summaryResult, t.detailResult, t.feeShort, t.feeDetail, t.dorm, t.school, t.ground, t.contact, t.phone, t.report, t.coach, t.alumni, t.instagram || "", linkText].join(" ").toLowerCase();
   return hay.indexOf(q) !== -1;
@@ -44349,7 +44377,7 @@ function renderTeams() {
   const grid = document.getElementById("grid");
   const more = document.getElementById("u15More");
   if (!filtered.length) {
-    grid.innerHTML = '<div class="empty">조건에 맞는 팀이 없어요. 검색어나 필터·지역을 바꿔 보세요.</div>';
+    grid.innerHTML = '<div class="empty">조건에 맞는 팀이 없어요. 검색어나 필터·지역을 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetTeamFilters(\'u15\')">필터 초기화</button></div></div>';
     if (more) more.innerHTML = "";
     return;
   }
@@ -44361,6 +44389,44 @@ function toggleCard(id) {
   if (openSet.has(id)) openSet.delete(id);
   else openSet.add(id);
   renderTeams();
+}
+
+/* 빈 검색 결과의 '필터 초기화' — 현재 연령 탭의 검색어·유형·지역·기숙사 필터를 모두 풀고 다시 그린다. */
+function resetTeamFilters(age) {
+  resetSearchInput("search");
+  resetSearchInput("u12Search");
+  resetSearchInput("u18Search");
+  if (age === "u12") { activeU12Filter = "all"; u12Limit = PAGE_FIRST; }
+  else if (age === "u18") { activeU18Filter = "all"; u18Limit = PAGE_FIRST; }
+  else { activeFilter = "all"; u15Limit = PAGE_FIRST; }
+  activeRegion = "all";
+  try { sessionStorage.setItem("ysh-region", "all"); } catch (e) {}
+  renderChips();
+  renderU12Chips();
+  renderU18Chips();
+  renderTeamRegionChips();
+  renderFeeRegionChips();
+  renderTeams();
+  renderU12Teams();
+  renderU18Teams();
+  renderFees();
+}
+function resetSchedFilters() {
+  resetSearchInput("schedSearch");
+  activeSchedFilter = "all";
+  renderSchedChips();
+  renderSchedule();
+}
+function resetRecruitFilters() {
+  activeRecruitFilter = "all";
+  renderRecruitChips();
+  renderRecruit();
+}
+function resetAwayFilters() {
+  resetSearchInput("awaySearch");
+  activeAwayArea = "all";
+  renderAwayChips();
+  renderAway();
 }
 
 const TOUR_AGE_TAG_U12 = { key: "u12", text: "U-12 초등", cls: "green" };
@@ -44474,6 +44540,17 @@ function renderFeeRegionChips() {
   const box = document.getElementById("feeRegionChips");
   if (!box) return;
   box.innerHTML = regionChipsHtml(feeCountForRegion);
+  const note = document.getElementById("feeRegionNote");
+  if (note) {
+    if (activeRegion !== "all") {
+      note.hidden = false;
+      note.innerHTML = "현재 " + esc(REGION_LABELS[activeRegion] || "") + " 필터 적용 중 (팀·클럽 탭과 같은 지역 필터를 함께 써요) " +
+        '<button class="dorm-empty-btn reset-inline" type="button" onclick="setRegion(\'all\')">전체 보기</button>';
+    } else {
+      note.hidden = true;
+      note.textContent = "";
+    }
+  }
 }
 
 function feePublicCard(f) {
@@ -44581,6 +44658,13 @@ function renderFees() {
   const u18Notes = document.getElementById("u18FeeNotes");
   if (u18Notes) u18Notes.innerHTML = feeNotesHtml("u18");
 
+  const feePubHead = document.getElementById("feePubHead");
+  if (feePubHead) feePubHead.textContent = "1. 공식 공시·공개 공고로 확인된 월 회비 " + FEE_PUBLIC.length + "건";
+  const proFeeHead = document.getElementById("proFeeHead");
+  if (proFeeHead) proFeeHead.textContent = "2. 프로유스구단 U-15 회비·합숙 " + PRO_FEES.length + "곳 (2026.02.24 표)";
+  const anonFeeHead = document.getElementById("anonFeeHead");
+  if (anonFeeHead) anonFeeHead.textContent = "3. 일반 중학교·클럽 월 회비 " + ANON_GROUPS.reduce(function (n, g) { return n + g.items.length; }, 0) + "곳 (학부모 익명 참고치)";
+
   renderU12FeeList();
   renderU18Fees();
 }
@@ -44626,6 +44710,7 @@ function matchU12Team(t, q) {
     if (activeU12Filter === "dorm") return dormHas(t);
     return U12_FILTERS[activeU12Filter](t);
   }
+  if (SEARCH_REGION_KEYS[q]) return teamRegionKey(t) === SEARCH_REGION_KEYS[q];
   const linkText = (t.links || []).map(function (l) { return l.label; }).join(" ");
   const hay = [t.name, t.region, t.type, t.badge.text, t.summaryResult, t.detailResult, t.feeShort, t.feeDetail, t.feeTag, t.school, t.ground, t.contact, t.phone, t.coach, t.alumni, t.instagram || "", linkText].join(" ").toLowerCase();
   return hay.indexOf(q) !== -1;
@@ -44686,7 +44771,7 @@ function renderU12Teams() {
       const n18 = U18_TEAMS.filter(dormHas).length;
       grid.innerHTML = '<div class="empty dorm-empty"><strong>U-12는 통학 위주 · U-15/U-18 기숙사 보기</strong><p>기숙사·합숙 정보가 확인된 U-12 팀은 아직 없어요. 아래에서 U-15·U-18 기숙사 팀을 바로 볼 수 있어요.</p><div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="showDormAge(\'u15\')">U-15 기숙사 보기 (' + n15 + '곳)</button><button class="dorm-empty-btn" type="button" onclick="showDormAge(\'u18\')">U-18 기숙사 보기 (' + n18 + '곳)</button></div></div>';
     } else {
-      grid.innerHTML = '<div class="empty">조건에 맞는 U-12 팀이 없어요. 검색어나 필터·지역을 바꿔 보세요.</div>';
+      grid.innerHTML = '<div class="empty">조건에 맞는 U-12 팀이 없어요. 검색어나 필터·지역을 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetTeamFilters(\'u12\')">필터 초기화</button></div></div>';
     }
     if (more) more.innerHTML = "";
     return;
@@ -44738,6 +44823,7 @@ function matchU18Team(t, q) {
     if (activeU18Filter === "dorm") return dormHas(t);
     return U18_FILTERS[activeU18Filter](t);
   }
+  if (SEARCH_REGION_KEYS[q]) return teamRegionKey(t) === SEARCH_REGION_KEYS[q];
   const linkText = (t.links || []).map(function (l) { return l.label; }).join(" ");
   const hay = [t.name, t.region, t.type, t.badge.text, t.summaryResult, t.detailResult, t.feeShort, t.feeDetail, t.feeTag || "", t.dorm, t.school, t.ground, t.contact, t.phone, t.coach, t.alumni, t.instagram || "", t.report || "", linkText].join(" ").toLowerCase();
   return hay.indexOf(q) !== -1;
@@ -44769,7 +44855,7 @@ function teamCardU18(t, opt) {
         teamDetailHtml([
           { key: "result", text: t.detailResult },
           t.report ? { key: "report", text: t.report, html: '<span class="kv-label">' + esc(REPORT_LABEL) + '</span><span class="kv-txt">' + esc(srcText(t.report)) + "</span>", plain: t.report } : null,
-          { key: "fee", text: srcText(t.feeDetail) + " · " + t.feeShort },
+          { key: "fee", text: t.report ? "공식 공개 금액 없음 · 커뮤니티 참고 있음(아래 '커뮤니티 참고' 항목)" : (srcText(t.feeDetail) + " · " + t.feeShort) },
           { key: "coach", text: t.coach },
           { key: "ground", text: t.ground },
           { key: "contact", text: t.contact },
@@ -44797,7 +44883,7 @@ function renderU18Teams() {
   const more = document.getElementById("u18More");
   if (!grid) return;
   if (!filtered.length) {
-    grid.innerHTML = '<div class="empty">조건에 맞는 U-18 팀이 없어요. 검색어나 필터·지역을 바꿔 보세요.</div>';
+    grid.innerHTML = '<div class="empty">조건에 맞는 U-18 팀이 없어요. 검색어나 필터·지역을 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetTeamFilters(\'u18\')">필터 초기화</button></div></div>';
     if (more) more.innerHTML = "";
     return;
   }
@@ -44835,8 +44921,9 @@ function toggleU18Card(id) {
 var exampleOpen = { u12: true, u15: true, u18: true };
 var exampleClosed = { u12: false, u15: false, u18: false };
 function exampleTeamFor(age) {
-  if (age === "u12") { for (var i = 0; i < U12_TEAMS.length; i++) if (U12_TEAMS[i].id === "gwanak-u12") return U12_TEAMS[i]; }
-  if (age === "u15") { for (var j = 0; j < TEAMS.length; j++) if (TEAMS[j].id === "gwanak") return TEAMS[j]; }
+  /* 2026-12-29: 목록 첫 화면(기본 정렬 첫 10팀)과 겹치지 않는 대표 팀으로 — U-12 부평구청 유소년 축구단(전액지원) · U-15 인천유나이티드 U15 광성중 · U-18 울산HD U18 현대고 */
+  if (age === "u12") { for (var i = 0; i < U12_TEAMS.length; i++) if (U12_TEAMS[i].id === "bupyeong-gu-youth-u12") return U12_TEAMS[i]; }
+  if (age === "u15") { for (var j = 0; j < TEAMS.length; j++) if (TEAMS[j].id === "gwangseong") return TEAMS[j]; }
   if (age === "u18") { for (var k = 0; k < U18_TEAMS.length; k++) if (U18_TEAMS[k].id === "pro-ulsan") return U18_TEAMS[k]; }
   return null;
 }
@@ -44893,6 +44980,8 @@ function renderU18Fees() {
   const box = document.getElementById("u18FeeList");
   if (!box) return;
   const entries = sortTeamsByRegion(u18FeeEntries().filter(function (t) { return activeRegion === "all" || teamRegionKey(t) === activeRegion; }));
+  const u18Head = document.getElementById("u18FeeHead");
+  if (u18Head) u18Head.textContent = "2. 커뮤니티 참고 " + u18FeeEntries().length + "곳 (고등부 회비 캡처 2026-12-26 · 프로유스 표 2026.02.24)";
   if (!entries.length) {
     box.innerHTML = '<div class="empty">선택한 지역의 U-18 익명 회비 참고치가 아직 없어요. 다른 지역 버튼을 누르거나, 선택한 지역 버튼을 한 번 더 누르면 전체 지역을 볼 수 있어요.</div>';
     return;
@@ -44949,10 +45038,28 @@ function channelAgeScoped() {
   return MEDIA_ITEMS.filter(function (m) { return m.cat === "media" && ageMatches(m.ages, activeAge); });
 }
 
+/* 기간(start·end)이 있는 모집·캠프는 오늘 날짜로 상태를 자동 판별한다 (예: 12/26~12/29 캠프 → 12/29 '진행 중 (오늘 종료)'). */
+function mediaTodayStr() {
+  try {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  } catch (e) { return ""; }
+}
+function mediaStatusView(m) {
+  if (m && m.start && m.end) {
+    var today = mediaTodayStr();
+    if (today) {
+      if (today > m.end) return { text: "종료(참고)", cls: "neutral", point: "neutral" };
+      if (today >= m.start) return { text: today === m.end ? "진행 중 (오늘 종료)" : "진행 중", cls: "amber", point: "amber" };
+    }
+  }
+  var base = MEDIA_STATUS[m.status] || MEDIA_STATUS.closed;
+  return { text: base.text, cls: base.cls, point: MEDIA_POINT[m.status] || "neutral" };
+}
 function mediaCard(m) {
-  const st = MEDIA_STATUS[m.status];
+  const st = mediaStatusView(m);
   const linksHtml = m.links.map(function (l) { return extLink(l.url, l.label); }).join("");
-  const whenK = "qk-" + (MEDIA_POINT[m.status] || "neutral");
+  const whenK = "qk-" + st.point;
   return '<div class="m-card" data-cat="' + m.cat + '" data-status="' + m.status + '">' +
     '<div class="row-top">' +
       '<div><div class="m-title">' + esc(m.title) + '</div><div class="m-sub">' + esc(m.target) + " · " + esc(m.where) + "</div></div>" +
@@ -44979,7 +45086,17 @@ function renderRecruitChips() {
   }).join("");
 }
 
+function renderRecruitMultiNote() {
+  const el = document.getElementById("recruitMultiNote");
+  if (!el) return;
+  const all = MEDIA_ITEMS.filter(function (m) { return m.cat !== "media"; });
+  function cnt(age) { return all.filter(function (m) { return ageMatches(m.ages, age); }).length; }
+  const a = cnt("u12"), b = cnt("u15"), c = cnt("u18");
+  const multi = all.filter(function (m) { return m.ages.length !== 1; }).length;
+  el.textContent = "전체 " + all.length + "건 · 한 공고가 여러 연령에 걸치면 연령별 합계(U-12 " + a + " + U-15 " + b + " + U-18 " + c + " = " + (a + b + c) + "건)가 전체보다 클 수 있어요(다연령 공고 " + multi + "건 포함).";
+}
 function renderRecruit() {
+  renderRecruitMultiNote();
   const scoped = recruitAgeScoped();
   const filtered = scoped.filter(RECRUIT_STATUS_FILTERS[activeRecruitFilter] || RECRUIT_STATUS_FILTERS.all);
   const cnt = document.getElementById("recruitCountText");
@@ -44993,7 +45110,7 @@ function renderRecruit() {
   const grid = document.getElementById("recruitGrid");
   if (!grid) return;
   if (!filtered.length) {
-    grid.innerHTML = '<div class="empty">조건에 맞는 항목이 없어요. 필터를 바꿔 보세요.</div>';
+    grid.innerHTML = '<div class="empty">조건에 맞는 항목이 없어요. 필터를 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetRecruitFilters()">필터 초기화</button></div></div>';
     return;
   }
   grid.innerHTML = filtered.map(mediaCard).join("");
@@ -45228,10 +45345,10 @@ const SCHEDULE = [
    "U-15"
   ],
   "status": "expected",
-  "date": "2026.12 ~ 2027.01 (예상)",
+  "date": "2026.12 ~ 2027.01 (예상 · 전년 12월~1월 개최 기준)",
   "sort": "2026-12-06",
   "month": "2026-12",
-  "monthLabel": "2026년 12월",
+  "monthLabel": "2026년 12월 ~ 2027년 1월",
   "region": "경남 창녕",
   "venue": "창녕스포츠파크 (예년 대회 기준)",
   "address": "경남 창녕군 부곡면 상사창길 58",
@@ -45350,6 +45467,62 @@ const SCHEDULE = [
    {
     "label": "필드매니저 2027 일정",
     "url": "https://fieldmanager.kr/tournaments/"
+   }
+  ]
+ },
+ {
+  "id": "s-jinju-winter",
+  "name": "진주성 축구 스토브리그 동계전지훈련",
+  "ages": [],
+  "status": "confirmed",
+  "date": "2027.01.02 ~ 02.15",
+  "sort": "2027-01-02",
+  "month": "2027-01",
+  "monthLabel": "2027년 1월",
+  "region": "경남 진주",
+  "venue": "진주스포츠파크 · 모덕체육공원",
+  "address": "",
+  "addrKind": "none",
+  "venueNote": "진주시 체육시설 대관 공지 기준 · 스토브리그 전지훈련으로 1.2~2.15 09~19시 축구장 사용 불가",
+  "hosts": "미확인",
+  "teams": "미확인",
+  "confirmedBasis": "진주시 통합예약시스템 체육시설 공지(2026.12.14)",
+  "note": "진주시 대관 공지에 대회명·기간만 공개. 연령부·참가팀·주최는 별도 확인 필요.",
+  "mapQuery": "진주스포츠파크",
+  "mapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC",
+  "kakaoUrl": "",
+  "sources": [
+   {
+    "label": "진주시 통합예약시스템 공지",
+    "url": "https://www.jinju.go.kr/yeyak/08875/08905.web"
+   }
+  ]
+ },
+ {
+  "id": "s-iksan-winter",
+  "name": "2027 익산 동계 스토브리그",
+  "ages": [],
+  "status": "confirmed",
+  "date": "2027.01.04 ~ 01.11",
+  "sort": "2027-01-04",
+  "month": "2027-01",
+  "monthLabel": "2027년 1월",
+  "region": "전북 익산",
+  "venue": "익산축구공원 · 한솔공원축구장",
+  "address": "",
+  "addrKind": "none",
+  "venueNote": "유소년 클럽 동계 스토브리그 · 18개 팀 · 연령부 표기 없음(참가 팀 명단상 U-12 추정)",
+  "hosts": "익산시 · 익산시체육회 · 익산시축구협회 (주관 이리동풋볼스포츠클럽)",
+  "teams": "18개 팀",
+  "confirmedBasis": "NEXT TEAM NEWS 기사(2026.12.07)",
+  "note": "기사에 날짜·장소·18개 팀 명단 공개. 연령부·참가비·정확한 주소는 주최 측 공지 확인 필요.",
+  "mapQuery": "익산축구공원",
+  "mapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%EC%B6%95%EA%B5%AC%EA%B3%B5%EC%9B%90",
+  "kakaoUrl": "",
+  "sources": [
+   {
+    "label": "NEXT TEAM NEWS 기사",
+    "url": "https://nextteamnews.com/ko-kr/articles/62"
    }
   ]
  },
@@ -47390,7 +47563,7 @@ const SCHED_CHIPS = [
 function schedAgeScoped() {
   if (activeAge === "all") return SCHEDULE;
   const tag = AGE_SCHED_TAGS[activeAge];
-  return SCHEDULE.filter(function (t) { return t.ages.indexOf(tag) !== -1; });
+  return SCHEDULE.filter(function (t) { return !t.ages.length || t.ages.indexOf(tag) !== -1; });
 }
 
 function schedChipsForAge() {
@@ -47410,7 +47583,7 @@ function renderSchedChips() {
 /* 대회 일정 정렬 (2026-12-27): 오늘 기준 '가장 빨리 시작하는 다가오는 대회'부터 오름차순.
    - 일정 미정(날짜에 '미정')·연간 상시(시즌 리그·복수 개최)는 맨 아래 묶음
    - 지난해(오늘 연도 이전) 대회는 맨 뒤 참고 묶음 (데이터 삭제 없음) */
-const SCHED_TODAY_FALLBACK = "2026-12-28";
+const SCHED_TODAY_FALLBACK = "2026-12-29";
 
 function schedTodayStr() {
   try {
@@ -47429,8 +47602,15 @@ function schedIsAnnual(t) {
   if (/^\d{4}\.\d{1,2}\.\d{1,2}/.test(d)) return false;
   const m = d.match(/^\s*(\d{4})\.(\d{1,2})/);
   if (!m) return false;
-  const sm = parseInt(m[2], 10);
-  const mm = d.slice(m[0].length).match(/[~·]\s*(\d{1,2})(?!\d)/);
+  const sy = parseInt(m[1], 10), sm = parseInt(m[2], 10);
+  const rest = d.slice(m[0].length);
+  /* "2026.12 ~ 2027.01" 같은 해 넘김 기간은 연간 대회가 아니다(기존 정규식은 '2027'의 '27'을 월로 읽어 연간으로 오분류). */
+  const my = rest.match(/[~·]\s*(\d{4})\.(\d{1,2})/);
+  if (my) {
+    const ey = parseInt(my[1], 10), em2 = parseInt(my[2], 10);
+    return sy === ey && (em2 < sm || em2 - sm >= 2);
+  }
+  const mm = rest.match(/[~·]\s*(\d{1,2})(?!\d)/);
   if (!mm) return false;
   const em = parseInt(mm[1], 10);
   return em < sm || em - sm >= 2;
@@ -47503,15 +47683,25 @@ function schedDdayText(t) {
   if (e !== null && b !== null && e >= b) return "진행 중";
   return "";
 }
+function schedIsOngoing(t) {
+  const d = schedDaysTo(t);
+  if (d === null || d >= 0) return false;
+  const e = schedYmd(schedEndStr(t)), b = schedYmd(schedTodayStr());
+  return e !== null && b !== null && e >= b;
+}
 function schedNextList() {
   return schedAgeScoped().filter(function (t) {
-    return t.status === "confirmed" && schedPhase(t) === "upcoming" && schedDaysTo(t) !== null && schedDaysTo(t) >= 0;
-  }).sort(function (a, b) { return a.sort < b.sort ? -1 : (a.sort > b.sort ? 1 : 0); }).slice(0, 3);
+    return t.status === "confirmed" && schedPhase(t) === "upcoming" && schedDaysTo(t) !== null && (schedDaysTo(t) >= 0 || schedIsOngoing(t));
+  }).sort(function (a, b) {
+    const oa = schedIsOngoing(a) ? 0 : 1, ob = schedIsOngoing(b) ? 0 : 1;
+    if (oa !== ob) return oa - ob;
+    return a.sort < b.sort ? -1 : (a.sort > b.sort ? 1 : 0);
+  }).slice(0, 3);
 }
 function schedNextHtml() {
   const list = schedNextList();
   if (!list.length) return "";
-  let html = '<div class="sched-next-head">다가오는 확정 대회 <span>오늘 ' + esc(schedTodayStr()) + ' 기준</span></div><div class="sched-next-list">';
+  let html = '<div class="sched-next-head">진행 중·다가오는 확정 대회 <span>오늘 ' + esc(schedTodayStr()) + ' 기준</span></div><div class="sched-next-list">';
   list.forEach(function (t) {
     const dd = schedDdayText(t);
     const shortDate = String(t.date || "").replace(/\s*\(.*$/, "").trim();
@@ -47524,7 +47714,7 @@ function schedNextHtml() {
 }
 
 function matchSched(t, q) {
-  if (activeAge !== "all" && t.ages.indexOf(AGE_SCHED_TAGS[activeAge]) === -1) return false;
+  if (activeAge !== "all" && t.ages.length && t.ages.indexOf(AGE_SCHED_TAGS[activeAge]) === -1) return false;
   if (!q && !SCHED_FILTERS[activeSchedFilter](t)) return false;
   if (!q) return true;
   const hay = [t.name, t.region, t.venue, t.address, t.venueNote, t.hosts, t.teams, t.note, t.date, t.ages.join(" ")].join(" ").toLowerCase();
@@ -47533,7 +47723,7 @@ function matchSched(t, q) {
 
 function schedCard(t) {
   const st = SCHED_STATUS[t.status];
-  const ageTags = t.ages.map(function (a) { return '<span class="tag blue">' + esc(a) + "</span>"; }).join("");
+  const ageTags = t.ages.length ? t.ages.map(function (a) { return '<span class="tag blue">' + esc(a) + "</span>"; }).join("") : '<span class="tag amber">연령 미확인</span>';
   const addrCls = t.address ? "s-addr" : "s-addr none";
   const addrText = t.address ? t.address : "경기장 주소 공개 확인 필요";
   const dateCls = t.status === "confirmed" ? "qk-green" : "qk-amber";
@@ -47566,7 +47756,20 @@ function schedCard(t) {
   "</div>";
 }
 
+function renderSchedMultiNote() {
+  const el = document.getElementById("schedMultiNote");
+  if (!el) return;
+  const ages = ["U-12", "U-15", "U-18"];
+  function scoped(a) { return SCHEDULE.filter(function (t) { return !t.ages.length || t.ages.indexOf(a) !== -1; }); }
+  const sum = ages.reduce(function (n, a) { return n + scoped(a).length; }, 0);
+  const conf = SCHEDULE.filter(function (t) { return t.status === "confirmed"; });
+  const confSum = ages.reduce(function (n, a) { return n + scoped(a).filter(function (t) { return t.status === "confirmed"; }).length; }, 0);
+  const multi = SCHEDULE.filter(function (t) { return t.ages.length > 1; }).length;
+  const unknown = SCHEDULE.filter(function (t) { return !t.ages.length; }).length;
+  el.textContent = "전체 " + SCHEDULE.length + "개(확정 " + conf.length + "개) 기준 · 대회 1개가 여러 연령에 걸치면 연령별 합계(" + sum + "건 · 확정 " + confSum + "건)가 전체보다 커요 (다연령 " + multi + "개" + (unknown ? " · 연령 미확인 " + unknown + "개" : "") + ").";
+}
 function renderSchedule() {
+  renderSchedMultiNote();
   const q = String(document.getElementById("schedSearch").value || "").trim().toLowerCase();
   const searching = q.length > 0;
   const filtered = SCHEDULE.filter(function (t) { return matchSched(t, q); });
@@ -47585,7 +47788,7 @@ function renderSchedule() {
   if (nextEl) nextEl.innerHTML = schedNextHtml();
   const box = document.getElementById("schedGrid");
   if (!filtered.length) {
-    box.innerHTML = '<div class="empty">조건에 맞는 대회가 없어요. 검색어나 필터를 바꿔 보세요.</div>';
+    box.innerHTML = '<div class="empty">조건에 맞는 대회가 없어요. 검색어나 필터를 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetSchedFilters()">필터 초기화</button></div></div>';
     return;
   }
   const order = {};
@@ -47828,7 +48031,7 @@ const AWAY_GUIDES = [
     "name": "마노",
     "kind": "양식",
     "address": "경북 경주시 황성로 61-21",
-    "dist": "경기장에서 직선 약 1000m",
+    "dist": "경기장에서 직선 약 1.0km",
     "note": "황성동 양식당",
     "links": [
      {
@@ -52176,7 +52379,7 @@ function renderAway() {
     }
   }
   if (!filtered.length) {
-    box.innerHTML = '<div class="empty">조건에 맞는 대회장이 없어요. 검색어나 지역 버튼을 바꿔 보세요.</div>';
+    box.innerHTML = '<div class="empty">조건에 맞는 대회장이 없어요. 검색어나 지역 버튼을 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetAwayFilters()">필터 초기화</button></div></div>';
     return;
   }
   box.innerHTML = filtered.map(awayCard).join("");
@@ -52184,7 +52387,7 @@ function renderAway() {
 
 function toggleAwayCard(id) {
   if (awayOpenSet.has(id)) awayOpenSet.delete(id);
-  else awayOpenSet.add(id);
+  else { awayOpenSet.clear(); awayOpenSet.add(id); }
   renderAway();
 }
 
