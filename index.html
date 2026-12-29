@@ -47604,7 +47604,7 @@ function schedIsAnnual(t) {
   if (!m) return false;
   const sy = parseInt(m[1], 10), sm = parseInt(m[2], 10);
   const rest = d.slice(m[0].length);
-  /* "2026.12 ~ 2027.01" 같은 해 넘김 기간은 연간 대회가 아니다(기존 정규식은 '2027'의 '27'을 월로 읽어 연간으로 오분류). */
+  /* "2026.12 ~ 2027.01"처럼 해를 넘기는 기간은 연간 대회가 아니다. 또 "(전년 12월~1월)" 같은 설명 문구의 '~1월'을 월 범위로 오인하지 않도록 연도가 붙은 범위를 먼저 읽는다. */
   const my = rest.match(/[~·]\s*(\d{4})\.(\d{1,2})/);
   if (my) {
     const ey = parseInt(my[1], 10), em2 = parseInt(my[2], 10);
