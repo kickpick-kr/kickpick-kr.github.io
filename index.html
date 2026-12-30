@@ -1834,6 +1834,15 @@ html[data-tab="home"] .hero-search { display: none; }
 }
 /* 2026-12-30 밤: 원정 KPI '팁 30' 숫자가 혼자 줄바꿈되지 않게 묶음 */
 .kpi-nowrap { white-space: nowrap; }
+/* 2026-12-30 밤: 팀·클럽 필터 모바일 — 지역 칩 3+3+3(U-15·U-18) / 4+4(U-12) 균형 그리드 + 유형 칩 1줄 고정 (PC는 기존 유지) */
+@media (max-width: 520px) {
+  #teamRegionChips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; row-gap: 6px; }
+  #teamRegionChips.u12-regions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; row-gap: 6px; }
+  #teamRegionChips .chip { min-width: 0; min-height: 38px; padding: 0 4px; text-align: center; font-size: 12.5px; letter-spacing: -0.02em; }
+  #teamRegionChips.u12-regions .chip { font-size: 12px; }
+  .team-type-row .chips { flex-wrap: nowrap; gap: 4px; row-gap: 4px; }
+  .team-type-row .chips .chip { flex: 0 1 auto; min-width: 0; min-height: 34px; padding: 5px 7px; font-size: 11px; letter-spacing: -0.02em; }
+}
 /* 2026-12-30: 리그·대회일정·모집·캠프·유튜브·채널 닫힌 카드 안쪽 일정/활동 박스 여백 살짝 정리 */
 .s-card, .m-card { padding: 14px; }
 .s-card > .quick-grid, .m-card > .quick-grid { margin-top: 8px; }
@@ -45084,6 +45093,7 @@ function renderTeamRegionChips() {
   const dormLabel = dormCount === 0 ? "기숙사 0 · 확인 중" : "기숙사 " + dormCount;
   /* 2026-12-30: U-12 초등은 기숙사가 없어 '기숙사 0 · 확인 중' 필터를 숨김 (U-15·U-18만 표시) */
   const dormChip = activeAge === "u12" ? "" : '<button class="chip dorm-chip' + (dormOn ? " active" : "") + '" type="button" data-dorm="1" aria-pressed="' + (dormOn ? "true" : "false") + '">' + dormLabel + "</button>";
+  box.classList.toggle("u12-regions", activeAge === "u12");
   box.innerHTML = dormChip + regionChipsHtml(teamRegionCount);
   const hint = document.getElementById("teamRegionHint");
   if (hint) {
