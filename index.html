@@ -655,6 +655,41 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 .list-meta > span:first-child { color: var(--quiet); font-weight: 700; }
 .list-meta .sched-legend { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+/* 2026-12-30 밤: 'ⓘ 정보 출처'를 목록 요약 줄(list-meta) 오른쪽 끝(공개 확인 문구 옆)으로 이동 — 필터 버튼 밑 빈 줄 제거 */
+.list-meta > span:nth-of-type(2) { margin-left: auto; }
+.list-meta .criteria-details { flex: 0 0 auto; margin-left: 0; min-width: 0; }
+.list-meta .criteria-details[open] { flex: 1 1 100%; }
+.list-meta .criteria-details > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  width: auto;
+  min-height: 44px;
+  margin: -13px 0;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--faint);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: right;
+  white-space: nowrap;
+}
+.list-meta .criteria-details > summary .info-ic { width: 12px; height: 12px; }
+.list-meta .criteria-details[open] > summary { width: 100%; justify-content: flex-start; margin: 0; color: var(--em-ink); font-weight: 700; }
+@media (max-width: 520px) {
+  #panel-teams .list-meta { flex-wrap: nowrap; gap: 2px 4px; font-size: 12.5px; }
+  #panel-teams .list-meta:has(.criteria-details[open]) { flex-wrap: wrap; }
+  #panel-teams .list-meta > span:first-child { flex: 0 0 auto; }
+  #panel-teams .list-meta > span:nth-of-type(2) { flex: 0 1 auto; min-width: 0; text-align: right; line-height: 1.3; }
+  #panel-teams .list-meta .criteria-details > summary { padding: 4px 0 4px 2px; gap: 2px; font-size: 11px; }
+  #panel-teams .list-meta .criteria-details > summary .info-ic { width: 11px; height: 11px; }
+}
 .region-sel {
   display: inline-block;
   margin-right: 5px;
@@ -757,12 +792,14 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
-  transition: border-color 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 .team-card.open { border-color: var(--em-line); box-shadow: var(--shadow-md); }
+/* 2026-12-30 밤: PC 카드 hover — 배경 덮기 대신 초록 테두리 + 은은한 그림자 + 1px 리프트(닫힌 카드만)로 흰/민트 교차 카드 모두 또렷하게 구분 */
 @media (hover: hover) {
-  .team-card:hover { border-color: var(--card-hover-line); background: var(--card-hover-bg); }
-  .away-card:hover { border-color: var(--card-hover-line); background: var(--card-hover-bg); }
+  .team-card:not(.open):hover,
+  .away-card:not(.open):hover { border-color: #059669; box-shadow: 0 6px 18px rgba(4, 120, 87, 0.14); transform: translateY(-1px); }
+  #awayGrid .away-card:not(.open):hover { border-color: #059669; }
 }
 .team-card:active, .away-card:active { border-color: var(--card-hover-line); background: var(--card-hover-bg); }
 .team-head {
@@ -1232,7 +1269,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .sl-sum:focus-visible, .sl-region > summary:focus-visible { outline: 3px solid var(--em); outline-offset: 2px; }
 
 /* ---------- 원정 가이드 ---------- */
-.away-card { min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.away-card { min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, transform 0.15s ease; }
 .away-card.open { border-color: var(--em-line); box-shadow: var(--shadow-md); }
 /* 2026-12-30 원정 30도시 카드 은은한 2톤 교차 배경 — 모바일 1열 홀/짝 · PC 2열(>=720px) 체커보드, 열린 카드 가독성 유지 */
 @media (max-width: 719px) {
@@ -1250,7 +1287,17 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   #awayGrid .away-card:nth-child(4n+2) .away-cta-row, #awayGrid .away-card:nth-child(4n+3) .away-cta-row { border-top-color: #D8EAE0; }
 }
 #awayGrid .away-card.open { border-color: var(--em-line); }
-@media (hover: hover) { #awayGrid .away-card:hover { border-color: var(--em-line); } }
+/* 2026-12-30 밤: 열린 카드(.open·.is-open·details[open])는 교차 체커 색과 무관하게 항상 순백 #FFFFFF — 내부 버튼·색 겹침 제거(닫힌 카드 체커보드는 유지) */
+#awayGrid .away-card.open, #awayGrid .away-card.is-open { background: #FFFFFF; border-color: var(--em-line); }
+#awayGrid .away-card:has(> details[open]) { background: #FFFFFF; border-color: var(--em-line); }
+#awayGrid .away-card.open .pl-item, #awayGrid .away-card.is-open .pl-item { background: var(--fill-2); }
+#awayGrid .away-card.open .pl-item.pl-stay, #awayGrid .away-card.is-open .pl-item.pl-stay { background: var(--stay-tint); }
+#awayGrid .away-card.open .pl-item.pl-food, #awayGrid .away-card.is-open .pl-item.pl-food { background: var(--food-tint); }
+#awayGrid .away-card.open .pl-item.pl-sight, #awayGrid .away-card.open .pl-item.pl-venue,
+#awayGrid .away-card.is-open .pl-item.pl-sight, #awayGrid .away-card.is-open .pl-item.pl-venue { background: var(--sight-tint); }
+#awayGrid .away-card.open .away-extra, #awayGrid .away-card.is-open .away-extra { background: var(--fill-2); }
+#awayGrid .away-card.open .away-tip, #awayGrid .away-card.is-open .away-tip { background: var(--em-tint); border: 0; }
+#awayGrid .away-card.open .away-cta-row, #awayGrid .away-card.is-open .away-cta-row { border-top-color: var(--line-soft); }
 .away-head-wrap { width: 100%; min-width: 0; max-width: 100%; padding: 15px 15px 13px; }
 .away-head { width: 100%; min-width: 0; max-width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font-family: inherit; cursor: pointer; display: block; }
 .away-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px 8px; min-width: 0; }
@@ -1556,15 +1603,15 @@ html[data-tab="home"] .hero-search { display: none; }
 /* 푸터 인스타·유튜브 — 핑크/레드 → 딥그린/슬레이트 */
 .site-foot .btn-link.ext-ig { background: var(--em-tint); border-color: var(--em-line); color: var(--em-ink); }
 .site-foot .btn-link.ext-yt { background: var(--slate-bg); border-color: var(--slate-bd); color: var(--slate-fg); }
-/* 원정 가이드 소제목 색 — 경기장 딥그린 / 숙소 인디고(파랑 지도 버튼과 구분) / 맛집 코랄 / 명소 슬레이트 */
+/* 원정 가이드 소제목 색 — 경기장 딥그린 / 숙소 골드 옐로우(파랑 지도 버튼과 구분) / 맛집 베리 로즈 / 명소 슬레이트 */
 .away-sec-title { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
 .away-sec-title::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 3px; background: #047857; }
 .away-sec-title.venue { color: #047857; }
 .away-sec-title.venue::before { background: #047857; }
-.away-sec-title.stay { color: #3730A3; }
-.away-sec-title.stay::before { background: #3730A3; }
-.away-sec-title.food { color: #C2410C; }
-.away-sec-title.food::before { background: #C2410C; }
+.away-sec-title.stay { color: #CA8A04; }
+.away-sec-title.stay::before { background: #CA8A04; }
+.away-sec-title.food { color: #BE123C; }
+.away-sec-title.food::before { background: #BE123C; }
 .away-sec-title.sight { color: #475569; }
 .away-sec-title.sight::before { background: #475569; }
 .away-sec-title span { margin-left: 0; font-weight: 600; font-size: 13px; color: var(--faint); }
@@ -1965,21 +2012,6 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       </button>
       <button class="chip fee-only-chip" type="button" id="feeOnlyToggle" aria-pressed="false" onclick="toggleFeeOnly()"><span>회비 공개팀</span><span class="chip-n" id="feeOnlyCount">0</span></button>
       <button class="chip fav-only-chip" type="button" id="favOnlyToggle" aria-pressed="false" onclick="toggleFavOnly()"><span class="fav-glyph" aria-hidden="true">★</span>내 팀 <span class="chip-n" id="favOnlyCount">0</span></button>
-      <details class="criteria-details" id="criteriaDetails">
-        <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
-        <div class="criteria-body">
-          <div class="trust-line" role="note" aria-label="자료 신뢰 기준">
-            <span class="trust-pill"><span class="trust-check" aria-hidden="true">✓</span> 공개 자료만 · 추측 없이 · 출처 확인 가능</span>
-            <span class="trust-date">2026-12-30 기준</span>
-          </div>
-          <div class="criteria-legend" aria-label="포인트 색상 안내">
-            <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
-            <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
-            <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
-          </div>
-          <p class="criteria-text">회비·기숙사 배지의 <b>커뮤니티 참고</b>는 공식 확인이 아닌 익명 제보·캡처 참고치예요. 학생·학부모 이름과 개인 연락처는 넣지 않았어요.</p>
-        </div>
-      </details>
     </div>
 
     <div class="filter-panel" id="filterPanel" hidden>
@@ -1999,6 +2031,21 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <div class="list-meta">
         <span id="u12CountText">U-12 510개 팀 · 지역순 10개씩</span>
         <span>개인 연락처 제외 · 공개 확인 자료만</span>
+      <details class="criteria-details" id="criteriaDetails">
+        <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
+        <div class="criteria-body">
+          <div class="trust-line" role="note" aria-label="자료 신뢰 기준">
+            <span class="trust-pill"><span class="trust-check" aria-hidden="true">✓</span> 공개 자료만 · 추측 없이 · 출처 확인 가능</span>
+            <span class="trust-date">2026-12-30 기준</span>
+          </div>
+          <div class="criteria-legend" aria-label="포인트 색상 안내">
+            <span class="legend-item"><span class="dot green"></span>우승·공식·모집</span>
+            <span class="legend-item"><span class="dot blue"></span>준우승·예정</span>
+            <span class="legend-item"><span class="dot amber"></span>제보·상시·기숙사</span>
+          </div>
+          <p class="criteria-text">회비·기숙사 배지의 <b>커뮤니티 참고</b>는 공식 확인이 아닌 익명 제보·캡처 참고치예요. 학생·학부모 이름과 개인 연락처는 넣지 않았어요.</p>
+        </div>
+      </details>
       </div>
       <div class="grid" id="u12Grid"></div>
       <div class="more-wrap" id="u12More"></div>
@@ -60787,6 +60834,22 @@ setTab = function (name, opts) {
   }
 };
 initHomeV1();
+
+/* 2026-12-30 밤: 'ⓘ 정보 출처'를 현재 연령 블록의 목록 요약 줄(list-meta) 오른쪽 끝에 붙인다 (U-12·U-15·U-18 공통 · 클릭 동작 그대로) */
+function placeTeamsCriteriaDetails() {
+  var d = document.getElementById("criteriaDetails");
+  if (!d) return;
+  var blockId = activeAge === "u15" ? "teamsBlockU15" : activeAge === "u18" ? "teamsBlockU18" : "teamsBlockU12";
+  var block = document.getElementById(blockId);
+  var meta = block && block.querySelector ? block.querySelector(".list-meta") : null;
+  if (meta && d.parentNode !== meta) meta.appendChild(d);
+}
+var _critOrigSetAge = setAge;
+setAge = function (age) {
+  _critOrigSetAge(age);
+  try { placeTeamsCriteriaDetails(); } catch (e) {}
+};
+try { placeTeamsCriteriaDetails(); } catch (e) {}
 
 </script>
 <script data-goatcounter="https://kickpick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
