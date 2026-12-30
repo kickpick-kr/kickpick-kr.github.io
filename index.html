@@ -746,6 +746,10 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 /* ---------- 카드 그리드 · 팀 카드 ---------- */
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; width: 100%; min-width: 0; max-width: 100%; }
 @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) {
+  /* 2026-12-30: PC 다열 그리드에서 펼친 카드(팀·클럽 · 원정 · 일정 · 대회 순위 · 모집 · 채널)는 한 행 전체를 쓰며 화면 가운데(최대 760px)에 넓게 */
+  .grid > .open, .grid > .is-open, .grid > details[open], .grid > :has(> details[open]) { grid-column: 1 / -1; width: 100%; max-width: 760px; justify-self: center; margin-inline: auto; }
+}
 .team-card {
   min-width: 0;
   max-width: 100%;
@@ -779,7 +783,12 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .tc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px 8px; min-width: 0; }
 .tc-title { display: flex; flex-direction: column; min-width: 0; flex: 1 1 180px; }
 .tc-side { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 0 1 auto; min-width: 0; max-width: 100%; }
-.team-name { font-size: 17px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
+.team-name { display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
+.team-name .tn-txt, .hf-name .tn-txt, .hmt-team .tn-txt { min-width: 0; overflow-wrap: anywhere; }
+/* 2026-12-30: 킥픽 3색 K⚽ 원형 미니 엠블럼 (프로 유스 네이비·골드 / 학교·학원 슬레이트 블루 / 클럽 에메랄드) — 자체 제작 인라인 SVG */
+.team-emblem { flex: 0 0 auto; display: block; width: 24px; height: 24px; align-self: flex-start; }
+.team-emblem.sm { width: 18px; height: 18px; align-self: center; }
+.team-emblem.xs { width: 16px; height: 16px; align-self: center; }
 .team-sub { margin-top: 3px; font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
 .tc-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; min-width: 0; max-width: 100%; }
 .tc-badge {
@@ -1030,6 +1039,15 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .more-details > summary::-webkit-details-marker { display: none; }
 .md-chev { font-size: 14px; line-height: 1; color: var(--em-dark); transition: transform 160ms ease-out; }
 .more-details[open] > summary .md-chev { transform: rotate(180deg); }
+/* 2026-12-30 모집·캠프·채널 카드: 상태 배지(모집중 등) 우상단 고정 + 설명·링크 보기 compact pill (팀·클럽 상세 보기와 통일) */
+.m-card > .row-top { flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+.m-card > .row-top > .m-head-main { flex: 1 1 auto; min-width: 0; }
+.m-card > .row-top > .m-status { flex: 0 0 auto; white-space: nowrap; }
+.m-card > .more-details { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line-soft); text-align: right; }
+.m-card > .more-details > summary { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 6px 10px 6px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+.m-card > .more-details > summary .md-chev { flex: 0 0 auto; }
+.m-card > .more-details > .more-body { text-align: left; }
+@media (hover: hover) { .m-card > .more-details > summary:hover { border-color: var(--cta-open-line); } }
 .more-body { padding-bottom: 2px; }
 
 /* ---------- 대회 순위 카드 ---------- */
@@ -1492,7 +1510,7 @@ html[data-tab="home"] .hero-search { display: none; }
 .home-fav-item:active { background: var(--em-tint); border-color: var(--em-line); }
 @media (hover: hover) { .home-fav-item:hover { border-color: var(--em-line); background: var(--card); } }
 .hf-main { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.hf-name { font-size: 14px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
+.hf-name { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
 .hf-sub { font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--faint); overflow-wrap: anywhere; }
 .hf-arrow { flex: 0 0 auto; font-size: 18px; font-weight: 700; line-height: 1; color: var(--em); }
 .home-fav-empty { margin-top: 6px; min-width: 0; }
@@ -1582,7 +1600,7 @@ html[data-tab="home"] .hero-search { display: none; }
 .hmt-star { flex: 0 0 auto; color: var(--amber); font-size: 13px; line-height: 1; }
 .hmt-meta { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--faint); }
 .hmt-teams { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; }
-.hmt-team { display: inline-flex; align-items: center; min-height: 24px; padding: 1px 8px; border-radius: 999px; background: var(--em-tint); border: 1px solid var(--em-line); color: var(--em-ink); font-size: 12px; font-weight: 800; line-height: 1.2; }
+.hmt-team { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 1px 8px 1px 5px; border-radius: 999px; background: var(--em-tint); border: 1px solid var(--em-line); color: var(--em-ink); font-size: 12px; font-weight: 800; line-height: 1.2; }
 .hmt-more { font-size: 12px; font-weight: 700; color: var(--faint); }
 .hmt-sec { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line-soft); min-width: 0; }
 .hmt-sec-t { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 4px; font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--em-dark); }
@@ -1640,7 +1658,7 @@ html[data-tab="home"] .hero-search { display: none; }
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="teams">팀·<wbr>클럽</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비 비교</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">리그·<wbr>대회일정</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">대회 순위</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">리그·<wbr>대회순위</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away">원정 가이드</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="recruit">모집·<wbr>캠프</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="channel">유튜브·<wbr>채널</button>
@@ -2040,8 +2058,8 @@ html[data-tab="home"] .hero-search { display: none; }
     <div id="leagueViewRank" class="subview">
       <div class="controls">
         <div class="search-wrap">
-          <input id="rankSearch" class="search" type="search" placeholder="대회명·팀·지역 검색 (예: 금강대기)" aria-label="대회 순위 검색" autocomplete="off" enterkeyhint="search">
-          <button class="search-clear" type="button" id="rankSearchClear" aria-label="대회 순위 검색어 지우기" hidden>✕</button>
+          <input id="rankSearch" class="search" type="search" placeholder="대회명·팀·지역 검색 (예: 금강대기)" aria-label="리그·대회순위 검색" autocomplete="off" enterkeyhint="search">
+          <button class="search-clear" type="button" id="rankSearchClear" aria-label="리그·대회순위 검색어 지우기" hidden>✕</button>
         </div>
       </div>
       <div class="legend" aria-label="포인트 색상 안내">
@@ -44893,6 +44911,33 @@ function sortTeamsByRegion(list) {
   });
 }
 
+/* 2026-12-30: 킥픽 3색 K⚽ 원형 미니 엠블럼 — 100% 자체 제작 인라인 SVG (외부 구단 로고 0%).
+   프로 유스=딥네이비(#0F172A)+샴페인 골드(#D4AF37) / 학교·학원=슬레이트 블루(#1E3A8A) / 클럽=딥 에메랄드(#047857) */
+var TEAM_EMBLEM_SHIELD = "M12 4.55 L17.9 6.5 C18.2 6.6 18.35 6.85 18.35 7.15 V11.5 C18.35 15.35 15.65 18.05 12 19.65 C8.35 18.05 5.65 15.35 5.65 11.5 V7.15 C5.65 6.85 5.8 6.6 6.1 6.5 Z";
+var TEAM_EMBLEM_K = "M9.55 7.7 V16.45 M15.05 7.7 L10.2 12.3 L15.4 16.45";
+var TEAM_EMBLEM_PENTA = "M15.90 5.92 L16.83 6.60 L16.48 7.69 L15.32 7.69 L14.97 6.60 Z";
+function teamEmblemKind(t) {
+  var ty = String((t && t.type) || "");
+  if (ty.indexOf("프로") !== -1) return "pro";
+  if (t && t.typeGroup === "school") return "school";
+  return "club";
+}
+function teamEmblemSvg(t, sizeClass) {
+  var kind = teamEmblemKind(t);
+  var c = "#047857", ring = "", ball = "#FFFFFF";
+  if (kind === "pro") {
+    c = "#0F172A"; ball = "#D4AF37";
+    ring = '<circle cx="12" cy="12" r="10.45" fill="none" stroke="#D4AF37" stroke-width="0.85"/>';
+  } else if (kind === "school") {
+    c = "#1E3A8A";
+  }
+  return '<svg class="team-emblem' + (sizeClass ? " " + sizeClass : "") + '" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="12" r="11.7" fill="' + c + '"/>' + ring +
+    '<path d="' + TEAM_EMBLEM_SHIELD + '" fill="#FFFFFF"/>' +
+    '<path d="' + TEAM_EMBLEM_K + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>' +
+    '<circle cx="15.9" cy="6.9" r="2.35" fill="' + ball + '" stroke="' + c + '" stroke-width="0.9"/>' +
+    '<path d="' + TEAM_EMBLEM_PENTA + '" fill="' + c + '"/></svg>';
+}
 function teamGridHtml(shown, filtered, cardFn, regionKey) {
   if (regionKey === undefined) regionKey = activeRegion;
   if (regionKey !== "all") return shown.map(cardFn).join("");
@@ -45090,7 +45135,7 @@ function teamCardU15(t, opt) {
     '<div class="team-card' + (isOpen ? " open" : "") + (ex ? " example" : "") + '" data-id="' + (ex ? "example-u15" : t.id) + '">' +
       '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="' + (ex ? "toggleExample('u15')" : "toggleCard('" + t.id + "')") + '">' +
         '<span class="tc-top">' +
-          '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
+          '<span class="tc-title"><span class="team-name">' + teamEmblemSvg(t) + '<span class="tn-txt">' + esc(t.name) + '</span></span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
           teamBadgeHtml(t) +
         "</span>" +
         '<span class="tc-badges">' + teamBadgesHtml(t) + "</span>" +
@@ -45580,7 +45625,7 @@ function teamCardU12(t, opt) {
     '<div class="team-card' + (isOpen ? " open" : "") + (ex ? " example" : "") + '" data-id="' + (ex ? "example-u12" : t.id) + '">' +
       '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="' + (ex ? "toggleExample('u12')" : "toggleU12Card('" + t.id + "')") + '">' +
         '<span class="tc-top">' +
-          '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
+          '<span class="tc-title"><span class="team-name">' + teamEmblemSvg(t) + '<span class="tn-txt">' + esc(t.name) + '</span></span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
           teamBadgeHtml(t) +
         "</span>" +
         '<span class="tc-badges">' + teamBadgesHtml(t) + "</span>" +
@@ -45696,7 +45741,7 @@ function teamCardU18(t, opt) {
     '<div class="team-card' + (isOpen ? " open" : "") + (ex ? " example" : "") + '" data-id="' + (ex ? "example-u18" : t.id) + '">' +
       '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="' + (ex ? "toggleExample('u18')" : "toggleU18Card('" + t.id + "')") + '">' +
         '<span class="tc-top">' +
-          '<span class="tc-title"><span class="team-name">' + esc(t.name) + '</span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
+          '<span class="tc-title"><span class="team-name">' + teamEmblemSvg(t) + '<span class="tn-txt">' + esc(t.name) + '</span></span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
           teamBadgeHtml(t) +
         "</span>" +
         '<span class="tc-badges">' + teamBadgesHtml(t) + "</span>" +
@@ -45933,9 +45978,9 @@ function mediaCard(m) {
   const linksHtml = m.links.map(function (l) { return extLink(l.url, l.label); }).join("");
   const whenK = "qk-" + st.point;
   return '<div class="m-card" data-cat="' + m.cat + '" data-status="' + m.status + '">' +
-    '<div class="row-top">' +
-      '<div><div class="m-title">' + esc(m.title) + '</div><div class="m-sub">' + esc(m.target) + " · " + esc(m.where) + "</div></div>" +
-      '<span class="tag ' + st.cls + '">' + esc(st.text) + "</span>" +
+    '<div class="row-top m-top">' +
+      '<div class="m-head-main"><div class="m-title">' + esc(m.title) + '</div><div class="m-sub">' + esc(m.target) + " · " + esc(m.where) + "</div></div>" +
+      '<span class="tag m-status ' + st.cls + '">' + esc(st.text) + "</span>" +
     "</div>" +
     '<div class="quick-grid">' +
       '<div class="quick-item wide' + (m.status === "open" ? " m-open" : "") + '"><div class="quick-k ' + whenK + '">' + (m.cat === "media" ? "활동" : "일정") + '</div><div class="quick-v">' + esc(m.when) + "</div></div>" +
@@ -59557,7 +59602,7 @@ function renderHomeFavs() {
     var tm = shown[j];
     var safeId = String(tm.id).replace(/[^A-Za-z0-9_-]/g, "");
     html += '<button class="home-fav-item" type="button" onclick="goFavTeam(\'' + age + '\',\'' + safeId + '\')" aria-label="' + esc(tm.name + " 팀·클럽에서 보기") + '">' +
-      '<span class="hf-main"><span class="hf-name">' + esc(tm.name) + '</span><span class="hf-sub">' + esc(tm.region) + " · " + esc(tm.type) + '</span></span>' +
+      '<span class="hf-main"><span class="hf-name">' + teamEmblemSvg(tm, "sm") + '<span class="tn-txt">' + esc(tm.name) + '</span></span><span class="hf-sub">' + esc(tm.region) + " · " + esc(tm.type) + '</span></span>' +
       '<span class="hf-arrow" aria-hidden="true">›</span>' +
       '</button>';
   }
@@ -59653,7 +59698,7 @@ function renderHomeMyTeam() {
   } catch (e2) {}
   var html = '<div class="hmt-head"><h2 class="hmt-title" id="homeMyTeamTitle"><span class="hmt-star" aria-hidden="true">★</span>우리 팀 맞춤</h2>' +
     '<span class="hmt-meta">' + esc((regLabel ? regLabel + " · " : "") + ageLabel + " · " + teams.length + "팀") + "</span></div>" +
-    '<div class="hmt-teams">' + teams.slice(0, 2).map(function (t) { return '<span class="hmt-team">' + esc(t.name) + "</span>"; }).join("") +
+    '<div class="hmt-teams">' + teams.slice(0, 2).map(function (t) { return '<span class="hmt-team">' + teamEmblemSvg(t, "xs") + '<span class="tn-txt">' + esc(t.name) + "</span></span>"; }).join("") +
     (teams.length > 2 ? '<span class="hmt-more">+' + (teams.length - 2) + "</span>" : "") + "</div>";
   if (lines.length) {
     html += '<div class="hmt-sec"><div class="hmt-sec-t">리그 편성표·소식</div>' + lines.map(function (l) {
