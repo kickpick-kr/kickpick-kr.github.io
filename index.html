@@ -1,6 +1,6 @@
 <!-- 킥픽(KICKPICK) 공개 웹 준비본 — 무료 GitHub Pages 배포용 (2026-12-27) -->
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-tab="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -240,7 +240,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .hero-search .search-clear { right: 4px; color: #4B5563; }
 .hero-search .search-clear[hidden] { display: none; }
 
-/* ---------- sticky 내비 (연령 스위치 + 4+3 두 줄 그리드 탭 · 640px 이상 7×1) ---------- */
+/* ---------- sticky 내비 (연령 스위치 + 4+4 대칭 두 줄 그리드 탭 · 640px 이상 8×1) ---------- */
 .nav-bar {
   position: sticky;
   top: 0;
@@ -302,7 +302,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 .tab {
   position: relative;
-  grid-column: span 4;
+  grid-column: span 3;
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -322,9 +322,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   cursor: pointer;
   transition: color 120ms ease-out;
 }
-/* 모바일 4+3 두 줄 그리드 — 1~4번 탭 3/12씩 · 5~7번 탭 4/12씩 (가로 슬라이드 없음) */
-.tab:nth-child(-n+4) { grid-column: span 3; box-shadow: 0 1px 0 var(--line-soft); }
-.tab:nth-child(n+5) { grid-column: span 4; }
+/* 모바일 4+4 대칭 두 줄 그리드 — 8개 탭 모두 3/12씩 (한 줄에 4개 × 2줄 · 가로 슬라이드 없음) */
+.tab:nth-child(-n+4) { box-shadow: 0 1px 0 var(--line-soft); }
 .tab::after {
   content: "";
   position: absolute;
@@ -335,8 +334,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   border-radius: 3px 3px 0 0;
   background: transparent;
 }
-.tab.active { color: var(--text); font-weight: 800; box-shadow: none; }
-.tab:nth-child(-n+4).active { box-shadow: 0 1px 0 var(--em); }
+.tab.active { color: var(--text); font-weight: 800; box-shadow: 0 1px 0 var(--em); }
 .tab.active::after { background: var(--em); }
 @media (max-width: 370px) {
   .tab { font-size: 12.5px; letter-spacing: -0.035em; }
@@ -1295,7 +1293,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .more-btn:focus-visible, .more-details > summary:focus-visible, .wc-head:focus-visible,
 .wc-item:focus-visible, .wc-reset:focus-visible, .search-clear:focus-visible,
 .quick-card:focus-visible, .filter-toggle:focus-visible, .criteria-details > summary:focus-visible,
-.dorm-empty-btn:focus-visible, .about-details > summary:focus-visible, .hero-search .search:focus-visible {
+.dorm-empty-btn:focus-visible, .about-details > summary:focus-visible, .hero-search .search:focus-visible,
+.home-search .search:focus-visible, .home-fav-item:focus-visible, .home-fav-go:focus-visible {
   outline: 3px solid var(--em);
   outline-offset: 2px;
 }
@@ -1324,8 +1323,8 @@ body.modal-open { overflow: hidden; }
 /* ---------- 넓은 화면 보정 ---------- */
 @media (min-width: 640px) {
   .quick-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .tab, .tab:nth-child(-n+4), .tab:nth-child(n+5), .tab.active, .tab:nth-child(-n+4).active { grid-column: auto; box-shadow: none; }
+  .tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .tab, .tab:nth-child(-n+4), .tab.active, .tab:nth-child(-n+4).active { grid-column: auto; box-shadow: none; }
   .tab { padding: 4px 4px; font-size: 14px; letter-spacing: -0.02em; }
   .tab::after { left: 12px; right: 12px; }
   .filter-bar, .filter-panel, .list-meta { scroll-margin-top: 120px; }
@@ -1405,6 +1404,64 @@ body.modal-open { overflow: hidden; }
 @keyframes v3flash { 0% { outline-color: rgba(5, 150, 105, 0); } 12%, 72% { outline-color: rgba(5, 150, 105, 0.9); } 100% { outline-color: rgba(5, 150, 105, 0); } }
 .v3-flash { outline: 3px solid transparent; outline-offset: 2px; animation: v3flash 1.8s ease-out; }
 @media (prefers-reduced-motion: reduce) { .v3-flash { animation: none; outline-color: rgba(5, 150, 105, 0.9); } }
+
+/* ===== 2026-12-30 홈 탭 신설 · 4×4 대칭 탭 — 진짜 앱 홈 ===== */
+/* 홈에서는 헤더 검색창을 숨기고 홈 전용 통합 검색창 1개만 보여 준다(중복 검색창 제거 · 헤더 컴팩트) */
+html[data-tab="home"] .hero-search { display: none; }
+/* 홈 통합 검색창 (딥그린 돋보기 · 흰 카드) */
+.home-search { margin: 0 0 2px; min-width: 0; max-width: 100%; }
+.home-search .search {
+  min-height: 50px;
+  padding: 0 46px 0 44px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 20px 20px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.home-search .search::placeholder { color: var(--faint); opacity: 1; font-weight: 500; }
+.home-search .search::-webkit-search-cancel-button { -webkit-appearance: none; }
+.home-search .search-clear { right: 4px; color: var(--muted); }
+#panel-home .quick-actions { margin: 10px 0 12px; }
+
+/* 홈 ★ 내 팀 바로가기 */
+.home-fav-card {
+  margin: 0 0 4px;
+  padding: 10px 12px 11px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
+}
+.home-fav-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; min-width: 0; }
+.home-fav-title { display: inline-flex; align-items: center; gap: 5px; margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--em-dark); }
+.home-fav-star { flex: 0 0 auto; color: var(--amber); font-size: 13px; line-height: 1; }
+.home-fav-count { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--faint); white-space: nowrap; }
+.home-fav-count[hidden] { display: none !important; }
+.home-fav-list { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; min-width: 0; }
+.home-fav-list[hidden] { display: none !important; }
+.home-fav-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line-soft); border-radius: 11px; background: var(--fill-2); color: inherit; text-align: left; font-family: inherit; cursor: pointer; }
+.home-fav-item:active { background: var(--em-tint); border-color: var(--em-line); }
+@media (hover: hover) { .home-fav-item:hover { border-color: var(--em-line); background: var(--card); } }
+.hf-main { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.hf-name { font-size: 14px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
+.hf-sub { font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--faint); overflow-wrap: anywhere; }
+.hf-arrow { flex: 0 0 auto; font-size: 18px; font-weight: 700; line-height: 1; color: var(--em); }
+.home-fav-empty { margin-top: 6px; min-width: 0; }
+.home-fav-empty[hidden] { display: none !important; }
+.home-fav-empty-text { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.home-fav-go { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 7px; padding: 0 12px; border: 1px solid var(--em-line); border-radius: 11px; background: var(--em-tint); color: var(--em-ink); font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.2; cursor: pointer; }
+.home-fav-go:active { background: #D1FAE5; }
+
 </style>
 </head>
 <body>
@@ -1434,7 +1491,8 @@ body.modal-open { overflow: hidden; }
   <p class="age-note" id="ageNote" aria-live="polite" hidden></p>
 
   <div class="tabs" role="tablist" aria-label="화면 전환">
-    <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="teams">팀·<wbr>클럽</button>
+    <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="home">홈</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="teams">팀·<wbr>클럽</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비 비교</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">리그·<wbr>대회일정</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">대회 순위</button>
@@ -1445,19 +1503,11 @@ body.modal-open { overflow: hidden; }
 
   </div>
 
-  <section id="panel-teams" class="panel">
-    <div class="team-search-row" aria-hidden="true">
-      <div class="search-wrap" id="u12SearchWrap">
-        <input id="u12Search" class="search" type="search" placeholder="팀명·지역·감독·훈련장 검색" aria-label="U-12 팀 검색">
-        <button class="search-clear" type="button" id="u12SearchClear" aria-label="U-12 검색어 지우기" hidden>✕</button>
-      </div>
-      <div class="search-wrap" id="u15SearchWrap" hidden>
-        <input id="search" class="search" type="search" placeholder="팀명·지역·감독·성적 검색" aria-label="U-15 팀 검색">
-        <button class="search-clear" type="button" id="searchClear" aria-label="U-15 검색어 지우기" hidden>✕</button>
-      </div>
-      <div class="search-wrap" id="u18SearchWrap" hidden>
-        <input id="u18Search" class="search" type="search" placeholder="팀명·지역·감독·성적·인스타 검색" aria-label="U-18 팀 검색">
-        <button class="search-clear" type="button" id="u18SearchClear" aria-label="U-18 검색어 지우기" hidden>✕</button>
+  <section id="panel-home" class="panel">
+    <div class="home-search" role="search">
+      <div class="search-wrap" id="homeSearchWrap">
+        <input id="homeSearch" class="search" type="search" placeholder="팀·지역·대회 검색 (예: 금강대기)" aria-label="킥픽 통합 검색" autocomplete="off" enterkeyhint="search">
+        <button class="search-clear" type="button" id="homeSearchClear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
     </div>
 
@@ -1490,6 +1540,35 @@ body.modal-open { overflow: hidden; }
       <button class="daily-more" type="button" id="dailyMoreBtn" aria-expanded="false" aria-controls="dailyNewsList" onclick="toggleDailyNews()">전체 소식 보기 <span class="daily-chev" aria-hidden="true">▾</span></button>
     </section>
     <div class="dday-strip" id="ddayStrip" role="group" aria-label="이번 주 마감·다가오는 일정 D-Day"></div>
+
+    <section class="home-fav-card" id="homeFavCard" aria-labelledby="homeFavTitle">
+      <div class="home-fav-head">
+        <h2 class="home-fav-title" id="homeFavTitle"><span class="home-fav-star" aria-hidden="true">★</span>내 팀 바로가기</h2>
+        <span class="home-fav-count" id="homeFavCount" hidden></span>
+      </div>
+      <div class="home-fav-list" id="homeFavList" hidden></div>
+      <div class="home-fav-empty" id="homeFavEmpty">
+        <p class="home-fav-empty-text">팀·클럽 탭에서 ☆ 별표를 눌러 내 팀을 저장해 보세요!</p>
+        <button class="home-fav-go" type="button" onclick="quickGo('teams')">팀 찾으러 가기</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="panel-teams" class="panel" hidden>
+    <div class="team-search-row" aria-hidden="true">
+      <div class="search-wrap" id="u12SearchWrap">
+        <input id="u12Search" class="search" type="search" placeholder="팀명·지역·감독·훈련장 검색" aria-label="U-12 팀 검색">
+        <button class="search-clear" type="button" id="u12SearchClear" aria-label="U-12 검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="search-wrap" id="u15SearchWrap" hidden>
+        <input id="search" class="search" type="search" placeholder="팀명·지역·감독·성적 검색" aria-label="U-15 팀 검색">
+        <button class="search-clear" type="button" id="searchClear" aria-label="U-15 검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="search-wrap" id="u18SearchWrap" hidden>
+        <input id="u18Search" class="search" type="search" placeholder="팀명·지역·감독·성적·인스타 검색" aria-label="U-18 팀 검색">
+        <button class="search-clear" type="button" id="u18SearchClear" aria-label="U-18 검색어 지우기" hidden>✕</button>
+      </div>
+    </div>
 
     <div class="filter-bar" id="filterBar">
       <button class="filter-toggle" type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel" onclick="toggleFilterPanel()">
@@ -45523,7 +45602,7 @@ function renderU18Fees() {
 
 /* ===== 공통 연령 스위치 상태 (2026-12-27 추가) ===== */
 let activeAge = "u12";
-let currentTab = "teams";
+let currentTab = "home";
 const AGE_LABELS = { all: "전체", u12: "U-12 초등", u15: "U-15 중등", u18: "U-18 고등" };
 const AGE_KEYS = ["u12", "u15", "u18"];
 const AGE_SCHED_TAGS = { u12: "U-12", u15: "U-15", u18: "U-18" };
@@ -45736,6 +45815,7 @@ function setTab(name) {
 
 document.querySelectorAll(".tab").forEach(function (b) {
   b.addEventListener("click", function () {
+    homeSearchRouting = false;
     setTab(b.dataset.tab);
   });
 });
@@ -53508,6 +53588,7 @@ function syncGlobalSearchClear() {
   if (g && c) c.hidden = !String(g.value || "").length;
 }
 function globalSearchPlaceholder() {
+  if (currentTab === "home") return "팀·지역·대회 검색 (예: 금강대기)";
   if (currentTab === "schedule") return GLOBAL_SEARCH_PLACEHOLDERS.schedule;
   if (currentTab === "rank") return GLOBAL_SEARCH_PLACEHOLDERS.rank;
   if (currentTab === "away") return GLOBAL_SEARCH_PLACEHOLDERS.away;
@@ -53538,6 +53619,20 @@ function onGlobalSearchInput() {
   var g = document.getElementById("globalSearch");
   if (!g) return;
   syncGlobalSearchClear();
+  /* 2026-12-30 홈 탭: 검색어에 맞춰 팀·클럽 또는 대회 순위 탭으로 즉시 전환 */
+  if (currentTab === "home") {
+    var hv = String(g.value || "").trim();
+    if (!hv) { homeSearchRouting = false; if (typeof syncHomeSearchFromGlobal === "function") syncHomeSearchFromGlobal(); return; }
+    homeSearchRouting = true;
+    homeRouteSearch(hv);
+    return;
+  }
+  if (homeSearchRouting && document.activeElement === g) {
+    var rv = String(g.value || "").trim();
+    if (!rv) { homeSearchRouting = false; pushGlobalSearchToActiveInput(); return; }
+    homeRouteSearch(rv);
+    return;
+  }
   if (!globalSearchSupportsTab()) setTab("teams", { noScroll: true });
   pushGlobalSearchToActiveInput();
 }
@@ -54091,6 +54186,293 @@ function initDailyV3() {
   v3UpdateFavChip();
 }
 initDailyV3();
+
+/* ===== 2026-12-30 홈 탭 신설(4×4 대칭) — 홈 통합검색 라우팅 · ★ 내 팀 바로가기 ===== */
+var homeSearchRouting = false;
+
+function homeTeamList(age) {
+  if (age === "u12") return typeof U12_TEAMS !== "undefined" ? U12_TEAMS : [];
+  if (age === "u18") return typeof U18_TEAMS !== "undefined" ? U18_TEAMS : [];
+  return typeof TEAMS !== "undefined" ? TEAMS : [];
+}
+function homeTeamFind(age, id) {
+  var list = homeTeamList(age);
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+
+/* ★ 내 팀 바로가기 — 현재 연령의 찜한 팀 미니 카드(최대 5개). 0개면 안내 + [팀 찾으러 가기] */
+function renderHomeFavs() {
+  var listEl = document.getElementById("homeFavList");
+  var emptyEl = document.getElementById("homeFavEmpty");
+  var countEl = document.getElementById("homeFavCount");
+  if (!listEl || !emptyEl) return;
+  var age = (typeof activeAge !== "undefined" && AGE_KEYS.indexOf(activeAge) !== -1) ? activeAge : "u12";
+  var ids = (favStore && favStore[age]) ? favStore[age] : [];
+  var found = [];
+  for (var i = 0; i < ids.length; i++) {
+    var t = homeTeamFind(age, ids[i]);
+    if (t) found.push(t);
+  }
+  if (!found.length) {
+    listEl.innerHTML = "";
+    listEl.hidden = true;
+    emptyEl.hidden = false;
+    if (countEl) { countEl.hidden = true; countEl.textContent = ""; }
+    return;
+  }
+  var max = 5;
+  var shown = found.slice(0, max);
+  var html = "";
+  for (var j = 0; j < shown.length; j++) {
+    var tm = shown[j];
+    var safeId = String(tm.id).replace(/[^A-Za-z0-9_-]/g, "");
+    html += '<button class="home-fav-item" type="button" onclick="goFavTeam(\'' + age + '\',\'' + safeId + '\')" aria-label="' + esc(tm.name + " 팀·클럽에서 보기") + '">' +
+      '<span class="hf-main"><span class="hf-name">' + esc(tm.name) + '</span><span class="hf-sub">' + esc(tm.region) + " · " + esc(tm.type) + '</span></span>' +
+      '<span class="hf-arrow" aria-hidden="true">›</span>' +
+      '</button>';
+  }
+  listEl.innerHTML = html;
+  listEl.hidden = false;
+  emptyEl.hidden = true;
+  if (countEl) {
+    countEl.hidden = false;
+    countEl.textContent = found.length > max ? ("내 팀 " + found.length + "팀 중 " + shown.length + "개") : ("내 팀 " + found.length + "팀");
+  }
+}
+
+/* 내 팀 미니 카드 → 해당 연령 팀·클럽 탭으로 이동, 그 팀 카드 펼침 + 잠깐 강조 */
+function goFavTeam(age, id) {
+  if (age !== "u12" && age !== "u15" && age !== "u18") return;
+  var t = homeTeamFind(age, id);
+  if (!t) { renderHomeFavs(); return; }
+  if (activeAge !== age) setAge(age);
+  activeRegion = "all";
+  feeConfirmedOnly = false;
+  favOnly = false;
+  if (age === "u12") { activeU12Filter = "all"; u12Limit = 50; }
+  else if (age === "u15") { activeFilter = "all"; u15Limit = 50; }
+  else { activeU18Filter = "all"; u18Limit = 50; }
+  try { sessionStorage.setItem("ysh-region", "all"); } catch (e) {}
+  var inputId = age === "u12" ? "u12Search" : age === "u18" ? "u18Search" : "search";
+  var inp = document.getElementById(inputId);
+  if (inp) inp.value = t.name;
+  var g = document.getElementById("globalSearch");
+  if (g) g.value = t.name;
+  try { if (typeof syncGlobalSearchClear === "function") syncGlobalSearchClear(); } catch (e2) {}
+  var sc = document.getElementById(inputId + "Clear");
+  if (sc) sc.hidden = !String(inp ? inp.value : "").length;
+  renderChips(); renderU12Chips(); renderU18Chips();
+  renderTeamRegionChips(); renderFeeRegionChips();
+  if (currentTab !== "teams") setTab("teams");
+  else { renderTeams(); renderU12Teams(); renderU18Teams(); renderFees(); }
+  if (typeof v3UpdateFavChip === "function") v3UpdateFavChip();
+  var gridId = age === "u12" ? "u12Grid" : age === "u18" ? "u18Grid" : "grid";
+  function findCard() {
+    try { return document.querySelector("#" + gridId + ' .team-card[data-id="' + id + '"]'); } catch (e3) { return null; }
+  }
+  var card = findCard();
+  if (card && !card.classList.contains("open")) {
+    var head = card.querySelector(".team-head");
+    if (head) head.click();
+    card = findCard();
+  }
+  if (card) {
+    if (typeof v3ScrollTo === "function") v3ScrollTo(card);
+    if (typeof v3Flash === "function") v3Flash(card);
+  }
+}
+
+/* ---------- 홈 통합검색 → 팀·클럽 / 대회 순위 탭 즉시 전환 ---------- */
+function homeSearchNormQ(raw) {
+  return String(raw || "").trim().toLowerCase();
+}
+function homeTourNameHit(qn) {
+  var n = 0;
+  try {
+    var lists = [TOURNAMENTS, U12_TOURNAMENTS];
+    for (var li = 0; li < lists.length; li++) {
+      for (var i = 0; i < lists[li].length; i++) {
+        var nm = String(lists[li][i].name || "").toLowerCase().replace(/\s+/g, "");
+        if (nm.indexOf(qn) !== -1) n++;
+      }
+    }
+  } catch (e) {}
+  return n;
+}
+function homeTeamNameHit(q) {
+  var n = 0;
+  var ages = ["u12", "u15", "u18"];
+  for (var a = 0; a < ages.length; a++) {
+    var list = homeTeamList(ages[a]);
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].name || "").toLowerCase().indexOf(q) !== -1) n++;
+    }
+  }
+  return n;
+}
+function homeTeamHayHit(q) {
+  var n = 0;
+  try {
+    if (typeof matchU12Team === "function") n += U12_TEAMS.filter(function (t) { return matchU12Team(t, q); }).length;
+    if (typeof matchTeam === "function") n += TEAMS.filter(function (t) { return matchTeam(t, q); }).length;
+    if (typeof matchU18Team === "function") n += U18_TEAMS.filter(function (t) { return matchU18Team(t, q); }).length;
+  } catch (e) {}
+  return n;
+}
+function homeTourHayHit(qn) {
+  var n = 0;
+  try {
+    if (typeof matchTour === "function") {
+      n += TOURNAMENTS.filter(function (t) { return matchTour(t, qn); }).length;
+      n += U12_TOURNAMENTS.filter(function (t) { return matchTour(t, qn); }).length;
+    }
+  } catch (e) {}
+  return n;
+}
+/* 지역·팀 이름 → 팀·클럽 / 대회 이름 → 대회 순위 */
+function homeSearchTarget(raw) {
+  var q = homeSearchNormQ(raw);
+  if (!q) return "teams";
+  var qn = q.replace(/\s+/g, "");
+  if (typeof SEARCH_REGION_KEYS !== "undefined" && SEARCH_REGION_KEYS[q]) return "teams";
+  var tn = homeTourNameHit(qn);
+  var nm = homeTeamNameHit(q);
+  if (tn > 0 && nm === 0) return "rank";
+  if (nm > 0) return "teams";
+  if (homeTeamHayHit(q) > 0) return "teams";
+  if (homeTourHayHit(qn) > 0) return "rank";
+  return "teams";
+}
+/* 홈에 들어오면 홈 검색창은 항상 깨끗한 빈 상태로 (헤더 검색어는 숨겨진 채 유지) */
+function syncHomeSearchFromGlobal() {
+  var hs = document.getElementById("homeSearch");
+  var hsc = document.getElementById("homeSearchClear");
+  if (!hs) return;
+  if (hs.value) hs.value = "";
+  if (hsc) hsc.hidden = true;
+}
+/* 홈 검색어를 헤더 통합검색과 동기화한 뒤, 맞는 탭(팀·클럽 / 대회 순위)으로 즉시 전환 */
+function homeRouteSearch(raw) {
+  var q = String(raw || "").trim();
+  if (!q) return false;
+  var target = homeSearchTarget(q);
+  var g = document.getElementById("globalSearch");
+  if (g && g.value !== q) g.value = q;
+  try { if (typeof syncGlobalSearchClear === "function") syncGlobalSearchClear(); } catch (e) {}
+  var hs = document.getElementById("homeSearch");
+  if (hs && hs.value !== q) hs.value = q;
+  var hsc = document.getElementById("homeSearchClear");
+  if (hsc) hsc.hidden = !q.length;
+  /* 대회 순위로 보낼 때는 그 대회가 있는 연령(초등/중등)으로 자동 맞춤 */
+  if (target === "rank") {
+    try {
+      var qn = homeSearchNormQ(q).replace(/\s+/g, "");
+      var h12 = (typeof U12_TOURNAMENTS !== "undefined" && typeof matchTour === "function") ? U12_TOURNAMENTS.filter(function (t) { return matchTour(t, qn); }).length : 0;
+      var h15 = (typeof TOURNAMENTS !== "undefined" && typeof matchTour === "function") ? TOURNAMENTS.filter(function (t) { return matchTour(t, qn); }).length : 0;
+      var wantAge = "";
+      if (h12 > 0 && h15 === 0) wantAge = "u12";
+      else if (h15 > 0 && h12 === 0) wantAge = "u15";
+      else if (h15 > 0 && h12 > 0 && activeAge === "u18") wantAge = "u15";
+      if (wantAge && activeAge !== wantAge) setAge(wantAge);
+    } catch (eAge) {}
+  }
+  homeSearchRouting = true;
+  if (currentTab !== target) setTab(target);
+  else if (typeof pushGlobalSearchToActiveInput === "function") pushGlobalSearchToActiveInput();
+  return true;
+}
+function focusGlobalSearchEnd() {
+  var g = document.getElementById("globalSearch");
+  if (!g) return;
+  try {
+    g.focus();
+    var L = String(g.value || "").length;
+    if (g.setSelectionRange) g.setSelectionRange(L, L);
+  } catch (e) {}
+}
+function onHomeSearchInput(e) {
+  var hs = document.getElementById("homeSearch");
+  var g = document.getElementById("globalSearch");
+  if (!hs) return;
+  var v = String(hs.value || "");
+  if (g && g.value !== v) g.value = v;
+  try { if (typeof syncGlobalSearchClear === "function") syncGlobalSearchClear(); } catch (e2) {}
+  var hsc = document.getElementById("homeSearchClear");
+  if (hsc) hsc.hidden = !v.length;
+  if (e && e.isComposing) return;
+  if (!v.trim()) { homeSearchRouting = false; return; }
+  homeSearchRouting = true;
+  homeRouteSearch(v);
+  focusGlobalSearchEnd();
+}
+function initHomeV1() {
+  try { document.documentElement.setAttribute("data-tab", currentTab); } catch (e0) {}
+  var hs = document.getElementById("homeSearch");
+  var hsc = document.getElementById("homeSearchClear");
+  var gc = document.getElementById("globalSearchClear");
+  if (hs) {
+    hs.addEventListener("input", onHomeSearchInput);
+    hs.addEventListener("compositionend", function () { onHomeSearchInput(null); });
+  }
+  if (hsc) {
+    hsc.addEventListener("click", function () {
+      homeSearchRouting = false;
+      if (hs) hs.value = "";
+      var g = document.getElementById("globalSearch");
+      if (g) g.value = "";
+      hsc.hidden = true;
+      try { if (typeof syncGlobalSearchClear === "function") syncGlobalSearchClear(); } catch (e) {}
+      try { hs.focus(); } catch (e2) {}
+    });
+  }
+  if (gc) {
+    gc.addEventListener("click", function () {
+      homeSearchRouting = false;
+      try { syncHomeSearchFromGlobal(); } catch (e) {}
+    });
+  }
+  document.addEventListener("pointerdown", function (e) {
+    var t = e && e.target;
+    if (!t || (t.id !== "globalSearch" && t.id !== "homeSearch")) homeSearchRouting = false;
+  }, true);
+  try { renderHomeFavs(); } catch (e3) {}
+  try { syncHomeSearchFromGlobal(); } catch (e4) {}
+}
+
+/* 기존 함수와 연결 */
+var _homeOrigToggleFav = toggleFav;
+toggleFav = function (age, id, ev) {
+  _homeOrigToggleFav(age, id, ev);
+  try { renderHomeFavs(); } catch (e) {}
+};
+var _homeOrigSetAge = setAge;
+setAge = function (age) {
+  _homeOrigSetAge(age);
+  try { renderHomeFavs(); } catch (e) {}
+};
+/* 홈의 퀵카드·[팀 찾으러 가기]로 이동할 때는 이전 검색어를 비우고 깨끗한 목록부터 */
+var _homeOrigQuickGo = quickGo;
+quickGo = function (target) {
+  var g = document.getElementById("globalSearch");
+  if (g) g.value = "";
+  try { if (typeof syncGlobalSearchClear === "function") syncGlobalSearchClear(); } catch (e) {}
+  if (target === "teams") {
+    try { resetSearchInput("u12Search"); resetSearchInput("search"); resetSearchInput("u18Search"); } catch (e2) {}
+  }
+  return _homeOrigQuickGo(target);
+};
+var _homeOrigSetTab = setTab;
+setTab = function (name, opts) {
+  _homeOrigSetTab(name, opts);
+  try { document.documentElement.setAttribute("data-tab", name); } catch (e0) {}
+  if (name === "home") {
+    homeSearchRouting = false;
+    try { syncHomeSearchFromGlobal(); } catch (e) {}
+    try { renderHomeFavs(); } catch (e2) {}
+  }
+};
+initHomeV1();
 
 </script>
 <script data-goatcounter="https://kickpick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
