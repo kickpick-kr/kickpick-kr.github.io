@@ -1592,8 +1592,9 @@ html[data-tab="home"] .hero-search { display: none; }
 .away-naver-btn:active, .pl-map:active { transform: scale(0.97); }
 /* 도시 카드 상단 행(접기/상세 보기 왼쪽) 교통 예매 바로가기 (2026-12-30 상단 이동) */
 .away-transport-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
-.away-transport-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; text-align: center; white-space: nowrap; }
-.away-transport-btn:active { transform: scale(0.97); background: var(--slate-bg); }
+/* 2026-12-30 밤: 원정 가이드 교통 예매(코레일 KTX·고속버스·제주 항공권) 버튼 — 선명한 초록 테두리 + 딥 에메랄드 글씨 + 연한 민트 배경 (닫힘·열림 모두) */
+.away-transport-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 30px; padding: 0 10px; border: 1px solid #10B981; border-radius: 999px; background: #ECFDF5; color: #047857; font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; text-align: center; white-space: nowrap; }
+.away-transport-btn:active { transform: scale(0.97); background: #D1FAE5; }
 .away-cta-btn { margin-left: auto; font-family: inherit; cursor: pointer; }
 /* ★ 우리 팀 맞춤 홈 (2026-12-30): 찜한 팀 연령·지역 기준 편성표/소식 + 다가오는 확정 대회 */
 .home-myteam-card { margin: 0 0 10px; padding: 10px 12px 11px; background: var(--card); border: 1px solid var(--em-line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; max-width: 100%; }
@@ -1667,6 +1668,11 @@ html[data-tab="home"] .hero-search { display: none; }
 .ls-notice { margin: 0 0 10px; padding: 9px 12px; border: 1px solid #FDE68A; border-radius: 11px; background: var(--amber-bg); color: var(--amber); font-size: 13.5px; font-weight: 700; line-height: 1.5; }
 #lsChips .chip { border-color: var(--em-line); font-weight: 800; }
 #lsChips .chip.zero { opacity: 0.42; }
+/* 2026-12-30 밤: 360px대 리그·대회순위 지역 칩 꼬리 1칩 줄바꿈 방지 (U-15 3+4+1 → 3+5) */
+@media (max-width: 380px) {
+  #lsChips { gap: 4px; }
+  #lsChips .chip { padding: 0 10px; }
+}
 .ls-sep { margin: 18px 0 14px; border-top: 1px solid var(--line); }
 .lg-card { min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; height: 100%; }
 .lg-card[open] { border-color: var(--em-line); box-shadow: var(--shadow-md); height: auto; }
@@ -1735,6 +1741,22 @@ html[data-tab="home"] .hero-search { display: none; }
 #leagueViewRank.u18-tour-empty > #tourBlockU15,
 #leagueViewRank.u18-tour-empty > .guide-details { display: none !important; }
 #leagueViewRank.u18-tour-empty > .age-empty-card { display: block; }
+/* 2026-12-30 밤: 리그·대회순위 카테고리 전환 바 (전체 · 리그 순위 · 대회 순위 · 모바일 1줄) */
+#rankCatChips { flex-wrap: nowrap; gap: 6px; margin: 0 0 12px; }
+#rankCatChips .chip { border-color: var(--em-line); font-weight: 800; }
+#rankCatChips .chip.active { background: var(--em); border-color: var(--em); color: #FFFFFF; }
+@media (max-width: 520px) {
+  #rankCatChips { gap: 5px; }
+  #rankCatChips .chip { min-height: 36px; padding: 5px 12px; font-size: 12.5px; letter-spacing: -0.02em; }
+}
+/* 카테고리 전환: 리그 순위만 → 대회 순위 영역 숨김 / 대회 순위만 → 리그 순위 블록 숨김 */
+#leagueViewRank.rankcat-league > .controls,
+#leagueViewRank.rankcat-league > .legend,
+#leagueViewRank.rankcat-league > .age-empty-card,
+#leagueViewRank.rankcat-league > #tourBlockU12,
+#leagueViewRank.rankcat-league > #tourBlockU15,
+#leagueViewRank.rankcat-league > .guide-details { display: none !important; }
+#leagueViewRank.rankcat-tour > #leagueStandingsBlock { display: none !important; }
 /* 2026-12-30: 2026 대회 순위 카드 컴팩트 — 평소엔 대회명 + 우승·준우승 요약, 상세 보기 ▾ pill(우측 정렬)로 전체 펼침 */
 .t-brief { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; }
 .t-brief-row { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-size: 14.5px; line-height: 1.5; }
@@ -1774,6 +1796,33 @@ html[data-tab="home"] .hero-search { display: none; }
   #schedTypeChips .chip-row-label { min-width: 0; font-size: 11.5px; }
   #schedTypeChips .chip { min-height: 36px; padding: 5px 7px; font-size: 11.5px; letter-spacing: -0.02em; }
 }
+/* 2026-12-30 밤: 리그·대회일정 월별 보기 칩 (1~2월 기본 · 데이터 있는 달 · 전체) */
+#schedMonthChips .chip { border-color: var(--em-line); font-weight: 800; }
+#schedMonthChips .chip.active { background: var(--em); border-color: var(--em); color: #FFFFFF; }
+#schedMonthChips .chip.zero { opacity: 0.42; }
+#schedMonthChips .chip.zero.active { opacity: 1; }
+@media (max-width: 520px) {
+  #schedMonthChips { gap: 5px; row-gap: 6px; }
+  #schedMonthChips .chip-row-label { min-width: 0; font-size: 11.5px; }
+  #schedMonthChips .chip { min-height: 34px; padding: 4px 9px; font-size: 12px; letter-spacing: -0.02em; }
+}
+/* 2026-12-30 밤: 모집·캠프 유형 5칩 모바일 1줄 고정 (360/390px 가로 넘침 0 · 좁은 화면은 짧은 라벨만) */
+#recruitTypeChips { flex-wrap: nowrap; }
+#recruitTypeChips .rt-short { display: none; }
+@media (max-width: 520px) {
+  #recruitTypeChips { gap: 4px; row-gap: 4px; }
+  #recruitTypeChips .chip-row-label { min-width: 0; font-size: 11.5px; }
+  #recruitTypeChips .chip { min-height: 36px; padding: 5px 8px; font-size: 11.5px; letter-spacing: -0.02em; }
+  #recruitTypeChips .rt-long { display: none; }
+  #recruitTypeChips .rt-short { display: inline; }
+}
+/* 2026-12-30 밤: 원정 가이드 지역 7칩 모바일 4+3 균형 2줄 (360/390px · PC는 1줄 왼쪽 정렬 유지) */
+@media (max-width: 520px) {
+  #awayChips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  #awayChips .chip { min-height: 40px; padding: 7px 4px; text-align: center; font-size: 13px; }
+}
+/* 2026-12-30 밤: 원정 KPI '팁 30' 숫자가 혼자 줄바꿈되지 않게 묶음 */
+.kpi-nowrap { white-space: nowrap; }
 /* 2026-12-30: 리그·대회일정·모집·캠프·유튜브·채널 닫힌 카드 안쪽 일정/활동 박스 여백 살짝 정리 */
 .s-card, .m-card { padding: 14px; }
 .s-card > .quick-grid, .m-card > .quick-grid { margin-top: 8px; }
@@ -2158,7 +2207,8 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
         </div>
         <div class="chips" id="schedTypeChips" role="group" aria-label="대회 유형 필터"></div>
         <div class="chips" id="schedChips" role="group" aria-label="일정 상태 필터"></div>
-        <p class="chip-hint" id="schedChipHint">유형·상태를 함께 누르면 교집합으로 보기 · 다시 누르면 해제 · 검색은 전체 일정에서</p>
+        <div class="chips" id="schedMonthChips" role="group" aria-label="대회 월별 보기"></div>
+        <p class="chip-hint" id="schedChipHint">유형·상태·월을 함께 누르면 교집합으로 보기 · 선택한 월을 다시 누르면 전체 월 · 검색은 전체 월에서</p>
       </div>
 
       <div class="stats">
@@ -2212,6 +2262,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 
   <section id="panel-rank" class="panel" hidden>
     <div id="leagueViewRank" class="subview">
+      <div class="chips rank-cat-chips" id="rankCatChips" role="group" aria-label="리그·대회 순위 카테고리 전환"></div>
       <div id="leagueStandingsBlock" class="ls-block">
         <div class="section-head ls-head">
           <h2>2026 지역별 리그 최종 순위</h2>
@@ -2319,7 +2370,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       </div>
       <div class="stat">
         <div class="stat-num">173<span>곳</span></div>
-        <div class="stat-label">맛집 · 명소 58 · 팁 30</div>
+        <div class="stat-label">맛집 · 명소 58 · <span class="kpi-nowrap">팁&nbsp;30</span></div>
       </div>
     </div>
     <div class="controls">
@@ -45393,8 +45444,10 @@ function resetSchedFilters() {
   resetSearchInput("schedSearch");
   activeSchedFilter = "all";
   activeSchedType = "all";
+  activeSchedMonth = "all";
   if (typeof renderSchedTypeChips === "function") renderSchedTypeChips();
   renderSchedChips();
+  renderSchedMonthChips();
   renderSchedule();
 }
 function resetRecruitFilters() {
@@ -45479,6 +45532,7 @@ function rankCountText(n, q) {
   return q ? "검색 결과 " + n + "개 대회" : n + "개 대회 표시 중";
 }
 function renderTournaments() {
+  if (typeof syncRankCatForSearch === "function") syncRankCatForSearch();
   const q = rankSearchQuery();
   const list = TOURNAMENTS.filter(function (t) { return matchTour(t, q); });
   const grid = document.getElementById("tourGrid");
@@ -45488,6 +45542,7 @@ function renderTournaments() {
 }
 
 function renderU12Tournaments() {
+  if (typeof syncRankCatForSearch === "function") syncRankCatForSearch();
   const q = rankSearchQuery();
   const list = U12_TOURNAMENTS.filter(function (t) { return matchTour(t, q); });
   const grid = document.getElementById("u12TourGrid");
@@ -45501,6 +45556,44 @@ function resetRankSearch() {
   renderTournaments();
   renderU12Tournaments();
 }
+
+/* ===== 2026-12-30 밤: 리그·대회순위 카테고리 전환 (전체 · 리그 순위 · 대회 순위) =====
+   전체: 리그 최종 순위 + 대회 순위 모두 · 리그 순위: 지역별 리그 최종 순위만 · 대회 순위: 주요 대회 순위만.
+   검색어를 입력하면 대회 순위에서 찾으므로 '리그 순위'에 있으면 자동으로 '전체'로 돌아간다. */
+const RANK_CAT_CHIPS = [
+  { key: "all", label: "전체" },
+  { key: "league", label: "리그 순위" },
+  { key: "tour", label: "대회 순위" }
+];
+let activeRankCat = "all";
+function renderRankCatChips() {
+  const box = document.getElementById("rankCatChips");
+  if (!box) return;
+  box.innerHTML = RANK_CAT_CHIPS.map(function (c) {
+    const on = activeRankCat === c.key;
+    return '<button class="chip' + (on ? " active" : "") + '" type="button" data-rankcat="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.label) + "</button>";
+  }).join("");
+  applyRankCat();
+}
+function applyRankCat() {
+  const view = document.getElementById("leagueViewRank");
+  if (!view) return;
+  view.classList.toggle("rankcat-league", activeRankCat === "league");
+  view.classList.toggle("rankcat-tour", activeRankCat === "tour");
+}
+function syncRankCatForSearch() {
+  if (activeRankCat !== "league") return;
+  if (!rankSearchQuery()) return;
+  activeRankCat = "all";
+  renderRankCatChips();
+}
+document.getElementById("rankCatChips").addEventListener("click", function (e) {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  const key = btn.dataset.rankcat;
+  activeRankCat = (key === "all" || activeRankCat === key) ? "all" : key;
+  renderRankCatChips();
+});
 
 /* ===== 2026-12-30 밤: 2026 지역별 리그 최종 순위 (K리그 주니어·조인KFA·공개 보도 26개 표) ===== */
 const LEAGUE_STANDINGS_2026 = [{"year":2026,"age":"u18","region":"K리그 주니어(전국 프로유스)","league_name":"2026 전반기 전국 고등 축구리그 [K리그 주니어 A]","group_name":"A권역","stage":"전반기","standings":[{"rank":1,"team":"서울","points":22,"played":8,"win":7,"draw":1,"loss":0,"gf":33,"ga":8,"gd":25},{"rank":2,"team":"대구","points":19,"played":8,"win":6,"draw":1,"loss":1,"gf":20,"ga":8,"gd":12},{"rank":3,"team":"전북","points":18,"played":8,"win":6,"draw":0,"loss":2,"gf":28,"ga":11,"gd":17},{"rank":4,"team":"포항","points":11,"played":8,"win":3,"draw":2,"loss":3,"gf":10,"ga":14,"gd":-4},{"rank":5,"team":"대전","points":10,"played":8,"win":3,"draw":1,"loss":4,"gf":10,"ga":15,"gd":-5},{"rank":6,"team":"김포","points":9,"played":8,"win":3,"draw":0,"loss":5,"gf":15,"ga":22,"gd":-7},{"rank":7,"team":"전남","points":9,"played":8,"win":3,"draw":0,"loss":5,"gf":10,"ga":18,"gd":-8},{"rank":8,"team":"안양","points":5,"played":8,"win":1,"draw":2,"loss":5,"gf":10,"ga":19,"gd":-9},{"rank":9,"team":"경기화성FC U-18","points":1,"played":8,"win":0,"draw":1,"loss":7,"gf":5,"ga":26,"gd":-21}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 57659 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u18","region":"K리그 주니어(전국 프로유스)","league_name":"2026 전반기 전국 고등 축구리그 [K리그 주니어 B]","group_name":"B권역","stage":"전반기","standings":[{"rank":1,"team":"광주","points":17,"played":8,"win":5,"draw":2,"loss":1,"gf":31,"ga":15,"gd":16},{"rank":2,"team":"울산","points":17,"played":8,"win":5,"draw":2,"loss":1,"gf":26,"ga":10,"gd":16},{"rank":3,"team":"수원","points":16,"played":8,"win":5,"draw":1,"loss":2,"gf":19,"ga":16,"gd":3},{"rank":4,"team":"강원","points":14,"played":8,"win":3,"draw":5,"loss":0,"gf":18,"ga":11,"gd":7},{"rank":5,"team":"충남아산","points":10,"played":8,"win":3,"draw":1,"loss":4,"gf":12,"ga":18,"gd":-6},{"rank":6,"team":"경남","points":9,"played":8,"win":3,"draw":0,"loss":5,"gf":15,"ga":19,"gd":-4},{"rank":7,"team":"수원FC","points":9,"played":8,"win":3,"draw":0,"loss":5,"gf":14,"ga":23,"gd":-9},{"rank":8,"team":"경기용인FCU18","points":7,"played":8,"win":2,"draw":1,"loss":5,"gf":10,"ga":22,"gd":-12},{"rank":9,"team":"부천","points":3,"played":8,"win":1,"draw":0,"loss":7,"gf":10,"ga":21,"gd":-11}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 57658 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u18","region":"K리그 주니어(전국 프로유스)","league_name":"2026 전반기 전국 고등 축구리그 [K리그 주니어 C]","group_name":"C권역","stage":"전반기","standings":[{"rank":1,"team":"인천","points":19,"played":8,"win":6,"draw":1,"loss":1,"gf":34,"ga":13,"gd":21},{"rank":2,"team":"성남","points":19,"played":8,"win":6,"draw":1,"loss":1,"gf":26,"ga":8,"gd":18},{"rank":3,"team":"충북청주","points":12,"played":8,"win":3,"draw":3,"loss":2,"gf":11,"ga":12,"gd":-1},{"rank":4,"team":"천안","points":11,"played":8,"win":3,"draw":2,"loss":3,"gf":14,"ga":15,"gd":-1},{"rank":5,"team":"부산","points":10,"played":8,"win":3,"draw":1,"loss":4,"gf":17,"ga":13,"gd":4},{"rank":6,"team":"제주","points":10,"played":8,"win":3,"draw":1,"loss":4,"gf":13,"ga":31,"gd":-18},{"rank":7,"team":"서울E","points":9,"played":8,"win":3,"draw":0,"loss":5,"gf":19,"ga":21,"gd":-2},{"rank":8,"team":"안산","points":7,"played":8,"win":2,"draw":1,"loss":5,"gf":11,"ga":22,"gd":-11},{"rank":9,"team":"김천","points":6,"played":8,"win":2,"draw":0,"loss":6,"gf":12,"ga":22,"gd":-10}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 57657 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u15","region":"K리그 주니어(전국 프로유스)","league_name":"2026 전반기 전국 중등 축구리그 [K리그 주니어 A]","group_name":"A권역","stage":"전반기","standings":[{"rank":1,"team":"전남","points":19,"played":8,"win":6,"draw":1,"loss":1,"gf":25,"ga":6,"gd":19},{"rank":2,"team":"서울","points":18,"played":8,"win":6,"draw":0,"loss":2,"gf":22,"ga":3,"gd":19},{"rank":3,"team":"대전","points":16,"played":8,"win":5,"draw":1,"loss":2,"gf":15,"ga":8,"gd":7},{"rank":4,"team":"부산","points":16,"played":8,"win":5,"draw":1,"loss":2,"gf":13,"ga":7,"gd":6},{"rank":5,"team":"성남","points":13,"played":8,"win":4,"draw":1,"loss":3,"gf":11,"ga":18,"gd":-7},{"rank":6,"team":"광주","points":10,"played":8,"win":3,"draw":1,"loss":4,"gf":10,"ga":14,"gd":-4},{"rank":7,"team":"경남","points":8,"played":8,"win":2,"draw":2,"loss":4,"gf":12,"ga":19,"gd":-7},{"rank":8,"team":"안양","points":4,"played":8,"win":1,"draw":1,"loss":6,"gf":5,"ga":17,"gd":-12},{"rank":9,"team":"경기HWASEONGFCU15","points":0,"played":8,"win":0,"draw":0,"loss":8,"gf":2,"ga":23,"gd":-21}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 57679 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u15","region":"K리그 주니어(전국 프로유스)","league_name":"2026 전반기 전국 중등 축구리그 [K리그 주니어 B]","group_name":"B권역","stage":"전반기","standings":[{"rank":1,"team":"인천","points":22,"played":8,"win":7,"draw":1,"loss":0,"gf":27,"ga":7,"gd":20},{"rank":2,"team":"전북","points":17,"played":8,"win":5,"draw":2,"loss":1,"gf":19,"ga":7,"gd":12},{"rank":3,"team":"제주","points":14,"played":8,"win":4,"draw":2,"loss":2,"gf":12,"ga":10,"gd":2},{"rank":4,"team":"충북청주","points":13,"played":8,"win":4,"draw":1,"loss":3,"gf":16,"ga":14,"gd":2},{"rank":5,"team":"대구","points":11,"played":8,"win":3,"draw":2,"loss":3,"gf":13,"ga":12,"gd":1},{"rank":6,"team":"서울E","points":7,"played":8,"win":2,"draw":1,"loss":5,"gf":7,"ga":19,"gd":-12},{"rank":7,"team":"수원FC","points":6,"played":8,"win":1,"draw":3,"loss":4,"gf":6,"ga":16,"gd":-10},{"rank":8,"team":"포항","points":5,"played":8,"win":1,"draw":2,"loss":5,"gf":13,"ga":17,"gd":-4},{"rank":9,"team":"경기용인시축구센터U15","points":5,"played":8,"win":1,"draw":2,"loss":5,"gf":10,"ga":21,"gd":-11}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 57678 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u15","region":"K리그 주니어(전국 프로유스)","league_name":"2026 전반기 전국 중등 축구리그 [K리그 주니어 C]","group_name":"C권역","stage":"전반기","standings":[{"rank":1,"team":"수원","points":22,"played":8,"win":7,"draw":1,"loss":0,"gf":33,"ga":7,"gd":26},{"rank":2,"team":"부천","points":19,"played":8,"win":6,"draw":1,"loss":1,"gf":22,"ga":6,"gd":16},{"rank":3,"team":"울산","points":18,"played":8,"win":6,"draw":0,"loss":2,"gf":18,"ga":12,"gd":6},{"rank":4,"team":"김천","points":15,"played":8,"win":5,"draw":0,"loss":3,"gf":19,"ga":16,"gd":3},{"rank":5,"team":"충남아산","points":10,"played":8,"win":3,"draw":1,"loss":4,"gf":13,"ga":10,"gd":3},{"rank":6,"team":"김포","points":10,"played":8,"win":3,"draw":1,"loss":4,"gf":13,"ga":13,"gd":0},{"rank":7,"team":"안산","points":7,"played":8,"win":2,"draw":1,"loss":5,"gf":8,"ga":17,"gd":-9},{"rank":8,"team":"강원","points":3,"played":8,"win":1,"draw":0,"loss":7,"gf":11,"ga":36,"gd":-25},{"rank":9,"team":"천안","points":1,"played":8,"win":0,"draw":1,"loss":7,"gf":8,"ga":28,"gd":-20}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 57677 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u18","region":"K리그 주니어(전국 프로유스)","league_name":"2026 후반기 전국 고등 축구리그 [K리그 주니어 A - 상위스플릿]","group_name":"상위스플릿","stage":"후반기","standings":[{"rank":1,"team":"울산","points":32,"played":13,"win":10,"draw":2,"loss":1,"gf":33,"ga":12,"gd":21},{"rank":2,"team":"대구","points":30,"played":13,"win":9,"draw":3,"loss":1,"gf":32,"ga":15,"gd":17},{"rank":3,"team":"인천","points":26,"played":13,"win":8,"draw":2,"loss":3,"gf":33,"ga":21,"gd":12},{"rank":4,"team":"부산","points":23,"played":13,"win":7,"draw":2,"loss":4,"gf":41,"ga":23,"gd":18},{"rank":5,"team":"대전","points":22,"played":13,"win":6,"draw":4,"loss":3,"gf":31,"ga":26,"gd":5},{"rank":6,"team":"수원","points":21,"played":13,"win":6,"draw":3,"loss":4,"gf":35,"ga":20,"gd":15},{"rank":7,"team":"전북","points":19,"played":13,"win":6,"draw":1,"loss":6,"gf":40,"ga":30,"gd":10},{"rank":8,"team":"서울","points":19,"played":13,"win":5,"draw":4,"loss":4,"gf":26,"ga":25,"gd":1},{"rank":9,"team":"포항","points":17,"played":13,"win":4,"draw":5,"loss":4,"gf":23,"ga":28,"gd":-5},{"rank":10,"team":"광주","points":16,"played":13,"win":5,"draw":1,"loss":7,"gf":38,"ga":32,"gd":6},{"rank":11,"team":"성남","points":10,"played":13,"win":2,"draw":4,"loss":7,"gf":16,"ga":30,"gd":-14},{"rank":12,"team":"강원","points":7,"played":13,"win":1,"draw":4,"loss":8,"gf":14,"ga":35,"gd":-21},{"rank":13,"team":"충북청주","points":7,"played":13,"win":1,"draw":4,"loss":8,"gf":10,"ga":46,"gd":-36},{"rank":14,"team":"천안","points":3,"played":13,"win":0,"draw":3,"loss":10,"gf":12,"ga":41,"gd":-29}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 59936 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u18","region":"K리그 주니어(전국 프로유스)","league_name":"2026 후반기 전국 고등 축구리그 [K리그 주니어 B - 하위스플릿]","group_name":"하위스플릿","stage":"후반기","standings":[{"rank":1,"team":"경남","points":36,"played":12,"win":12,"draw":0,"loss":0,"gf":36,"ga":9,"gd":27},{"rank":2,"team":"안양","points":25,"played":12,"win":8,"draw":1,"loss":3,"gf":27,"ga":17,"gd":10},{"rank":3,"team":"수원FC","points":23,"played":12,"win":7,"draw":2,"loss":3,"gf":29,"ga":15,"gd":14},{"rank":4,"team":"전남","points":21,"played":12,"win":7,"draw":0,"loss":5,"gf":28,"ga":18,"gd":10},{"rank":5,"team":"서울E","points":20,"played":12,"win":6,"draw":2,"loss":4,"gf":34,"ga":27,"gd":7},{"rank":6,"team":"김천","points":19,"played":12,"win":6,"draw":1,"loss":5,"gf":39,"ga":26,"gd":13},{"rank":7,"team":"부천","points":19,"played":12,"win":6,"draw":1,"loss":5,"gf":26,"ga":28,"gd":-2},{"rank":8,"team":"충남아산","points":17,"played":12,"win":5,"draw":2,"loss":5,"gf":26,"ga":22,"gd":4},{"rank":9,"team":"제주","points":12,"played":12,"win":4,"draw":0,"loss":8,"gf":28,"ga":39,"gd":-11},{"rank":10,"team":"경기용인FCU18","points":11,"played":12,"win":3,"draw":2,"loss":7,"gf":23,"ga":27,"gd":-4},{"rank":11,"team":"안산","points":9,"played":12,"win":3,"draw":0,"loss":9,"gf":12,"ga":36,"gd":-24},{"rank":12,"team":"경기화성FC U-18","points":9,"played":12,"win":3,"draw":0,"loss":9,"gf":9,"ga":41,"gd":-32},{"rank":13,"team":"김포","points":6,"played":12,"win":1,"draw":3,"loss":8,"gf":15,"ga":27,"gd":-12}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 59935 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u15","region":"K리그 주니어(전국 프로유스)","league_name":"2026 후반기 전국 중등 축구리그 [K리그 주니어 A - 상위스플릿]","group_name":"상위스플릿","stage":"후반기","standings":[{"rank":1,"team":"수원","points":36,"played":13,"win":12,"draw":0,"loss":1,"gf":41,"ga":9,"gd":32},{"rank":2,"team":"인천","points":36,"played":13,"win":12,"draw":0,"loss":1,"gf":33,"ga":9,"gd":24},{"rank":3,"team":"울산","points":24,"played":13,"win":7,"draw":3,"loss":3,"gf":26,"ga":12,"gd":14},{"rank":4,"team":"대구","points":23,"played":13,"win":7,"draw":2,"loss":4,"gf":24,"ga":15,"gd":9},{"rank":5,"team":"대전","points":23,"played":13,"win":7,"draw":2,"loss":4,"gf":31,"ga":23,"gd":8},{"rank":6,"team":"전북","points":22,"played":13,"win":7,"draw":1,"loss":5,"gf":28,"ga":20,"gd":8},{"rank":7,"team":"성남","points":18,"played":13,"win":6,"draw":0,"loss":7,"gf":21,"ga":28,"gd":-7},{"rank":8,"team":"제주","points":15,"played":13,"win":5,"draw":0,"loss":8,"gf":23,"ga":26,"gd":-3},{"rank":9,"team":"부천","points":14,"played":13,"win":4,"draw":2,"loss":7,"gf":21,"ga":23,"gd":-2},{"rank":10,"team":"전남","points":14,"played":13,"win":4,"draw":2,"loss":7,"gf":15,"ga":26,"gd":-11},{"rank":11,"team":"충북청주","points":11,"played":13,"win":3,"draw":2,"loss":8,"gf":14,"ga":38,"gd":-24},{"rank":12,"team":"김천","points":10,"played":13,"win":3,"draw":1,"loss":9,"gf":13,"ga":36,"gd":-23},{"rank":13,"team":"부산","points":9,"played":13,"win":2,"draw":3,"loss":8,"gf":13,"ga":24,"gd":-11},{"rank":14,"team":"서울","points":8,"played":13,"win":2,"draw":2,"loss":9,"gf":24,"ga":38,"gd":-14}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 59932 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u15","region":"K리그 주니어(전국 프로유스)","league_name":"2026 후반기 전국 중등 축구리그 [K리그 주니어 B - 하위스플릿]","group_name":"하위스플릿","stage":"후반기","standings":[{"rank":1,"team":"포항","points":34,"played":12,"win":11,"draw":1,"loss":0,"gf":35,"ga":5,"gd":30},{"rank":2,"team":"경기용인FCU15","points":26,"played":12,"win":8,"draw":2,"loss":2,"gf":28,"ga":17,"gd":11},{"rank":3,"team":"안양","points":22,"played":12,"win":7,"draw":1,"loss":4,"gf":22,"ga":16,"gd":6},{"rank":4,"team":"광주","points":21,"played":12,"win":6,"draw":3,"loss":3,"gf":21,"ga":9,"gd":12},{"rank":5,"team":"충남아산","points":20,"played":12,"win":6,"draw":2,"loss":4,"gf":22,"ga":14,"gd":8},{"rank":6,"team":"천안","points":19,"played":12,"win":5,"draw":4,"loss":3,"gf":15,"ga":10,"gd":5},{"rank":7,"team":"경남","points":17,"played":12,"win":5,"draw":2,"loss":5,"gf":22,"ga":19,"gd":3},{"rank":8,"team":"김포","points":16,"played":12,"win":5,"draw":1,"loss":6,"gf":24,"ga":19,"gd":5},{"rank":9,"team":"강원","points":16,"played":12,"win":5,"draw":1,"loss":6,"gf":22,"ga":25,"gd":-3},{"rank":10,"team":"수원FC","points":15,"played":12,"win":4,"draw":3,"loss":5,"gf":21,"ga":18,"gd":3},{"rank":11,"team":"서울E","points":10,"played":12,"win":3,"draw":1,"loss":8,"gf":19,"ga":25,"gd":-6},{"rank":12,"team":"안산","points":7,"played":12,"win":2,"draw":1,"loss":9,"gf":8,"ga":32,"gd":-24},{"rank":13,"team":"경기HWASEONGFCU15","points":0,"played":12,"win":0,"draw":0,"loss":12,"gf":1,"ga":51,"gd":-50}],"source_url":"https://www.kleague.com/youth/junior.do","source_name":"K리그 공식 홈페이지 — 유소년 주니어 순위(2026)","source_detail":"kleague.com/youth/junior.do \"순위\" 탭, 대회 선택값 59931 (유소년 주니어 순위 API)","verified_at":"2026-12-30"},{"year":2026,"age":"u15","region":"서울","league_name":"2026 전국 중등 축구리그","group_name":"서울1","stage":"단일시즌","standings":[{"rank":1,"team":"서울목동중","points":33,"played":11,"win":11,"draw":0,"loss":0,"gf":76,"ga":4,"gd":72},{"rank":2,"team":"서울JP연세FC","points":27,"played":11,"win":9,"draw":0,"loss":2,"gf":43,"ga":8,"gd":35},{"rank":3,"team":"서울풋볼AU15","points":24,"played":11,"win":8,"draw":0,"loss":3,"gf":25,"ga":17,"gd":8},{"rank":4,"team":"서울중동중","points":24,"played":11,"win":8,"draw":0,"loss":3,"gf":34,"ga":17,"gd":17},{"rank":5,"team":"서울KM위자드U15","points":20,"played":11,"win":6,"draw":2,"loss":3,"gf":36,"ga":11,"gd":25},{"rank":6,"team":"서울화곡중","points":19,"played":11,"win":6,"draw":1,"loss":4,"gf":33,"ga":8,"gd":25},{"rank":7,"team":"서울개원중","points":13,"played":11,"win":4,"draw":1,"loss":6,"gf":33,"ga":23,"gd":10},{"rank":8,"team":"서울양천FCU15","points":10,"played":11,"win":3,"draw":1,"loss":7,"gf":16,"ga":31,"gd":-15},{"rank":9,"team":"서울서울SCU15","points":9,"played":11,"win":2,"draw":3,"loss":6,"gf":10,"ga":33,"gd":-23},{"rank":10,"team":"서울장평중","points":9,"played":11,"win":3,"draw":0,"loss":8,"gf":11,"ga":45,"gd":-34},{"rank":11,"team":"서울은평구U15","points":4,"played":11,"win":1,"draw":1,"loss":9,"gf":12,"ga":76,"gd":-64},{"rank":12,"team":"서울금천축구클럽U15","points":1,"played":11,"win":0,"draw":1,"loss":10,"gf":4,"ga":60,"gd":-56}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 전국 중등 축구리그 [서울1]","verified_at":"2026-12-30","note":"순위기준 승점/승자승(2팀이상)+골득실+다득점+타이브레이크/골득실/다득점/페어플레이점수/추첨순위. 추가승점 0.","awards":{"우승":"서울목동중","준우승":"서울JP연세FC","3위":"서울풋볼AU15","페어플레이팀":"서울JP연세FC"}},{"year":2026,"age":"u15","region":"서울","league_name":"2026 전국 중등 축구리그","group_name":"서울2","stage":"단일시즌","standings":[{"rank":1,"team":"서울문래중","points":30,"played":11,"win":10,"draw":0,"loss":1,"gf":78,"ga":8,"gd":70},{"rank":2,"team":"서울장안중","points":28,"played":11,"win":9,"draw":1,"loss":1,"gf":55,"ga":6,"gd":49},{"rank":3,"team":"서울경신중","points":27,"played":11,"win":9,"draw":0,"loss":2,"gf":70,"ga":6,"gd":64},{"rank":4,"team":"서울둔촌중","points":26,"played":11,"win":8,"draw":2,"loss":1,"gf":61,"ga":13,"gd":48},{"rank":5,"team":"서울신림중","points":22,"played":11,"win":7,"draw":1,"loss":3,"gf":54,"ga":13,"gd":41},{"rank":6,"team":"서울동원중","points":14,"played":11,"win":4,"draw":2,"loss":5,"gf":22,"ga":30,"gd":-8},{"rank":7,"team":"서울천호중","points":13,"played":11,"win":4,"draw":1,"loss":6,"gf":19,"ga":33,"gd":-14},{"rank":8,"team":"서울배재중","points":13,"played":11,"win":4,"draw":1,"loss":6,"gf":22,"ga":25,"gd":-3},{"rank":9,"team":"서울용강중","points":7,"played":11,"win":2,"draw":1,"loss":8,"gf":14,"ga":39,"gd":-25},{"rank":10,"team":"서울광진U15","points":7,"played":11,"win":2,"draw":1,"loss":8,"gf":16,"ga":63,"gd":-47},{"rank":11,"team":"서울광희중","points":3,"played":11,"win":0,"draw":3,"loss":8,"gf":7,"ga":65,"gd":-58},{"rank":12,"team":"서울서울시티즌FCU15","points":1,"played":11,"win":0,"draw":1,"loss":10,"gf":8,"ga":125,"gd":-117}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 전국 중등 축구리그 [서울2]","verified_at":"2026-12-30","awards":{"우승":"서울문래중","준우승":"서울장안중","3위":"서울경신중","페어플레이팀":"서울천호중"}},{"year":2026,"age":"u15","region":"경기","league_name":"2026 전국 중등 축구리그","group_name":"경기1","stage":"단일시즌","standings":[{"rank":1,"team":"경기백마중","points":30,"played":10,"win":10,"draw":0,"loss":0,"gf":83,"ga":2,"gd":81},{"rank":2,"team":"경기일산아리U15","points":27,"played":10,"win":9,"draw":0,"loss":1,"gf":56,"ga":8,"gd":48},{"rank":3,"team":"경기FC운정U15","points":19,"played":10,"win":6,"draw":1,"loss":3,"gf":32,"ga":18,"gd":14},{"rank":4,"team":"경기칸테라FCU15","points":19,"played":10,"win":6,"draw":1,"loss":3,"gf":22,"ga":14,"gd":8},{"rank":5,"team":"경기일산고기구FCU15","points":18,"played":10,"win":6,"draw":0,"loss":4,"gf":31,"ga":20,"gd":11},{"rank":6,"team":"경기파주문산FCU15","points":15,"played":10,"win":5,"draw":0,"loss":5,"gf":29,"ga":41,"gd":-12},{"rank":7,"team":"경기능곡중","points":13,"played":10,"win":4,"draw":1,"loss":5,"gf":19,"ga":31,"gd":-12},{"rank":8,"team":"경기파주FC조영증U15","points":12,"played":10,"win":4,"draw":0,"loss":6,"gf":27,"ga":38,"gd":-11},{"rank":9,"team":"경기파주조이FCU15","points":7,"played":10,"win":2,"draw":1,"loss":7,"gf":11,"ga":35,"gd":-24},{"rank":10,"team":"경기연천FCU15","points":3,"played":10,"win":1,"draw":0,"loss":9,"gf":8,"ga":66,"gd":-58},{"rank":11,"team":"경기HRFCU15","points":0,"played":10,"win":0,"draw":0,"loss":10,"gf":4,"ga":49,"gd":-45}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 전국 중등 축구리그 [경기1]","verified_at":"2026-12-30","awards":{"우승":"경기백마중","준우승":"경기일산아리U15","3위":"경기FC운정U15","페어플레이팀":"경기HRFCU15"},"note":"전체 55경기·득점 322·경기당 평균득점 5.85 (joinkfa 리그/대회 기록)."},{"year":2026,"age":"u15","region":"충남","league_name":"2026 전국 중등 축구리그","group_name":"충남","stage":"단일시즌","standings":[{"rank":1,"team":"충남천안축구센터U15","points":37,"played":14,"win":12,"draw":1,"loss":1,"gf":71,"ga":9,"gd":62},{"rank":2,"team":"충남신평중","points":33,"played":14,"win":10,"draw":3,"loss":1,"gf":83,"ga":15,"gd":68},{"rank":3,"team":"충남예산중","points":33,"played":14,"win":10,"draw":3,"loss":1,"gf":63,"ga":22,"gd":41},{"rank":4,"team":"충남천안북부FCU15","points":29,"played":14,"win":9,"draw":2,"loss":3,"gf":32,"ga":10,"gd":22},{"rank":5,"team":"충남천안FMCFCU15","points":26,"played":14,"win":8,"draw":2,"loss":4,"gf":97,"ga":25,"gd":72},{"rank":6,"team":"충남천안유나이티드U15","points":26,"played":14,"win":8,"draw":2,"loss":4,"gf":34,"ga":18,"gd":16},{"rank":7,"team":"충남서산SFCU15","points":22,"played":14,"win":7,"draw":1,"loss":6,"gf":45,"ga":35,"gd":10},{"rank":8,"team":"충남논산시티FCU15","points":20,"played":14,"win":6,"draw":2,"loss":6,"gf":57,"ga":32,"gd":25},{"rank":9,"team":"충남천안에스앤제이U15","points":20,"played":14,"win":6,"draw":2,"loss":6,"gf":41,"ga":32,"gd":9},{"rank":10,"team":"충남천안중","points":20,"played":14,"win":6,"draw":2,"loss":6,"gf":30,"ga":22,"gd":8},{"rank":11,"team":"충남천안FMCFAU15","points":13,"played":14,"win":4,"draw":1,"loss":9,"gf":23,"ga":40,"gd":-17},{"rank":12,"team":"충남공주FCU15","points":12,"played":14,"win":4,"draw":0,"loss":10,"gf":19,"ga":79,"gd":-60},{"rank":13,"team":"충남아산시축구협회U15","points":10,"played":14,"win":3,"draw":1,"loss":10,"gf":34,"ga":76,"gd":-42},{"rank":14,"team":"충남계룡시스포츠클럽U15","points":3,"played":14,"win":1,"draw":0,"loss":13,"gf":7,"ga":104,"gd":-97},{"rank":15,"team":"충남만세보령FCU15","points":0,"played":14,"win":0,"draw":0,"loss":14,"gf":7,"ga":124,"gd":-117}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 전국 중등 축구리그 [충남]","verified_at":"2026-12-30","awards":{"우승":"충남천안축구센터U15","준우승":"충남신평중","페어플레이팀":"충남공주FCU15"},"note":"전체 105경기·득점 643·경기당 평균득점 6.12."},{"year":2026,"age":"u15","region":"제주","league_name":"2026 전국 중등 축구리그","group_name":"제주","stage":"단일시즌","standings":[{"rank":1,"team":"제주오현중","points":34,"played":12,"win":11,"draw":1,"loss":0,"gf":57,"ga":7,"gd":50},{"rank":2,"team":"제주제주제일중","points":27,"played":12,"win":8,"draw":3,"loss":1,"gf":38,"ga":10,"gd":28},{"rank":3,"team":"제주중앙중","points":21,"played":12,"win":7,"draw":0,"loss":5,"gf":30,"ga":17,"gd":13},{"rank":4,"team":"제주서귀포중","points":15,"played":12,"win":5,"draw":0,"loss":7,"gf":32,"ga":27,"gd":5},{"rank":5,"team":"제주탐라FCU15","points":13,"played":12,"win":4,"draw":1,"loss":7,"gf":27,"ga":23,"gd":4},{"rank":6,"team":"제주위너FCU15","points":13,"played":12,"win":4,"draw":1,"loss":7,"gf":21,"ga":26,"gd":-5},{"rank":7,"team":"제주제주축구교육센터U15","points":0,"played":12,"win":0,"draw":0,"loss":12,"gf":3,"ga":98,"gd":-95}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 전국 중등 축구리그 [제주]","verified_at":"2026-12-30","awards":{"우승":"제주오현중","준우승":"제주제주제일중","페어플레이팀":"제주제주축구교육센터U15"},"note":"전체 42경기·득점 208·경기당 평균득점 4.95."},{"year":2026,"age":"u15","region":"강원","league_name":"2026 전국 중등 축구리그","group_name":"강원","stage":"단일시즌","standings":[{"rank":1,"team":"강원속초연세FCU15","points":22,"played":8,"win":7,"draw":1,"loss":0,"gf":42,"ga":4,"gd":38},{"rank":2,"team":"강원평창유나이티드U15","points":18,"played":8,"win":6,"draw":0,"loss":2,"gf":29,"ga":5,"gd":24},{"rank":3,"team":"강원속초중","points":15,"played":8,"win":5,"draw":0,"loss":3,"gf":30,"ga":14,"gd":16},{"rank":4,"team":"강원원주SMC축구센터U15","points":14,"played":8,"win":4,"draw":2,"loss":2,"gf":16,"ga":9,"gd":7},{"rank":5,"team":"강원춘천시민축구단U15","points":13,"played":8,"win":4,"draw":1,"loss":3,"gf":22,"ga":9,"gd":13},{"rank":6,"team":"강원홍천FCU15","points":10,"played":8,"win":3,"draw":1,"loss":4,"gf":13,"ga":13,"gd":0},{"rank":7,"team":"강원강릉중","points":8,"played":8,"win":2,"draw":2,"loss":4,"gf":15,"ga":16,"gd":-1},{"rank":8,"team":"강원학성중","points":4,"played":8,"win":1,"draw":1,"loss":6,"gf":7,"ga":39,"gd":-32},{"rank":9,"team":"강원원주축구클럽U15","points":0,"played":8,"win":0,"draw":0,"loss":8,"gf":1,"ga":66,"gd":-65}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 전국 중등 축구리그 [강원]","verified_at":"2026-12-30","awards":{"우승":"강원속초연세FCU15","준우승":"강원평창유나이티드U15","3위":"강원속초중","페어플레이팀":"강원원주축구클럽U15"},"note":"전체 36경기·득점 175·경기당 평균득점 4.86."},{"year":2026,"age":"u15","region":"경남","league_name":"2026 전국 중등 축구리그","group_name":"경남","stage":"단일시즌","standings":[{"rank":1,"team":"경남고성FCU15","points":42,"played":15,"win":14,"draw":0,"loss":1,"gf":65,"ga":6,"gd":59},{"rank":2,"team":"경남보물섬남해스포츠클럽U15","points":42,"played":15,"win":14,"draw":0,"loss":1,"gf":70,"ga":5,"gd":65},{"rank":3,"team":"경남밀양밀성풋볼스포츠클럽U15","points":37,"played":15,"win":12,"draw":1,"loss":2,"gf":55,"ga":6,"gd":49},{"rank":4,"team":"경남창녕FCU15","points":33,"played":15,"win":10,"draw":3,"loss":2,"gf":66,"ga":16,"gd":50},{"rank":5,"team":"경남경남스포츠클럽FCU15","points":31,"played":15,"win":10,"draw":1,"loss":4,"gf":37,"ga":12,"gd":25},{"rank":6,"team":"경남진주동FCU15","points":24,"played":15,"win":7,"draw":3,"loss":5,"gf":24,"ga":22,"gd":2},{"rank":7,"team":"경남김해중FC","points":21,"played":15,"win":7,"draw":0,"loss":8,"gf":29,"ga":34,"gd":-5},{"rank":8,"team":"경남남양산FCU15","points":20,"played":15,"win":6,"draw":2,"loss":7,"gf":30,"ga":40,"gd":-10},{"rank":9,"team":"경남양산FCU15","points":18,"played":15,"win":4,"draw":6,"loss":5,"gf":32,"ga":35,"gd":-3},{"rank":10,"team":"경남보물섬남해FCU15","points":18,"played":15,"win":6,"draw":0,"loss":9,"gf":25,"ga":37,"gd":-12},{"rank":11,"team":"경남진주FCU15","points":17,"played":15,"win":5,"draw":2,"loss":8,"gf":28,"ga":54,"gd":-26},{"rank":12,"team":"경남합천FCU15","points":17,"played":15,"win":5,"draw":2,"loss":8,"gf":29,"ga":36,"gd":-7},{"rank":13,"team":"경남고성축구스포츠클럽U15","points":11,"played":15,"win":3,"draw":2,"loss":10,"gf":21,"ga":54,"gd":-33},{"rank":14,"team":"경남연초FCU15","points":10,"played":15,"win":3,"draw":1,"loss":11,"gf":16,"ga":54,"gd":-38},{"rank":15,"team":"경남산청축구스포츠클럽U15","points":4,"played":15,"win":1,"draw":1,"loss":13,"gf":19,"ga":65,"gd":-46},{"rank":16,"team":"경남창원시티FCU15","points":3,"played":15,"win":1,"draw":0,"loss":14,"gf":8,"ga":78,"gd":-70}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 전국 중등 축구리그 [경남]","verified_at":"2026-12-30","awards":{"우승":"경남고성FCU15","준우승":"경남보물섬남해스포츠클럽U15","3위":"경남밀양밀성풋볼스포츠클럽U15","페어플레이팀":"경남고성FCU15"},"note":"전체 120경기·득점 554·경기당 평균득점 4.61. 1·2위 승점 42 동률 → 승자승/타이브레이크로 경남고성FCU15 1위(시상 1위)."},{"year":2026,"age":"u18","region":"강원","league_name":"2026 후반기 전국 고등 축구리그","group_name":"강원","stage":"후반기","standings":[{"rank":1,"team":"강원강릉문성고","points":18,"played":6,"win":6,"draw":0,"loss":0,"gf":20,"ga":2,"gd":18},{"rank":2,"team":"강원강릉중앙고","points":15,"played":6,"win":5,"draw":0,"loss":1,"gf":25,"ga":4,"gd":21},{"rank":3,"team":"강원춘천시민축구단U18","points":9,"played":6,"win":3,"draw":0,"loss":3,"gf":8,"ga":13,"gd":-5},{"rank":4,"team":"강원상지대관령고","points":7,"played":6,"win":2,"draw":1,"loss":3,"gf":8,"ga":10,"gd":-2},{"rank":5,"team":"강원미래고","points":6,"played":6,"win":2,"draw":0,"loss":4,"gf":8,"ga":14,"gd":-6},{"rank":6,"team":"강원갑천고","points":6,"played":6,"win":2,"draw":0,"loss":4,"gf":3,"ga":15,"gd":-12},{"rank":7,"team":"강원주천고","points":1,"played":6,"win":0,"draw":1,"loss":5,"gf":4,"ga":18,"gd":-14}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 후반기 전국 고등 축구리그 [강원]","verified_at":"2026-12-30","awards":{"우승":"강원강릉문성고","준우승":"강원강릉중앙고","페어플레이팀":"강원강릉문성고"},"note":"전체 21경기·득점 76·경기당 평균득점 3.61."},{"year":2026,"age":"u18","region":"서울/인천","league_name":"2026 후반기 전국 고등 축구리그","group_name":"서울/인천1","stage":"후반기","standings":[{"rank":1,"team":"서울장훈고","points":12,"played":4,"win":4,"draw":0,"loss":0,"gf":15,"ga":3,"gd":12},{"rank":2,"team":"서울대한FCU18","points":6,"played":4,"win":2,"draw":0,"loss":2,"gf":11,"ga":7,"gd":4},{"rank":3,"team":"서울동대부고","points":6,"played":4,"win":2,"draw":0,"loss":2,"gf":5,"ga":6,"gd":-1},{"rank":4,"team":"서울영등포선유FCU18","points":6,"played":4,"win":2,"draw":0,"loss":2,"gf":6,"ga":11,"gd":-5},{"rank":5,"team":"서울더풋볼AU18","points":0,"played":4,"win":0,"draw":0,"loss":4,"gf":5,"ga":15,"gd":-10}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 후반기 전국 고등 축구리그 [서울/인천1]","verified_at":"2026-12-30","awards":{"우승":"서울장훈고","준우승":"서울대한FCU18","페어플레이팀":"서울영등포선유FCU18"},"note":"전체 10경기·득점 42·경기당 평균득점 4.2."},{"year":2026,"age":"u18","region":"서울/인천","league_name":"2026 후반기 전국 고등 축구리그","group_name":"서울/인천4","stage":"후반기","standings":[{"rank":1,"team":"서울중경고","points":9,"played":3,"win":3,"draw":0,"loss":0,"gf":16,"ga":1,"gd":15},{"rank":2,"team":"서울중동고","points":6,"played":3,"win":2,"draw":0,"loss":1,"gf":3,"ga":3,"gd":0},{"rank":3,"team":"서울JLFCU18","points":3,"played":3,"win":1,"draw":0,"loss":2,"gf":3,"ga":6,"gd":-3},{"rank":4,"team":"서울인창고","points":0,"played":3,"win":0,"draw":0,"loss":3,"gf":1,"ga":13,"gd":-12}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 후반기 전국 고등 축구리그 [서울/인천4]","verified_at":"2026-12-30","awards":{"우승":"서울중경고","준우승":"서울중동고","페어플레이팀":"서울중경고"},"note":"전체 6경기·득점 23·경기당 평균득점 3.83. 참가 4팀. (국제뉴스 2026-11-11 서울JHL U18 4권역 2연패 보도와 참가팀·순위가 달라 그대로 기록 — 조인KFA 후반기 공식 순위 기준.)"},{"year":2026,"age":"u18","region":"경기","league_name":"2026 후반기 전국 고등 축구리그","group_name":"경기1","stage":"후반기","standings":[{"rank":1,"team":"경기김포축구센터U18","points":9,"played":4,"win":3,"draw":0,"loss":1,"gf":14,"ga":6,"gd":8},{"rank":2,"team":"경기통진고","points":8,"played":4,"win":2,"draw":2,"loss":0,"gf":7,"ga":2,"gd":5},{"rank":3,"team":"경기고양고","points":7,"played":4,"win":2,"draw":1,"loss":1,"gf":15,"ga":5,"gd":10},{"rank":4,"team":"경기능곡고","points":4,"played":4,"win":1,"draw":1,"loss":2,"gf":7,"ga":7,"gd":0},{"rank":5,"team":"경기김포고촌FCU18","points":0,"played":4,"win":0,"draw":0,"loss":4,"gf":1,"ga":24,"gd":-23}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 후반기 전국 고등 축구리그 [경기1]","verified_at":"2026-12-30","awards":{"우승":"경기김포축구센터U18","준우승":"경기통진고","페어플레이팀":"경기능곡고"},"note":"전체 10경기·득점 44·경기당 평균득점 4.4."},{"year":2026,"age":"u18","region":"부산/울산","league_name":"2026 후반기 전국 고등 축구리그","group_name":"부산/울산","stage":"후반기","standings":[{"rank":1,"team":"부산부경고SCU18","points":12,"played":4,"win":4,"draw":0,"loss":0,"gf":37,"ga":6,"gd":31},{"rank":2,"team":"울산학성고FCU18","points":12,"played":4,"win":4,"draw":0,"loss":0,"gf":15,"ga":0,"gd":15},{"rank":3,"team":"부산동래고","points":9,"played":4,"win":3,"draw":0,"loss":1,"gf":39,"ga":5,"gd":34},{"rank":4,"team":"부산SCDONGAU18","points":9,"played":4,"win":3,"draw":0,"loss":1,"gf":6,"ga":2,"gd":4},{"rank":5,"team":"부산부산정보고SCU18","points":6,"played":4,"win":2,"draw":0,"loss":2,"gf":5,"ga":5,"gd":0},{"rank":6,"team":"부산경남공고SCU18","points":6,"played":4,"win":2,"draw":0,"loss":2,"gf":5,"ga":12,"gd":-7},{"rank":7,"team":"부산동명FCU18","points":3,"played":4,"win":1,"draw":0,"loss":3,"gf":52,"ga":7,"gd":45},{"rank":8,"team":"부산동명공고FCU18","points":3,"played":4,"win":1,"draw":0,"loss":3,"gf":2,"ga":11,"gd":-9},{"rank":9,"team":"부산기장FCU18","points":0,"played":4,"win":0,"draw":0,"loss":4,"gf":1,"ga":11,"gd":-10},{"rank":10,"team":"부산부산유나이티드U18","points":0,"played":4,"win":0,"draw":0,"loss":4,"gf":0,"ga":103,"gd":-103}],"source_url":"https://www.joinkfa.com/","source_name":"조인KFA 통합경기정보시스템 (대한축구협회) — 리그/대회 > 2026 > 순위 및 기록","source_detail":"2026 후반기 전국 고등 축구리그 [부산/울산]","verified_at":"2026-12-30","awards":{"우승":"부산부경고SCU18","준우승":"울산학성고FCU18","3위":"부산동래고","페어플레이팀":"부산부경고SCU18"},"note":"전체 20경기·득점 162·경기당 평균득점 8.1."},{"year":2026,"age":"u12","region":"경기","league_name":"2026 전국 초등 축구리그","group_name":"경기12","stage":"단일시즌","standings_status":"부분 공개(우승팀 성적만 보도)","standings":[{"rank":1,"team":"안산그리너스FC U12","played":10,"win":9,"draw":null,"loss":1,"points":null,"gf":null,"ga":null,"gd":null,"note":"10경기 9승 1패로 권역 우승(승점·득실은 기사 미표기)"}],"source_url":"http://www.footballist.co.kr/news/articleView.html?idxno=215997","source_name":"풋볼리스트 2026-10-20 「안산 U12, 2026 전국초등축구리그 12권역 우승」 (+경기신문·신아일보 동일 보도)","verified_at":"2026-12-30"},{"year":2026,"age":"u12","region":"대전","league_name":"2026 전국 초등 축구리그","group_name":"대전","stage":"단일시즌","standings_status":"부분 공개(우승 사실만 공개)","standings":[{"rank":1,"team":"대전하나시티즌 U-12","played":null,"win":null,"draw":null,"loss":null,"points":null,"gf":null,"ga":null,"gd":null,"note":"구단 유소년 페이지에 \"2026.04~10 2026 전국초등축구리그 대전권역 우승\" 표기(전적 미공개)"}],"source_url":"https://www.dhcfc.kr/yt/yth.php","source_name":"대전하나시티즌 공식 홈페이지 유소년(U-12) 수상 내역","verified_at":"2026-12-30"},{"year":2026,"age":"u12","region":"인천","league_name":"2026 전국 초등 축구리그","group_name":"인천3","stage":"단일시즌","standings_status":"부분 공개(준우승팀 성적만 보도)","standings":[{"rank":2,"team":"연수구청 유소년축구단 U-12","played":10,"win":9,"draw":0,"loss":1,"points":null,"gf":null,"ga":null,"gd":null,"note":"9승 1패, 인천 3권역 준우승"}],"source_url":"https://www.m-i.kr/news/articleView.html?idxno=2009550","source_name":"매일일보 2026-10-23 「연수구청 유소년축구단, 전국 초등 축구 리그 U-12 인천 3권역 준우승」","verified_at":"2026-12-30"},{"year":2026,"age":"u12","region":"경기","league_name":"2026 전국 초등 축구리그","group_name":"경기4","stage":"단일시즌","standings_status":"부분 공개(준우승팀 성적만 공개)","standings":[{"rank":2,"team":"고양무원풋볼클럽 MUWON FC (6학년)","played":10,"win":7,"draw":2,"loss":1,"points":null,"gf":null,"ga":null,"gd":null,"note":"11개 팀 참가 리그에서 7승 2무 1패, 최종 준우승 (팀 자체 공지)"}],"source_url":"https://muwonfc-mo7.imweb.me/jg84ssds/?bmode=view&idx=175263495","source_name":"고양무원풋볼클럽 공식 홈페이지 팀 공지 2026-10-25","verified_at":"2026-12-30"}];
@@ -46447,11 +46540,11 @@ const RECRUIT_CHIPS = [
 
 /* 2026-12-30 모집·캠프 유형 분리: 팀 모집·테스트 / 캠프·오디션 / 대회 접수 / 해외 유학 */
 const RECRUIT_TYPE_CHIPS = [
-  { key: "all", label: "전체" },
-  { key: "team", label: "팀 모집·테스트" },
-  { key: "camp", label: "캠프·오디션" },
-  { key: "tournament", label: "대회 접수" },
-  { key: "overseas", label: "해외 유학" }
+  { key: "all", label: "전체", short: "전체" },
+  { key: "team", label: "팀 모집·테스트", short: "팀 모집" },
+  { key: "camp", label: "캠프·오디션", short: "캠프" },
+  { key: "tournament", label: "대회 접수", short: "대회" },
+  { key: "overseas", label: "해외 유학", short: "해외 유학" }
 ];
 /* 해외 유학·해외 캠프 2건만 해외 유학으로 분리. 나머지는 기존 cat 기준( test→팀 모집·테스트, camp→캠프·오디션, tournament→대회 접수 ). */
 const RECRUIT_OVERSEAS_IDS = { "barca-usa-winter": 1, "kp5-spain": 1 };
@@ -46572,7 +46665,8 @@ function renderRecruitTypeChips() {
   box.innerHTML = '<span class="chip-row-label" aria-hidden="true">유형</span>' + RECRUIT_TYPE_CHIPS.map(function (c) {
     const n = scoped.filter(RECRUIT_TYPE_FILTERS[c.key] || RECRUIT_TYPE_FILTERS.all).length;
     const on = activeRecruitType === c.key;
-    return '<button class="chip' + (on ? " active" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-recruittype="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.label) + "</button>";
+    /* 2026-12-30 밤: 모바일 360/390px 1줄 고정 — 좁은 화면은 짧은 라벨(.rt-short)만, PC는 원래 라벨(.rt-long) */
+    return '<button class="chip' + (on ? " active" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-recruittype="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(c.label) + '"><span class="rt-long">' + esc(c.label) + '</span><span class="rt-short" aria-hidden="true">' + esc(c.short || c.label) + "</span></button>";
   }).join("");
 }
 
@@ -46912,6 +47006,7 @@ renderU12Teams();
 renderU18Teams();
 renderU12Tournaments();
 renderLeagueStandings();
+renderRankCatChips();
 renderRecruitTypeChips();
 renderRecruitChips();
 renderRecruit();
@@ -49783,6 +49878,54 @@ function renderSchedChips() {
   }).join("");
 }
 
+/* ===== 2026-12-30 밤: 리그·대회일정 월별 보기 (기본 1~2월 · 데이터 있는 달 · 전체) =====
+   유형·상태 필터가 우선이고, 월별 선택은 그 안에서만 좁힌다 (칩 숫자도 '연령+유형+상태' 범위에서 센다).
+   선택한 월에 유형·상태 결과가 0건이면 자동으로 '전체' 월로 풀어 빈 화면을 막는다.
+   검색어가 입력된 동안에는 월 필터와 관계없이 전체 월에서 찾는다. */
+let activeSchedMonth = "winter";
+function schedMonthNum(t) {
+  var m = String(t.month || t.sort || "").match(/^\d{4}-(\d{2})/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+function schedMonthMatches(t, key) {
+  if (key === "all") return true;
+  var n = schedMonthNum(t);
+  if (key === "winter") return n === 1 || n === 2;
+  return n === parseInt(key, 10);
+}
+function schedMonthChipDefs() {
+  var has = {};
+  SCHEDULE.forEach(function (t) { var n = schedMonthNum(t); if (n >= 3 && n <= 12) has[n] = true; });
+  var defs = [{ key: "winter", label: "1~2월" }];
+  for (var m = 3; m <= 12; m++) if (has[m]) defs.push({ key: String(m), label: m + "월" });
+  defs.push({ key: "all", label: "전체" });
+  return defs;
+}
+function schedMonthScoped() {
+  var scoped = typeof schedTypeScoped === "function" ? schedTypeScoped() : schedAgeScoped();
+  if (activeSchedFilter !== "all" && SCHED_FILTERS[activeSchedFilter]) scoped = scoped.filter(SCHED_FILTERS[activeSchedFilter]);
+  return scoped;
+}
+function schedMonthCount(key) {
+  return schedMonthScoped().filter(function (t) { return schedMonthMatches(t, key); }).length;
+}
+function schedReconcileMonth() {
+  if (activeSchedMonth === "all") return false;
+  if (schedMonthCount(activeSchedMonth) > 0) return false;
+  activeSchedMonth = "all";
+  return true;
+}
+function renderSchedMonthChips() {
+  var box = document.getElementById("schedMonthChips");
+  if (!box) return;
+  var scoped = schedMonthScoped();
+  box.innerHTML = '<span class="chip-row-label" aria-hidden="true">월</span>' + schedMonthChipDefs().map(function (c) {
+    var n = scoped.filter(function (t) { return schedMonthMatches(t, c.key); }).length;
+    var on = activeSchedMonth === c.key;
+    return '<button class="chip' + (on ? " active" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-schedmonth="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.label) + " " + n + "</button>";
+  }).join("");
+}
+
 /* 대회 일정 정렬 (2026-12-27): 오늘 기준 '가장 빨리 시작하는 다가오는 대회'부터 오름차순.
    - 일정 미정(날짜에 '미정')·연간 상시(시즌 리그·복수 개최)는 맨 아래 묶음
    - 지난해(오늘 연도 이전) 대회는 맨 뒤 참고 묶음 (데이터 삭제 없음) */
@@ -49924,6 +50067,7 @@ function matchSched(t, q) {
   if (activeAge !== "all" && t.ages.length && t.ages.indexOf(AGE_SCHED_TAGS[activeAge]) === -1) return false;
   if (!q && !SCHED_FILTERS[activeSchedFilter](t)) return false;
   if (!q && activeSchedType !== "all" && schedTypeOf(t) !== activeSchedType) return false;
+  if (!q && activeSchedMonth !== "all" && !schedMonthMatches(t, activeSchedMonth)) return false;
   if (!q) return true;
   const hay = searchHayText([t.name, t.region, t.venue, t.address, t.venueNote, t.hosts, t.teams, t.note, t.date, t.ages.join(" ")]);
   return hay.indexOf(q) !== -1;
@@ -49986,13 +50130,16 @@ function renderSchedule() {
   if (typeof applySchedTypeVisibility === "function") applySchedTypeVisibility();
   const q = String(document.getElementById("schedSearch").value || "").trim().toLowerCase();
   const searching = q.length > 0;
+  /* 선택한 월에 유형·상태 결과가 0건이면 자동으로 '전체' 월로 (검색 중엔 월 필터를 쓰지 않는다) */
+  if (!searching && typeof schedReconcileMonth === "function") schedReconcileMonth();
+  if (typeof renderSchedMonthChips === "function") renderSchedMonthChips();
   const filtered = SCHEDULE.filter(function (t) { return matchSched(t, q); });
   document.getElementById("schedCountText").textContent = filtered.length + "개 대회 표시 중";
   const note = document.getElementById("schedSearchNote");
   if (note) {
-    if (searching && activeSchedFilter !== "all") {
+    if (searching && (activeSchedFilter !== "all" || activeSchedType !== "all" || activeSchedMonth !== "all")) {
       note.hidden = false;
-      note.textContent = "검색 중에는 선택한 일정 상태 버튼과 상관없이 현재 연령 전체 일정에서 찾아요.";
+      note.textContent = "검색 중에는 선택한 월·유형·상태 버튼과 상관없이 현재 연령 전체 월 일정에서 찾아요.";
     } else {
       note.hidden = true;
       note.textContent = "";
@@ -50066,6 +50213,16 @@ document.getElementById("schedChips").addEventListener("click", function (e) {
   renderSchedule();
 });
 
+document.getElementById("schedMonthChips").addEventListener("click", function (e) {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  const key = btn.dataset.schedmonth;
+  activeSchedMonth = (key === "all" || activeSchedMonth === key) ? "all" : key;
+  resetSearchInput("schedSearch");
+  renderSchedMonthChips();
+  renderSchedule();
+});
+
 /* 검색창 원탭 지우기(✕) + 검색 입력 처리 (2026-12-27)
    입력값이 있을 때만 ✕ 표시 · ✕ 누르면 비우고 즉시 다시 그리기 · 검색 중 조건 칩을 누르면 검색어를 비우고 그 조건으로 전환 */
 const SEARCH_SYNCS = {};
@@ -50113,6 +50270,7 @@ bindSearchClear("schedSearch", "schedSearchClear", onSchedSearchInput);
 renderSeoulLeague();
 renderSchedTypeChips();
 renderSchedChips();
+renderSchedMonthChips();
 renderSchedule();
 
 try {
@@ -60065,8 +60223,10 @@ function goScheduleById(id) {
   }
   activeSchedFilter = t.status === "confirmed" ? "confirmed" : "all";
   activeSchedType = "all";
+  activeSchedMonth = "all";
   if (typeof renderSchedTypeChips === "function") renderSchedTypeChips();
   renderSchedChips();
+  if (typeof renderSchedMonthChips === "function") renderSchedMonthChips();
   renderSchedule();
   var cards = document.querySelectorAll("#schedGrid .s-card");
   var hit = null;
@@ -60095,8 +60255,10 @@ function goScheduleByIds(ids) {
   for (i = 0; i < targets.length; i++) if (targets[i].status !== "confirmed") allConfirmed = false;
   activeSchedFilter = allConfirmed ? "confirmed" : "all";
   activeSchedType = "all";
+  activeSchedMonth = "all";
   if (typeof renderSchedTypeChips === "function") renderSchedTypeChips();
   renderSchedChips();
+  if (typeof renderSchedMonthChips === "function") renderSchedMonthChips();
   renderSchedule();
   var want = {};
   for (i = 0; i < targets.length; i++) want[targets[i].name] = 1;
