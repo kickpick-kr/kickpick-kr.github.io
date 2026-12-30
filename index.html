@@ -1544,6 +1544,13 @@ html[data-tab="home"] .hero-search { display: none; }
 .away-naver-btn.stay { color: var(--stay-fg); border-color: var(--stay-bd); background: var(--stay-bg); }
 .away-naver-btn.food { color: var(--food-fg); border-color: var(--food-bd); background: var(--food-bg); }
 .away-naver-btn:active, .pl-map:active { transform: scale(0.97); }
+/* 도시 카드 맨 아래 교통 예매 바로가기 (2026-12-30 추가) */
+.away-transport { margin-top: 10px; }
+.away-transport-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
+.away-transport-label { flex: 0 0 auto; padding-left: 2px; color: var(--muted); font-size: 11.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+.away-transport-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-height: 32px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--muted); font-size: 11.5px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; text-align: center; white-space: nowrap; }
+.away-transport-btn:active { transform: scale(0.97); background: var(--slate-bg); }
+.away-transport-note { margin: 5px 2px 0; color: var(--faint); font-size: 10.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
 </style>
 </head>
 <body>
@@ -58341,6 +58348,29 @@ function awaySectionHtml(title, kind, items, q) {
   return html;
 }
 
+/* 교통 예매 바로가기 — 내륙 28도시 KTX·고속버스 / 제주 2도시(제주시·서귀포) 항공권 */
+var AWAY_TRANSPORT = {
+  inland: [
+    { label: "코레일 KTX", url: "https://www.letskorail.com/" },
+    { label: "고속버스", url: "https://www.kobus.co.kr/" }
+  ],
+  jeju: [
+    { label: "제주 항공권", url: "https://flight.naver.com/" }
+  ]
+};
+function awayTransportHtml(g) {
+  var isJeju = g.area === "제주" || g.city === "제주시" || g.city === "서귀포";
+  var items = isJeju ? AWAY_TRANSPORT.jeju : AWAY_TRANSPORT.inland;
+  return '<div class="away-transport">' +
+    '<div class="away-transport-row"><span class="away-transport-label">교통 예매</span>' +
+      items.map(function (t) {
+        return '<a class="away-transport-btn" href="' + t.url + '" target="_blank" rel="noopener">' + t.label + " ↗</a>";
+      }).join("") +
+    "</div>" +
+    '<p class="away-transport-note">공식 예매 사이트로 연결돼요 (결제·변경은 해당 사이트)</p>' +
+  "</div>";
+}
+
 function awayCard(g, q) {
   var isOpen = awayOpenSet.has(g.id);
   var sights = g.sights || [];
@@ -58375,6 +58405,7 @@ function awayCard(g, q) {
         '<a class="away-naver-btn stay" href="' + esc(stayNaver) + '" target="_blank" rel="noopener">네이버 지도 숙소 더 보기 ↗</a>' +
         '<a class="away-naver-btn food" href="' + esc(foodNaver) + '" target="_blank" rel="noopener">네이버 지도 맛집 더 보기 ↗</a>' +
       "</div>" +
+      awayTransportHtml(g) +
     "</div>" +
   "</div>";
 }
