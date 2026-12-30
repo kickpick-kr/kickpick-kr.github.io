@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>킥픽(KICKPICK) — 전국 유소년 축구 팀·회비·2027 대회 일정</title>
-<meta name="description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 20개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.">
+<meta name="description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 30개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.">
 <meta name="keywords" content="유소년 축구, 유소년 축구 팀, 유소년 축구 회비, 2027 축구 대회 일정, 서울 중등 축구리그, 중등 축구리그 권역편성표, 고등 축구리그, 원정 숙소, 킥픽, KICKPICK">
 <meta name="robots" content="index,follow">
 <meta name="google-site-verification" content="oENG6M_eauoFMn-Q1zOplWhZLoxYUurXHH2WYHDMc9Q" />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="킥픽(KICKPICK)">
 <meta property="og:title" content="킥픽(KICKPICK) — 전국 유소년 축구 팀·회비·2027 대회 일정">
-<meta property="og:description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 20개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.">
+<meta property="og:description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 30개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://kickpick.kr/">
 <link rel="canonical" href="https://kickpick.kr/">
@@ -24,9 +24,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="킥픽(KICKPICK) — 전국 유소년 축구 팀·회비·2027 대회 일정">
-<meta name="twitter:description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 20개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.">
+<meta name="twitter:description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 30개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.">
 <meta name="twitter:image" content="https://kickpick.kr/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"킥픽","alternateName":["KICKPICK","킥픽(KICKPICK)"],"url":"https://kickpick.kr/","description":"전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 20개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.","inLanguage":"ko-KR"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"킥픽","alternateName":["KICKPICK","킥픽(KICKPICK)"],"url":"https://kickpick.kr/","description":"전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 30개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.","inLanguage":"ko-KR"}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -625,11 +625,13 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 .chip:active { transform: scale(0.97); }
 .chip.active { background: var(--em); border-color: var(--em); color: #FFFFFF; font-weight: 800; }
-/* 2026-12-30 원정 가이드 지역 칩 6개 1줄 (360·390px) — 글씨 확대 등으로 넘칠 때만 3+3 대칭 폴백 */
+/* 2026-12-30 원정 가이드 지역 칩 7개(전체+6지역) 1줄 시도 → 안 들어가면 4+3 대칭 그리드 폴백(첫 줄 4개 3/12 · 둘째 줄 3개 4/12) */
 #awayChips { flex-wrap: nowrap; gap: 4px; justify-content: space-between; }
 #awayChips .chip { padding: 0 7px; font-size: 12.5px; letter-spacing: -0.02em; }
-#awayChips.chips-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; justify-content: normal; }
-#awayChips.chips-3col .chip { width: 100%; padding: 0 4px; text-align: center; }
+#awayChips.chips-43 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; justify-content: normal; }
+#awayChips.chips-43 .chip { width: 100%; padding: 0 4px; text-align: center; font-size: 12.5px; letter-spacing: -0.02em; }
+#awayChips.chips-43 .chip:nth-child(-n+4) { grid-column: span 3; }
+#awayChips.chips-43 .chip:nth-child(n+5) { grid-column: span 4; }
 .region-chip { font-weight: 700; }
 .region-bar .chip.dorm-chip { border-color: var(--em-line); }
 .chip-hint { margin: -2px 2px 6px; font-size: 12.5px; line-height: 1.45; letter-spacing: -0.02em; color: var(--faint); }
@@ -1109,6 +1111,11 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .s-meta strong { color: var(--text); font-weight: 700; }
 .s-note { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--body); }
 .s-card .links { margin-top: 9px; }
+/* 2026-12-30 리그·대회일정 카드 → 원정 가이드 '숙소·맛집 보기 →' (은은한 버튼) */
+.s-away-row { display: flex; margin: 9px 0 0; }
+.s-away-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 4px 12px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; }
+.s-away-btn:active { transform: scale(0.97); background: var(--cta-bg-hover); }
+.s-away-btn .s-away-arw { font-weight: 700; }
 .s-month { margin-top: 24px; }
 .s-month:first-child { margin-top: 2px; }
 .s-month-etc { margin-top: 26px; }
@@ -1153,7 +1160,9 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .sched-next:empty { display: none; }
 .sched-next-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin-bottom: 2px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
 .sched-next-head span { font-size: 12.5px; font-weight: 500; color: var(--faint); }
-.sched-next-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; min-width: 0; }
+.sched-next-row { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 10px 0; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.sched-next-row:active { opacity: 0.7; }
+.sn-chev { flex: 0 0 auto; margin-left: auto; font-size: 20px; line-height: 1; font-weight: 600; color: var(--faint); }
 .sched-next-row + .sched-next-row { border-top: 1px solid var(--line-soft); }
 .sched-next-main { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
 .sched-next-name { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--text); overflow-wrap: anywhere; }
@@ -1599,7 +1608,7 @@ html[data-tab="home"] .hero-search { display: none; }
       </button>
       <button class="quick-card" type="button" data-quick="away" onclick="quickGo('away')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8"/><path d="M3 14h18v4"/><path d="M21 18v-5a3 3 0 0 0-3-3h-7v4"/><circle cx="7.5" cy="11.5" r="1.8"/></svg></span>
-        <span class="q-txt"><span class="q-title">원정 숙소·맛집</span><span class="q-sub">20도시 · 숙소124·맛집123</span></span>
+        <span class="q-txt"><span class="q-title">원정 숙소·맛집</span><span class="q-sub">30도시 · 숙소174·맛집173</span></span>
       </button>
     </div>
 
@@ -1943,6 +1952,7 @@ html[data-tab="home"] .hero-search { display: none; }
           <div class="info-row"><strong>일정 확정 (초록)</strong>대한축구협회 공문(2026-12-01)·지자체 공식 공지·개최 협약·언론 공개 대진표로 날짜가 확인된 대회. 예: 2027 중등 동계 5개 대회(2.13~2.28), 남해 초등부 동계 스토브리그(1.7~1.23), 여수 초등부 동계전지훈련(1.20~1.30), 통영 동계 축구 스토브리그(12.21~2.15), 제58회 KFA 전국고등학교 축구대회(남해), 제56회 전국소년체육대회(제주), 제108회 전국체육대회(화성).</div>
           <div class="info-row"><strong>예년 기준·발표 대기 (노랑)</strong>날짜가 아직 확정 발표되지 않아 전년도(2026) 일정을 기준으로 적었거나 KFA 유스축구팀 일정(안)(2026-11-18)에 실린 대회. 주최 측 공개 게시물로 일정이 발표됐지만 공식 공지로 교차확인되지 않은 대회는 <strong>발표 기준</strong>으로 표시합니다. 고등부 5~7월 대회, 화랑대기·금석배 초등, K리그 유스 챔피언십, 중등 하계 대회 등이 여기에 해당합니다.</div>
           <div class="info-row"><strong>경기장 주소</strong>공개 지도(카카오맵·네이버 지도 검색)와 대회 보도·공지에서 확인된 도로명주소입니다. 지번만 확인된 곳은 '(지번)'으로 표시했고, 주소가 확인되지 않은 곳은 '공개 확인 필요'로 두고 지도 검색 링크만 붙였습니다.</div>
+          <div class="info-row"><strong>숙소·맛집 보기 →</strong>원정 가이드(30개 도시)와 연결된 대회 카드에 표시됩니다. 누르면 원정 가이드 탭으로 이동해 해당 도시 카드가 펼쳐지고, 숙소·맛집·명소를 바로 볼 수 있어요. 다가오는 확정 대회 목록(상단 카드)을 눌러도 같은 곳으로 이동합니다.</div>
           <div class="info-row"><strong>직접 확인하는 공식 창구</strong>대한축구협회 유스축구팀 공지 · 각 시도축구협회 게시판(예: 경기도축구협회·울산축구협회) · K리그 공식 홈페이지 유스 일정 · 주최 지자체(시·군 체육회) 공지.</div>
         </div>
       </div>
@@ -2017,7 +2027,7 @@ html[data-tab="home"] .hero-search { display: none; }
 
   <section id="panel-away" class="panel" hidden>
     <div class="section-head">
-      <h2>원정 가이드 — 전국 대표 유소년 대회 개최지 20곳</h2>
+      <h2>원정 가이드 — 전국 대표 유소년 대회 개최지 30곳</h2>
       <p>대회 원정에 필요한 <b>숙소·맛집·명소·경기장 주소</b>를 도시별로 모았습니다. 카드를 누르면 펼쳐져요.</p>
     </div>
     <div class="wc-card" id="wcCard">
@@ -2044,16 +2054,16 @@ html[data-tab="home"] .hero-search { display: none; }
     </div>
     <div class="stats stats-kpi stats-kpi-wrap">
       <div class="stat">
-        <div class="stat-num">20<span>곳</span></div>
+        <div class="stat-num">30<span>곳</span></div>
         <div class="stat-label">대표 대회 개최지</div>
       </div>
       <div class="stat">
-        <div class="stat-num">124<span>곳</span></div>
+        <div class="stat-num">174<span>곳</span></div>
         <div class="stat-label">가족·선수단 숙소</div>
       </div>
       <div class="stat">
-        <div class="stat-num">123<span>곳</span></div>
-        <div class="stat-label">맛집 · 명소 38 · 팁 20</div>
+        <div class="stat-num">173<span>곳</span></div>
+        <div class="stat-label">맛집 · 명소 58 · 팁 30</div>
       </div>
     </div>
     <div class="controls">
@@ -2066,7 +2076,7 @@ html[data-tab="home"] .hero-search { display: none; }
     </div>
     <p class="search-note" id="awaySearchNote" hidden></p>
     <div class="list-meta">
-      <span id="awayCountText">20곳 대회장 표시 중</span>
+      <span id="awayCountText">30곳 대회장 표시 중</span>
       <span>2026-12-30 지도·공개 자료 기준</span>
     </div>
 
@@ -2090,10 +2100,10 @@ html[data-tab="home"] .hero-search { display: none; }
 
     <details class="more-details guide-details">
       <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
-      <div class="more-body"><p class="guide-note">2026-12-30 기준입니다. 숙소·맛집·명소는 카카오맵·구글맵 장소 검색에서 실제로 확인된 이름·주소·지도 링크만 실었고, 거리는 경기장 좌표와의 <strong>직선거리</strong>입니다. 기존 19개 도시에 이어 경남 <strong>통영을 20번째 도시</strong>로 더해 20개 도시가 되었고, 강릉·남해·양양·합천은 숙소 10곳·맛집 10곳, 통영은 숙소 9곳·맛집 8곳으로 늘렸습니다(나머지 15개 도시는 기존처럼 숙소 5곳·맛집 5곳·명소 2곳, 기존 항목 유지). 도시 카드에는 숙소·맛집을 각 <strong>5곳 먼저 보여 주고 나머지는 더 보기</strong>로 접어 두었어요. 통영은 2026-27 통영시 동계 축구 스토브리그(12.21~2.15·통영산양스포츠파크) 공지·보도 기준입니다. 양양·남해·창녕·순천·구례·강진·동해 일정·개최지는 대회 공지와 지자체 보도 기준이고, 드림캠·동해 2027년 일정은 아직 공개되지 않았습니다.</p></div>
+      <div class="more-body"><p class="guide-note">2026-12-30 기준입니다. 숙소·맛집·명소는 카카오맵·구글맵 장소 검색에서 실제로 확인된 이름·주소·지도 링크만 실었고, 거리는 경기장 좌표와의 <strong>직선거리</strong>입니다. 기존 20개 도시에 이어 확정 대회 27건 가운데 가이드가 비어 있던 <strong>진주·함안·익산·경남 고성·강원 고성·천안·여수·보령·제주시·화성 10개 도시</strong>를 더해 <strong>30개 도시</strong>가 되었습니다. 강릉·남해·양양·합천은 숙소 10곳·맛집 10곳, 통영은 숙소 9곳·맛집 8곳(명소 없음), 나머지 25개 도시는 숙소 5곳·맛집 5곳·명소 2곳이며 기존 도시 항목은 그대로 유지했습니다. 도시 카드에는 숙소·맛집을 각 <strong>5곳 먼저 보여 주고 나머지는 더 보기</strong>로 접어 두었어요. 리그·대회일정 카드의 <strong>숙소·맛집 보기 →</strong> 버튼을 누르면 해당 도시 카드가 원정 가이드에서 바로 펼쳐집니다. 통영은 2026-27 통영시 동계 축구 스토브리그(12.21~2.15·통영산양스포츠파크) 공지·보도 기준이고, 새로 더한 10개 도시는 구글맵·카카오맵 장소 검색·주소 대조(2026-12-30)와 각 대회 공지 기준입니다. 양양·남해·창녕·순천·구례·강진·동해 일정·개최지는 대회 공지와 지자체 보도 기준이고, 드림캠·동해 2027년 일정은 아직 공개되지 않았습니다.</p></div>
     </details>
 
-    <p class="foot-note">※ 2026-12-30 기준 카카오맵·구글맵 장소 검색 결과와 공개 기사·지자체 공지를 정리했습니다. 숙소·식당의 영업 여부·가격·영업시간은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요. 양양(2027 동계전지훈련)·남해(보물섬컵)·창녕(중등축구리그 왕중왕전)·순천(순천만국가정원배)·구례(노고단배)·강진(강진청자배)·동해(동계 스토브리그)·통영(2026-27 통영시 동계 축구 스토브리그) 일정·개최지는 대회 공지와 지자체 보도 기준이며 2027년 일정은 미공개인 곳이 있습니다. 드림캠 2026년 일정은 제천시 '2026년 스포츠대회 일정'(jecheon.go.kr)·JD뉴스(2026-06-05)·미디어유스(2026-10-13) 기준이며, 2027년 드림캠 선발전·대회 일정은 아직 미공개입니다.</p>
+    <p class="foot-note">※ 2026-12-30 기준 카카오맵·구글맵 장소 검색 결과와 공개 기사·지자체 공지를 정리했습니다. 숙소·식당의 영업 여부·가격·영업시간은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요. 양양(2027 동계전지훈련)·남해(보물섬컵)·창녕(중등축구리그 왕중왕전)·순천(순천만국가정원배)·구례(노고단배)·강진(강진청자배)·동해(동계 스토브리그)·통영(2026-27 통영시 동계 축구 스토브리그) 일정·개최지는 대회 공지와 지자체 보도 기준이며 2027년 일정은 미공개인 곳이 있습니다. 드림캠 2026년 일정은 제천시 '2026년 스포츠대회 일정'(jecheon.go.kr)·JD뉴스(2026-06-05)·미디어유스(2026-10-13) 기준이며, 2027년 드림캠 선발전·대회 일정은 아직 미공개입니다. 새로 더한 10개 도시(진주·함안·익산·경남 고성·강원 고성·천안·여수·보령·제주시·화성)의 숙소·맛집·명소는 구글맵·카카오맵 장소 검색·주소 대조(2026-12-30)와 각 대회 공지 기준입니다.</p>
   </section>
 
   <section id="panel-recruit" class="panel" hidden>
@@ -48654,6 +48664,83 @@ const SCHEDULE = [
  }
 ];
 
+/* ===== 리그·대회일정 ↔ 원정 가이드 연결 표 (2026-12-30 · 원정 30도시) =====
+   ① AWAY_BY_TOURNAMENT: 원정 가이드의 tournamentId(신규 10도시 · match10.json)를 그대로 연결
+   ② SCHEDULE_AWAY: 확정 대회 27건 100%(27/27) + 지역·경기장이 맞는 다른 대회 27건 = 54건
+      (신규 10도시는 tournamentId, 기존 20도시는 도시명·경기장명 매칭으로 만든 표) */
+const AWAY_BY_TOURNAMENT = {
+ "s-jinju-winter": "away-jinju",
+ "s-haman-winter-u15": "away-haman",
+ "s-iksan-winter": "away-iksan",
+ "s-goseong-winter-u15": "away-goseong-gn",
+ "s-goseong-msports-stove": "away-goseong-gw",
+ "s-cheonan-msports-youth": "away-cheonan",
+ "s-yeosu-elem-winter": "away-yeosu",
+ "s-boryeong": "away-boryeong",
+ "s-tamna": "away-jeju",
+ "s-national-sports": "away-hwaseong"
+};
+const SCHEDULE_AWAY = {
+ "s-changnyeong-winter": "away-changnyeong",
+ "s-tongyeong-winter": "away-tongyeong",
+ "s-hapcheon-winter-u18": "away-hapcheon",
+ "s-jinju-winter": "away-jinju",
+ "s-haman-winter-u15": "away-haman",
+ "s-iksan-winter": "away-iksan",
+ "s-donghae-ms-winter": "away-donghae",
+ "s-hapcheon-winter-u15": "away-hapcheon",
+ "s-yeongdeok-winter-u18": "away-yeongdeok",
+ "s-namhae": "away-namhae",
+ "s-yangyang": "away-yangyang",
+ "s-geumsan-1": "away-geumsan",
+ "s-goseong-winter-u15": "away-goseong-gn",
+ "s-kyff-boeun-1": "away-boeun",
+ "s-geumsan-2": "away-geumsan",
+ "s-jeju-winter-u15": "away-jeju",
+ "s-kyff-boeun-2": "away-boeun",
+ "s-yeosu-elem-winter": "away-yeosu",
+ "s-goseong-msports-stove": "away-goseong-gw",
+ "s-boeun-stove-1": "away-boeun",
+ "s-gyeongju-spring": "away-gyeongju",
+ "s-chilsipri": "away-seogwipo",
+ "s-donghae-youth-winter": "away-donghae",
+ "s-boeun-stove-2": "away-boeun",
+ "s-boryeong": "away-boryeong",
+ "s-yeongdeok-spring": "away-yeongdeok",
+ "s-high-spring-hapcheon": "away-hapcheon",
+ "s-gunsan-ms": "away-gunsan",
+ "s-uljin": "away-uljin",
+ "s-mctv-high": "away-goseong-gn",
+ "s-kfa-high": "away-namhae",
+ "s-tamna": "away-jeju",
+ "s-cheonan-msports-youth": "away-cheonan",
+ "s-yeongdeok-festa-spring": "away-yeongdeok",
+ "s-kyff-festival": "away-boeun",
+ "s-geumseok-high": "away-gunsan",
+ "s-geumgangdaegi-high": "away-gangneung",
+ "s-kfa-high-cup": "away-changnyeong",
+ "s-cheongryong-high": "away-goseong-gn",
+ "s-junior-sports": "away-jeju",
+ "s-kleague-u18": "away-cheonan",
+ "s-autumn-high": "away-hapcheon",
+ "s-kleague-u12": "away-yeongdeok",
+ "s-baekrokgi": "away-seogwipo",
+ "s-geumseok-elem": "away-gunsan",
+ "s-yeongdeok-festa-summer": "away-yeongdeok",
+ "s-kleague-u15": "away-cheonan",
+ "s-geumgangdaegi-ms": "away-pyeongchang",
+ "s-cheongryong-ms": "away-goseong-gn",
+ "s-yeongdeok-autumn": "away-yeongdeok",
+ "s-hwarang": "away-gyeongju",
+ "s-national-sports": "away-hwaseong",
+ "s-go1-festa": "away-hapcheon",
+ "s-hapcheon-elem": "away-hapcheon"
+};
+function schedAwayId(t) {
+  if (!t) return "";
+  return AWAY_BY_TOURNAMENT[t.id] || SCHEDULE_AWAY[t.id] || "";
+};
+
 /* 2027 전국 중등 축구리그 [서울] 권역편성표 — 2026-12-29 발표 · 5개 권역 50팀 (학교 28 · 클럽 22 · 홈경기 13팀)
    원문: 2026.12.29 공개 편성표(서울특별시축구협회 · 한국축구신문 공개 자료) · 팀 배열 [팀명, 유형, 홈경기여부] */
 const SEOUL_LEAGUE_2027 = {
@@ -49101,10 +49188,13 @@ function schedNextHtml() {
   list.forEach(function (t) {
     const dd = schedDdayText(t);
     const shortDate = String(t.date || "").replace(/\s*\(.*$/, "").trim();
-    html += '<div class="sched-next-row" data-id="' + t.id + '">' +
+    const rowId = String(t.id).replace(/[^A-Za-z0-9_-]/g, "");
+    const rowGo = schedAwayId(t) ? "숙소·맛집 보기" : "대회 카드 보기";
+    html += '<button class="sched-next-row" type="button" data-id="' + rowId + '" onclick="goSchedNext(\'' + rowId + '\')" aria-label="' + esc(t.name + " · " + t.region + " · " + shortDate + " — " + rowGo) + '">' +
       '<span class="dday' + (dd === "D-DAY" ? " today" : "") + '">' + esc(dd) + "</span>" +
       '<span class="sched-next-main"><span class="sched-next-name">' + esc(t.name) + '</span><span class="sched-next-sub">' + esc(t.region) + " · " + esc(shortDate) + "</span></span>" +
-      "</div>";
+      '<span class="sn-chev" aria-hidden="true">›</span>' +
+      "</button>";
   });
   return html + "</div>";
 }
@@ -49135,6 +49225,8 @@ function schedCard(t) {
     (t.teams ? '<div><strong>참가 규모</strong> ' + esc(t.teams) + "</div>" : "") + basis +
     (t.note ? '<div class="s-note">' + esc(t.note) + "</div>" : "");
   const ddText = t.status === "confirmed" && schedPhase(t) === "upcoming" ? schedDdayText(t) : "";
+  const awayId = schedAwayId(t);
+  const awayBtn = awayId ? '<div class="s-away-row"><button class="s-away-btn" type="button" onclick="goAwayGuide(\'' + awayId + '\')">숙소·맛집 보기 <span class="s-away-arw" aria-hidden="true">→</span></button></div>' : "";
   const ddHtml = ddText ? '<span class="dday sm' + (ddText === "D-DAY" ? " today" : "") + '">' + esc(ddText) + "</span>" : "";
   return '<div class="s-card" data-status="' + t.status + '" data-ages="' + esc(t.ages.join(",")) + '"' + (ddText ? ' data-dday="' + esc(ddText) + '"' : "") + '>' +
     '<div class="row-top">' +
@@ -49147,6 +49239,7 @@ function schedCard(t) {
       '<div class="quick-item wide"><div class="quick-k ' + venueCls + '">대회장 · 경기장</div><div class="quick-v">' + esc(t.venue) + '</div><div class="' + addrCls + '">' + esc(addrText) + "</div>" +
         (t.venueNote ? '<div class="s-venue-sub">' + esc(t.venueNote) + "</div>" : "") + "</div>" +
     "</div>" +
+    awayBtn +
     '<details class="more-details"><summary><span>주최·참가 규모·메모·지도/출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary><div class="more-body">' +
       (meta ? '<div class="s-meta">' + meta + "</div>" : "") +
       '<div class="links">' + links.join("") + "</div>" +
@@ -49297,8 +49390,8 @@ try {
   const savedRegion = sessionStorage.getItem("ysh-region");
   if (savedRegion && (savedRegion === "all" || REGION_ORDER.indexOf(savedRegion) !== -1)) setRegion(savedRegion);
 } catch (e) {}
-/* ===== 원정 가이드 탭 (2026-12-27 추가 · 2026-12-27 확장) =====
-   대회장 19곳: 경기장(주소·지도 링크) + 숙소 5 + 맛집 5 + 명소 2 + 원정 꿀팁. (2026-12-28 강원 동해 추가)
+/* ===== 원정 가이드 탭 (2026-12-27 추가 · 2026-12-30 30도시 확장) =====
+   대회장 30곳: 경기장(주소·지도 링크) + 숙소 5~10 + 맛집 5~10 + 명소 2 + 원정 꿀팁. (2026-12-30 확정 대회 누락 10도시 추가)
    거리 = 대표 경기장 좌표와 장소 좌표의 직선거리(하버사인). */
 const AWAY_GUIDES = [
  {
@@ -49825,6 +49918,285 @@ const AWAY_GUIDES = [
   }
  },
  {
+  "id": "away-goseong-gw",
+  "city": "강원 고성",
+  "regionLabel": "강원 고성",
+  "area": "강원",
+  "tournamentId": "s-goseong-msports-stove",
+  "tournament": "강원 고성 초등 동계 스토브리그 (2027.1.25~1.30)",
+  "venue": {
+   "name": "고성종합운동장",
+   "address": "강원특별자치도 고성군 간성읍 수성로 87 (상리 500)",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EA%B3%A0%EC%84%B1%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=6707911984754141366&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "고성종합운동장 · 강원특별자치도 고성군 간성읍 수성로 87 (상리 500)",
+  "stays": [
+   {
+    "name": "르네블루 바이 쏠비치",
+    "kind": "호텔",
+    "address": "강원특별자치도 고성군 죽왕면 오호리 400",
+    "dist": "경기장에서 직선 약 7.3km",
+    "note": "죽왕면 오호리, 쏠비치 리조트형 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A5%B4%EB%84%A4%EB%B8%94%EB%A3%A8%20%EB%B0%94%EC%9D%B4%20%EC%8F%A0%EB%B9%84%EC%B9%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=15560656765488006704&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A5%B4%EB%84%A4%EB%B8%94%EB%A3%A8%20%EB%B0%94%EC%9D%B4%20%EC%8F%A0%EB%B9%84%EC%B9%98",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "델피노 리조트",
+    "kind": "리조트",
+    "address": "강원특별자치도 고성군 토성면 미시령옛길 1153",
+    "dist": "경기장에서 직선 약 18.5km",
+    "note": "토성면 미시령옛길, 리조트",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%8D%B8%ED%94%BC%EB%85%B8%20%EB%A6%AC%EC%A1%B0%ED%8A%B8"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6688367483045086399&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%8D%B8%ED%94%BC%EB%85%B8%20%EB%A6%AC%EC%A1%B0%ED%8A%B8",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "강원도세계잼버리수련장",
+    "kind": "수련장",
+    "address": "강원특별자치도 고성군 토성면 잼버리로 244",
+    "dist": "경기장에서 직선 약 17.2km",
+    "note": "토성면 잼버리로, 대규모 숙박 수련장",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B0%95%EC%9B%90%EB%8F%84%EC%84%B8%EA%B3%84%EC%9E%BC%EB%B2%84%EB%A6%AC%EC%88%98%EB%A0%A8%EC%9E%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16525603586520692020&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B0%95%EC%9B%90%EB%8F%84%EC%84%B8%EA%B3%84%EC%9E%BC%EB%B2%84%EB%A6%AC%EC%88%98%EB%A0%A8%EC%9E%A5",
+    "tags": [
+     "선수단 단체",
+     "가성비"
+    ]
+   },
+   {
+    "name": "G2002모텔",
+    "kind": "모텔",
+    "address": "강원특별자치도 고성군 죽왕면 공현진리 143-20",
+    "dist": "경기장에서 직선 약 4.7km",
+    "note": "죽왕면 공현진리, 모텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20G2002%EB%AA%A8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16121412358982996448&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20G2002%EB%AA%A8%ED%85%94",
+    "tags": [
+     "가성비"
+    ]
+   },
+   {
+    "name": "멍스테이펜션",
+    "kind": "펜션",
+    "address": "강원특별자치도 고성군 죽왕면 백도해변길 78",
+    "dist": "경기장에서 직선 약 10.8km",
+    "note": "죽왕면 백도해변길, 펜션",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A9%8D%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8E%9C%EC%85%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=10481540926337062762&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A9%8D%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8E%9C%EC%85%98",
+    "tags": [
+     "펜션·민박"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "고성정토소머리국밥",
+    "kind": "국밥",
+    "address": "강원특별자치도 고성군 간성읍 신안리 332-1",
+    "dist": "경기장에서 직선 약 840m",
+    "note": "간성읍 신안리, 소머리국밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EC%A0%95%ED%86%A0%EC%86%8C%EB%A8%B8%EB%A6%AC%EA%B5%AD%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6341876638415305220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EC%A0%95%ED%86%A0%EC%86%8C%EB%A8%B8%EB%A6%AC%EA%B5%AD%EB%B0%A5",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "김밥",
+    "kind": "김밥",
+    "address": "강원특별자치도 고성군 간성읍 간성로 36",
+    "dist": "경기장에서 직선 약 610m",
+    "note": "간성읍 간성로, 김밥집",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B9%80%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=7569192774838454460&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B9%80%EB%B0%A5",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "청우숯불갈비",
+    "kind": "고기 구이",
+    "address": "강원특별자치도 고성군 간성읍 남천마루3길 2-5",
+    "dist": "경기장에서 직선 약 1.1km",
+    "note": "간성읍 남천마루3길, 숯불갈비",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%B2%AD%EC%9A%B0%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5466146131716635699&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%B2%AD%EC%9A%B0%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "길서방네칼국수",
+    "kind": "칼국수",
+    "address": "강원특별자치도 고성군 간성읍 간성시장3길 8-1",
+    "dist": "경기장에서 직선 약 560m",
+    "note": "간성읍 간성시장3길, 칼국수",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B8%B8%EC%84%9C%EB%B0%A9%EB%84%A4%EC%B9%BC%EA%B5%AD%EC%88%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=1186802055504397002&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B8%B8%EC%84%9C%EB%B0%A9%EB%84%A4%EC%B9%BC%EA%B5%AD%EC%88%98",
+    "tags": [
+     "면·해물"
+    ]
+   },
+   {
+    "name": "스위밍터틀",
+    "kind": "카페",
+    "address": "강원특별자치도 고성군 죽왕면 아야진해변길 192",
+    "dist": "경기장에서 직선 약 13.2km",
+    "note": "죽왕면 아야진해변길, 카페",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%8A%A4%EC%9C%84%EB%B0%8D%ED%84%B0%ED%8B%80"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=1950176779655105872&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%8A%A4%EC%9C%84%EB%B0%8D%ED%84%B0%ED%8B%80",
+    "tags": [
+     "카페·디저트"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "고성 왕곡마을",
+    "desc": "전통 한옥 마을(죽왕면)",
+    "address": "강원특별자치도 고성군 죽왕면 오봉리",
+    "dist": "경기장에서 직선 약 5.0km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%20%EC%99%95%EA%B3%A1%EB%A7%88%EC%9D%84"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=2083053352464051283&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "서낭바위",
+    "desc": "송지호해안 국가지질공원 바위 명소(죽왕면)",
+    "address": "강원특별자치도 고성군 죽왕면 오호리 29-47",
+    "dist": "경기장에서 직선 약 7.8km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%84%9C%EB%82%AD%EB%B0%94%EC%9C%84"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=11552750268219624278&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "고성종합운동장은 간성읍 수성로 87에 있어요. 간성시장·읍내 식당가가 도보 0.5~1km 거리예요. 단체 숙박은 토성면 강원도세계잼버리수련장(잼버리로 244)을 확인하세요.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
   "id": "away-gangjin",
   "city": "강진",
   "regionLabel": "전남 강진",
@@ -50057,6 +50429,285 @@ const AWAY_GUIDES = [
   "naverLinks": {
    "stays": "https://map.naver.com/p/search/%EA%B0%95%EC%A7%84%20%EC%88%99%EC%86%8C",
    "foods": "https://map.naver.com/p/search/%EA%B0%95%EC%A7%84%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
+  "id": "away-goseong-gn",
+  "city": "경남 고성",
+  "regionLabel": "경남 고성",
+  "area": "영남",
+  "tournamentId": "s-goseong-winter-u15",
+  "tournament": "2027 경남 고성군 중등부 동계스토브리그 (2027.1.9~1.18) · 청룡기 전국고등학교 축구대회(예정)",
+  "venue": {
+   "name": "고성스포츠파크 (고성군 스포츠파크)",
+   "address": "경상남도 고성군 고성읍 교사리 411",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EA%B3%A0%EC%84%B1%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=8568531373961785080&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "고성스포츠파크 · 경상남도 고성군 고성읍 교사리 411 (고성종합운동장 인접)",
+  "stays": [
+   {
+    "name": "고성군유스호스텔",
+    "kind": "유스호스텔",
+    "address": "경상남도 고성군 고성읍 공룡로 3135",
+    "dist": "경기장에서 직선 약 3.1km",
+    "note": "고성읍 공룡로, 선수단 전용 청소년수련시설(46실·192명)",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EA%B5%B0%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3733277366477511547&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EA%B5%B0%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94",
+    "tags": [
+     "선수단 단체",
+     "가성비"
+    ]
+   },
+   {
+    "name": "오션스파호텔",
+    "kind": "호텔",
+    "address": "경상남도 고성군 고성읍 신월로 60",
+    "dist": "경기장에서 직선 약 3.7km",
+    "note": "고성읍 신월로 해변권 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%A4%EC%85%98%EC%8A%A4%ED%8C%8C%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=15954746403146062473&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%A4%EC%85%98%EC%8A%A4%ED%8C%8C%ED%98%B8%ED%85%94",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "고성한산마리나리조트",
+    "kind": "리조트",
+    "address": "경상남도 고성군 회진로 515",
+    "dist": "경기장에서 직선 약 12.7km",
+    "note": "회화면, 당항포 인근 리조트",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%ED%95%9C%EC%82%B0%EB%A7%88%EB%A6%AC%EB%82%98%EB%A6%AC%EC%A1%B0%ED%8A%B8"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=2548930974050574081&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%ED%95%9C%EC%82%B0%EB%A7%88%EB%A6%AC%EB%82%98%EB%A6%AC%EC%A1%B0%ED%8A%B8",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "BB파크펜션",
+    "kind": "펜션",
+    "address": "경상남도 고성군 고성읍 신월리 58-19",
+    "dist": "경기장에서 직선 약 4.5km",
+    "note": "고성읍 신월리 펜션",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20BB%ED%8C%8C%ED%81%AC%ED%8E%9C%EC%85%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=13778720540273806402&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20BB%ED%8C%8C%ED%81%AC%ED%8E%9C%EC%85%98",
+    "tags": [
+     "펜션·민박"
+    ]
+   },
+   {
+    "name": "우등모텔",
+    "kind": "모텔",
+    "address": "경상남도 고성군 고성읍 동외리 294-1",
+    "dist": "경기장에서 직선 약 1.6km",
+    "note": "고성읍 동외리 모텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%9A%B0%EB%93%B1%EB%AA%A8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=4554318482836830512&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%9A%B0%EB%93%B1%EB%AA%A8%ED%85%94",
+    "tags": [
+     "가성비"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "영진국밥",
+    "kind": "국밥",
+    "address": "경상남도 고성군 고성읍 서외리 217-4",
+    "dist": "경기장에서 직선 약 820m",
+    "note": "고성읍 서외리, 국밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%81%EC%A7%84%EA%B5%AD%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=11190778599429151775&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%81%EC%A7%84%EA%B5%AD%EB%B0%A5",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "가미고봉김밥본점",
+    "kind": "김밥",
+    "address": "경상남도 고성군 고성읍 성내리",
+    "dist": "경기장에서 직선 약 1.6km",
+    "note": "고성읍 성내리, 김밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B0%80%EB%AF%B8%EA%B3%A0%EB%B4%89%EA%B9%80%EB%B0%A5%EB%B3%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8692213586728570129&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B0%80%EB%AF%B8%EA%B3%A0%EB%B4%89%EA%B9%80%EB%B0%A5%EB%B3%B8%EC%A0%90",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "남도수제갈비 고성본점",
+    "kind": "고기 구이",
+    "address": "경상남도 고성군 고성읍 남산로 93",
+    "dist": "경기장에서 직선 약 2.1km",
+    "note": "고성읍 남산로, 수제갈비",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%88%98%EC%A0%9C%EA%B0%88%EB%B9%84%20%EA%B3%A0%EC%84%B1%EB%B3%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=21639476269003041&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%88%98%EC%A0%9C%EA%B0%88%EB%B9%84%20%EA%B3%A0%EC%84%B1%EB%B3%B8%EC%A0%90",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "해물사랑",
+    "kind": "해물",
+    "address": "경상남도 고성군 고성읍 성내리 227-2",
+    "dist": "경기장에서 직선 약 1.7km",
+    "note": "고성읍 성내리, 해물",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%ED%95%B4%EB%AC%BC%EC%82%AC%EB%9E%91"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=2990728681209347823&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%ED%95%B4%EB%AC%BC%EC%82%AC%EB%9E%91",
+    "tags": [
+     "면·해물"
+    ]
+   },
+   {
+    "name": "카페바다(CAFE BADA)",
+    "kind": "카페",
+    "address": "경상남도 고성군 고성읍 공룡로 3135",
+    "dist": "경기장에서 직선 약 3.1km",
+    "note": "고성읍 공룡로, 카페",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%B9%B4%ED%8E%98%EB%B0%94%EB%8B%A4%28CAFE%20BADA%29"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=13477666266485279356&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%B9%B4%ED%8E%98%EB%B0%94%EB%8B%A4%28CAFE%20BADA%29",
+    "tags": [
+     "카페·디저트"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "송학동 고분군",
+    "desc": "가야 시대 고분군(고성읍)",
+    "address": "경상남도 고성군 고성읍 송학리 470",
+    "dist": "경기장에서 직선 약 1.2km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%86%A1%ED%95%99%EB%8F%99%20%EA%B3%A0%EB%B6%84%EA%B5%B0"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3385614510707089850&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "경남 고성 공룡 세계 엑스포",
+    "desc": "당항포 공룡 테마 엑스포(회화면)",
+    "address": "경상남도 고성군 회화면 당항만로 1116",
+    "dist": "경기장에서 직선 약 12.1km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%B5%EB%A3%A1%20%EC%84%B8%EA%B3%84%20%EC%97%91%EC%8A%A4%ED%8F%AC"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5375309367276475288&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "고성스포츠파크는 고성읍 교사리로, 읍내 식당가가 1~2km 안에 촘촘해요. 선수단 전용 숙소인 고성군유스호스텔(46실·192명, 2025년 개관)이 공룡로 3135에 있어요. 청룡기·문체부장관배(예정)는 옆의 고성종합운동장(송학고분로 193)에서 열릴 예정입니다.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EB%A7%9B%EC%A7%91"
   }
  },
  {
@@ -51750,6 +52401,283 @@ const AWAY_GUIDES = [
   }
  },
  {
+  "id": "away-boryeong",
+  "city": "보령",
+  "regionLabel": "충남 보령",
+  "area": "충청",
+  "tournamentId": "s-boryeong",
+  "tournament": "2027 대한민국축구협회장배 중등 축구대회 (2027.2.13~2.28)",
+  "venue": {
+   "name": "보령스포츠파크 (박지성 보령 축구트레이닝 센터)",
+   "address": "충청남도 보령시 석서1길 30",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=1473997195031354860&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "보령스포츠파크(박지성 보령 축구트레이닝 센터) · 충청남도 보령시 석서1길 30 (보조: 웅천체육공원)",
+  "stays": [
+   {
+    "name": "한화리조트 대천 파로스",
+    "kind": "리조트",
+    "address": "충청남도 보령시 해수욕장3길 11-10",
+    "dist": "경기장에서 직선 약 1.6km",
+    "note": "해수욕장3길, 대천해수욕장 리조트",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%ED%95%9C%ED%99%94%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EB%8C%80%EC%B2%9C%20%ED%8C%8C%EB%A1%9C%EC%8A%A4"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=1742457945946718565&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%ED%95%9C%ED%99%94%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EB%8C%80%EC%B2%9C%20%ED%8C%8C%EB%A1%9C%EC%8A%A4",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "머드비치호텔",
+    "kind": "호텔",
+    "address": "충청남도 보령시 해수욕장8길 14",
+    "dist": "경기장에서 직선 약 810m",
+    "note": "해수욕장8길, 대천해수욕장 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%A8%B8%EB%93%9C%EB%B9%84%EC%B9%98%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=17816463514655197582&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%A8%B8%EB%93%9C%EB%B9%84%EC%B9%98%ED%98%B8%ED%85%94",
+    "tags": [
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "충청남도학생임해수련원",
+    "kind": "청소년수련원",
+    "address": "충청남도 보령시 대천항로 240",
+    "dist": "경기장에서 직선 약 510m",
+    "note": "대천항로, 충청남도 학생 해양수련원",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%ED%95%99%EC%83%9D%EC%9E%84%ED%95%B4%EC%88%98%EB%A0%A8%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=772097162766934528&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%ED%95%99%EC%83%9D%EC%9E%84%ED%95%B4%EC%88%98%EB%A0%A8%EC%9B%90",
+    "tags": [
+     "선수단 단체"
+    ]
+   },
+   {
+    "name": "대천하루펜션",
+    "kind": "펜션",
+    "address": "충청남도 보령시 고잠2길 8-24",
+    "dist": "경기장에서 직선 약 880m",
+    "note": "고잠2길, 대천해수욕장 펜션",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%95%98%EB%A3%A8%ED%8E%9C%EC%85%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5299233462006951351&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%95%98%EB%A3%A8%ED%8E%9C%EC%85%98",
+    "tags": [
+     "펜션·민박"
+    ]
+   },
+   {
+    "name": "드라마모텔",
+    "kind": "모텔",
+    "address": "충청남도 보령시 신흑동 2216-6",
+    "dist": "경기장에서 직선 약 830m",
+    "note": "신흑동, 대천해수욕장 모텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%93%9C%EB%9D%BC%EB%A7%88%EB%AA%A8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3666029829613348645&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%93%9C%EB%9D%BC%EB%A7%88%EB%AA%A8%ED%85%94",
+    "tags": [
+     "가성비"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "가마솥 명품국밥",
+    "kind": "국밥",
+    "address": "충청남도 보령시 머드로 98",
+    "dist": "경기장에서 직선 약 740m",
+    "note": "머드로, 국밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EA%B0%80%EB%A7%88%EC%86%A5%20%EB%AA%85%ED%92%88%EA%B5%AD%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=11904486186590755251&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EA%B0%80%EB%A7%88%EC%86%A5%20%EB%AA%85%ED%92%88%EA%B5%AD%EB%B0%A5",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "데일리김밥",
+    "kind": "김밥",
+    "address": "충청남도 보령시 궁촌동 342-5",
+    "dist": "경기장에서 직선 약 6.9km",
+    "note": "궁촌동, 김밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%EA%B9%80%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=14149053328861290038&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%EA%B9%80%EB%B0%A5",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "목구멍 보령점",
+    "kind": "고기 구이",
+    "address": "충청남도 보령시 작은오랏3길 46",
+    "dist": "경기장에서 직선 약 8.3km",
+    "note": "작은오랏3길, 고기",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%AA%A9%EA%B5%AC%EB%A9%8D%20%EB%B3%B4%EB%A0%B9%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=7434528457170698211&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A9%EA%B5%AC%EB%A9%8D%20%EB%B3%B4%EB%A0%B9%EC%A0%90",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "수정식당",
+    "kind": "한식",
+    "address": "충청남도 보령시 대해로 8",
+    "dist": "경기장에서 직선 약 7.7km",
+    "note": "대해로, 한식",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%88%98%EC%A0%95%EC%8B%9D%EB%8B%B9"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8767265270908396755&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%88%98%EC%A0%95%EC%8B%9D%EB%8B%B9",
+    "tags": [
+     "한식·백반"
+    ]
+   },
+   {
+    "name": "대천키조개삼합",
+    "kind": "해물",
+    "address": "충청남도 보령시 해수욕장8길 51",
+    "dist": "경기장에서 직선 약 830m",
+    "note": "해수욕장8길, 키조개삼합",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%82%A4%EC%A1%B0%EA%B0%9C%EC%82%BC%ED%95%A9"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=1256846880625932632&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%82%A4%EC%A1%B0%EA%B0%9C%EC%82%BC%ED%95%A9",
+    "tags": [
+     "면·해물"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "대천해수욕장 스카이바이크",
+    "desc": "대천해수욕장 해상 스카이바이크",
+    "address": "충청남도 보령시 해수욕장10길 75",
+    "dist": "경기장에서 직선 약 1.0km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%B0%94%EC%9D%B4%ED%81%AC"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=18348729240481587609&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "상화원",
+    "desc": "남포면 전통 정원",
+    "address": "충청남도 보령시 남포면 남포방조제로 408-52",
+    "dist": "경기장에서 직선 약 5.0km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%83%81%ED%99%94%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=15086979604034886296&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "보령스포츠파크는 대천해수욕장 바로 옆(신흑동)이라 해변 숙소·식당가가 도보 1km 안에 있어요. 시내(대천동·동대동) 식당가는 7~9km 거리입니다.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EB%B3%B4%EB%A0%B9%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EB%B3%B4%EB%A0%B9%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
   "id": "away-boeun",
   "city": "보은",
   "regionLabel": "충북 보은",
@@ -52977,6 +53905,284 @@ const AWAY_GUIDES = [
   }
  },
  {
+  "id": "away-yeosu",
+  "city": "여수",
+  "regionLabel": "전남 여수",
+  "area": "호남",
+  "tournamentId": "s-yeosu-elem-winter",
+  "tournament": "2027 여수 초등부 동계전지훈련 (스토브리그) (2027.1.20~1.30)",
+  "venue": {
+   "name": "진남종합운동장 (진남체육공원)",
+   "address": "전남광주통합특별시 여수시 진남체육관길 74",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EC%A7%84%EB%82%A8%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=10305801807340980293&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "진남종합운동장(진남체육공원) · 전남광주통합특별시 여수시 진남체육관길 74 (보조: 보조운동장A · 진남복합구장)",
+  "stays": [
+   {
+    "name": "소노캄 여수",
+    "kind": "호텔",
+    "address": "전라남도 여수시 한려동 오동도로 111",
+    "dist": "경기장에서 직선 약 3.3km",
+    "note": "오동도로, 오동도 인근 리조트형 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%86%8C%EB%85%B8%EC%BA%84%20%EC%97%AC%EC%88%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6410082151503842091&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EB%85%B8%EC%BA%84%20%EC%97%AC%EC%88%98",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "신라스테이 여수",
+    "kind": "호텔",
+    "address": "전라남도 여수시 수정3길 8",
+    "dist": "경기장에서 직선 약 2.7km",
+    "note": "수정3길, 여수 시내 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%97%AC%EC%88%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6325199495069989652&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%97%AC%EC%88%98",
+    "tags": [
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "여수시청소년해양교육원",
+    "kind": "청소년수련원",
+    "address": "전남광주통합특별시 여수시 오동도로 61-7",
+    "dist": "경기장에서 직선 약 2.8km",
+    "note": "오동도로 61-7, 숙소·교육시설(20명 이상 단체)",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%EC%8B%9C%EC%B2%AD%EC%86%8C%EB%85%84%ED%95%B4%EC%96%91%EA%B5%90%EC%9C%A1%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=18053935795823993489&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%EC%8B%9C%EC%B2%AD%EC%86%8C%EB%85%84%ED%95%B4%EC%96%91%EA%B5%90%EC%9C%A1%EC%9B%90",
+    "tags": [
+     "선수단 단체",
+     "가성비"
+    ]
+   },
+   {
+    "name": "바다모텔",
+    "kind": "모텔",
+    "address": "전라남도 여수시 만흥동 101-1",
+    "dist": "경기장에서 직선 약 2.1km",
+    "note": "만흥동 모텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EB%AA%A8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3252257149466075381&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EB%AA%A8%ED%85%94",
+    "tags": [
+     "가성비"
+    ]
+   },
+   {
+    "name": "여수야호스텔펜션",
+    "kind": "펜션",
+    "address": "전라남도 여수시 하멜로 60",
+    "dist": "경기장에서 직선 약 3.0km",
+    "note": "동문동 하멜로 펜션·호스텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%EC%95%BC%ED%98%B8%EC%8A%A4%ED%85%94%ED%8E%9C%EC%85%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6781422845425054970&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%EC%95%BC%ED%98%B8%EC%8A%A4%ED%85%94%ED%8E%9C%EC%85%98",
+    "tags": [
+     "펜션·민박"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "내조국국밥 관문점",
+    "kind": "국밥",
+    "address": "전라남도 여수시 동문로 84-3",
+    "dist": "경기장에서 직선 약 2.3km",
+    "note": "동문로, 국밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%82%B4%EC%A1%B0%EA%B5%AD%EA%B5%AD%EB%B0%A5%20%EA%B4%80%EB%AC%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6781595857047142284&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%82%B4%EC%A1%B0%EA%B5%AD%EA%B5%AD%EB%B0%A5%20%EA%B4%80%EB%AC%B8%EC%A0%90",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "바다김밥 중앙본점",
+    "kind": "김밥",
+    "address": "전라남도 여수시 통제영5길 10-4",
+    "dist": "경기장에서 직선 약 2.5km",
+    "note": "통제영5길, 김밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EA%B9%80%EB%B0%A5%20%EC%A4%91%EC%95%99%EB%B3%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=11594954688857238694&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EA%B9%80%EB%B0%A5%20%EC%A4%91%EC%95%99%EB%B3%B8%EC%A0%90",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "축산이야기 여수점",
+    "kind": "고기 구이",
+    "address": "전남광주통합특별시 여수시 시청동3길 35-10",
+    "dist": "경기장에서 직선 약 5.7km",
+    "note": "시청동3길, 고기 구이",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B6%95%EC%82%B0%EC%9D%B4%EC%95%BC%EA%B8%B0%20%EC%97%AC%EC%88%98%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=10225340822651744826&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%B6%95%EC%82%B0%EC%9D%B4%EC%95%BC%EA%B8%B0%20%EC%97%AC%EC%88%98%EC%A0%90",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "다다한정식",
+    "kind": "한식",
+    "address": "전라남도 여수시 여문1로 89",
+    "dist": "경기장에서 직선 약 2.4km",
+    "note": "여문1로, 한정식",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%8B%A4%EB%8B%A4%ED%95%9C%EC%A0%95%EC%8B%9D"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8507884577412212706&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%8B%A4%EB%8B%A4%ED%95%9C%EC%A0%95%EC%8B%9D",
+    "tags": [
+     "한식·백반"
+    ]
+   },
+   {
+    "name": "해물나라찜마을",
+    "kind": "해물",
+    "address": "전라남도 여수시 봉산동 282-17",
+    "dist": "경기장에서 직선 약 3.3km",
+    "note": "봉산동, 해물찜",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%ED%95%B4%EB%AC%BC%EB%82%98%EB%9D%BC%EC%B0%9C%EB%A7%88%EC%9D%84"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=928062041283449253&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%ED%95%B4%EB%AC%BC%EB%82%98%EB%9D%BC%EC%B0%9C%EB%A7%88%EC%9D%84",
+    "tags": [
+     "면·해물"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "여수 해상케이블카 돌산정류장",
+    "desc": "돌산도~자산도 해상케이블카",
+    "address": "전라남도 여수시 돌산읍 돌산로 3600-1",
+    "dist": "경기장에서 직선 약 3.7km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4%20%EB%8F%8C%EC%82%B0%EC%A0%95%EB%A5%98%EC%9E%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=17557602623471264867&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "여수해양공원",
+    "desc": "종화동 해양공원(전망·산책)",
+    "address": "전라남도 여수시 종화동 526-7",
+    "dist": "경기장에서 직선 약 3.0km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%ED%95%B4%EC%96%91%EA%B3%B5%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6880228642797387723&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "진남종합운동장은 여수 구도심(오림동) 진남체육공원에 있어요. 시내 호텔·모텔과 중앙시장 식당가가 2~3km, 돌산·소호 리조트권이 5~8km 거리입니다. 단체는 여수시청소년해양교육원(오동도로 61-7, 20명 이상 단체 숙박)을 확인하세요.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EC%A0%84%EB%82%A8%20%EC%97%AC%EC%88%98%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EC%A0%84%EB%82%A8%20%EC%97%AC%EC%88%98%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
   "id": "away-yeongdeok",
   "city": "영덕",
   "regionLabel": "경북 영덕",
@@ -53447,6 +54653,565 @@ const AWAY_GUIDES = [
   }
  },
  {
+  "id": "away-iksan",
+  "city": "익산",
+  "regionLabel": "전북 익산",
+  "area": "호남",
+  "tournamentId": "s-iksan-winter",
+  "tournament": "2027 익산 동계 스토브리그 (2027.1.4~1.11)",
+  "venue": {
+   "name": "익산축구공원 (금마축구공원)",
+   "address": "전북특별자치도 익산시 금마면 황금로 818-19 (기양리 396)",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%EC%B6%95%EA%B5%AC%EA%B3%B5%EC%9B%90"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=17916050183066664078&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "익산축구공원(금마축구공원) · 전북특별자치도 익산시 금마면 황금로 818-19 / 보조: 한솔공원축구장 (익산시 석암로3길 188, 팔봉동)",
+  "stays": [
+   {
+    "name": "웨스턴라이프호텔",
+    "kind": "호텔",
+    "address": "전북특별자치도 익산시 동서로 380",
+    "dist": "경기장에서 직선 약 7.2km",
+    "note": "익산 시내 동서로 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9B%A8%EC%8A%A4%ED%84%B4%EB%9D%BC%EC%9D%B4%ED%94%84%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=15546091178874683310&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9B%A8%EC%8A%A4%ED%84%B4%EB%9D%BC%EC%9D%B4%ED%94%84%ED%98%B8%ED%85%94",
+    "tags": [
+     "가성비",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "탑클라우드호텔 익산",
+    "kind": "호텔",
+    "address": "전북특별자치도 익산시 인화동1가 183-1",
+    "dist": "경기장에서 직선 약 10.4km",
+    "note": "인화동 익산역 상권 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%83%91%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%ED%98%B8%ED%85%94%20%EC%9D%B5%EC%82%B0"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16348538022027115683&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%83%91%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%ED%98%B8%ED%85%94%20%EC%9D%B5%EC%82%B0",
+    "tags": [
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "대고하우스",
+    "kind": "펜션",
+    "address": "전북특별자치도 익산시 금마면 동고도리 871",
+    "dist": "경기장에서 직선 약 3.9km",
+    "note": "금마면 동고도리, 익산축구공원 인근 단체 숙소",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%8C%80%EA%B3%A0%ED%95%98%EC%9A%B0%EC%8A%A4"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8038420367758877846&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%8C%80%EA%B3%A0%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "tags": [
+     "선수단 단체",
+     "펜션·민박"
+    ]
+   },
+   {
+    "name": "윤스테이 한옥펜션",
+    "kind": "한옥펜션",
+    "address": "전북특별자치도 익산시 금마면 동고도리 780-3",
+    "dist": "경기장에서 직선 약 4.1km",
+    "note": "금마면 동고도리 한옥 펜션",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9C%A4%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=17774860295306025779&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9C%A4%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98",
+    "tags": [
+     "펜션·민박",
+     "가족형"
+    ]
+   },
+   {
+    "name": "호텔힐링",
+    "kind": "호텔",
+    "address": "전북특별자치도 익산시 모현동1가 253-10",
+    "dist": "경기장에서 직선 약 9.8km",
+    "note": "모현동 숙소",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%ED%98%B8%ED%85%94%ED%9E%90%EB%A7%81"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8514061082354651501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%ED%98%B8%ED%85%94%ED%9E%90%EB%A7%81",
+    "tags": [
+     "가성비"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "별미콩나물국밥",
+    "kind": "국밥",
+    "address": "전북특별자치도 익산시 고봉로 176-1",
+    "dist": "경기장에서 직선 약 7.9km",
+    "note": "고봉로, 콩나물국밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%B3%84%EB%AF%B8%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=263466697603799331&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%B3%84%EB%AF%B8%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "꼬꼬마꼬마김밥",
+    "kind": "김밥",
+    "address": "전북특별자치도 익산시 무왕로9길 58",
+    "dist": "경기장에서 직선 약 6.2km",
+    "note": "무왕로9길, 김밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EA%BC%AC%EA%BC%AC%EB%A7%88%EA%BC%AC%EB%A7%88%EA%B9%80%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=12359039045433930922&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EA%BC%AC%EA%BC%AC%EB%A7%88%EA%BC%AC%EB%A7%88%EA%B9%80%EB%B0%A5",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "육개월",
+    "kind": "고기 구이",
+    "address": "전북특별자치도 익산시 고봉로 319-1",
+    "dist": "경기장에서 직선 약 6.6km",
+    "note": "고봉로, 고기·회식",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9C%A1%EA%B0%9C%EC%9B%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=2130138658163970575&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9C%A1%EA%B0%9C%EC%9B%94",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "예지원",
+    "kind": "한식",
+    "address": "전북특별자치도 익산시 춘포면 신동리 산47",
+    "dist": "경기장에서 직선 약 5.9km",
+    "note": "춘포면, 한정식",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%98%88%EC%A7%80%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6044020346271814346&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%98%88%EC%A7%80%EC%9B%90",
+    "tags": [
+     "한식·백반"
+    ]
+   },
+   {
+    "name": "하나로남촌칼국수",
+    "kind": "칼국수",
+    "address": "전북특별자치도 익산시 어양동 308-2",
+    "dist": "경기장에서 직선 약 5.5km",
+    "note": "어양동, 칼국수",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%ED%95%98%EB%82%98%EB%A1%9C%EB%82%A8%EC%B4%8C%EC%B9%BC%EA%B5%AD%EC%88%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3748407484522651320&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%ED%95%98%EB%82%98%EB%A1%9C%EB%82%A8%EC%B4%8C%EC%B9%BC%EA%B5%AD%EC%88%98",
+    "tags": [
+     "면·해물"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "익산 미륵사지",
+    "desc": "백제 미륵사 터(국립익산박물관 인접)",
+    "address": "전북특별자치도 익산시 금마면 기양리 97",
+    "dist": "경기장에서 직선 약 1.4km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%AF%B8%EB%A5%B5%EC%82%AC%EC%A7%80"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=4239405624352597678&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "익산 왕궁리 유적",
+    "desc": "백제 왕궁리 유적(세계유산)",
+    "address": "전북특별자치도 익산시 왕궁면 왕궁리 산80-1",
+    "dist": "경기장에서 직선 약 5.3km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%99%95%EA%B6%81%EB%A6%AC%20%EC%9C%A0%EC%A0%81"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=1815227094270504789&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "익산축구공원은 금마면 기양리(미륵사지 인근)에 있어요. 금마면 한옥·펜션 숙소가 4km 안팎, 익산 시내 호텔은 7~10km 거리입니다. 경기장 주변에 미륵사지·국립익산박물관이 붙어 있어 대기 시간에 둘러보기 좋아요.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%20%EC%9D%B5%EC%82%B0%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%20%EC%9D%B5%EC%82%B0%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
+  "id": "away-jeju",
+  "city": "제주시",
+  "regionLabel": "제주 제주시",
+  "area": "제주",
+  "tournamentId": "s-tamna",
+  "tournament": "2027 탐라기 전국 중학교 축구대회 (2027.2.16~2.27) · 제주시 관내 축구장",
+  "venue": {
+   "name": "제주종합경기장",
+   "address": "제주특별자치도 제주시 서광로2길 24",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%A2%85%ED%95%A9%EA%B2%BD%EA%B8%B0%EC%9E%A5"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=7115920804334278702&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "제주종합경기장 · 제주특별자치도 제주시 서광로2길 24 (제주시 관내 축구장)",
+  "stays": [
+   {
+    "name": "라마다 제주시티호텔",
+    "kind": "호텔",
+    "address": "제주특별자치도 제주시 중앙로 304",
+    "dist": "경기장에서 직선 약 2.0km",
+    "note": "중앙로, 제주시내 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%9D%BC%EB%A7%88%EB%8B%A4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=10831378939436011166&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EB%A7%88%EB%8B%A4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94",
+    "tags": [
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "롯데시티호텔 제주",
+    "kind": "호텔",
+    "address": "제주특별자치도 제주시 도령로 83",
+    "dist": "경기장에서 직선 약 2.6km",
+    "note": "도령로, 제주시내 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=10600902688360377119&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "벤티모 호텔 앤 레지던스 제주",
+    "kind": "호텔",
+    "address": "제주특별자치도 제주시 연삼로 14",
+    "dist": "경기장에서 직선 약 1.9km",
+    "note": "연삼로, 제주시내 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%B2%A4%ED%8B%B0%EB%AA%A8%20%ED%98%B8%ED%85%94%20%EC%95%A4%20%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%20%EC%A0%9C%EC%A3%BC"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=17641512226260917929&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%B2%A4%ED%8B%B0%EB%AA%A8%20%ED%98%B8%ED%85%94%20%EC%95%A4%20%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%20%EC%A0%9C%EC%A3%BC",
+    "tags": [
+     "가성비",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "선흘 동백동산 에코촌 유스호스텔",
+    "kind": "유스호스텔",
+    "address": "제주특별자치도 제주시 조천읍 북흘로 376-9",
+    "dist": "경기장에서 직선 약 17.3km",
+    "note": "조천읍, 공공 유스호스텔(19객실·126명)",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%84%A0%ED%9D%98%20%EB%8F%99%EB%B0%B1%EB%8F%99%EC%82%B0%20%EC%97%90%EC%BD%94%EC%B4%8C%20%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=11256562612235632765&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%84%A0%ED%9D%98%20%EB%8F%99%EB%B0%B1%EB%8F%99%EC%82%B0%20%EC%97%90%EC%BD%94%EC%B4%8C%20%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94",
+    "tags": [
+     "선수단 단체",
+     "가성비"
+    ]
+   },
+   {
+    "name": "제주미헌 한옥",
+    "kind": "한옥스테이",
+    "address": "제주특별자치도 제주시 용화로9길 32-4",
+    "dist": "경기장에서 직선 약 1.8km",
+    "note": "용화로9길, 한옥 스테이",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EB%AF%B8%ED%97%8C%20%ED%95%9C%EC%98%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=18035781688531125923&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EB%AF%B8%ED%97%8C%20%ED%95%9C%EC%98%A5",
+    "tags": [
+     "펜션·민박",
+     "가족형"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "우진해장국",
+    "kind": "해장국",
+    "address": "제주특별자치도 제주시 서사로 11",
+    "dist": "경기장에서 직선 약 1.7km",
+    "note": "서사로, 해장국",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=13167774052970471099&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "제주김만복김밥 본점",
+    "kind": "김밥",
+    "address": "제주특별자치도 제주시 오라로 41",
+    "dist": "경기장에서 직선 약 450m",
+    "note": "오라로, 김밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EA%B9%80%EB%A7%8C%EB%B3%B5%EA%B9%80%EB%B0%A5%20%EB%B3%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=7824493063821997616&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EA%B9%80%EB%A7%8C%EB%B3%B5%EA%B9%80%EB%B0%A5%20%EB%B3%B8%EC%A0%90",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "숙성도 제주본점",
+    "kind": "고기 구이",
+    "address": "제주특별자치도 제주시 제원길 30",
+    "dist": "경기장에서 직선 약 2.5km",
+    "note": "제원길, 흑돼지 구이",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%99%EC%84%B1%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EB%B3%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5854162730820845842&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%99%EC%84%B1%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EB%B3%B8%EC%A0%90",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "순희뽀글이",
+    "kind": "백반",
+    "address": "제주특별자치도 제주시 공설로 27-1",
+    "dist": "경기장에서 직선 약 340m",
+    "note": "공설로, 제주 뽀글이",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%9C%ED%9D%AC%EB%BD%80%EA%B8%80%EC%9D%B4"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6514917071873668985&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%9C%ED%9D%AC%EB%BD%80%EA%B8%80%EC%9D%B4",
+    "tags": [
+     "한식·백반"
+    ]
+   },
+   {
+    "name": "삼성혈해물탕 본점",
+    "kind": "해물",
+    "address": "제주특별자치도 제주시 선덕로5길 20",
+    "dist": "경기장에서 직선 약 1.6km",
+    "note": "선덕로5길, 해물탕",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%82%BC%EC%84%B1%ED%98%88%ED%95%B4%EB%AC%BC%ED%83%95%20%EB%B3%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=10012107660815598683&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%82%BC%EC%84%B1%ED%98%88%ED%95%B4%EB%AC%BC%ED%83%95%20%EB%B3%B8%EC%A0%90",
+    "tags": [
+     "면·해물"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "용두암",
+    "desc": "제주시 해안 바위 명소",
+    "address": "제주특별자치도 제주시 용담2동 용두암길 15",
+    "dist": "경기장에서 직선 약 2.1km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%9A%A9%EB%91%90%EC%95%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3478115728679926704&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "제주목 관아",
+    "desc": "조선 시대 제주 목 관아",
+    "address": "제주특별자치도 제주시 관덕로7길 13",
+    "dist": "경기장에서 직선 약 2.0km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EB%AA%A9%20%EA%B4%80%EC%95%84"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=1655956112734209730&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "제주종합경기장은 제주시 도심(오라일동)에 있어요. 용두암·제주목 관아·동문시장 등 시내 명소와 호텔이 2km 안팎이에요. 단체 숙박은 조천읍 선흘 동백동산 에코촌 유스호스텔(126명)을 확인하세요.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
   "id": "away-jecheon",
   "city": "제천",
   "regionLabel": "충북 제천",
@@ -53682,6 +55447,287 @@ const AWAY_GUIDES = [
   }
  },
  {
+  "id": "away-jinju",
+  "city": "진주",
+  "regionLabel": "경남 진주",
+  "area": "영남",
+  "tournamentId": "s-jinju-winter",
+  "tournament": "진주성 축구 스토브리그 동계전지훈련 (2027.1.2~2.15)",
+  "venue": {
+   "name": "진주스포츠파크",
+   "address": "경상남도 진주시 문산읍 월아산로 973",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=7397107688828981583&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "진주스포츠파크 · 경상남도 진주시 문산읍 월아산로 973 (보조 경기장: 모덕체육공원, 진주시 상대동 828-2)",
+  "stays": [
+   {
+    "name": "뉴 라온스테이 호텔",
+    "kind": "호텔",
+    "address": "경상남도 진주시 영천강로 166",
+    "dist": "경기장에서 직선 약 3.1km",
+    "note": "진주스포츠파크 인근 영천강로 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EB%89%B4%20%EB%9D%BC%EC%98%A8%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=4791171522472037355&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EB%89%B4%20%EB%9D%BC%EC%98%A8%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%98%B8%ED%85%94",
+    "tags": [
+     "가성비",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "골든튤립호텔 남강",
+    "kind": "호텔",
+    "address": "경상남도 진주시 남강로 673-16",
+    "dist": "경기장에서 직선 약 7.9km",
+    "note": "남강변·진주성권 대형 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B3%A8%EB%93%A0%ED%8A%A4%EB%A6%BD%ED%98%B8%ED%85%94%20%EB%82%A8%EA%B0%95"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=2741101587160704647&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B3%A8%EB%93%A0%ED%8A%A4%EB%A6%BD%ED%98%B8%ED%85%94%20%EB%82%A8%EA%B0%95",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "아몬드호텔 진주성점",
+    "kind": "호텔",
+    "address": "경상남도 진주시 논개길 45",
+    "dist": "경기장에서 직선 약 7.9km",
+    "note": "진주성·논개길 상권",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%95%84%EB%AA%AC%EB%93%9C%ED%98%B8%ED%85%94%20%EC%A7%84%EC%A3%BC%EC%84%B1%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=7456268324350621664&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EB%AA%AC%EB%93%9C%ED%98%B8%ED%85%94%20%EC%A7%84%EC%A3%BC%EC%84%B1%EC%A0%90",
+    "tags": [
+     "가성비",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "KSPO 스포츠가치센터",
+    "kind": "유스호스텔",
+    "address": "경상남도 진주시 삼계로 360",
+    "dist": "경기장에서 직선 약 11.6km",
+    "note": "내동면 삼계로 국민체육진흥공단 스포츠가치센터 유스호스텔(약 170명)",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20KSPO%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%EA%B0%80%EC%B9%98%EC%84%BC%ED%84%B0"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=107041021340623673&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20KSPO%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%EA%B0%80%EC%B9%98%EC%84%BC%ED%84%B0",
+    "tags": [
+     "선수단 단체",
+     "가성비"
+    ]
+   },
+   {
+    "name": "월아산자연휴양림",
+    "kind": "자연휴양림",
+    "address": "경상남도 진주시 진성면 동산리 산139",
+    "dist": "경기장에서 직선 약 5.2km",
+    "note": "진성면 월아산 숲속의집·산림휴양관(숙박)",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EC%9B%94%EC%95%84%EC%82%B0%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=13221804159839871021&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EC%9B%94%EC%95%84%EC%82%B0%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC",
+    "tags": [
+     "가족형",
+     "가성비"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "김가네김밥문산점",
+    "kind": "김밥",
+    "address": "경상남도 진주시 문산읍 삼곡리 1182-212",
+    "dist": "경기장에서 직선 약 1.0km",
+    "note": "문산읍 동부로, 경기장에서 직선 약 1km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B9%80%EA%B0%80%EB%84%A4%EA%B9%80%EB%B0%A5%EB%AC%B8%EC%82%B0%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=13109985137518855991&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B9%80%EA%B0%80%EB%84%A4%EA%B9%80%EB%B0%A5%EB%AC%B8%EC%82%B0%EC%A0%90",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "진주헛제삿밥",
+    "kind": "한식",
+    "address": "경상남도 진주시 금산면 갈전리 1121",
+    "dist": "경기장에서 직선 약 2.9km",
+    "note": "금산면 갈전리, 진주 향토 헛제삿밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%ED%97%9B%EC%A0%9C%EC%82%BF%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=1518548779951244750&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%ED%97%9B%EC%A0%9C%EC%82%BF%EB%B0%A5",
+    "tags": [
+     "한식·백반"
+    ]
+   },
+   {
+    "name": "권돼지국밥",
+    "kind": "국밥",
+    "address": "경상남도 진주시 강남로189번길 23",
+    "dist": "경기장에서 직선 약 7.0km",
+    "note": "강남로, 진주식 돼지국밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B6%8C%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8616459115592830047&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B6%8C%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "상구네 돼지구이 진주중앙점",
+    "kind": "고기 구이",
+    "address": "경상남도 진주시 진주대로 1035",
+    "dist": "경기장에서 직선 약 8.1km",
+    "note": "진주대로, 단체석 있는 돼지구이",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%83%81%EA%B5%AC%EB%84%A4%20%EB%8F%BC%EC%A7%80%EA%B5%AC%EC%9D%B4%20%EC%A7%84%EC%A3%BC%EC%A4%91%EC%95%99%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=17442434479660233215&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%83%81%EA%B5%AC%EB%84%A4%20%EB%8F%BC%EC%A7%80%EA%B5%AC%EC%9D%B4%20%EC%A7%84%EC%A3%BC%EC%A4%91%EC%95%99%EC%A0%90",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "인사동칼국수",
+    "kind": "칼국수",
+    "address": "경상남도 진주시 촉석로 94",
+    "dist": "경기장에서 직선 약 9.0km",
+    "note": "진주성 아래 인사동 칼국수",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EC%9D%B8%EC%82%AC%EB%8F%99%EC%B9%BC%EA%B5%AD%EC%88%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=15440477912963507171&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EC%9D%B8%EC%82%AC%EB%8F%99%EC%B9%BC%EA%B5%AD%EC%88%98",
+    "tags": [
+     "면·해물"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "진주성",
+    "desc": "남강변 역사 유적지(촉석루·국립진주박물관 인접)",
+    "address": "경상남도 진주시 남강로 626",
+    "dist": "경기장에서 직선 약 8.5km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%EC%84%B1"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8999165227143163560&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "진주레일바이크 남강레저산업",
+    "desc": "남강변 레일바이크 체험",
+    "address": "경상남도 진주시 내동면 독산리 576-5",
+    "dist": "경기장에서 직선 약 8.7km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%EB%A0%88%EC%9D%BC%EB%B0%94%EC%9D%B4%ED%81%AC%20%EB%82%A8%EA%B0%95%EB%A0%88%EC%A0%80%EC%82%B0%EC%97%85"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3650553652174209183&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "진주스포츠파크는 진주 시내에서 동쪽 문산읍에 있어요. 시내 숙소(진주성·남강변·혁신도시)에서 차로 10~20분 거리이고, 경기장 바로 옆에는 1km 안팎에 김밥·분식집이 있어요. 단체는 내동면 KSPO 스포츠가치센터 유스호스텔(약 170명)을 우선 확인하세요.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EC%A7%84%EC%A3%BC%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EC%A7%84%EC%A3%BC%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
   "id": "away-changnyeong",
   "city": "창녕",
   "regionLabel": "경남 창녕",
@@ -53914,6 +55960,285 @@ const AWAY_GUIDES = [
   "naverLinks": {
    "stays": "https://map.naver.com/p/search/%EC%B0%BD%EB%85%95%20%EC%88%99%EC%86%8C",
    "foods": "https://map.naver.com/p/search/%EC%B0%BD%EB%85%95%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
+  "id": "away-cheonan",
+  "city": "천안",
+  "regionLabel": "충남 천안",
+  "area": "충청",
+  "tournamentId": "s-cheonan-msports-youth",
+  "tournament": "제7회 천안시 전국유소년 축구대회 (2027.2.27~3.1)",
+  "venue": {
+   "name": "천안축구센터",
+   "address": "충청남도 천안시 서북구 축구센터로 150",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=5244861706538783929&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "천안축구센터 · 충청남도 천안시 서북구 축구센터로 150",
+  "stays": [
+   {
+    "name": "신라스테이 천안",
+    "kind": "호텔",
+    "address": "충청남도 천안시 서북구 동서대로 177",
+    "dist": "경기장에서 직선 약 580m",
+    "note": "동서대로, 천안터미널 인근 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%B2%9C%EC%95%88"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3544428729014722631&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%B2%9C%EC%95%88",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "천안 그레이스 호텔",
+    "kind": "호텔",
+    "address": "충청남도 천안시 서북구 성정공원4길 26",
+    "dist": "경기장에서 직선 약 640m",
+    "note": "성정공원4길 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%8A%A4%20%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=2006539705489256664&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%8A%A4%20%ED%98%B8%ED%85%94",
+    "tags": [
+     "가성비",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "국립중앙청소년수련원",
+    "kind": "청소년수련원",
+    "address": "충청남도 천안시 동남구 목천읍 서리4길 48",
+    "dist": "경기장에서 직선 약 7.8km",
+    "note": "목천읍 서리4길, 국가 청소년수련원",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=11152602440628692169&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90",
+    "tags": [
+     "선수단 단체"
+    ]
+   },
+   {
+    "name": "소노벨 천안",
+    "kind": "리조트",
+    "address": "충청남도 천안시 동남구 성남면 소노로 1",
+    "dist": "경기장에서 직선 약 9.9km",
+    "note": "성남면 소노로 리조트",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%86%8C%EB%85%B8%EB%B2%A8%20%EC%B2%9C%EC%95%88"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8664117821571167439&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EB%85%B8%EB%B2%A8%20%EC%B2%9C%EC%95%88",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "천안한옥펜션 하루독채펜션",
+    "kind": "펜션",
+    "address": "충청남도 천안시 동남구 목천읍 삼방로 77-11",
+    "dist": "경기장에서 직선 약 9.3km",
+    "note": "목천읍 삼방로 한옥 독채펜션",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98%20%ED%95%98%EB%A3%A8%EB%8F%85%EC%B1%84%ED%8E%9C%EC%85%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=12078095197947537255&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98%20%ED%95%98%EB%A3%A8%EB%8F%85%EC%B1%84%ED%8E%9C%EC%85%98",
+    "tags": [
+     "펜션·민박"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "엄가네본가시골집",
+    "kind": "해장국",
+    "address": "충청남도 천안시 서북구 봉정로 168-3",
+    "dist": "경기장에서 직선 약 640m",
+    "note": "봉정로, 뼈해장국",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EC%97%84%EA%B0%80%EB%84%A4%EB%B3%B8%EA%B0%80%EC%8B%9C%EA%B3%A8%EC%A7%91"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16452753527935051721&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EC%97%84%EA%B0%80%EB%84%A4%EB%B3%B8%EA%B0%80%EC%8B%9C%EA%B3%A8%EC%A7%91",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "달인 즉석 계란말이김밥",
+    "kind": "김밥",
+    "address": "충청남도 천안시 서북구 성정두정로 20",
+    "dist": "경기장에서 직선 약 810m",
+    "note": "성정두정로, 즉석 김밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EB%8B%AC%EC%9D%B8%20%EC%A6%89%EC%84%9D%20%EA%B3%84%EB%9E%80%EB%A7%90%EC%9D%B4%EA%B9%80%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5018414300628732667&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EB%8B%AC%EC%9D%B8%20%EC%A6%89%EC%84%9D%20%EA%B3%84%EB%9E%80%EB%A7%90%EC%9D%B4%EA%B9%80%EB%B0%A5",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "소사벌소한마리",
+    "kind": "고기 구이",
+    "address": "충청남도 천안시 서북구 성정2동 1453",
+    "dist": "경기장에서 직선 약 780m",
+    "note": "성정2동, 소고기 구이",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EC%86%8C%EC%82%AC%EB%B2%8C%EC%86%8C%ED%95%9C%EB%A7%88%EB%A6%AC"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=7961055960642290187&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EC%86%8C%EC%82%AC%EB%B2%8C%EC%86%8C%ED%95%9C%EB%A7%88%EB%A6%AC",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "홍윤선가정식백반",
+    "kind": "백반",
+    "address": "충청남도 천안시 동남구 공설시장2길 21",
+    "dist": "경기장에서 직선 약 1.3km",
+    "note": "공설시장2길, 가정식 백반",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%ED%99%8D%EC%9C%A4%EC%84%A0%EA%B0%80%EC%A0%95%EC%8B%9D%EB%B0%B1%EB%B0%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=9473720892491652969&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%ED%99%8D%EC%9C%A4%EC%84%A0%EA%B0%80%EC%A0%95%EC%8B%9D%EB%B0%B1%EB%B0%98",
+    "tags": [
+     "한식·백반"
+    ]
+   },
+   {
+    "name": "브루어스커피",
+    "kind": "카페",
+    "address": "충청남도 천안시 동남구 먹거리9길 20",
+    "dist": "경기장에서 직선 약 920m",
+    "note": "먹거리9길, 카페",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EB%B8%8C%EB%A3%A8%EC%96%B4%EC%8A%A4%EC%BB%A4%ED%94%BC"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5365543400198179834&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EB%B8%8C%EB%A3%A8%EC%96%B4%EC%8A%A4%EC%BB%A4%ED%94%BC",
+    "tags": [
+     "카페·디저트"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "아라리오갤러리 천안",
+    "desc": "천안시내 현대미술 갤러리",
+    "address": "충청남도 천안시 만남로 43",
+    "dist": "경기장에서 직선 약 990m",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%95%84%EB%9D%BC%EB%A6%AC%EC%98%A4%EA%B0%A4%EB%9F%AC%EB%A6%AC%20%EC%B2%9C%EC%95%88"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16084343438224172732&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "태조산공원",
+    "desc": "태조산 도시공원",
+    "address": "충청남도 천안시 동남구 태조산길 261",
+    "dist": "경기장에서 직선 약 3.8km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%ED%83%9C%EC%A1%B0%EC%82%B0%EA%B3%B5%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8856433863375408733&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "천안축구센터는 천안시청·성정동 상권과 직선 1km 안팎이에요. 호텔·식당이 밀집해 팀 이동은 짧으니, 단체는 목천읍 국립중앙청소년수련원이나 소노벨 천안을 후보로 보세요.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%B2%9C%EC%95%88%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%B2%9C%EC%95%88%20%EB%A7%9B%EC%A7%91"
   }
  },
  {
@@ -54610,6 +56935,285 @@ const AWAY_GUIDES = [
   }
  },
  {
+  "id": "away-haman",
+  "city": "함안",
+  "regionLabel": "경남 함안",
+  "area": "영남",
+  "tournamentId": "s-haman-winter-u15",
+  "tournament": "2027 경남 함안군 중등부 동계스토브리그 (2027.1.3~1.19)",
+  "venue": {
+   "name": "함안스포츠타운 (함안스포츠파크)",
+   "address": "경상남도 함안군 가야읍 도항리 259-4",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9A%B4"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=13642183719390401436&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "함안스포츠타운(함안스포츠파크) · 경상남도 함안군 가야읍 도항리 259-4",
+  "stays": [
+   {
+    "name": "호텔루팡",
+    "kind": "호텔",
+    "address": "경상남도 함안군 가야읍 말산리 58-24",
+    "dist": "경기장에서 직선 약 1.3km",
+    "note": "가야읍 말산리, 함안읍내 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%ED%98%B8%ED%85%94%EB%A3%A8%ED%8C%A1"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5586539775716292519&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%ED%98%B8%ED%85%94%EB%A3%A8%ED%8C%A1",
+    "tags": [
+     "가성비",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "함안 갤러리아 호텔",
+    "kind": "호텔",
+    "address": "경상남도 함안군 산인면 신산로 209",
+    "dist": "경기장에서 직선 약 8.4km",
+    "note": "산인면 신산로, 함안 대형 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EA%B0%A4%EB%9F%AC%EB%A6%AC%EC%95%84%20%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=10787207600691414179&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EA%B0%A4%EB%9F%AC%EB%A6%AC%EC%95%84%20%ED%98%B8%ED%85%94",
+    "tags": [
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "아라청소년수련원 & 아라캠핑장",
+    "kind": "청소년수련원",
+    "address": "경상남도 함안군 법수면 장백로 891",
+    "dist": "경기장에서 직선 약 8.8km",
+    "note": "법수면 장백로, 폐교 개조 청소년수련원(숙박 약 180명)",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%95%84%EB%9D%BC%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90%20%26%20%EC%95%84%EB%9D%BC%EC%BA%A0%ED%95%91%EC%9E%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16559560802861280690&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%95%84%EB%9D%BC%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90%20%26%20%EC%95%84%EB%9D%BC%EC%BA%A0%ED%95%91%EC%9E%A5",
+    "tags": [
+     "선수단 단체",
+     "가성비"
+    ]
+   },
+   {
+    "name": "애플모텔",
+    "kind": "모텔",
+    "address": "경상남도 함안군 가야읍 가야로 69",
+    "dist": "경기장에서 직선 약 1.2km",
+    "note": "가야읍 가야로, 함안읍내 모텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%95%A0%ED%94%8C%EB%AA%A8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16500847477852575432&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%95%A0%ED%94%8C%EB%AA%A8%ED%85%94",
+    "tags": [
+     "가성비"
+    ]
+   },
+   {
+    "name": "여항산정원펜션",
+    "kind": "펜션",
+    "address": "경상남도 함안군 여항면 주서리 68-2",
+    "dist": "경기장에서 직선 약 9.9km",
+    "note": "여항면 주서리, 여항산 자락 펜션",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%97%AC%ED%95%AD%EC%82%B0%EC%A0%95%EC%9B%90%ED%8E%9C%EC%85%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=13163756592781340069&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%97%AC%ED%95%AD%EC%82%B0%EC%A0%95%EC%9B%90%ED%8E%9C%EC%85%98",
+    "tags": [
+     "펜션·민박",
+     "가족형"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "마당국밥",
+    "kind": "국밥",
+    "address": "경상남도 함안군 가야읍 중앙남1길 9",
+    "dist": "경기장에서 직선 약 1.3km",
+    "note": "가야읍 중앙남1길, 국밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EB%A7%88%EB%8B%B9%EA%B5%AD%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8430162184317538984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EB%A7%88%EB%8B%B9%EA%B5%AD%EB%B0%A5",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "소문난김밥",
+    "kind": "김밥",
+    "address": "경상남도 함안군 가야읍 말산리 117-5",
+    "dist": "경기장에서 직선 약 1.3km",
+    "note": "가야읍 말산리, 김밥",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%86%8C%EB%AC%B8%EB%82%9C%EA%B9%80%EB%B0%A5"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5719503253015842955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%86%8C%EB%AC%B8%EB%82%9C%EA%B9%80%EB%B0%A5",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "명륜진사갈비 함안가야점",
+    "kind": "고기 구이",
+    "address": "경상남도 함안군 가야읍 말산리 593-7",
+    "dist": "경기장에서 직선 약 1.3km",
+    "note": "가야읍 말산리, 단체 갈비",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84%20%ED%95%A8%EC%95%88%EA%B0%80%EC%95%BC%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=3637484049899700462&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84%20%ED%95%A8%EC%95%88%EA%B0%80%EC%95%BC%EC%A0%90",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "궁전식당",
+    "kind": "백반",
+    "address": "경상남도 함안군 가야읍 중앙남1길 6",
+    "dist": "경기장에서 직선 약 1.3km",
+    "note": "가야읍 중앙남1길, 한식 백반",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EA%B6%81%EC%A0%84%EC%8B%9D%EB%8B%B9"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16082292577500529011&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EA%B6%81%EC%A0%84%EC%8B%9D%EB%8B%B9",
+    "tags": [
+     "한식·백반"
+    ]
+   },
+   {
+    "name": "커피와 소나무",
+    "kind": "카페",
+    "address": "경상남도 함안군 가야읍 광정로 145",
+    "dist": "경기장에서 직선 약 3.3km",
+    "note": "가야읍 광정로, 카페",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%BB%A4%ED%94%BC%EC%99%80%20%EC%86%8C%EB%82%98%EB%AC%B4"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=5081795188882041521&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%BB%A4%ED%94%BC%EC%99%80%20%EC%86%8C%EB%82%98%EB%AC%B4",
+    "tags": [
+     "카페·디저트"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "함안 말이산 고분군",
+    "desc": "가야 시대 고분군(유네스코 세계유산 가야고분군)",
+    "address": "경상남도 함안군 가야읍 도항리 583-1",
+    "dist": "경기장에서 직선 약 1.7km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EB%A7%90%EC%9D%B4%EC%82%B0%20%EA%B3%A0%EB%B6%84%EA%B5%B0"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=15203648542497605883&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "무진정",
+    "desc": "조선 시대 누정(함안면)",
+    "address": "경상남도 함안군 함안면 괴산4길 25",
+    "dist": "경기장에서 직선 약 3.9km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EB%AC%B4%EC%A7%84%EC%A0%95"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=10475112025506762942&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "함안스포츠타운은 가야읍 도항리에 있어요. 읍내 숙소·식당 대부분이 직선 1~1.5km 안에 모여 있고, 단체는 법수면 아라청소년수련원(숙박 약 180명)을 확인하세요.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%ED%95%A8%EC%95%88%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%ED%95%A8%EC%95%88%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
   "id": "away-hapcheon",
   "city": "합천",
   "regionLabel": "경남 합천",
@@ -55129,6 +57733,284 @@ const AWAY_GUIDES = [
   }
  },
  {
+  "id": "away-hwaseong",
+  "city": "화성",
+  "regionLabel": "경기 화성",
+  "area": "수도",
+  "tournamentId": "s-national-sports",
+  "tournament": "제108회 전국체육대회 (고등부 축구) (2027.10.8~10.14)",
+  "venue": {
+   "name": "비봉체육공원 (비봉축구장)",
+   "address": "경기도 화성시 만세구 남이로 413",
+   "links": [
+    {
+     "label": "네이버 지도",
+     "url": "https://map.naver.com/p/search/%EB%B9%84%EB%B4%89%EC%B2%B4%EC%9C%A1%EA%B3%B5%EC%9B%90"
+    },
+    {
+     "label": "구글 지도",
+     "url": "https://maps.google.com/?cid=18305480980751942275&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  },
+  "venueExtra": "비봉체육공원(비봉축구장) · 경기도 화성시 만세구 남이로 413 — 대회 경기장: 화산체육공원 · 도원체육공원 · 봉담2생태체육공원 · 석우동 축구장",
+  "stays": [
+   {
+    "name": "롤링힐스",
+    "kind": "호텔",
+    "address": "경기도 화성시 남양읍 시청로 290",
+    "dist": "경기장에서 직선 약 7.6km",
+    "note": "남양읍 시청로, 리조트형 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%A1%A4%EB%A7%81%ED%9E%90%EC%8A%A4"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=11409019757893622997&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%A1%A4%EB%A7%81%ED%9E%90%EC%8A%A4",
+    "tags": [
+     "가족형",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "베니키아 더 에이치 호텔",
+    "kind": "호텔",
+    "address": "경기도 화성시 남양읍 역골로 3-12",
+    "dist": "경기장에서 직선 약 6.7km",
+    "note": "남양읍 역골로, 비즈니스 호텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%B2%A0%EB%8B%88%ED%82%A4%EC%95%84%20%EB%8D%94%20%EC%97%90%EC%9D%B4%EC%B9%98%20%ED%98%B8%ED%85%94"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6124996988981451801&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%B2%A0%EB%8B%88%ED%82%A4%EC%95%84%20%EB%8D%94%20%EC%97%90%EC%9D%B4%EC%B9%98%20%ED%98%B8%ED%85%94",
+    "tags": [
+     "가성비",
+     "호텔·리조트"
+    ]
+   },
+   {
+    "name": "남양한울수련원",
+    "kind": "청소년수련원",
+    "address": "경기도 화성시 만세구 남양읍 고향의봄길 99",
+    "dist": "경기장에서 직선 약 8.0km",
+    "note": "남양읍 고향의봄길, 한울유스센터(175개 숙박시설)",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EC%96%91%ED%95%9C%EC%9A%B8%EC%88%98%EB%A0%A8%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=8581964314332841101&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EC%96%91%ED%95%9C%EC%9A%B8%EC%88%98%EB%A0%A8%EC%9B%90",
+    "tags": [
+     "선수단 단체"
+    ]
+   },
+   {
+    "name": "모텔캐슬",
+    "kind": "모텔",
+    "address": "경기도 화성시 비봉면 푸른들판로 1664",
+    "dist": "경기장에서 직선 약 2.3km",
+    "note": "비봉면 푸른들판로, 비봉면 모텔",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%AA%A8%ED%85%94%EC%BA%90%EC%8A%AC"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=9478802818405326186&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%AA%A8%ED%85%94%EC%BA%90%EC%8A%AC",
+    "tags": [
+     "가성비"
+    ]
+   },
+   {
+    "name": "마실휴양농원",
+    "kind": "민박",
+    "address": "경기도 화성시 비봉면 남전로162번길 51-25",
+    "dist": "경기장에서 직선 약 2.8km",
+    "note": "비봉면 남전로162번길, 농어촌민박",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%A7%88%EC%8B%A4%ED%9C%B4%EC%96%91%EB%86%8D%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=16791800461869221313&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%A7%88%EC%8B%A4%ED%9C%B4%EC%96%91%EB%86%8D%EC%9B%90",
+    "tags": [
+     "펜션·민박"
+    ]
+   }
+  ],
+  "foods": [
+   {
+    "name": "남도사골순대국",
+    "kind": "국밥",
+    "address": "경기도 화성시 남양읍 1683-6",
+    "dist": "경기장에서 직선 약 6.3km",
+    "note": "남양읍, 순대국",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%82%AC%EA%B3%A8%EC%88%9C%EB%8C%80%EA%B5%AD"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=6804810079492121996&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%82%AC%EA%B3%A8%EC%88%9C%EB%8C%80%EA%B5%AD",
+    "tags": [
+     "아침·국밥"
+    ]
+   },
+   {
+    "name": "손수만두",
+    "kind": "만두",
+    "address": "경기도 화성시 비봉면 비봉로 563",
+    "dist": "경기장에서 직선 약 830m",
+    "note": "비봉면 비봉로, 만두",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EC%86%90%EC%88%98%EB%A7%8C%EB%91%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=2153220232112569644&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EC%86%90%EC%88%98%EB%A7%8C%EB%91%90",
+    "tags": [
+     "김밥·분식"
+    ]
+   },
+   {
+    "name": "모락모락정육식당 화성시청본점",
+    "kind": "고기 구이",
+    "address": "경기도 화성시 남양읍 역골중앙로 70",
+    "dist": "경기장에서 직선 약 6.1km",
+    "note": "남양읍 역골중앙로, 정육식당",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%EB%AA%A8%EB%9D%BD%EB%AA%A8%EB%9D%BD%EC%A0%95%EC%9C%A1%EC%8B%9D%EB%8B%B9%20%ED%99%94%EC%84%B1%EC%8B%9C%EC%B2%AD%EB%B3%B8%EC%A0%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=12700280535822495968&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A8%EB%9D%BD%EB%AA%A8%EB%9D%BD%EC%A0%95%EC%9C%A1%EC%8B%9D%EB%8B%B9%20%ED%99%94%EC%84%B1%EC%8B%9C%EC%B2%AD%EB%B3%B8%EC%A0%90",
+    "tags": [
+     "단체 고기·회식"
+    ]
+   },
+   {
+    "name": "다람쥐할머니",
+    "kind": "한식",
+    "address": "경기도 화성시 비봉면 비봉로 165",
+    "dist": "경기장에서 직선 약 2.9km",
+    "note": "비봉면 비봉로, 도토리묵 전문점",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%8B%A4%EB%9E%8C%EC%A5%90%ED%95%A0%EB%A8%B8%EB%8B%88"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=12354612266222238118&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%8B%A4%EB%9E%8C%EC%A5%90%ED%95%A0%EB%A8%B8%EB%8B%88",
+    "tags": [
+     "한식·백반"
+    ]
+   },
+   {
+    "name": "비봉손칼국수",
+    "kind": "칼국수",
+    "address": "경기도 화성시 비봉면 화성로1617번길 57",
+    "dist": "경기장에서 직선 약 3.3km",
+    "note": "비봉면 화성로1617번길, 칼국수",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%B9%84%EB%B4%89%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=7111245704124997268&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ],
+    "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%B9%84%EB%B4%89%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98",
+    "tags": [
+     "면·해물"
+    ]
+   }
+  ],
+  "sights": [
+   {
+    "name": "남양 성모 성지",
+    "desc": "남양읍 천주교 성지",
+    "address": "경기도 화성시 남양읍 남양성지로 112",
+    "dist": "경기장에서 직선 약 6.6km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EC%96%91%20%EC%84%B1%EB%AA%A8%20%EC%84%B1%EC%A7%80"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=17040200175005765380&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   },
+   {
+    "name": "물가풍경 자연생태공원",
+    "desc": "남양읍 생태공원",
+    "address": "경기도 화성시 남양읍 남양로 1713-10",
+    "dist": "경기장에서 직선 약 4.7km",
+    "links": [
+     {
+      "label": "네이버 지도",
+      "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%AC%BC%EA%B0%80%ED%92%8D%EA%B2%BD%20%EC%9E%90%EC%97%B0%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90"
+     },
+     {
+      "label": "구글 지도",
+      "url": "https://maps.google.com/?cid=1521927757762995326&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     }
+    ]
+   }
+  ],
+  "tip": "비봉체육공원(비봉축구장)은 화성 서부 비봉면에 있어요. 가장 가까운 숙소·식당은 비봉면(2~3km)과 남양읍(5~7km)에 있고, 단체 숙박은 남양읍 한울유스센터(남양한울수련원, 175실)를 확인하세요. 대회는 화성시 5개 축구장에서 분산 개최됩니다.",
+  "naverLinks": {
+   "stays": "https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%ED%99%94%EC%84%B1%20%EC%88%99%EC%86%8C",
+   "foods": "https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%ED%99%94%EC%84%B1%20%EB%A7%9B%EC%A7%91"
+  }
+ },
+ {
   "id": "away-hoengseong",
   "city": "횡성",
   "regionLabel": "강원 횡성",
@@ -55365,7 +58247,7 @@ const AWAY_GUIDES = [
  }
 ];
 
-const AWAY_AREAS = ["영남", "강원", "충청", "호남", "제주"];
+const AWAY_AREAS = ["영남", "강원", "충청", "호남", "제주", "수도"];
 let activeAwayArea = "all";
 const awayOpenSet = new Set();
 
@@ -55416,13 +58298,13 @@ function renderAwayChips() {
   fitAwayChips();
 }
 
-/* 지역 칩 6개가 한 줄에 안 들어가면(글씨 확대 등) 3+3 대칭 그리드로 폴백 */
+/* 지역 칩 7개(전체+6지역)가 한 줄에 안 들어가면(360·390px·글씨 확대 등) 4+3 대칭 그리드로 폴백 */
 function fitAwayChips() {
   const box = document.getElementById("awayChips");
   if (!box) return;
-  box.classList.remove("chips-3col");
+  box.classList.remove("chips-43");
   if (!box.clientWidth) return;
-  if (box.scrollWidth > box.clientWidth + 1) box.classList.add("chips-3col");
+  if (box.scrollWidth > box.clientWidth + 1) box.classList.add("chips-43");
 }
 window.addEventListener("resize", fitAwayChips);
 
@@ -56439,6 +59321,37 @@ function goScheduleByIds(ids) {
   if (!hits.length) return;
   v3ScrollTo(hits[0]);
   v3FlashAll(hits);
+}
+/* ===== 리그·대회일정 → 원정 가이드 바로가기 (2026-12-30 · 30도시) =====
+   '숙소·맛집 보기 →' 버튼 · '다가오는 확정 대회' 행 클릭 → 원정 가이드 탭으로 이동해 해당 도시 카드를 펼치고 스크롤 + 잠깐 강조 */
+function goAwayGuide(gid) {
+  if (typeof AWAY_GUIDES === "undefined" || !gid) return;
+  var g = null, i;
+  for (i = 0; i < AWAY_GUIDES.length; i++) if (AWAY_GUIDES[i].id === gid) { g = AWAY_GUIDES[i]; break; }
+  if (!g) return;
+  if (currentTab !== "away") setTab("away", { noScroll: true });
+  activeAwayArea = "all";
+  resetSearchInput("awaySearch");
+  renderAwayChips();
+  awayOpenSet.clear();
+  awayOpenSet.add(g.id);
+  renderAway();
+  if (typeof fitAwayChips === "function") fitAwayChips();
+  var cards = document.querySelectorAll("#awayGrid .away-card");
+  var hit = null;
+  for (i = 0; i < cards.length; i++) if (cards[i].getAttribute("data-id") === g.id) { hit = cards[i]; break; }
+  if (!hit) return;
+  v3ScrollTo(hit);
+  v3Flash(hit);
+}
+function goSchedNext(id) {
+  if (typeof SCHEDULE === "undefined") return;
+  var t = null, i;
+  for (i = 0; i < SCHEDULE.length; i++) if (SCHEDULE[i].id === id) { t = SCHEDULE[i]; break; }
+  if (!t) return;
+  var gid = (typeof schedAwayId === "function") ? schedAwayId(t) : "";
+  if (gid) { goAwayGuide(gid); return; }
+  goScheduleById(id);
 }
 function goRecruitById(id) {
   if (typeof MEDIA_ITEMS === "undefined") return;
