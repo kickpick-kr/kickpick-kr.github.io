@@ -339,8 +339,9 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 /* 2026-12-30 상단 8탭 위계: 활성 탭은 딥 에메랄드+굵게, 비활성 7탭은 진한 슬레이트(#334155·600)로 또렷하게 */
 .tab.active { color: var(--em-dark); font-weight: 800; box-shadow: 0 1px 0 var(--em-dark); }
 .tab.active::after { background: var(--em-dark); }
-.tab:hover, .tab:focus-visible { color: #1E293B; }
-.tab.active:hover, .tab.active:focus-visible { color: var(--em-dark); }
+.tab:focus-visible { color: #1E293B; }
+@media (hover: hover) { .tab:hover { color: #1E293B; } }
+.tab.active:focus-visible, .tab.active:hover { color: var(--em-dark); }
 @media (max-width: 370px) {
   .tab { font-size: 12.5px; letter-spacing: -0.035em; }
 }
