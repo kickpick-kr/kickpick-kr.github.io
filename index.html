@@ -687,6 +687,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   #panel-teams .list-meta:has(.criteria-details[open]) { flex-wrap: wrap; }
   #panel-teams .list-meta > span:first-child { flex: 0 0 auto; }
   #panel-teams .list-meta > span:nth-of-type(2) { flex: 0 1 auto; min-width: 0; text-align: right; line-height: 1.3; }
+  /* 2026-12-30 밤: ★ 내 팀 보기(list-meta.fav-on)에서는 '공개 확인 + 참고치 구분'이 단어 중간('구분')에서 떨어지지 않게 nowrap */
+  #panel-teams .list-meta.fav-on > span:nth-of-type(2) { white-space: nowrap; }
   #panel-teams .list-meta .criteria-details > summary { padding: 4px 0 4px 2px; gap: 2px; font-size: 11px; }
   #panel-teams .list-meta .criteria-details > summary .info-ic { width: 11px; height: 11px; }
 }
@@ -878,7 +880,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   background: var(--cta-bg);
   color: var(--cta-ink);
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -1080,7 +1082,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .m-card > .row-top > .m-head-main { flex: 1 1 auto; min-width: 0; }
 .m-card > .row-top > .m-status { flex: 0 0 auto; white-space: nowrap; }
 .m-card > .more-details { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line-soft); text-align: right; }
-.m-card > .more-details > summary { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 6px 10px 6px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+.m-card > .more-details > summary { display: inline-flex; align-items: center; gap: 2px; min-height: 34px; padding: 7px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
 .m-card > .more-details > summary .md-chev { flex: 0 0 auto; }
 .m-card > .more-details > .more-body { text-align: left; }
 @media (hover: hover) { .m-card > .more-details > summary:hover { border-color: var(--cta-open-line); } }
@@ -1239,7 +1241,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .sl-brk { color: var(--em-dark); }
 .sl-meta { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 500; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
 .sl-cta-row { display: flex; justify-content: flex-end; margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--line-soft); }
-.sl-cta { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 4px 12px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.sl-cta { display: inline-flex; align-items: center; gap: 2px; min-height: 34px; padding: 7px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
 .sl-card[open] .sl-cta { background: var(--cta-open-bg); border-color: var(--cta-open-line); color: var(--cta-open-ink); }
 .sl-cta-open { display: none; }
 .sl-card[open] .sl-cta-closed { display: none; }
@@ -1291,10 +1293,10 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 #awayGrid .away-card.open, #awayGrid .away-card.is-open { background: #FFFFFF; border-color: var(--em-line); }
 #awayGrid .away-card:has(> details[open]) { background: #FFFFFF; border-color: var(--em-line); }
 #awayGrid .away-card.open .pl-item, #awayGrid .away-card.is-open .pl-item { background: var(--fill-2); }
-#awayGrid .away-card.open .pl-item.pl-stay, #awayGrid .away-card.is-open .pl-item.pl-stay { background: var(--stay-tint); }
-#awayGrid .away-card.open .pl-item.pl-food, #awayGrid .away-card.is-open .pl-item.pl-food { background: var(--food-tint); }
-#awayGrid .away-card.open .pl-item.pl-sight, #awayGrid .away-card.open .pl-item.pl-venue,
-#awayGrid .away-card.is-open .pl-item.pl-sight, #awayGrid .away-card.is-open .pl-item.pl-venue { background: var(--sight-tint); }
+#awayGrid .away-card.open .pl-item.pl-stay, #awayGrid .away-card.is-open .pl-item.pl-stay { background: #FFFDF4; }
+#awayGrid .away-card.open .pl-item.pl-food, #awayGrid .away-card.is-open .pl-item.pl-food { background: #FFF8F9; }
+#awayGrid .away-card.open .pl-item.pl-sight, #awayGrid .away-card.is-open .pl-item.pl-sight { background: #F8FAFC; }
+#awayGrid .away-card.open .pl-item.pl-venue, #awayGrid .away-card.is-open .pl-item.pl-venue { background: var(--sight-tint); }
 #awayGrid .away-card.open .away-extra, #awayGrid .away-card.is-open .away-extra { background: var(--fill-2); }
 #awayGrid .away-card.open .away-tip, #awayGrid .away-card.is-open .away-tip { background: var(--em-tint); border: 0; }
 #awayGrid .away-card.open .away-cta-row, #awayGrid .away-card.is-open .away-cta-row { border-top-color: var(--line-soft); }
@@ -1398,6 +1400,10 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .about-sum { margin: 0 2px 8px; padding: 9px 11px; border-radius: 10px; background: var(--fill); color: var(--body); font-size: 13px; font-weight: 700; line-height: 1.5; }
 .about-title { margin: 10px 2px 6px; font-size: 14px; font-weight: 800; color: var(--text); }
 .about-body .foot-note { margin-top: 8px; }
+/* 2026-12-30 밤: 팀·클럽 카드 아래 중복 'ⓘ 정보 출처 ▾' 행 숨김 — 요약줄 오른쪽 ⓘ 정보 출처 하나로 통합 */
+#panel-teams .about-details.merged-into-criteria { display: none !important; }
+.criteria-body .about-merged { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line-soft); min-width: 0; }
+.criteria-body .about-merged .about-sum { margin-top: 0; }
 .example-wrap { display: none !important; }
 
 /* ---------- 포커스 링 ---------- */
@@ -1618,17 +1624,20 @@ html[data-tab="home"] .hero-search { display: none; }
 /* 2026-12-30 밤: 원정 펼침 카드 섹션 구분선 — 2번째 섹션(가족·선수단 숙소)부터 은은한 1px 선 */
 .away-body .away-sec-title:not(.venue) { border-top: 1px solid rgba(15,23,42,0.08); padding-top: 14px; margin-top: 16px; }
 /* 원정 항목 — 숙소 블루 / 맛집 오렌지 / 명소·경기장 그린(은은한 배경) */
-.pl-item.pl-stay { background: var(--stay-tint); border-color: #E3EDFD; }
-.pl-item.pl-food { background: var(--food-tint); border-color: #FBE7D2; }
-.pl-item.pl-sight, .pl-item.pl-venue { background: var(--sight-tint); border-color: #DDF3E8; }
-.pl-item.pl-stay .pl-kind { background: var(--stay-bg); border-color: var(--stay-bd); color: var(--stay-fg); }
-.pl-item.pl-food .pl-kind { background: var(--food-bg); border-color: var(--food-bd); color: var(--food-fg); }
+.pl-item.pl-stay { background: #FFFDF4; border-color: #FDE68A; }
+.pl-item.pl-food { background: #FFF8F9; border-color: #FECDD3; }
+.pl-item.pl-sight { background: #F8FAFC; border-color: #CBD5E1; }
+.pl-item.pl-venue { background: var(--sight-tint); border-color: #DDF3E8; }
+.pl-item.pl-stay .pl-kind { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+.pl-item.pl-food .pl-kind { background: #FFE4E6; border-color: #FDA4AF; color: #9F1239; }
+.pl-item.pl-sight .pl-kind { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
 .pl-item.pl-venue .pl-kind { background: var(--sight-bg); border-color: var(--sight-bd); color: var(--sight-fg); }
 .pl-side { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex: 0 1 auto; max-width: 100%; }
 .pl-map { display: inline-flex; align-items: center; gap: 2px; padding: 1px 7px 2px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
-.pl-item.pl-stay .pl-map { color: var(--stay-fg); border-color: var(--stay-bd); }
-.pl-item.pl-food .pl-map { color: var(--food-fg); border-color: var(--food-bd); }
-.pl-item.pl-sight .pl-map, .pl-item.pl-venue .pl-map { color: var(--sight-fg); border-color: var(--sight-bd); }
+.pl-item.pl-stay .pl-map { color: #92400E; border-color: #FCD34D; background: #FFFBEB; }
+.pl-item.pl-food .pl-map { color: #9F1239; border-color: #FDA4AF; background: #FFF1F2; }
+.pl-item.pl-sight .pl-map { color: #334155; border-color: #CBD5E1; background: #F1F5F9; }
+.pl-item.pl-venue .pl-map { color: var(--sight-fg); border-color: var(--sight-bd); }
 .pl-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .pl-tag { display: inline-block; padding: 1px 6px 2px; border-radius: 6px; background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line-soft); color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
 /* 더 보기 아코디언 */
@@ -1638,16 +1647,29 @@ html[data-tab="home"] .hero-search { display: none; }
 .away-more > summary .am-n { font-weight: 600; color: var(--faint); }
 .away-more > summary .am-chev { display: inline-block; font-size: 11px; line-height: 1; transition: transform 160ms ease-out; }
 .away-more[open] > summary .am-chev { transform: rotate(180deg); }
-.away-more.stay > summary { color: var(--stay-fg); border-color: var(--stay-bd); background: var(--stay-bg); }
-.away-more.food > summary { color: var(--food-fg); border-color: var(--food-bd); background: var(--food-bg); }
-.away-more.sight > summary { color: var(--sight-fg); border-color: var(--sight-bd); background: var(--sight-bg); }
+.away-more.stay > summary { color: #A16207; border-color: #FDE68A; background: #FFFBEB; }
+.away-more.food > summary { color: #BE123C; border-color: #FECDD3; background: #FFF1F2; }
+.away-more.sight > summary { color: #334155; border-color: #CBD5E1; background: #F1F5F9; }
 .away-more-list { margin-top: 6px; }
 /* 도시 맨 아래 슬림 보조 버튼 */
 .away-naver-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .away-naver-btn { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 38px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.25; text-decoration: none; text-align: center; }
-.away-naver-btn.stay { color: var(--stay-fg); border-color: var(--stay-bd); background: var(--stay-bg); }
-.away-naver-btn.food { color: var(--food-fg); border-color: var(--food-bd); background: var(--food-bg); }
+.away-naver-btn.stay { color: #92400E; border-color: #FCD34D; background: #FFFBEB; }
+.away-naver-btn.food { color: #9F1239; border-color: #FDA4AF; background: #FFF1F2; }
 .away-naver-btn:active, .pl-map:active { transform: scale(0.97); }
+/* 2026-12-30 밤: 원정 펼침 카드 내부 4색 톤 통일 — 숙소 골드 앰버 · 맛집 베리 로즈 · 명소 슬레이트 · 경기장 딥그린 (파란 계열 0%) */
+.pl-item.pl-venue .btn-link.ext-map { background: #ECFDF5; border-color: #047857; color: #047857; }
+@media (hover: hover) {
+  .away-more.stay > summary:hover { background: #FEF3C7; }
+  .away-more.food > summary:hover { background: #FFE4E6; }
+  .away-more.sight > summary:hover { background: #E2E8F0; }
+  .away-naver-btn.stay:hover { background: #FEF3C7; }
+  .away-naver-btn.food:hover { background: #FFE4E6; }
+  .pl-item.pl-stay .pl-map:hover { background: #FEF3C7; }
+  .pl-item.pl-food .pl-map:hover { background: #FFE4E6; }
+  .pl-item.pl-sight .pl-map:hover { background: #E2E8F0; }
+  .pl-item.pl-venue .btn-link.ext-map:hover { background: #D1FAE5; }
+}
 /* 도시 카드 상단 행(접기/상세 보기 왼쪽) 교통 예매 바로가기 (2026-12-30 상단 이동) */
 .away-transport-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
 /* 2026-12-30 밤: 원정 가이드 교통 예매(코레일 KTX·고속버스·제주 항공권) 버튼 — 선명한 초록 테두리 + 딥 에메랄드 글씨 + 연한 민트 배경 (닫힘·열림 모두) */
@@ -1743,7 +1765,7 @@ html[data-tab="home"] .hero-search { display: none; }
 .lg-top { margin-top: 4px; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: var(--em-dark); overflow-wrap: anywhere; }
 .lg-sub { margin-top: 2px; font-size: 12.5px; font-weight: 500; line-height: 1.45; color: var(--faint); overflow-wrap: anywhere; }
 .lg-cta-row { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 10px; }
-.lg-cta { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 6px 10px 6px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+.lg-cta { display: inline-flex; align-items: center; gap: 2px; min-height: 34px; padding: 7px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
 .lg-card[open] .lg-cta { background: var(--cta-open-bg); border-color: var(--cta-open-line); color: var(--cta-open-ink); }
 .lg-cta-open { display: none; }
 .lg-card[open] .lg-cta-closed { display: none; }
@@ -1825,13 +1847,13 @@ html[data-tab="home"] .hero-search { display: none; }
 .t-brief-row.run .t-rank { color: var(--blue); }
 .t-brief-row.run .t-team { color: var(--blue); font-weight: 700; }
 .t-card > .more-details { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line-soft); text-align: right; }
-.t-card > .more-details > summary { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 6px 10px 6px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+.t-card > .more-details > summary { display: inline-flex; align-items: center; gap: 2px; min-height: 34px; padding: 7px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
 .t-card > .more-details > summary .md-chev { flex: 0 0 auto; }
 .t-card > .more-details > .more-body { text-align: left; }
 @media (hover: hover) { .t-card > .more-details > summary:hover { border-color: var(--cta-open-line); } }
 .t-card > .more-details > .more-body > .t-groups { margin-top: 0; }
 .s-card > .more-details { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line-soft); text-align: right; }
-.s-card > .more-details > summary { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 6px 10px 6px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+.s-card > .more-details > summary { display: inline-flex; align-items: center; gap: 2px; min-height: 34px; padding: 7px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
 .s-card > .more-details > summary .md-chev { flex: 0 0 auto; }
 .s-card > .more-details > .more-body { text-align: left; }
 @media (hover: hover) { .s-card > .more-details > summary:hover { border-color: var(--cta-open-line); } }
@@ -1896,6 +1918,28 @@ html[data-tab="home"] .hero-search { display: none; }
 .quick-item { padding: 8px 10px; }
 /* 2026-12-30: 검색 결과 개수가 바뀌며 스크롤바가 생겼다·없어졌다 해도 화면 좌우 흔들림(layout shift) 0px */
 html { scrollbar-gutter: stable; overflow-y: scroll; }
+/* 2026-12-30 밤: 전 탭 카드 토글 pill 통일 — 팀·클럽/원정 '상세 보기' 기준 (딥 에메랄드 #047857 글씨 · #ECFDF5 배경 · #A7F3D0 1px 테두리 · 같은 굵기 700·여백 7px 13px·SVG 꺾쇠) */
+.m-card > .more-details[open] > summary,
+.s-card > .more-details[open] > summary,
+.t-card > .more-details[open] > summary { background: var(--cta-open-bg); border-color: var(--cta-open-line); color: var(--cta-open-ink); }
+.m-card > .more-details > summary .md-chev,
+.s-card > .more-details > summary .md-chev,
+.t-card > .more-details > summary .md-chev,
+.sl-cta .sl-chev,
+.lg-cta .lg-chev {
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 0;
+  font-size: 0;
+  line-height: 0;
+  color: inherit;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 160ms ease-out;
+}
 </style>
 </head>
 <body>
@@ -2059,8 +2103,8 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <details class="about-details">
         <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
-          <p class="about-sum">등록 510곳 · 구단유스 29곳 · 회비 공개(공식 월 회비 숫자) 2곳 · 회비·지원 안내 공개 10곳 · 2026-12-30 기준</p>
-          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(2곳), 회비 비교 탭의 <b>회비·지원 공개 팀</b> = 전액지원·장학 등 지원 내용까지 공개된 팀(10곳)입니다. 팀 목록의 <b>회비 공개팀만</b> 필터에는 공식 월 회비 숫자·전액지원·무료·본인부담 등 확인된 회비·지원 안내가 있는 팀(6곳)이 모입니다. ※ 2026-12-30 기준 공개 자료(대회 결과 기사·협회·구단·학교 홈페이지·축고 공개 모집 공고·언론 보도·팀 공개 인스타그램 프로필)만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했고, 학생·학부모 이름·개인 연락처는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
+          <p class="about-sum">등록 510곳 · 구단유스 29곳 · 회비 공개(공식 월 회비 숫자) 2곳 · 회비·지원 안내 공개 9곳 · 2026-12-30 기준</p>
+          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(2곳), 회비 비교 탭의 <b>회비·지원 공개 팀</b> = 전액지원·장학 등 지원 내용까지 공개된 팀(9곳)입니다. 팀 목록의 <b>회비 공개팀만</b> 필터에는 공식 월 회비 숫자·전액지원·무료·본인부담 등 확인된 회비·지원 안내가 있는 팀(6곳)이 모입니다. ※ 2026-12-30 기준 공개 자료(대회 결과 기사·협회·구단·학교 홈페이지·축고 공개 모집 공고·언론 보도·팀 공개 인스타그램 프로필)만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했고, 학생·학부모 이름·개인 연락처는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
         </div>
       </details>
 
@@ -2195,7 +2239,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       </div>
         </div>
       </details>
-      <h3 class="sub-h" id="u12FeeListTitle">전국 U-12 회비·지원 공개 팀 10곳</h3>
+      <h3 class="sub-h" id="u12FeeListTitle">전국 U-12 회비·지원 공개 팀 9곳</h3>
       <div id="u12FeeList"></div>
       <div class="notice" style="margin-top:12px">U-12 초등은 공개된 월 회비 숫자가 거의 없어, <strong>전액지원·무료 확인분과 공개된 회비 안내</strong>만 따로 모았습니다. U-15 중등 회비 표와 섞지 않고 위에 배치했습니다.</div>
       <div class="info-list" id="u12FeeNotes" style="margin-top:8px"></div>
@@ -45240,7 +45284,7 @@ function teamGridHtml(shown, filtered, cardFn, regionKey) {
   return html;
 }
 
-function teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal, ageLabel) {
+function teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal, ageLabel, favOnlyFlag) {
   /* 2026-12-29 UX6: 목록 상단 요약에 현재 연령을 항상 병기한다.
      · 기본: "U-12 510개 팀 · 지역순 10개씩"   · 아래 지역 제목: "서울 (75팀)"
      · 지역 선택: "U-12 서울 (75팀) · 이름순 10개씩" · 검색: "U-12 검색 결과 15개 팀 중 10개 표시" */
@@ -45251,6 +45295,10 @@ function teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, search
     return age + (more
       ? "검색 결과 " + filteredCount + "개 팀 중 " + shownCount + "개 표시"
       : "검색 결과 " + filteredCount + "개 팀 전체 표시");
+  }
+  /* 2026-12-30 밤: ★ 내 팀 보기 — 지역 칩·'조건에 맞는 팀 없음' 대신 'U-15 내 팀 0팀' 깔끔한 한 줄 요약 */
+  if (favOnlyFlag) {
+    return '<span class="region-sel">' + age + "내 팀 " + filteredCount + "팀</span>";
   }
   if (regionKey !== "all") {
     const label = esc(REGION_LABELS[regionKey] || regionKey);
@@ -45265,9 +45313,9 @@ function teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, search
   return age + (ageTotal || filteredCount) + "개 팀" + (more ? " · 지역순 " + step : " · 전체 표시");
 }
 
-function applyTeamCountText(el, regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal, ageLabel) {
+function applyTeamCountText(el, regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal, ageLabel, favOnlyFlag) {
   if (!el) return;
-  el.innerHTML = teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal, ageLabel);
+  el.innerHTML = teamCountHtml(regionKey, regionTotal, filteredCount, shownCount, searching, ageTotal, ageLabel, favOnlyFlag);
 }
 
 function scrollToTeamListHeader() {
@@ -45461,7 +45509,7 @@ function renderTeams() {
   const searching = q.length > 0;
   const filtered = sortTeamList(TEAMS.filter(function (t) { return matchTeam(t, q); }));
   const shown = filtered.slice(0, u15Limit);
-  applyTeamCountText(document.getElementById("countText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, TEAMS.length, "U-15");
+  applyTeamCountText(document.getElementById("countText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, TEAMS.length, "U-15", favOnly);
   renderSearchNote("u15SearchNote", searching, activeRegion, activeFilter, "U-15");
   const exBox = document.getElementById("u15Example");
   if (exBox) exBox.innerHTML = exampleVisibleFor("u15", q, activeRegion, activeFilter) ? exampleCardHtml("u15") : "";
@@ -46007,8 +46055,13 @@ function publicFeeRegion(f) { return regionFromText(f.name + " " + f.kind); }
 function proFeeRegion(p) { return regionFromText(p.name); }
 
 function u12FeeEntries() {
+  /* 2026-12-30 밤: '비공개 (제보 필요)' 팀은 회비·지원 공개 팀 목록에서 제외한다.
+     (feeDetail 문구에 '지원' 글자가 있어도 공개된 회비·지원 안내가 없는 팀이 섞이던 오류 수정 — 경기 FC모벤투스 U12) */
   return U12_TEAMS.filter(function (t) {
-    return t.feeShort.indexOf("비공개") !== 0 || t.feeDetail.indexOf("지원") !== -1 || t.feeDetail.indexOf("장학") !== -1;
+    var fs = String(t.feeShort || "");
+    if (fs.indexOf("비공개 (제보 필요)") === 0) return false;
+    if (t.feePublic === true) return true;
+    return fs.indexOf("비공개") !== 0 || t.feeDetail.indexOf("지원") !== -1 || t.feeDetail.indexOf("장학") !== -1;
   });
 }
 
@@ -46308,7 +46361,7 @@ function renderU12Teams() {
   const searching = q.length > 0;
   const filtered = sortTeamList(U12_TEAMS.filter(function (t) { return matchU12Team(t, q); }));
   const shown = filtered.slice(0, u12Limit);
-  applyTeamCountText(document.getElementById("u12CountText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U12_TEAMS.length, "U-12");
+  applyTeamCountText(document.getElementById("u12CountText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U12_TEAMS.length, "U-12", favOnly);
   renderSearchNote("u12SearchNote", searching, activeRegion, activeU12Filter, "U-12");
   const exBox = document.getElementById("u12Example");
   if (exBox) exBox.innerHTML = exampleVisibleFor("u12", q, activeRegion, activeU12Filter) ? exampleCardHtml("u12") : "";
@@ -46429,7 +46482,7 @@ function renderU18Teams() {
   const filtered = sortTeamList(U18_TEAMS.filter(function (t) { return matchU18Team(t, q); }));
   const shown = filtered.slice(0, u18Limit);
   const countEl = document.getElementById("u18CountText");
-  applyTeamCountText(countEl, activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U18_TEAMS.length, "U-18");
+  applyTeamCountText(countEl, activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U18_TEAMS.length, "U-18", favOnly);
   renderSearchNote("u18SearchNote", searching, activeRegion, activeU18Filter, "U-18");
   const exBox = document.getElementById("u18Example");
   if (exBox) exBox.innerHTML = exampleVisibleFor("u18", q, activeRegion, activeU18Filter) ? exampleCardHtml("u18") : "";
@@ -60059,6 +60112,10 @@ function toggleFavOnly(forceOff) {
   renderChips(); renderU12Chips(); renderU18Chips(); renderTeamRegionChips();
   renderTeams(); renderU12Teams(); renderU18Teams();
   v3UpdateFavChip();
+  try {
+    var metas = document.querySelectorAll("#panel-teams .list-meta");
+    for (var mi = 0; mi < metas.length; mi++) metas[mi].classList.toggle("fav-on", !!favOnly);
+  } catch (e) {}
 }
 
 /* ---------- ① 오늘의 킥픽 ---------- */
@@ -60843,6 +60900,24 @@ function placeTeamsCriteriaDetails() {
   var block = document.getElementById(blockId);
   var meta = block && block.querySelector ? block.querySelector(".list-meta") : null;
   if (meta && d.parentNode !== meta) meta.appendChild(d);
+  /* 2026-12-30 밤: 카드 아래 중복 'ⓘ 정보 출처 ▾'(about-details) 행은 숨기고, 펼침 내용은 요약줄 ⓘ 정보 출처 안으로 합친다 */
+  var body = d.querySelector(".criteria-body");
+  if (body) {
+    var old = body.querySelector(".about-merged");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var about = block && block.querySelector ? block.querySelector("details.about-details") : null;
+    if (about) {
+      about.hidden = true;
+      about.classList.add("merged-into-criteria");
+      var ab = about.querySelector(".about-body");
+      if (ab) {
+        var wrap = document.createElement("div");
+        wrap.className = "about-merged";
+        wrap.innerHTML = ab.innerHTML;
+        body.appendChild(wrap);
+      }
+    }
+  }
 }
 var _critOrigSetAge = setAge;
 setAge = function (age) {
