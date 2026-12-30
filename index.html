@@ -1217,12 +1217,13 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 /* ---------- 원정 가이드 ---------- */
 .away-card { min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .away-card.open { border-color: var(--em-line); box-shadow: var(--shadow-md); }
-.away-head { width: 100%; min-width: 0; max-width: 100%; min-height: 64px; padding: 15px 15px 13px; border: 0; background: transparent; color: inherit; text-align: left; font-family: inherit; cursor: pointer; display: block; }
+.away-head-wrap { width: 100%; min-width: 0; max-width: 100%; padding: 15px 15px 13px; }
+.away-head { width: 100%; min-width: 0; max-width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font-family: inherit; cursor: pointer; display: block; }
 .away-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px 8px; min-width: 0; }
 .away-city { display: block; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); }
 .away-tour { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
 .away-line { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: var(--faint); overflow-wrap: anywhere; }
-.away-cta-row { display: flex; align-items: center; justify-content: flex-end; margin-top: 7px; padding-top: 8px; border-top: 1px solid var(--line-soft); min-width: 0; max-width: 100%; }
+.away-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; margin-top: 7px; padding-top: 8px; border-top: 1px solid var(--line-soft); min-width: 0; max-width: 100%; }
 .away-body { display: none; padding: 0 12px 14px; min-width: 0; }
 .away-card.open .away-body { display: block; animation: detailIn 180ms ease-out; }
 .away-sec-title { margin: 16px 0 7px; font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--text); }
@@ -1306,7 +1307,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 
 /* ---------- 포커스 링 ---------- */
 .age-btn:focus-visible, .tab:focus-visible, .chip:focus-visible, .team-head:focus-visible,
-.away-head:focus-visible, .cta:focus-visible, .btn-link:focus-visible, .age-empty-btn:focus-visible,
+.away-head:focus-visible, .away-cta-btn:focus-visible, .cta:focus-visible, .btn-link:focus-visible, .age-empty-btn:focus-visible,
 .more-btn:focus-visible, .more-details > summary:focus-visible, .wc-head:focus-visible,
 .wc-item:focus-visible, .wc-reset:focus-visible, .search-clear:focus-visible,
 .quick-card:focus-visible, .filter-toggle:focus-visible, .criteria-details > summary:focus-visible,
@@ -1547,13 +1548,12 @@ html[data-tab="home"] .hero-search { display: none; }
 .away-naver-btn.stay { color: var(--stay-fg); border-color: var(--stay-bd); background: var(--stay-bg); }
 .away-naver-btn.food { color: var(--food-fg); border-color: var(--food-bd); background: var(--food-bg); }
 .away-naver-btn:active, .pl-map:active { transform: scale(0.97); }
-/* 도시 카드 맨 아래 교통 예매 바로가기 (2026-12-30 추가) */
-.away-transport { margin-top: 10px; }
-.away-transport-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
-.away-transport-label { flex: 0 0 auto; padding-left: 2px; color: var(--muted); font-size: 11.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
-.away-transport-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-height: 32px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--muted); font-size: 11.5px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; text-align: center; white-space: nowrap; }
+/* 도시 카드 상단 행(접기/상세 보기 왼쪽) 교통 예매 바로가기 (2026-12-30 상단 이동) */
+.away-transport-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
+.away-transport-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; text-align: center; white-space: nowrap; }
 .away-transport-btn:active { transform: scale(0.97); background: var(--slate-bg); }
-.away-transport-note { margin: 5px 2px 0; color: var(--faint); font-size: 10.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+.away-cta-btn { margin-left: auto; font-family: inherit; cursor: pointer; }
+.away-transport-note { margin: 8px 2px 0; color: var(--faint); font-size: 10.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
 </style>
 </head>
 <body>
@@ -58361,17 +58361,12 @@ var AWAY_TRANSPORT = {
     { label: "제주 항공권", url: "https://flight.naver.com/" }
   ]
 };
-function awayTransportHtml(g) {
+function awayTransportButtonsHtml(g) {
   var isJeju = g.area === "제주" || g.city === "제주시" || g.city === "서귀포";
   var items = isJeju ? AWAY_TRANSPORT.jeju : AWAY_TRANSPORT.inland;
-  return '<div class="away-transport">' +
-    '<div class="away-transport-row"><span class="away-transport-label">교통 예매</span>' +
-      items.map(function (t) {
-        return '<a class="away-transport-btn" href="' + t.url + '" target="_blank" rel="noopener">' + t.label + " ↗</a>";
-      }).join("") +
-    "</div>" +
-    '<p class="away-transport-note">공식 예매 사이트로 연결돼요 (결제·변경은 해당 사이트)</p>' +
-  "</div>";
+  return items.map(function (t) {
+    return '<a class="away-transport-btn" href="' + t.url + '" target="_blank" rel="noopener">' + t.label + " ↗</a>";
+  }).join("");
 }
 
 function awayCard(g, q) {
@@ -58387,15 +58382,20 @@ function awayCard(g, q) {
   var line = esc(g.regionLabel) + " · " + esc(g.venue.name) + " · 숙소 " + g.stays.length + " · 맛집 " + g.foods.length +
     (sights.length ? " · 명소 " + sights.length : "") + (q ? " · 검색 일치 " + hits + "곳" : "");
   return '<div class="away-card' + (isOpen ? " open" : "") + '" data-id="' + g.id + '">' +
+    '<div class="away-head-wrap">' +
     '<button class="away-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleAwayCard(\'' + g.id + '\')">' +
       '<span class="away-top">' +
         '<span><span class="away-city">' + esc(g.city) + '</span><span class="away-tour">' + esc(g.tournament) + "</span></span>" +
       "</span>" +
       '<span class="away-line">' + line + "</span>" +
-      '<span class="away-cta-row"><span class="away-cta">' + (isOpen ? "접기" : "상세 보기") +
-      '<svg class="away-cta-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
-      "</span></span>" +
     "</button>" +
+    '<div class="away-cta-row">' +
+      '<div class="away-transport-row" role="group" aria-label="교통 예매">' + awayTransportButtonsHtml(g) + "</div>" +
+      '<button class="away-cta away-cta-btn" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleAwayCard(\'' + g.id + '\')">' + (isOpen ? "접기" : "상세 보기") +
+      '<svg class="away-cta-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+      "</button>" +
+    "</div>" +
+    "</div>" +
     '<div class="away-body">' +
       '<div class="away-sec-title venue">경기장<span>주소·지도</span></div>' +
       '<div class="pl-item pl-venue"><div class="pl-top"><span class="pl-name">' + esc(g.venue.name) + '</span><span class="pl-side"><span class="pl-kind">경기장</span></span></div><div class="pl-meta">' + esc(g.venue.address) + '</div><div class="links">' + awayLinksHtml(g.venue.links) + "</div></div>" +
@@ -58408,7 +58408,7 @@ function awayCard(g, q) {
         '<a class="away-naver-btn stay" href="' + esc(stayNaver) + '" target="_blank" rel="noopener">네이버 지도 숙소 더 보기 ↗</a>' +
         '<a class="away-naver-btn food" href="' + esc(foodNaver) + '" target="_blank" rel="noopener">네이버 지도 맛집 더 보기 ↗</a>' +
       "</div>" +
-      awayTransportHtml(g) +
+      '<p class="away-transport-note">공식 예매 사이트로 연결돼요 (결제·변경은 해당 사이트)</p>' +
     "</div>" +
   "</div>";
 }
