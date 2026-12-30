@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>킥픽(KICKPICK) — 전국 유소년 축구 팀·회비·2027 대회 일정</title>
+<title>킥픽 — 전국 유소년 축구 팀·회비·2027 대회 일정 | KICKPICK</title>
 <meta name="description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 30개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.">
 <meta name="keywords" content="유소년 축구, 유소년 축구 팀, 유소년 축구 회비, 2027 축구 대회 일정, 서울 중등 축구리그, 중등 축구리그 권역편성표, 고등 축구리그, 원정 숙소, 킥픽, KICKPICK">
 <meta name="robots" content="index,follow">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0F3D2E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="킥픽(KICKPICK)">
-<meta property="og:title" content="킥픽(KICKPICK) — 전국 유소년 축구 팀·회비·2027 대회 일정">
+<meta property="og:title" content="킥픽 — 전국 유소년 축구 팀·회비·2027 대회 일정 | KICKPICK">
 <meta property="og:description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 30개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://kickpick.kr/">
@@ -23,10 +23,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="킥픽(KICKPICK) — 전국 유소년 축구 팀·회비·2027 대회 일정">
+<meta name="twitter:title" content="킥픽 — 전국 유소년 축구 팀·회비·2027 대회 일정 | KICKPICK">
 <meta name="twitter:description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 30개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.">
 <meta name="twitter:image" content="https://kickpick.kr/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"킥픽","alternateName":["KICKPICK","킥픽(KICKPICK)"],"url":"https://kickpick.kr/","description":"전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 30개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.","inLanguage":"ko-KR"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"킥픽","alternateName":"KICKPICK","url":"https://kickpick.kr/","description":"전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 76건, 30개 도시 원정 숙소·맛집까지 한곳에서 무료로 확인하세요.","inLanguage":"ko-KR"}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -278,7 +278,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: var(--muted);
+  color: #1E293B;
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
@@ -744,7 +744,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .stats-kpi .stat-label { white-space: normal; overflow: visible; line-height: 1.35; }
 
 /* ---------- 카드 그리드 · 팀 카드 ---------- */
-.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%; min-width: 0; max-width: 100%; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; width: 100%; min-width: 0; max-width: 100%; }
 @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .team-card {
   min-width: 0;
@@ -1357,6 +1357,7 @@ body.modal-open { overflow: hidden; }
 .site-foot strong { color: var(--text); }
 .site-foot a { text-decoration: none; }
 .site-foot .foot-basis { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: var(--faint); }
+.site-foot .foot-copy { margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--faint); }
 
 /* ---------- 넓은 화면 보정 ---------- */
 @media (min-width: 640px) {
@@ -1563,7 +1564,7 @@ html[data-tab="home"] .hero-search { display: none; }
 .away-more.sight > summary { color: var(--sight-fg); border-color: var(--sight-bd); background: var(--sight-bg); }
 .away-more-list { margin-top: 6px; }
 /* 도시 맨 아래 슬림 보조 버튼 */
-.away-naver-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.away-naver-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .away-naver-btn { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 38px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.25; text-decoration: none; text-align: center; }
 .away-naver-btn.stay { color: var(--stay-fg); border-color: var(--stay-bd); background: var(--stay-bg); }
 .away-naver-btn.food { color: var(--food-fg); border-color: var(--food-bd); background: var(--food-bg); }
@@ -1573,7 +1574,39 @@ html[data-tab="home"] .hero-search { display: none; }
 .away-transport-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; text-align: center; white-space: nowrap; }
 .away-transport-btn:active { transform: scale(0.97); background: var(--slate-bg); }
 .away-cta-btn { margin-left: auto; font-family: inherit; cursor: pointer; }
-.away-transport-note { margin: 8px 2px 0; color: var(--faint); font-size: 10.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+/* ★ 우리 팀 맞춤 홈 (2026-12-30): 찜한 팀 연령·지역 기준 편성표/소식 + 다가오는 확정 대회 */
+.home-myteam-card { margin: 0 0 10px; padding: 10px 12px 11px; background: var(--card); border: 1px solid var(--em-line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; max-width: 100%; }
+.home-myteam-card[hidden] { display: none !important; }
+.hmt-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; min-width: 0; }
+.hmt-title { display: inline-flex; align-items: center; gap: 5px; margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--em-dark); }
+.hmt-star { flex: 0 0 auto; color: var(--amber); font-size: 13px; line-height: 1; }
+.hmt-meta { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--faint); }
+.hmt-teams { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; }
+.hmt-team { display: inline-flex; align-items: center; min-height: 24px; padding: 1px 8px; border-radius: 999px; background: var(--em-tint); border: 1px solid var(--em-line); color: var(--em-ink); font-size: 12px; font-weight: 800; line-height: 1.2; }
+.hmt-more { font-size: 12px; font-weight: 700; color: var(--faint); }
+.hmt-sec { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line-soft); min-width: 0; }
+.hmt-sec-t { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 4px; font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--em-dark); }
+.hmt-sec-t span { font-size: 11px; font-weight: 600; color: var(--faint); }
+.hmt-line { display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--fill-2); color: inherit; text-align: left; font-family: inherit; cursor: pointer; }
+.hmt-line + .hmt-line { margin-top: 5px; }
+.hmt-line:active { border-color: var(--em-line); background: var(--em-tint); }
+@media (hover: hover) { .hmt-line:hover { border-color: var(--em-line); background: var(--card); } }
+.hmt-tag { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 20px; padding: 1px 6px; border-radius: 6px; background: var(--em-tint); color: var(--em-ink); font-size: 11px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+.hmt-line-main { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.hmt-line-title { font-size: 13px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
+.hmt-line-sub { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: var(--faint); overflow-wrap: anywhere; }
+.hmt-arrow { flex: 0 0 auto; font-size: 18px; font-weight: 700; line-height: 1; color: var(--em); }
+.hmt-tour { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 8px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--fill-2); min-width: 0; }
+.hmt-tour + .hmt-tour { margin-top: 5px; }
+.hmt-tour-main { flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font-family: inherit; cursor: pointer; }
+.hmt-tour-main:active { opacity: 0.6; }
+.hmt-tour-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.hmt-dd { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 20px; padding: 1px 5px; border-radius: 7px; background: var(--em); color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+.hmt-dd.now { background: var(--amber); }
+.hmt-tour-name { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
+.hmt-tour-sub { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: var(--faint); overflow-wrap: anywhere; }
+.hmt-away { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 4px 10px; border: 1px solid var(--em-line); border-radius: 9px; background: var(--em-tint); color: var(--em-ink); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+.hmt-away:active { background: #D1FAE5; }
 </style>
 </head>
 <body>
@@ -1664,6 +1697,8 @@ html[data-tab="home"] .hero-search { display: none; }
         <button class="home-fav-go" type="button" onclick="quickGo('teams')">팀 찾으러 가기</button>
       </div>
     </section>
+
+    <section class="home-myteam-card" id="homeMyTeam" aria-labelledby="homeMyTeamTitle" hidden></section>
   </section>
 
   <section id="panel-teams" class="panel" hidden>
@@ -2257,6 +2292,7 @@ html[data-tab="home"] .hero-search { display: none; }
   <footer class="site-foot">
     <p><strong>킥픽(KICKPICK)</strong> — 유소년 축구 정보의 집</p>
     <p class="foot-basis">전국 1,075팀(U-12 510 · U-15 343 · U-18 222) · 대회 76건 · 회비 · 원정 가이드 · 2026-12-30 기준</p>
+    <p class="foot-copy">© 2026 킥픽 (KICKPICK) · 콘텐츠 무단 복제·재배포 금지</p>
     <p>문의·제보: <a class="btn-link ext ext-ig" href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr<span class="ext-ic" aria-hidden="true">↗</span></a> <a class="btn-link ext ext-yt" href="https://www.youtube.com/@kickpickkr" target="_blank" rel="noopener">유튜브 @kickpickkr<span class="ext-ic" aria-hidden="true">↗</span></a></p>
   </footer>
 </div>
@@ -58352,9 +58388,9 @@ function awayPlaceRow(p, showKind, cls) {
   "</div>";
 }
 
-function awaySectionHtml(title, kind, items, q) {
+function awaySectionHtml(title, kind, items, q, naverUrl, naverLabel) {
   if (!items || !items.length) return "";
-  var FIRST = 5;
+  var FIRST = kind === "sight" ? 5 : 3;
   var showKind = kind !== "sight";
   var html = '<div class="away-sec-title ' + kind + '">' + esc(title) + "<span>" + items.length + "곳</span></div>";
   html += items.slice(0, FIRST).map(function (p) { return awayPlaceRow(p, showKind, "pl-" + kind); }).join("");
@@ -58367,6 +58403,9 @@ function awaySectionHtml(title, kind, items, q) {
     html += '<details class="away-more ' + kind + '"' + (open ? " open" : "") + ">" +
       '<summary><span>더 보기</span><span class="am-n">' + rest.length + "곳</span><span class=\"am-chev\" aria-hidden=\"true\">▾</span></summary>" +
       '<div class="away-more-list">' + rest.map(function (p) { return awayPlaceRow(p, showKind, "pl-" + kind); }).join("") + "</div></details>";
+  }
+  if (naverUrl) {
+    html += '<div class="away-naver-row"><a class="away-naver-btn ' + kind + '" href="' + esc(naverUrl) + '" target="_blank" rel="noopener">' + esc(naverLabel) + "</a></div>";
   }
   return html;
 }
@@ -58420,15 +58459,10 @@ function awayCard(g, q) {
       '<div class="away-sec-title venue">경기장<span>주소·지도</span></div>' +
       '<div class="pl-item pl-venue"><div class="pl-top"><span class="pl-name">' + esc(g.venue.name) + '</span><span class="pl-side"><span class="pl-kind">경기장</span></span></div><div class="pl-meta">' + esc(g.venue.address) + '</div><div class="links">' + awayLinksHtml(g.venue.links) + "</div></div>" +
       (g.venueExtra ? '<div class="away-extra"><strong>함께 쓰는 구장 · 참고</strong><br>' + esc(g.venueExtra) + "</div>" : "") +
-      awaySectionHtml("가족·선수단 숙소", "stay", g.stays, q) +
-      awaySectionHtml("아이와 먹기 좋은 맛집", "food", g.foods, q) +
+      awaySectionHtml("가족·선수단 숙소", "stay", g.stays, q, stayNaver, "네이버 지도 숙소 더 보기 ↗") +
+      awaySectionHtml("아이와 먹기 좋은 맛집", "food", g.foods, q, foodNaver, "네이버 지도 맛집 더 보기 ↗") +
       awaySectionHtml("경기 사이·끝나고 들르기 좋은 명소", "sight", sights, q) +
       '<div class="away-tip"><strong>원정 꿀팁</strong>' + esc(g.tip) + "</div>" +
-      '<div class="away-naver-row">' +
-        '<a class="away-naver-btn stay" href="' + esc(stayNaver) + '" target="_blank" rel="noopener">네이버 지도 숙소 더 보기 ↗</a>' +
-        '<a class="away-naver-btn food" href="' + esc(foodNaver) + '" target="_blank" rel="noopener">네이버 지도 맛집 더 보기 ↗</a>' +
-      "</div>" +
-      '<p class="away-transport-note">공식 예매 사이트로 연결돼요 (결제·변경은 해당 사이트)</p>' +
     "</div>" +
   "</div>";
 }
@@ -59536,6 +59570,118 @@ function renderHomeFavs() {
   }
 }
 
+/* ★ 우리 팀 맞춤 홈 (2026-12-30): 찜한 팀이 1개 이상이면 그 팀의 연령·지역 기준으로
+   리그 편성표/소식 바로가기(최대 2줄) + 다가오는 확정 대회(최대 3건 · 숙소·맛집 보기 →)를 보여준다.
+   찜한 팀이 없으면 조용히 숨김. */
+function hmtNormName(s) {
+  return String(s || "").toLowerCase().replace(/[\s\-_.()\[\]]/g, "");
+}
+function hmtLeagueRegion(teamName, data) {
+  try {
+    var want = hmtNormName(teamName);
+    if (!want || !data || !data.regions) return 0;
+    for (var i = 0; i < data.regions.length; i++) {
+      var ts = data.regions[i].teams || [];
+      for (var j = 0; j < ts.length; j++) {
+        if (hmtNormName(ts[j][0]) === want) return data.regions[i].no || 0;
+      }
+    }
+  } catch (e) {}
+  return 0;
+}
+function renderHomeMyTeam() {
+  var box = document.getElementById("homeMyTeam");
+  if (!box) return;
+  var age = (typeof activeAge !== "undefined" && AGE_KEYS.indexOf(activeAge) !== -1) ? activeAge : "u12";
+  var ids = (favStore && favStore[age]) ? favStore[age] : [];
+  var teams = [];
+  for (var i = 0; i < ids.length; i++) {
+    var t = homeTeamFind(age, ids[i]);
+    if (t) teams.push(t);
+  }
+  if (!teams.length) { box.hidden = true; box.innerHTML = ""; return; }
+  var regKeys = [], regTokens = [];
+  for (var r = 0; r < teams.length; r++) {
+    var rk = teamRegionKey(teams[r]);
+    if (rk && regKeys.indexOf(rk) === -1) regKeys.push(rk);
+    var tok = String(teams[r].region || "").split(/[\s·]/)[0];
+    if (tok && regTokens.indexOf(tok) === -1) regTokens.push(tok);
+  }
+  var regLabel = regKeys.map(function (k) { return REGION_LABELS[k] || k; }).join("·") || regTokens.join("·");
+  var isSeoul = regKeys.indexOf("seoul") !== -1;
+  var ageTag = AGE_SCHED_TAGS[age] || "";
+  var ageLabel = AGE_LABELS[age] || age;
+  var lines = [];
+  if (age === "u15" && isSeoul && typeof SEOUL_LEAGUE_2027 !== "undefined") {
+    var tot = seoulLeagueTotals(SEOUL_LEAGUE_2027), rg = 0;
+    for (var a = 0; a < teams.length; a++) { rg = hmtLeagueRegion(teams[a].name, SEOUL_LEAGUE_2027); if (rg) break; }
+    lines.push({ tag: "편성표", title: "2027 전국 중등 축구리그 [서울] 권역편성표", sub: rg ? ("우리 팀 권역 " + rg + "권역 · " + tot.regions + "권역 " + tot.teams + "팀") : (tot.regions + "권역 " + tot.teams + "팀 · 서울 중등"), act: "goSeoulLeague('u15','')" });
+  } else if (age === "u18" && isSeoul && typeof SEOUL_U18_LEAGUE_2027 !== "undefined") {
+    var tot18 = seoulLeagueTotals(SEOUL_U18_LEAGUE_2027), rg18 = 0;
+    for (var b = 0; b < teams.length; b++) { rg18 = hmtLeagueRegion(teams[b].name, SEOUL_U18_LEAGUE_2027); if (rg18) break; }
+    lines.push({ tag: "편성표", title: "2027 전반기 전국 고등 축구리그 [서울] 권역편성표", sub: rg18 ? ("우리 팀 권역 " + rg18 + "권역 · " + tot18.regions + "권역 " + tot18.teams + "팀") : (tot18.regions + "권역 " + tot18.teams + "팀 · 서울 고등"), act: "goSeoulLeague('u18','')" });
+  }
+  if (age === "u15" && typeof KLEAGUE_JUNIOR_U15_2027 !== "undefined") {
+    var kjN = 0;
+    (KLEAGUE_JUNIOR_U15_2027.regions || []).forEach(function (rr) { kjN += (rr.teams || []).length; });
+    lines.push({ tag: "편성표", title: "2027 중등 K리그주니어 A·B·C권역 편성표", sub: "전국 U-15 " + kjN + "팀 · K리그 유스", act: "goSeoulLeague('u15','kleagueJuniorCard')" });
+  }
+  try {
+    for (var n = 0; n < DAILY_NEWS.length && lines.length < 2; n++) {
+      var dn = DAILY_NEWS[n], g = dn.go || {}, hit = false;
+      if (g.schedId) {
+        var st = null;
+        for (var q = 0; q < SCHEDULE.length; q++) if (SCHEDULE[q].id === g.schedId) { st = SCHEDULE[q]; break; }
+        if (st) {
+          var ageOk = !st.ages.length || st.ages.indexOf(ageTag) !== -1;
+          var regOk = false;
+          for (var d = 0; d < regTokens.length; d++) {
+            if (String(st.region).indexOf(regTokens[d]) !== -1 || String(st.name).indexOf(regTokens[d]) !== -1) regOk = true;
+          }
+          if (ageOk && regOk) hit = true;
+        }
+      }
+      if (hit) lines.push({ tag: dn.cat || "소식", title: dn.title, sub: String(dn.date || "").slice(5).replace("-", ".") + " · " + (regLabel || "지역"), act: "goDailyNews(" + n + ")" });
+    }
+  } catch (e) {}
+  lines = lines.slice(0, 2);
+  var ups = [];
+  try {
+    ups = SCHEDULE.filter(function (t) {
+      return t.status === "confirmed" && schedPhase(t) === "upcoming" && (!t.ages.length || t.ages.indexOf(ageTag) !== -1);
+    }).sort(function (a, b) { return String(a.sort) < String(b.sort) ? -1 : (String(a.sort) > String(b.sort) ? 1 : 0); }).slice(0, 3);
+  } catch (e2) {}
+  var html = '<div class="hmt-head"><h2 class="hmt-title" id="homeMyTeamTitle"><span class="hmt-star" aria-hidden="true">★</span>우리 팀 맞춤</h2>' +
+    '<span class="hmt-meta">' + esc((regLabel ? regLabel + " · " : "") + ageLabel + " · " + teams.length + "팀") + "</span></div>" +
+    '<div class="hmt-teams">' + teams.slice(0, 2).map(function (t) { return '<span class="hmt-team">' + esc(t.name) + "</span>"; }).join("") +
+    (teams.length > 2 ? '<span class="hmt-more">+' + (teams.length - 2) + "</span>" : "") + "</div>";
+  if (lines.length) {
+    html += '<div class="hmt-sec"><div class="hmt-sec-t">리그 편성표·소식</div>' + lines.map(function (l) {
+      return '<button class="hmt-line" type="button" onclick="' + l.act + '"><span class="hmt-tag">' + esc(l.tag) + '</span>' +
+        '<span class="hmt-line-main"><span class="hmt-line-title">' + esc(l.title) + '</span><span class="hmt-line-sub">' + esc(l.sub) + '</span></span>' +
+        '<span class="hmt-arrow" aria-hidden="true">›</span></button>';
+    }).join("") + "</div>";
+  }
+  if (ups.length) {
+    html += '<div class="hmt-sec"><div class="hmt-sec-t">다가오는 확정 대회 <span>' + esc(ageLabel) + ' · 가까운 순</span></div>' + ups.map(function (t) {
+      var aw = (typeof schedAwayId === "function" && schedAwayId(t)) || "";
+      var dd = schedDdayText(t) || "";
+      var ddCls = (dd === "D-DAY" || dd === "진행 중") ? " now" : "";
+      return '<div class="hmt-tour">' +
+        '<button class="hmt-tour-main" type="button" onclick="goScheduleById(\'' + t.id + '\')">' +
+          '<span class="hmt-tour-top">' + (dd ? '<span class="hmt-dd' + ddCls + '">' + esc(dd) + '</span>' : "") +
+          '<span class="hmt-tour-name">' + esc(t.name) + '</span></span>' +
+          '<span class="hmt-tour-sub">' + esc(t.date) + ' · ' + esc(t.region) + '</span>' +
+        '</button>' +
+        (aw ? '<button class="hmt-away" type="button" onclick="goAwayGuide(\'' + aw + '\')">숙소·맛집 보기 →</button>'
+            : '<button class="hmt-away" type="button" onclick="goScheduleById(\'' + t.id + '\')">일정 보기 →</button>') +
+      '</div>';
+    }).join("") + "</div>";
+  }
+  box.innerHTML = html;
+  box.hidden = false;
+}
+
 /* 내 팀 미니 카드 → 해당 연령 팀·클럽 탭으로 이동, 그 팀 카드 펼침 + 잠깐 강조 */
 function goFavTeam(age, id) {
   if (age !== "u12" && age !== "u15" && age !== "u18") return;
@@ -59745,6 +59891,7 @@ function initHomeV1() {
     if (!t || (t.id !== "globalSearch" && t.id !== "homeSearch")) homeSearchRouting = false;
   }, true);
   try { renderHomeFavs(); } catch (e3) {}
+  try { renderHomeMyTeam(); } catch (e35) {}
   try { syncHomeSearchFromGlobal(); } catch (e4) {}
 }
 
@@ -59753,11 +59900,13 @@ var _homeOrigToggleFav = toggleFav;
 toggleFav = function (age, id, ev) {
   _homeOrigToggleFav(age, id, ev);
   try { renderHomeFavs(); } catch (e) {}
+  try { renderHomeMyTeam(); } catch (e4) {}
 };
 var _homeOrigSetAge = setAge;
 setAge = function (age) {
   _homeOrigSetAge(age);
   try { renderHomeFavs(); } catch (e) {}
+  try { renderHomeMyTeam(); } catch (e4) {}
 };
 /* 홈의 퀵카드·[팀 찾으러 가기]로 이동할 때는 이전 검색어를 비우고 깨끗한 목록부터 */
 var _homeOrigQuickGo = quickGo;
@@ -59778,6 +59927,7 @@ setTab = function (name, opts) {
     homeSearchRouting = false;
     try { syncHomeSearchFromGlobal(); } catch (e) {}
     try { renderHomeFavs(); } catch (e2) {}
+    try { renderHomeMyTeam(); } catch (e25) {}
   }
 };
 initHomeV1();
