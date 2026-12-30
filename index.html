@@ -1899,6 +1899,7 @@ html[data-tab="home"] .hero-search { display: none; }
     <div id="leagueViewSchedule" class="subview">
       <div id="seoulLeagueStack" class="sl-stack">
         <div id="seoulLeagueCard" class="sl-wrap"></div>
+        <div id="kleagueJuniorCard" class="sl-wrap"></div>
         <div id="seoulLeagueCardU18" class="sl-wrap"></div>
         <p class="sl-empty" id="seoulLeagueEmpty" hidden>2027 초등 리그 권역편성표는 발표 즉시 반영됩니다.</p>
       </div>
@@ -48772,6 +48773,86 @@ const SEOUL_U18_LEAGUE_2027 = {
   ]
 };
 
+/* 2027 중등 K리그주니어 (U-15) 권역 편성표 — 공개 편성 정보(@risingstar_football, 2026-12-17) 기준
+   A·B·C권역 28팀 (A 9 · B 9 · C 10) · K리그1(14)+K리그2(14)=28팀 대조 완료 · 서울 중등 편성표와 같은 아코디언 스타일 */
+const KLEAGUE_JUNIOR_U15_2027 = {
+  publishDate: "2026-12-17",
+  source: "@risingstar_football",
+  regions: [
+    { key: "A", label: "A권역", teams: [
+      "수원삼성U15",
+      "용인U15",
+      "안양U15",
+      "전남U15(광양제철중)",
+      "대전U15",
+      "부산U15(낙동중)",
+      "포항U15(포철중)",
+      "화성U15",
+      "광주U15"
+    ] },
+    { key: "B", label: "B권역", teams: [
+      "인천U15(광성중)",
+      "서울U15(오산중)",
+      "김포U15",
+      "제주U15(제주중)",
+      "안산U15",
+      "대구U15(율원중)",
+      "경남U15(군북중)",
+      "충북청주U15",
+      "전북U15(금산중)"
+    ] },
+    { key: "C", label: "C권역", teams: [
+      "서울이랜드U15",
+      "부천U15",
+      "수원FCU15",
+      "성남U15",
+      "천안U15",
+      "울산U15(현대중)",
+      "강원U15(주문진중)",
+      "충남아산U15",
+      "김해U15",
+      "파주U15"
+    ] }
+  ]
+};
+
+function klJuniorRegionHtml(r) {
+  const rows = r.teams.map(function (name, i) {
+    return '<li class="sl-team">' +
+      '<span class="sl-num">' + (i + 1) + "</span>" +
+      '<span class="sl-name">' + esc(name) + "</span>" +
+      '<span class="sl-badges" aria-hidden="true"></span>' +
+    "</li>";
+  }).join("");
+  return '<details class="sl-region">' +
+    '<summary class="sl-reg-sum">' +
+      '<span class="sl-reg-title">' + esc(r.label) + "</span>" +
+      '<span class="sl-chev" aria-hidden="true">▾</span>' +
+      '<span class="sl-reg-meta">' + r.teams.length + "팀</span>" +
+    "</summary>" +
+    '<ol class="sl-teams">' + rows + "</ol>" +
+  "</details>";
+}
+
+function klJuniorCardHtml() {
+  const regs = KLEAGUE_JUNIOR_U15_2027.regions;
+  let total = 0;
+  regs.forEach(function (r) { total += r.teams.length; });
+  const split = regs.map(function (r) { return r.key + " " + r.teams.length; }).join(" · ");
+  return '<details class="sl-card">' +
+    '<summary class="sl-sum">' +
+      '<span class="sl-eyebrow">공개 편성 정보 · 2026.12.17</span>' +
+      '<span class="sl-title">2027 중등 K리그주니어 <span class="sl-brk">권역 편성표</span> (U-15 · 28팀)</span>' +
+      '<span class="sl-meta">U-15 중등 · A·B·C권역 ' + regs.length + "개 권역 " + total + '팀 <span class="sl-nowrap">(' + esc(split) + ')</span></span>' +
+      '<span class="sl-cta-row"><span class="sl-cta"><span class="sl-cta-closed">권역별 명단 보기</span><span class="sl-cta-open">명단 접기</span><span class="sl-chev" aria-hidden="true">▾</span></span></span>' +
+    "</summary>" +
+    '<div class="sl-body">' +
+      regs.map(klJuniorRegionHtml).join("") +
+      '<p class="sl-note">출처: 공개 편성 정보(@risingstar_football, 2026-12-17) 기준 · K리그1(14) + K리그2(14) = 28팀 대조 완료. <strong>공식 일정·변경 사항은 K리그·대한축구협회 공지 확인 권장!</strong></p>' +
+    "</div>" +
+  "</details>";
+}
+
 function seoulLeagueTotals(data) {
   const d = data || SEOUL_LEAGUE_2027;
   const regs = d.regions;
@@ -48829,6 +48910,11 @@ function renderSeoulLeague() {
     box.setAttribute("data-league-age", c.age);
     box.innerHTML = seoulLeagueCardHtml(c.data, c);
   });
+  const kjBox = document.getElementById("kleagueJuniorCard");
+  if (kjBox) {
+    kjBox.setAttribute("data-league-age", "u15");
+    kjBox.innerHTML = klJuniorCardHtml();
+  }
   applyLeagueAge();
 }
 
@@ -55873,6 +55959,16 @@ const DAILY_UPDATED = "2026-12-30";
 const DAILY_NEWS = [
  {
   "date": "2026-12-30",
+  "cat": "편성표",
+  "title": "2027 중등 K리그주니어 A·B·C권역 편성 (28팀)",
+  "detail": "2027 중등 K리그주니어(U-15) 각 권역 편성표 — A·B·C권역 28팀(A 9 · B 9 · C 10) · 공개 편성 정보(@risingstar_football, 2026-12-17) 기준 · K리그1(14)+K리그2(14)=28팀 대조 완료 · 일정 탭 U-15 편성표 카드 · 2026-12-30 킥픽 반영",
+  "go": {
+   "league": "u15",
+   "leagueCard": "kleagueJuniorCard"
+  }
+ },
+ {
+  "date": "2026-12-30",
   "cat": "대회",
   "title": "제주 중등 동계스토브리그 (1.16~1.31 · 31팀)",
   "detail": "2027 제주 동계 스토브리그 중등부(U-15) — 2027.01.16~01.31 · 제주시 일원 · 전국 31개 중등 축구팀 · 더유스필드(@theyouthfield) 공개 게시물(2026-12-29) 기준 · 주최 측 공식 공지 미확인(발표 기준) · 2026-12-30 킥픽 반영",
@@ -56128,7 +56224,7 @@ function goDailyNews(i) {
   var n = DAILY_NEWS[i];
   if (!n || !n.go) return;
   var g = n.go;
-  if (g.league) { goSeoulLeague(g.league); return; }
+  if (g.league) { goSeoulLeague(g.league, g.leagueCard || ""); return; }
   if (g.schedIds) { goScheduleByIds(g.schedIds); return; }
   if (g.schedId) { goScheduleById(g.schedId); return; }
   if (g.recruitId) { goRecruitById(g.recruitId); return; }
@@ -56277,12 +56373,12 @@ function v3FlashAll(els) {
   for (var j = 0; j < els.length; j++) { if (!els[j] || !els[j].classList) continue; void els[j].offsetWidth; els[j].classList.add("v3-flash"); }
   try { setTimeout(function () { for (var k = 0; k < els.length; k++) { try { els[k].classList.remove("v3-flash"); } catch (e) {} } }, 1900); } catch (e2) {}
 }
-function goSeoulLeague(age) {
+function goSeoulLeague(age, cardId) {
   if (age !== "u15" && age !== "u18") return;
   if (currentTab !== "schedule") setTab("schedule", { noScroll: true });
   resetSearchInput("schedSearch");
   setAge(age);
-  var wrap = document.getElementById(age === "u18" ? "seoulLeagueCardU18" : "seoulLeagueCard");
+  var wrap = document.getElementById(cardId || (age === "u18" ? "seoulLeagueCardU18" : "seoulLeagueCard"));
   if (!wrap) return;
   var card = wrap.querySelector(".sl-card");
   if (card) { try { card.open = true; } catch (e) {} }
