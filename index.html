@@ -625,6 +625,11 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 .chip:active { transform: scale(0.97); }
 .chip.active { background: var(--em); border-color: var(--em); color: #FFFFFF; font-weight: 800; }
+/* 2026-12-30 원정 가이드 지역 칩 6개 1줄 (360·390px) — 글씨 확대 등으로 넘칠 때만 3+3 대칭 폴백 */
+#awayChips { flex-wrap: nowrap; gap: 4px; justify-content: space-between; }
+#awayChips .chip { padding: 0 7px; font-size: 12.5px; letter-spacing: -0.02em; }
+#awayChips.chips-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; justify-content: normal; }
+#awayChips.chips-3col .chip { width: 100%; padding: 0 4px; text-align: center; }
 .region-chip { font-weight: 700; }
 .region-bar .chip.dorm-chip { border-color: var(--em-line); }
 .chip-hint { margin: -2px 2px 6px; font-size: 12.5px; line-height: 1.45; letter-spacing: -0.02em; color: var(--faint); }
@@ -1205,7 +1210,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .away-city { display: block; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); }
 .away-tour { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
 .away-line { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: var(--faint); overflow-wrap: anywhere; }
-.away-cta-row { display: flex; align-items: center; justify-content: flex-end; margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line-soft); min-width: 0; max-width: 100%; }
+.away-cta-row { display: flex; align-items: center; justify-content: flex-end; margin-top: 7px; padding-top: 8px; border-top: 1px solid var(--line-soft); min-width: 0; max-width: 100%; }
 .away-body { display: none; padding: 0 12px 14px; min-width: 0; }
 .away-card.open .away-body { display: block; animation: detailIn 180ms ease-out; }
 .away-sec-title { margin: 16px 0 7px; font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--text); }
@@ -45986,6 +45991,7 @@ function setTab(name) {
   document.querySelectorAll(".panel").forEach(function (p) {
     p.hidden = p.id !== "panel-" + name;
   });
+  if (name === "away" && typeof fitAwayChips === "function") fitAwayChips();
   try { sessionStorage.setItem("ysh-tab", name); } catch (e) {}
 }
 
@@ -55321,7 +55327,18 @@ function renderAwayChips() {
     const on = activeAwayArea === it.key;
     return '<button class="chip' + (on ? " active" : "") + '" type="button" data-awayarea="' + it.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(it.label) + " " + it.n + "</button>";
   }).join("");
+  fitAwayChips();
 }
+
+/* 지역 칩 6개가 한 줄에 안 들어가면(글씨 확대 등) 3+3 대칭 그리드로 폴백 */
+function fitAwayChips() {
+  const box = document.getElementById("awayChips");
+  if (!box) return;
+  box.classList.remove("chips-3col");
+  if (!box.clientWidth) return;
+  if (box.scrollWidth > box.clientWidth + 1) box.classList.add("chips-3col");
+}
+window.addEventListener("resize", fitAwayChips);
 
 function awayPlaceRow(p, showKind, cls) {
   var tags = (p.tags && p.tags.length) ? '<div class="pl-tags">' + p.tags.map(function (t) { return '<span class="pl-tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "";
