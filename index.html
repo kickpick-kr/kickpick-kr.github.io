@@ -1747,6 +1747,11 @@ html[data-tab="home"] .hero-search { display: none; }
 .t-card > .more-details > .more-body { text-align: left; }
 @media (hover: hover) { .t-card > .more-details > summary:hover { border-color: var(--cta-open-line); } }
 .t-card > .more-details > .more-body > .t-groups { margin-top: 0; }
+.s-card > .more-details { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line-soft); text-align: right; }
+.s-card > .more-details > summary { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 6px 10px 6px 13px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+.s-card > .more-details > summary .md-chev { flex: 0 0 auto; }
+.s-card > .more-details > .more-body { text-align: left; }
+@media (hover: hover) { .s-card > .more-details > summary:hover { border-color: var(--cta-open-line); } }
 /* 2026-12-30: 열린 카드 제목을 sticky 헤더 바로 아래로 맞출 때 + 문서 순서 유지 빈 반쪽 0 (dense 금지) */
 .team-card, .away-card, .m-card, .s-card, .t-card, .lg-card, .sl-card, .fee-card { scroll-margin-top: 8px; }
 @media (min-width: 720px) {
