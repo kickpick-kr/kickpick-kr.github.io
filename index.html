@@ -527,13 +527,14 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .recruit-closed .grid { margin-top: 4px; }
 .recruit-closed .more-body { padding-bottom: 4px; }
 .criteria-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 8px; }
+/* 2026-12-30 밤: 팀·클럽 필터 펼침 패널 바깥 박스(테두리·배경·그림자) 제거 — 다른 탭처럼 칩이 배경 위에 바로 놓이게 */
 .filter-panel {
   margin: 0 0 12px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  box-shadow: var(--shadow);
+  padding: 4px 0 8px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   min-width: 0;
 }
 .filter-panel[hidden] { display: none; }
@@ -612,31 +613,29 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .region-bar { margin: 0 0 4px; }
 .region-bar:empty { display: none; }
 .chips:empty { display: none; }
+/* 2026-12-30 밤: 전 탭 필터 칩 비활성 스타일 통일 — 리그·대회일정/리그·대회순위와 같은 연한 민트 테두리 pill */
 .chip {
   flex: 0 0 auto;
   min-height: 40px;
   padding: 0 13px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--em-line);
   border-radius: 999px;
   background: var(--card);
   color: var(--quiet);
   font-family: inherit;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
   transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
 }
 .chip:active { transform: scale(0.97); }
 .chip.active { background: var(--em); border-color: var(--em); color: #FFFFFF; font-weight: 800; }
-/* 2026-12-30 원정 가이드 지역 칩 7개(전체+6지역) 1줄 시도 → 안 들어가면 4+3 대칭 그리드 폴백(첫 줄 4개 3/12 · 둘째 줄 3개 4/12) */
-#awayChips { flex-wrap: nowrap; gap: 4px; justify-content: space-between; }
-#awayChips .chip { padding: 0 7px; font-size: 12.5px; letter-spacing: -0.02em; }
-#awayChips.chips-43 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; justify-content: normal; }
-#awayChips.chips-43 .chip { width: 100%; padding: 0 4px; text-align: center; font-size: 12.5px; letter-spacing: -0.02em; }
-#awayChips.chips-43 .chip:nth-child(-n+4) { grid-column: span 3; }
-#awayChips.chips-43 .chip:nth-child(n+5) { grid-column: span 4; }
-.region-chip { font-weight: 700; }
+/* 2026-12-30 밤: 원정 가이드 지역 칩 — 리그·대회일정 칩과 같은 왼쪽 정렬 pill(흰 배경 + 연한 민트 테두리), 활성 칩은 딥 에메랄드 유지 */
+#awayChips { justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
+#awayChips .chip { min-height: 0; padding: 7px 14px; border: 1px solid var(--em-line); border-radius: 999px; background: #FFFFFF; color: var(--quiet); font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+#awayChips .chip.active { background: var(--em); border-color: var(--em); color: #FFFFFF; font-weight: 800; }
+.region-chip { font-weight: 800; }
 .region-bar .chip.dorm-chip { border-color: var(--em-line); }
 .chip-hint { margin: -2px 2px 6px; font-size: 12.5px; line-height: 1.45; letter-spacing: -0.02em; color: var(--faint); }
 .search-note { margin: -4px 2px 10px; font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--em-dark); }
@@ -1546,16 +1545,20 @@ html[data-tab="home"] .hero-search { display: none; }
 /* 푸터 인스타·유튜브 — 핑크/레드 → 딥그린/슬레이트 */
 .site-foot .btn-link.ext-ig { background: var(--em-tint); border-color: var(--em-line); color: var(--em-ink); }
 .site-foot .btn-link.ext-yt { background: var(--slate-bg); border-color: var(--slate-bd); color: var(--slate-fg); }
-/* 원정 가이드 소제목 색 */
+/* 원정 가이드 소제목 색 — 경기장 딥그린 / 숙소 인디고(파랑 지도 버튼과 구분) / 맛집 코랄 / 명소 슬레이트 */
 .away-sec-title { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
-.away-sec-title::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 3px; background: var(--sight-fg); }
-.away-sec-title.stay { color: var(--stay-fg); }
-.away-sec-title.stay::before { background: var(--stay-fg); }
-.away-sec-title.food { color: var(--food-fg); }
-.away-sec-title.food::before { background: var(--food-fg); }
-.away-sec-title.sight, .away-sec-title.venue { color: var(--sight-fg); }
-.away-sec-title.sight::before, .away-sec-title.venue::before { background: var(--sight-fg); }
+.away-sec-title::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 3px; background: #047857; }
+.away-sec-title.venue { color: #047857; }
+.away-sec-title.venue::before { background: #047857; }
+.away-sec-title.stay { color: #3730A3; }
+.away-sec-title.stay::before { background: #3730A3; }
+.away-sec-title.food { color: #C2410C; }
+.away-sec-title.food::before { background: #C2410C; }
+.away-sec-title.sight { color: #475569; }
+.away-sec-title.sight::before { background: #475569; }
 .away-sec-title span { margin-left: 0; font-weight: 600; font-size: 13px; color: var(--faint); }
+/* 2026-12-30 밤: 원정 펼침 카드 섹션 구분선 — 2번째 섹션(가족·선수단 숙소)부터 은은한 1px 선 */
+.away-body .away-sec-title:not(.venue) { border-top: 1px solid rgba(15,23,42,0.08); padding-top: 14px; margin-top: 16px; }
 /* 원정 항목 — 숙소 블루 / 맛집 오렌지 / 명소·경기장 그린(은은한 배경) */
 .pl-item.pl-stay { background: var(--stay-tint); border-color: #E3EDFD; }
 .pl-item.pl-food { background: var(--food-tint); border-color: #FBE7D2; }
@@ -1891,7 +1894,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <button class="filter-toggle" type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel" onclick="toggleFilterPanel()">
         <span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><span>필터</span><span class="filter-sum" id="filterSummary">지역·유형</span><span class="filter-badge" id="filterBadge" hidden>0</span>
       </button>
-      <button class="chip fee-only-chip" type="button" id="feeOnlyToggle" aria-pressed="false" onclick="toggleFeeOnly()"><span>회비 공개팀만</span><span class="chip-n" id="feeOnlyCount">0</span></button>
+      <button class="chip fee-only-chip" type="button" id="feeOnlyToggle" aria-pressed="false" onclick="toggleFeeOnly()"><span>회비 공개팀</span><span class="chip-n" id="feeOnlyCount">0</span></button>
       <button class="chip fav-only-chip" type="button" id="favOnlyToggle" aria-pressed="false" onclick="toggleFavOnly()"><span class="fav-glyph" aria-hidden="true">★</span>내 팀 <span class="chip-n" id="favOnlyCount">0</span></button>
       <details class="criteria-details" id="criteriaDetails">
         <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
@@ -2427,21 +2430,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
   </section>
 
   <section id="panel-channel" class="panel" hidden>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-num">12<span>개</span></div>
-        <div class="stat-label">유튜브·방송 채널</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">9<span>개</span></div>
-        <div class="stat-label">전 연령 공통 채널</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">3<span>개</span></div>
-        <div class="stat-label">중·고등 2 · 초등 1 전용</div>
-      </div>
-    </div>
-
+    <!-- 2026-12-30 밤: 맨 위 KPI 3칸(12/9/3) 제거 — 바로 아래 연령 요약('U-15 중등 유튜브·방송 N건')과 중복이라 채널 카드가 바로 보이게 -->
     <div class="age-summary" id="channelAgeSummary" aria-live="polite"></div>
 
     <div class="legend" aria-label="포인트 색상 안내">
@@ -45055,7 +45044,7 @@ function renderTeamFilterNote() {
   const fk = activeDormFilterKey();
   if (feeConfirmedOnly) {
     el.hidden = false;
-    el.textContent = "회비 공개팀만 = 공식 회비 숫자·전액지원·무료 등 확인된 회비·지원 안내가 있는 팀만 모은 필터예요 · 지역·유형 필터와 함께 적용돼요";
+    el.textContent = "회비 공개팀 = 공식 회비 숫자·전액지원·무료 등 확인된 회비·지원 안내가 있는 팀을 모은 필터예요 · 지역·유형 필터와 함께 적용돼요";
     return;
   }
   if (fk === "report") {
@@ -46579,10 +46568,11 @@ function renderRecruitTypeChips() {
   const box = document.getElementById("recruitTypeChips");
   if (!box) return;
   const scoped = recruitAgeScoped();
+  /* 2026-12-30 밤: 유형 칩 숫자 제거 — 라벨만 깔끔하게 (개수는 바로 아래 요약·표시 중 줄에만) */
   box.innerHTML = '<span class="chip-row-label" aria-hidden="true">유형</span>' + RECRUIT_TYPE_CHIPS.map(function (c) {
     const n = scoped.filter(RECRUIT_TYPE_FILTERS[c.key] || RECRUIT_TYPE_FILTERS.all).length;
     const on = activeRecruitType === c.key;
-    return '<button class="chip' + (on ? " active" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-recruittype="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.label) + " " + n + "</button>";
+    return '<button class="chip' + (on ? " active" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-recruittype="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.label) + "</button>";
   }).join("");
 }
 
@@ -46594,7 +46584,8 @@ function renderRecruitChips() {
     const n = scoped.filter(RECRUIT_STATUS_FILTERS[c.key] || RECRUIT_STATUS_FILTERS.all).length;
     const on = activeRecruitFilter === c.key;
     if (n === 0 && !on) return "";
-    return '<button class="chip' + (on ? " active" : "") + '" type="button" data-recruitfilter="' + c.key + '">' + esc(c.label) + " " + n + "</button>";
+    /* 2026-12-30 밤: 상태 칩도 숫자 없이 라벨만 */
+    return '<button class="chip' + (on ? " active" : "") + '" type="button" data-recruitfilter="' + c.key + '">' + esc(c.label) + "</button>";
   }).join("");
 }
 
@@ -46645,7 +46636,7 @@ function renderRecruit() {
   const cnt = document.getElementById("recruitCountText");
   if (cnt) {
     if (searching) cnt.textContent = "검색 결과 " + filtered.length + "건" + (closed.length ? " (지난 마감·종료 " + closed.length + "건 포함)" : "");
-    else if (closed.length) cnt.textContent = live.length + "건 표시 중 · 지난 마감·종료 " + closed.length + "건 접힘";
+    else if (closed.length) cnt.textContent = live.length ? (live.length + "건 표시 중 · 지난 마감·종료 " + closed.length + "건 접힘") : ("지난 마감·종료 " + closed.length + "건 표시 중");
     else cnt.textContent = filtered.length + "건 표시 중";
   }
   const sum = document.getElementById("recruitAgeSummary");
@@ -46664,7 +46655,8 @@ function renderRecruit() {
   if (closedBox && closedGrid) {
     if (closed.length) {
       closedBox.hidden = false;
-      closedBox.open = searching;
+      /* 2026-12-30 밤: 검색 중이거나 지금 보여 줄(진행 중·모집 중 등) 항목이 없으면 마감·종료 목록을 자동으로 펼쳐 카드가 바로 보이게 */
+      closedBox.open = searching || !live.length;
       if (closedCount) closedCount.textContent = String(closed.length);
       closedGrid.innerHTML = closed.map(mediaCard).join("");
     } else {
@@ -46677,7 +46669,7 @@ function renderRecruit() {
   if (!grid) return;
   if (!live.length) {
     if (closed.length) {
-      grid.innerHTML = '<div class="empty">검색 결과는 모두 지난 마감·종료 공고예요. 아래 펼친 목록에서 확인하세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetRecruitFilters()">필터 초기화</button></div></div>';
+      grid.innerHTML = '<div class="empty">' + (searching ? "검색 결과는 모두 지난 마감·종료 공고예요. 아래 펼친 목록에서 확인하세요." : "지금 열려 있는 공고가 없어 모두 지난 마감·종료 공고예요. 아래 펼친 목록에서 확인하세요.") + '<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetRecruitFilters()">필터 초기화</button></div></div>';
     } else {
       grid.innerHTML = '<div class="empty">조건에 맞는 항목이 없어요. 필터를 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetRecruitFilters()">필터 초기화</button></div></div>';
     }
@@ -46891,6 +46883,9 @@ document.getElementById("recruitTypeChips").addEventListener("click", function (
   if (!btn) return;
   const key = btn.dataset.recruittype;
   activeRecruitType = (key === "all" || activeRecruitType === key) ? "all" : key;
+  /* 2026-12-30 긴급: 유형 칩 클릭 시 현재 상태 필터와 교집합이 0건이면 상태 필터를 전체로 자동 해제 (리그·대회일정과 같은 방식 · 빈 화면 방지) */
+  const typed = recruitAgeScoped().filter(RECRUIT_TYPE_FILTERS[activeRecruitType] || RECRUIT_TYPE_FILTERS.all);
+  if (activeRecruitFilter !== "all" && typed.filter(RECRUIT_STATUS_FILTERS[activeRecruitFilter] || RECRUIT_STATUS_FILTERS.all).length === 0) activeRecruitFilter = "all";
   renderRecruitTypeChips();
   renderRecruitChips();
   renderRecruit();
@@ -59431,7 +59426,7 @@ function updateFilterUI() {
     if (!typeLabel && fk === "dorm") typeLabel = "기숙사·합숙";
   }
   var parts = [regionLabel, typeLabel].filter(Boolean);
-  if (feeConfirmedOnly) parts.push("회비 공개팀만");
+  if (feeConfirmedOnly) parts.push("회비 공개팀");
   sum.textContent = parts.length ? parts.join(" · ") : "지역·유형";
   badge.hidden = parts.length === 0;
   badge.textContent = String(parts.length);
