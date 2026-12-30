@@ -744,11 +744,11 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .stats-kpi .stat-label { white-space: normal; overflow: visible; line-height: 1.35; }
 
 /* ---------- 카드 그리드 · 팀 카드 ---------- */
-.grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; width: 100%; min-width: 0; max-width: 100%; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 10px; width: 100%; min-width: 0; max-width: 100%; }
 @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 768px) {
   /* 2026-12-30: PC 다열 그리드에서 펼친 카드(팀·클럽 · 원정 · 일정 · 대회 순위 · 모집 · 채널)는 한 행 전체를 쓰며 화면 가운데(최대 760px)에 넓게 */
-  .grid > .open, .grid > .is-open, .grid > details[open], .grid > :has(> details[open]) { grid-column: 1 / -1; width: 100%; max-width: 760px; justify-self: center; margin-inline: auto; }
+  .grid > .open, .grid > .is-open, .grid > details[open], .grid > :has(> details[open]) { grid-column: 1 / -1; width: 100%; max-width: none; justify-self: stretch; margin-inline: 0; margin-block: 4px 12px; align-self: start; height: auto; }
 }
 .team-card {
   min-width: 0;
@@ -1625,6 +1625,39 @@ html[data-tab="home"] .hero-search { display: none; }
 .hmt-tour-sub { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: var(--faint); overflow-wrap: anywhere; }
 .hmt-away { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 4px 10px; border: 1px solid var(--em-line); border-radius: 9px; background: var(--em-tint); color: var(--em-ink); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; cursor: pointer; }
 .hmt-away:active { background: #D1FAE5; }
+
+/* ===== 2026-12-30 저녁: 같은 행 닫힌 카드 높이·하단 버튼 밑선 칼각 통일 =====
+   PC 2열 .grid 는 align-items:stretch(위 .grid 규칙)이고, 펼친 카드는 한 행 전체(.open 등)라
+   옆 카드를 늘리지 않는다. 닫힌 카드는 flex column + height:100%, 하단 버튼 행은 margin-top:auto. */
+.team-card, .away-card, .m-card, .s-card, .t-card, .fee-card { display: flex; flex-direction: column; height: 100%; }
+.team-head, .away-head-wrap { display: flex; flex-direction: column; flex: 1 1 auto; }
+.team-head > .tc-line { margin-bottom: 11px; }
+.tc-cta-row { margin-top: auto; }
+.away-head-wrap > .away-head { margin-bottom: 7px; }
+.away-cta-row { margin-top: auto; }
+.m-card > .quick-grid { margin-bottom: 11px; }
+.m-card > .more-details, .s-card > .more-details, .t-card > .more-details { margin-top: auto; }
+.s-card > .quick-grid { margin-bottom: 10px; }
+.s-card > .s-away-row { margin: 0 0 10px; }
+.t-card > .t-groups { margin-bottom: 10px; }
+.fee-card > .fee-note { margin-bottom: 9px; }
+.fee-card .links { margin-top: auto; }
+
+/* ===== 2026-12-30 저녁: 모집·캠프 유형 분리 칩 + 대상 학년 배지 ===== */
+.grid > :only-child { grid-column: 1 / -1; }
+.fee-criteria { margin: -2px 0 10px; }
+.fee-criteria > summary { display: inline-flex; width: auto; max-width: 100%; min-height: 34px; padding: 4px 11px; justify-content: flex-start; box-shadow: none; background: transparent; border-color: var(--line-soft); font-size: 13px; }
+.fee-criteria[open] > summary { display: flex; width: 100%; }
+.chip-row-label { flex: 0 0 auto; align-self: center; min-width: 28px; font-size: 12px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: var(--faint); }
+#recruitTypeChips .chip { border-color: var(--em-line); font-weight: 800; }
+#recruitTypeChips .chip.active { background: var(--em); border-color: var(--em); color: #FFFFFF; }
+#recruitTypeChips .chip.zero { opacity: 0.42; }
+#recruitTypeChips .chip.zero.active { opacity: 1; }
+.m-sub-grade { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; }
+.m-grade { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; padding: 2px 8px 3px; border: 1px solid var(--em-line); border-radius: 7px; background: var(--em-tint); color: var(--em-ink); font-size: 13px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; }
+.m-grade-k { flex: 0 0 auto; font-size: 11px; font-weight: 800; opacity: 0.72; letter-spacing: 0; }
+.m-tail { color: var(--muted); font-weight: 600; }
+.m-where { color: var(--faint); }
 </style>
 </head>
 <body>
@@ -2193,7 +2226,7 @@ html[data-tab="home"] .hero-search { display: none; }
     <div class="stats">
       <div class="stat">
         <div class="stat-num">38<span>개</span></div>
-        <div class="stat-label">테스트·모집 26 · 캠프·오디션 10 · 대회 접수 2</div>
+        <div class="stat-label">팀 모집·테스트 26 · 캠프·오디션 8 · 대회 접수 2 · 해외 유학 2</div>
       </div>
       <div class="stat">
         <div class="stat-num">21<span>건</span></div>
@@ -2209,8 +2242,9 @@ html[data-tab="home"] .hero-search { display: none; }
     <div class="age-summary" id="recruitAgeSummary" aria-live="polite"></div>
 
     <div class="controls">
-      <div class="chips" id="recruitChips"></div>
-      <p class="chip-hint" id="recruitChipHint">누르면 그 상태만 보기 · 다시 누르면 전체</p>
+      <div class="chips recruit-type-chips" id="recruitTypeChips" role="group" aria-label="모집 유형 필터"></div>
+      <div class="chips" id="recruitChips" role="group" aria-label="모집 상태 필터"></div>
+      <p class="chip-hint" id="recruitChipHint">유형·상태를 함께 누르면 교집합으로 보기 · 다시 누르면 해제</p>
     </div>
     <div class="list-meta">
       <span id="recruitCountText">31건 표시 중</span>
@@ -45232,7 +45266,9 @@ function resetSchedFilters() {
 }
 function resetRecruitFilters() {
   activeRecruitFilter = "all";
+  activeRecruitType = "all";
   resetSearchInput("recruitSearch");
+  renderRecruitTypeChips();
   renderRecruitChips();
   renderRecruit();
 }
@@ -45947,6 +45983,74 @@ const RECRUIT_CHIPS = [
   { key: "closed", label: "마감(참고)" }
 ];
 
+/* 2026-12-30 모집·캠프 유형 분리: 팀 모집·테스트 / 캠프·오디션 / 대회 접수 / 해외 유학 */
+const RECRUIT_TYPE_CHIPS = [
+  { key: "all", label: "전체" },
+  { key: "team", label: "팀 모집·테스트" },
+  { key: "camp", label: "캠프·오디션" },
+  { key: "tournament", label: "대회 접수" },
+  { key: "overseas", label: "해외 유학" }
+];
+/* 해외 유학·해외 캠프 2건만 해외 유학으로 분리. 나머지는 기존 cat 기준( test→팀 모집·테스트, camp→캠프·오디션, tournament→대회 접수 ). */
+const RECRUIT_OVERSEAS_IDS = { "barca-usa-winter": 1, "kp5-spain": 1 };
+function recruitTypeOf(m) {
+  if (!m) return "team";
+  if (RECRUIT_OVERSEAS_IDS[m.id]) return "overseas";
+  if (m.cat === "tournament") return "tournament";
+  if (m.cat === "camp") return "camp";
+  return "team";
+}
+const RECRUIT_TYPE_FILTERS = {
+  all: function () { return true; },
+  team: function (m) { return recruitTypeOf(m) === "team"; },
+  camp: function (m) { return recruitTypeOf(m) === "camp"; },
+  tournament: function (m) { return recruitTypeOf(m) === "tournament"; },
+  overseas: function (m) { return recruitTypeOf(m) === "overseas"; }
+};
+let activeRecruitType = "all";
+/* 제목 아래 대상 학년 배지(grade) + 나머지 대상 설명(tail) — 원본 target 문구를 그대로 나눠 쓴다. */
+const RECRUIT_GRADE = {
+  "msports-goseong-stove": { grade: "초등 3·4·5·6학년", tail: "2027학년도 기준" },
+  "msports-cheonan-youth": { grade: "유치~초6 (U6~U12)", tail: "6인제(선수반 제외) · 8인제(1·2종) U9·U10" },
+  "hwarang-u12": { grade: "초1~6 (U8·U10·U12)", tail: "전 포지션" },
+  "nexus-u15": { grade: "중1~3 (2012~2014년생)", tail: "GK·DF·MF·FW" },
+  "gwanak-u15": { grade: "중1·중2", tail: "2026년 기준 중2 공격수·센터백 / 중1·예비중1" },
+  "epiripsto": { grade: "초1~중3 (U8·U10·U12·U15)", tail: "FW·MF·DF·GK" },
+  "goalclub-u15": { grade: "초6·중1·중2 (U15)", tail: "전 포지션" },
+  "jssc": { grade: "초1~중2 (U8·U10·U12·U15)", tail: "" },
+  "mobentis": { grade: "초2~5 (U8·U10·U12)", tail: "필드" },
+  "giheungfc": { grade: "초3~중3 (U12·U15)", tail: "" },
+  "dongtan-jfc": { grade: "초1~6 (U8·U10·U12)", tail: "" },
+  "keep-playing": { grade: "초2·초3·초5", tail: "5학년 DF·GK 우대" },
+  "topfc": { grade: "초1~6 (U8·U10·U12)", tail: "" },
+  "seoul-nufc": { grade: "초1~6 (U8·U10·U12)", tail: "" },
+  "msk": { grade: "초1~6 (U8·U10·U12)", tail: "" },
+  "nuri": { grade: "초1~3·미취학 (U8·U10)", tail: "" },
+  "kickstar": { grade: "초3~6", tail: "3·4·5학년 모집 · 전 포지션" },
+  "onfc": { grade: "초1~4 (U8·U10·U12)", tail: "" },
+  "yonginfc": { grade: "U12", tail: "용인시 시민프로축구단" },
+  "gnfc-u12": { grade: "현 4학년 (2016년생)", tail: "6명 이하 선발 예정" },
+  "uhd-academy": { grade: "U8~U10", tail: "U8(2019·2020년생)·U9(2018년생)·U10(2017년생)" },
+  "fcseoul-pro": { grade: "상암 3~6학년 / 구리 7세·2학년", tail: "2027년 기준" },
+  "gimpo-fc": { grade: "초2~5 (2015~2018년생)", tail: "" },
+  "hwaseong-fc": { grade: "U12 초3~5 · U15 초6 · U18 중3", tail: "2026년 기준" },
+  "seongnam-fc": { grade: "초2~5 (2015~2018년생)", tail: "" },
+  "bucheon-fc": { grade: "U-12 (2027시즌 선수단)", tail: "" },
+  "baekma-2027": { grade: "2027 신입생 (남 15명)", tail: "축구 · 체육특기자" },
+  "gwangmyeong-2027": { grade: "2027학년도", tail: "축구부 체육특기자" },
+  "dreamcam-topteam": { grade: "U9(초3)·U10(초4)·U11(초5)", tail: "" },
+  "dreamcam-youth-cup-1": { grade: "유소년 축구팀", tail: "참가 인원 약 2,000명" },
+  "dreamcam-youth-cup-2": { grade: "유소년 축구팀", tail: "참가 인원 약 2,000명" },
+  "dreamcam-u11-sido": { grade: "U11(초5)", tail: "전국 시도 대표 유소년" },
+  "theyouthfield-showcase": { grade: "U13(중1) 중심", tail: "전국 유소년" },
+  "umbro-godazi": { grade: "U-9 중심 (2026 선발)", tail: "2기는 초4 약 3,000명을 지켜 12명 선발" },
+  "barca-korea": { grade: "유소년 (FC바르셀로나 공인 코치진)", tail: "" },
+  "barca-usa-winter": { grade: "남자 10~17세 (2009~2016년생)", tail: "" },
+  "kp5-spain": { grade: "미취학~고2 전 연령", tail: "스페인 현지 클럽 활동" },
+  "hiddenfc-audition": { grade: "2013~2015년생 남녀", tail: "KFA 1종 등록 선수 제외" }
+};
+
+
 function recruitAgeScoped() {
   return MEDIA_ITEMS.filter(function (m) { return m.cat !== "media" && ageMatches(m.ages, activeAge); });
 }
@@ -45977,9 +46081,15 @@ function mediaCard(m) {
   const st = mediaStatusView(m);
   const linksHtml = m.links.map(function (l) { return extLink(l.url, l.label); }).join("");
   const whenK = "qk-" + st.point;
-  return '<div class="m-card" data-cat="' + m.cat + '" data-status="' + m.status + '">' +
+  const gr = m.cat !== "media" ? RECRUIT_GRADE[m.id] : null;
+  const subHtml = gr
+    ? '<div class="m-sub m-sub-grade"><span class="m-grade"><span class="m-grade-k">대상</span>' + esc(gr.grade) + "</span>" +
+      (gr.tail ? '<span class="m-tail">' + esc(gr.tail) + "</span>" : "") +
+      (m.where ? '<span class="m-where">' + esc(m.where) + "</span>" : "") + "</div>"
+    : '<div class="m-sub">' + esc(m.target) + " · " + esc(m.where) + "</div>";
+  return '<div class="m-card" data-cat="' + m.cat + '" data-status="' + m.status + '"' + (m.cat !== "media" ? ' data-rtype="' + recruitTypeOf(m) + '"' : "") + '>' +
     '<div class="row-top m-top">' +
-      '<div class="m-head-main"><div class="m-title">' + esc(m.title) + '</div><div class="m-sub">' + esc(m.target) + " · " + esc(m.where) + "</div></div>" +
+      '<div class="m-head-main"><div class="m-title">' + esc(m.title) + '</div>' + subHtml + '</div>' +
       '<span class="tag m-status ' + st.cls + '">' + esc(st.text) + "</span>" +
     "</div>" +
     '<div class="quick-grid">' +
@@ -45992,11 +46102,22 @@ function mediaCard(m) {
   "</div>";
 }
 
+function renderRecruitTypeChips() {
+  const box = document.getElementById("recruitTypeChips");
+  if (!box) return;
+  const scoped = recruitAgeScoped();
+  box.innerHTML = '<span class="chip-row-label" aria-hidden="true">유형</span>' + RECRUIT_TYPE_CHIPS.map(function (c) {
+    const n = scoped.filter(RECRUIT_TYPE_FILTERS[c.key] || RECRUIT_TYPE_FILTERS.all).length;
+    const on = activeRecruitType === c.key;
+    return '<button class="chip' + (on ? " active" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-recruittype="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.label) + " " + n + "</button>";
+  }).join("");
+}
+
 function renderRecruitChips() {
   const box = document.getElementById("recruitChips");
   if (!box) return;
-  const scoped = recruitAgeScoped();
-  box.innerHTML = RECRUIT_CHIPS.map(function (c) {
+  const scoped = recruitAgeScoped().filter(RECRUIT_TYPE_FILTERS[activeRecruitType] || RECRUIT_TYPE_FILTERS.all);
+  box.innerHTML = '<span class="chip-row-label" aria-hidden="true">상태</span>' + RECRUIT_CHIPS.map(function (c) {
     const n = scoped.filter(RECRUIT_STATUS_FILTERS[c.key] || RECRUIT_STATUS_FILTERS.all).length;
     const on = activeRecruitFilter === c.key;
     if (n === 0 && !on) return "";
@@ -46037,12 +46158,13 @@ function matchMediaItem(m, q) {
 function renderRecruit() {
   renderRecruitMultiNote();
   const scoped = recruitAgeScoped();
+  const typed = scoped.filter(RECRUIT_TYPE_FILTERS[activeRecruitType] || RECRUIT_TYPE_FILTERS.all);
   const q = recruitQuery();
   const searching = q.length > 0;
   const closedChip = activeRecruitFilter === "closed";
   let filtered;
-  if (searching) filtered = sortRecruitItems(scoped.filter(function (m) { return matchMediaItem(m, q); }));
-  else filtered = sortRecruitItems(scoped.filter(RECRUIT_STATUS_FILTERS[activeRecruitFilter] || RECRUIT_STATUS_FILTERS.all));
+  if (searching) filtered = sortRecruitItems(typed.filter(function (m) { return matchMediaItem(m, q); }));
+  else filtered = sortRecruitItems(typed.filter(RECRUIT_STATUS_FILTERS[activeRecruitFilter] || RECRUIT_STATUS_FILTERS.all));
   /* 2026-12-29 UX6: 기본 화면에는 진행 중·모집 중·예정·상시만. 마감·종료는 접힌 아코디언으로.
      · '마감(참고)' 칩을 누르면 마감·종료만 본문에 표시 · 검색 중에는 아코디언 자동 펼침 */
   const live = (searching || !closedChip) ? filtered.filter(function (m) { return mediaStatusKey(m) !== "closed"; }) : filtered;
@@ -46056,7 +46178,11 @@ function renderRecruit() {
   const sum = document.getElementById("recruitAgeSummary");
   if (sum) {
     const chip = RECRUIT_CHIPS.filter(function (c) { return c.key === activeRecruitFilter; })[0];
-    const chipNote = activeRecruitFilter === "all" ? "" : " · " + esc(chip ? chip.label : "") + "만";
+    const tchip = RECRUIT_TYPE_CHIPS.filter(function (c) { return c.key === activeRecruitType; })[0];
+    const notes = [];
+    if (activeRecruitType !== "all") notes.push(esc(tchip ? tchip.label : ""));
+    if (activeRecruitFilter !== "all") notes.push(esc(chip ? chip.label : ""));
+    const chipNote = notes.length ? " · " + notes.join(" · ") + "만" : "";
     sum.innerHTML = "<strong>" + esc(AGE_LABELS[activeAge]) + "</strong> 모집·캠프 " + scoped.length + "건" + (searching ? " · 검색 결과 " + filtered.length + "건" : chipNote);
   }
   const closedBox = document.getElementById("recruitClosed");
@@ -46191,6 +46317,7 @@ function setAge(age) {
   renderU12Teams();
   renderU18Teams();
   renderFees();
+  renderRecruitTypeChips();
   renderRecruitChips();
   renderRecruit();
   renderChannel();
@@ -46284,6 +46411,16 @@ document.getElementById("feeRegionChips").addEventListener("click", function (e)
   setRegion(activeRegion === key ? "all" : key);
 });
 
+document.getElementById("recruitTypeChips").addEventListener("click", function (e) {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  const key = btn.dataset.recruittype;
+  activeRecruitType = (key === "all" || activeRecruitType === key) ? "all" : key;
+  renderRecruitTypeChips();
+  renderRecruitChips();
+  renderRecruit();
+});
+
 document.getElementById("recruitChips").addEventListener("click", function (e) {
   const btn = e.target.closest(".chip");
   if (!btn) return;
@@ -46304,6 +46441,7 @@ renderFees();
 renderU12Teams();
 renderU18Teams();
 renderU12Tournaments();
+renderRecruitTypeChips();
 renderRecruitChips();
 renderRecruit();
 renderChannel();
@@ -59515,6 +59653,8 @@ function goRecruitById(id) {
     if (AGE_KEYS.indexOf(need) !== -1) setAge(need);
   }
   activeRecruitFilter = "all";
+  activeRecruitType = "all";
+  renderRecruitTypeChips();
   renderRecruitChips();
   renderRecruit();
   var cards = document.querySelectorAll("#recruitGrid .m-card, #recruitClosedGrid .m-card");
@@ -59654,6 +59794,8 @@ function renderHomeMyTeam() {
   }
   var regLabel = regKeys.map(function (k) { return REGION_LABELS[k] || k; }).join("·") || regTokens.join("·");
   var isSeoul = regKeys.indexOf("seoul") !== -1;
+  var hasProYouth = false;
+  for (var p0 = 0; p0 < teams.length; p0++) { if (teamEmblemKind(teams[p0]) === "pro") { hasProYouth = true; break; } }
   var ageTag = AGE_SCHED_TAGS[age] || "";
   var ageLabel = AGE_LABELS[age] || age;
   var lines = [];
@@ -59666,7 +59808,7 @@ function renderHomeMyTeam() {
     for (var b = 0; b < teams.length; b++) { rg18 = hmtLeagueRegion(teams[b].name, SEOUL_U18_LEAGUE_2027); if (rg18) break; }
     lines.push({ tag: "편성표", title: "2027 전반기 전국 고등 축구리그 [서울] 권역편성표", sub: rg18 ? ("우리 팀 권역 " + rg18 + "권역 · " + tot18.regions + "권역 " + tot18.teams + "팀") : (tot18.regions + "권역 " + tot18.teams + "팀 · 서울 고등"), act: "goSeoulLeague('u18','')" });
   }
-  if (age === "u15" && typeof KLEAGUE_JUNIOR_U15_2027 !== "undefined") {
+  if (age === "u15" && hasProYouth && typeof KLEAGUE_JUNIOR_U15_2027 !== "undefined") {
     var kjN = 0;
     (KLEAGUE_JUNIOR_U15_2027.regions || []).forEach(function (rr) { kjN += (rr.teams || []).length; });
     lines.push({ tag: "편성표", title: "2027 중등 K리그주니어 A·B·C권역 편성표", sub: "전국 U-15 " + kjN + "팀 · K리그 유스", act: "goSeoulLeague('u15','kleagueJuniorCard')" });
@@ -59708,7 +59850,7 @@ function renderHomeMyTeam() {
     }).join("") + "</div>";
   }
   if (ups.length) {
-    html += '<div class="hmt-sec"><div class="hmt-sec-t">다가오는 확정 대회 <span>' + esc(ageLabel) + ' · 가까운 순</span></div>' + ups.map(function (t) {
+    html += '<div class="hmt-sec"><div class="hmt-sec-t">다가오는 ' + esc(ageLabel) + ' 전국 확정 대회 (참고) <span>참가 여부는 구단 확인</span></div>' + ups.map(function (t) {
       var aw = (typeof schedAwayId === "function" && schedAwayId(t)) || "";
       var dd = schedDdayText(t) || "";
       var ddCls = (dd === "D-DAY" || dd === "진행 중") ? " now" : "";
