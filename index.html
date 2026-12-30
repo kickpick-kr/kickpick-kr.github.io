@@ -1242,20 +1242,22 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .away-tip strong { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 800; color: var(--em-dark); }
 
 /* ---------- 동계전지훈련 준비물 체크리스트 ---------- */
-.wc-card { margin-bottom: 12px; min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.wc-card { margin-bottom: 12px; min-width: 0; max-width: 100%; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; transition: background-color 140ms ease, border-color 140ms ease; }
+.wc-card:focus-within { border-color: #6EE7B7; }
+@media (hover: hover) { .wc-card:hover { background: #D1FAE5; border-color: #6EE7B7; } }
 .wc-head { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 64px; padding: 14px 15px 13px; border: 0; background: transparent; color: inherit; text-align: left; font-family: inherit; cursor: pointer; }
 .wc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
 .wc-sum { min-width: 0; flex: 1 1 auto; font-size: 15.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
-.wc-title { color: var(--text); }
+.wc-title { color: #0F172A; }
 .wc-sep { color: var(--faint); font-weight: 600; }
 .wc-count { color: var(--em-dark); font-weight: 800; white-space: nowrap; }
 .wc-card.done .wc-count { color: var(--green); }
 .wc-toggle { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; min-height: 32px; font-size: 13.5px; font-weight: 700; color: var(--em-dark); white-space: nowrap; }
 .wc-chev { transition: transform 160ms ease-out; }
 .wc-card.open .wc-chev { transform: rotate(180deg); }
-.wc-bar { display: block; height: 6px; margin-top: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.wc-bar { display: block; height: 6px; margin-top: 10px; border-radius: 999px; background: rgba(4, 120, 87, 0.12); overflow: hidden; }
 .wc-bar-fill { display: block; width: 0; height: 100%; border-radius: 999px; background: var(--em); transition: width 220ms ease-out; }
-.wc-body { padding: 2px 12px 12px; border-top: 1px solid var(--line); }
+.wc-body { padding: 2px 12px 12px; border-top: 1px solid #A7F3D0; }
 .wc-body[hidden] { display: none; }
 .wc-body:not([hidden]) { animation: detailIn 180ms ease-out; }
 .wc-groups { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -1265,6 +1267,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .wc-item { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 48px; padding: 10px 11px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--fill-2); color: var(--text); font-family: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.45; text-align: left; cursor: pointer; }
 .wc-item + .wc-item { margin-top: 6px; }
 .wc-item[aria-checked="true"] { background: var(--em-tint); border-color: var(--em-line); }
+.wc-card .wc-item[aria-checked="true"] { background: #D1FAE5; }
 .wc-box { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 2px solid #9CA3AF; border-radius: 6px; background: var(--card); color: transparent; font-size: 13px; font-weight: 800; line-height: 1; }
 .wc-item[aria-checked="true"] .wc-box { border-color: var(--em); background: var(--em); color: #FFFFFF; }
 .wc-label { min-width: 0; overflow-wrap: anywhere; }
