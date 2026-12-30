@@ -1471,7 +1471,7 @@ html[data-tab="home"] .hero-search { display: none; }
       <span class="hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3.2 2.3-1.2 3.7h-4L8.8 9.3z"/><path d="M12 3v4M4.2 9.6l4.6-.3M19.8 9.6l-4.6-.3M6.8 18.6l3.2-5.6M17.2 18.6l-3.2-5.6"/></svg></span>
       <div class="hero-titles">
         <div class="hero-name-row"><p class="hero-sub">KICKPICK</p><h1>킥픽</h1></div>
-        <p class="hero-desc"><b>전국 유소년 축구 1,075팀 · 무료</b></p>
+        <p class="hero-desc"><b>유소년 축구 정보 · 가입 없이 한번에</b></p>
       </div>
     </div>
     <div class="hero-search search-wrap" id="globalSearchWrap">
@@ -53377,7 +53377,7 @@ function renderAway() {
   const input = document.getElementById("awaySearch");
   const q = String((input && input.value) || "").trim().toLowerCase();
   const searching = q.length > 0;
-  const filtered = AWAY_GUIDES.filter(function (g) { return awayMatches(g, q); });
+  const filtered = AWAY_GUIDES.filter(function (g) { return awayMatches(g, q); }).sort(function (a, b) { return a.city.localeCompare(b.city, "ko"); });
   const cnt = document.getElementById("awayCountText");
   if (cnt) cnt.textContent = filtered.length + "곳 대회장 표시 중";
   const note = document.getElementById("awaySearchNote");
