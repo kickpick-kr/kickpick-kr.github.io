@@ -41,6 +41,7 @@
    ===================================================================== */
 :root {
   color-scheme: light;
+  --nav-h: 143px; /* sticky 내비 실제 높이(JS ResizeObserver가 측정해 덮어씀) */
   --bg: #F6F8F7;
   --card: #FFFFFF;
   --text: #111827;
@@ -109,6 +110,7 @@ html {
   max-width: 100vw;
   overflow-x: clip;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h, 143px) + 8px);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -310,10 +312,10 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   padding: 4px 2px;
   border: 0;
   background: transparent;
-  color: #5F6B7C;
+  color: #334155;
   font-family: inherit;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.03em;
   white-space: normal;
@@ -334,10 +336,10 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   border-radius: 999px;
   background: transparent;
 }
-/* 2026-12-30 상단 8탭 위계: 활성 탭만 딥 에메랄드+굵게, 나머지는 차분한 회색 */
+/* 2026-12-30 상단 8탭 위계: 활성 탭은 딥 에메랄드+굵게, 비활성 7탭은 진한 슬레이트(#334155·600)로 또렷하게 */
 .tab.active { color: var(--em-dark); font-weight: 800; box-shadow: 0 1px 0 var(--em-dark); }
 .tab.active::after { background: var(--em-dark); }
-.tab:hover, .tab:focus-visible { color: #334155; }
+.tab:hover, .tab:focus-visible { color: #1E293B; }
 .tab.active:hover, .tab.active:focus-visible { color: var(--em-dark); }
 @media (max-width: 370px) {
   .tab { font-size: 12.5px; letter-spacing: -0.035em; }
@@ -400,7 +402,6 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   margin: 0 0 12px;
   min-width: 0;
   max-width: 100%;
-  scroll-margin-top: 152px;
 }
 .filter-toggle {
   flex: 0 1 auto;
@@ -533,7 +534,6 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   background: var(--card);
   box-shadow: var(--shadow);
   min-width: 0;
-  scroll-margin-top: 152px;
 }
 .filter-panel[hidden] { display: none; }
 .filter-panel .chip-hint:last-child { margin-bottom: 0; }
@@ -652,7 +652,6 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   font-size: 13px;
   line-height: 1.4;
   color: var(--faint);
-  scroll-margin-top: 152px;
 }
 .list-meta > span:first-child { color: var(--quiet); font-weight: 700; }
 .list-meta .sched-legend { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
@@ -1217,6 +1216,23 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 /* ---------- 원정 가이드 ---------- */
 .away-card { min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .away-card.open { border-color: var(--em-line); box-shadow: var(--shadow-md); }
+/* 2026-12-30 원정 30도시 카드 은은한 2톤 교차 배경 — 모바일 1열 홀/짝 · PC 2열(>=720px) 체커보드, 열린 카드 가독성 유지 */
+@media (max-width: 719px) {
+  #awayGrid .away-card:nth-child(even) { background: #F4F9F6; border-color: #D8EAE0; }
+  #awayGrid .away-card:nth-child(even) .pl-item,
+  #awayGrid .away-card:nth-child(even) .away-extra { background: #FFFFFF; }
+  #awayGrid .away-card:nth-child(even) .away-tip { background: #FFFFFF; border: 1px solid var(--em-line); }
+  #awayGrid .away-card:nth-child(even) .away-cta-row { border-top-color: #D8EAE0; }
+}
+@media (min-width: 720px) {
+  #awayGrid .away-card:nth-child(4n+2), #awayGrid .away-card:nth-child(4n+3) { background: #F4F9F6; border-color: #D8EAE0; }
+  #awayGrid .away-card:nth-child(4n+2) .pl-item, #awayGrid .away-card:nth-child(4n+2) .away-extra,
+  #awayGrid .away-card:nth-child(4n+3) .pl-item, #awayGrid .away-card:nth-child(4n+3) .away-extra { background: #FFFFFF; }
+  #awayGrid .away-card:nth-child(4n+2) .away-tip, #awayGrid .away-card:nth-child(4n+3) .away-tip { background: #FFFFFF; border: 1px solid var(--em-line); }
+  #awayGrid .away-card:nth-child(4n+2) .away-cta-row, #awayGrid .away-card:nth-child(4n+3) .away-cta-row { border-top-color: #D8EAE0; }
+}
+#awayGrid .away-card.open { border-color: var(--em-line); }
+@media (hover: hover) { #awayGrid .away-card:hover { border-color: var(--em-line); } }
 .away-head-wrap { width: 100%; min-width: 0; max-width: 100%; padding: 15px 15px 13px; }
 .away-head { width: 100%; min-width: 0; max-width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font-family: inherit; cursor: pointer; display: block; }
 .away-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px 8px; min-width: 0; }
@@ -1348,7 +1364,7 @@ body.modal-open { overflow: hidden; }
   .tab, .tab:nth-child(-n+4), .tab.active, .tab:nth-child(-n+4).active { grid-column: auto; box-shadow: none; }
   .tab { padding: 4px 4px; font-size: 14px; letter-spacing: -0.02em; }
   .tab::after { left: 12px; right: 12px; }
-  .filter-bar, .filter-panel, .list-meta { scroll-margin-top: 120px; }
+  html { --nav-h: 101px; }
   .report-actions .cta { flex: 1 1 170px; }
 }
 
@@ -58458,6 +58474,12 @@ document.getElementById("awayChips").addEventListener("click", function (e) {
   resetSearchInput("awaySearch");
   renderAwayChips();
   renderAway();
+  /* 2026-12-30: 지역 칩을 누른 뒤 칩 줄이 sticky 헤더 밑에 반쯤 걸쳐 있으면 헤더 바로 아래로 온전히 보이게 정리 */
+  var box = document.getElementById("awayChips");
+  var nav = document.getElementById("navBar");
+  if (box && nav && box.getBoundingClientRect().top < nav.getBoundingClientRect().bottom + 4) {
+    try { box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) { try { box.scrollIntoView(true); } catch (e3) {} }
+  }
 });
 
 bindSearchClear("awaySearch", "awaySearchClear", onAwaySearchInput);
@@ -58847,6 +58869,17 @@ renderTeamRegionChips = function () {
   }
   /* 탭·연령 버튼을 깊이 스크롤한 상태에서 눌러도 전환된 화면 첫 부분이 보이도록 sticky 내비 위치로 스크롤 */
   var navBar = document.getElementById("navBar");
+  /* 2026-12-30 sticky 헤더 실제 높이를 --nav-h 로 반영 → scroll-padding-top·scrollIntoView·지역 칩 이동이 헤더에 가리지 않게 */
+  function syncNavHeight() {
+    if (!navBar) return;
+    var h = Math.round(navBar.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--nav-h", h + "px");
+  }
+  syncNavHeight();
+  window.addEventListener("resize", syncNavHeight);
+  window.addEventListener("load", syncNavHeight);
+  if (typeof ResizeObserver !== "undefined") { try { new ResizeObserver(syncNavHeight).observe(navBar); } catch (e) {} }
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) { try { document.fonts.ready.then(syncNavHeight); } catch (e) {} }
   function scrollNavTop() {
     if (!navBar) return;
     var top = navBar.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
