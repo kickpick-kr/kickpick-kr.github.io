@@ -1943,6 +1943,30 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform 160ms ease-out;
 }
+
+/* ===== 2026-12-31 UX6: ① 팀명 나이 토큰·긴 이름 줄바꿈 ② 회비 확인 중 ③ 원정 ★ 즐겨찾기 ④ 주요 성적 불릿 ===== */
+.tn-txt .tn-age { white-space: nowrap; }
+@media (max-width: 520px) { .tc-top.tc-long .tc-title { flex: 1 1 100%; } }
+@media (max-width: 380px) { .tc-top.tc-xlong .team-name { font-size: 15px; letter-spacing: -0.03em; } }
+.kv-bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.kv-bullets li { position: relative; margin: 0; padding: 0 0 0 12px; font-size: 14.5px; line-height: 1.52; color: var(--body); overflow-wrap: anywhere; }
+.kv-bullets li::before { content: ""; position: absolute; left: 1px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--dot-result, #F59E0B); }
+.kv-bullets li.kv-b-note { color: var(--muted); }
+.kv-bullets li.kv-b-note::before { background: var(--faint, #94A3B8); }
+.away-card { position: relative; }
+.away-card .away-top { padding-right: 32px; }
+.away-fav-btn { z-index: 3; }
+.away-fav-bar { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; margin: 0 0 10px; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.away-fav-bar::-webkit-scrollbar { display: none; }
+.away-fav-bar[hidden] { display: none !important; }
+.away-fav-label { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; line-height: 1.3; color: var(--em-dark); white-space: nowrap; }
+.away-fav-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; min-height: 36px; padding: 0 12px; border: 1px solid var(--em-line); border-radius: 999px; background: #FFFFFF; color: var(--em-ink); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+.away-fav-chip .afs { color: var(--amber); font-size: 12px; line-height: 1; }
+.away-fav-chip:active { background: var(--em-tint); }
+@media (hover: hover) { .away-fav-chip:hover { border-color: var(--em); background: var(--em-tint); } }
+.home-awayfav-card { margin: 0 0 10px; padding: 10px 12px 11px; background: var(--card); border: 1px solid var(--em-line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; max-width: 100%; }
+.home-awayfav-card[hidden] { display: none !important; }
+.home-awayfav-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; min-width: 0; }
 </style>
 </head>
 <body>
@@ -2034,6 +2058,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       </div>
     </section>
 
+    <section class="home-awayfav-card" id="homeAwayFav" aria-labelledby="homeAwayFavTitle" hidden></section>
     <section class="home-myteam-card" id="homeMyTeam" aria-labelledby="homeMyTeamTitle" hidden></section>
   </section>
 
@@ -2503,6 +2528,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <span>2026-12-30 지도·공개 자료 기준</span>
     </div>
 
+    <div class="away-fav-bar" id="awayFavBar" hidden aria-label="즐겨찾기 도시"></div>
     <div class="grid" id="awayGrid"></div>
 
     <div class="info-card">
@@ -44901,15 +44927,151 @@ function extKind(url) {
   const u = String(url || "").toLowerCase();
   if (u.indexOf("instagram.com") !== -1) return "ext-ig";
   if (u.indexOf("youtube.com") !== -1 || u.indexOf("youtu.be") !== -1) return "ext-yt";
-  if (u.indexOf("map.naver.com") !== -1 || u.indexOf("naver.me") !== -1 || u.indexOf("maps.google.") !== -1 || u.indexOf("google.com/maps") !== -1 || u.indexOf("place.map.kakao.com") !== -1 || u.indexOf("map.kakao.com") !== -1) return "ext-map";
+  if (u.indexOf("map.naver.com") !== -1 || u.indexOf("m.map.naver.com") !== -1 || u.indexOf("naver.me") !== -1 || u.indexOf("maps.google.") !== -1 || u.indexOf("google.com/maps") !== -1 || u.indexOf("place.map.kakao.com") !== -1 || u.indexOf("map.kakao.com") !== -1) return "ext-map";
   return "ext-web";
 }
 function extHost(url) {
   const m = String(url || "").match(/^https?:\/\/([^\/?#]+)/i);
   return m ? m[1].replace(/^www\./i, "") : "출처";
 }
+/* ===== 2026-12-31 UX6 helpers ===== */
+/* ① 네이버 지도 링크: 모바일(≤719px)에서는 실제 검색 결과가 열리는 m.map.naver.com/search?query= 로 연결하고,
+      PC(≥720px)에서는 기존 map.naver.com/p/search/ 를 그대로 둔다.
+      (기존 주소는 모바일에서 m.map.naver.com/appLink.naver 앱 설치 안내로 넘어가 지도가 열리지 않음 — 2026-12-31 실측) */
+function kpIsMobileMap() {
+  try { return window.matchMedia ? window.matchMedia("(max-width: 719px)").matches : (window.innerWidth || 1024) < 720; }
+  catch (e) { return (window.innerWidth || 1024) < 720; }
+}
+function kpMobileNaverMapUrl(url) {
+  var u = String(url || "");
+  var m = u.match(/^https?:\/\/map\.naver\.com\/p\/search\/(.+)$/);
+  if (!m) return u;
+  return "https://m.map.naver.com/search?query=" + m[1];
+}
+function kpMapUrl(url) {
+  var u = String(url || "");
+  if (u.indexOf("map.naver.com/p/search/") === -1) return u;
+  return kpIsMobileMap() ? kpMobileNaverMapUrl(u) : u;
+}
+/* ④ 회비 확인 날짜: 회비 출처(feeTag)나 회비 상세(feeDetail)에 실제 확인 날짜가 명시된 데이터만 반환 — 없으면 "" (추측 금지) */
+function teamFeeCheckDate(t) {
+  if (!t) return "";
+  var tag = String(t.feeTag || "");
+  var m = tag.match(/(20\d\d)\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})/);
+  if (m) return m[1] + "." + ("0" + m[2]).slice(-2) + "." + ("0" + m[3]).slice(-2);
+  m = tag.match(/(20\d\d)\s*[-./]\s*(\d{1,2})(?!\s*[-./]?\s*\d)(?:\s*확인|\s*기준|\s*\)|\s*·|\s*$)/);
+  if (m) return m[1] + "." + ("0" + m[2]).slice(-2);
+  var det = String(t.feeDetail || "");
+  m = det.match(/(20\d\d)\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})\s*(?:확인|기준)/);
+  if (m) return m[1] + "." + ("0" + m[2]).slice(-2) + "." + ("0" + m[3]).slice(-2);
+  return "";
+}
+/* ⑤ 우상단 배지와 본문 '회비 …' pill이 같은 뜻인지 판별 */
+function teamBadgeDupFee(t) {
+  var pill = teamFeePill(t);
+  if (!pill) return false;
+  var b = String((t && t.badge && t.badge.text) || "").trim();
+  if (!b) return false;
+  function nrm(x) { return String(x).replace(/[\s()·\/,\-~]/g, "").replace(/회비/g, ""); }
+  var nb = nrm(b), np = nrm(pill);
+  if (!nb || !np) return false;
+  return nb.indexOf(np) !== -1 || np.indexOf(nb) !== -1;
+}
+/* ⑤ 팀명: U12·U15·U18·U-12·U-15·U-18 토큰은 중간에서 절대 쪼개지지 않게 nowrap span + 앞에 공백이 없으면 wbr */
+var KP_AGE_TOKEN_RE = /U-?1[258]/g;
+function kpTeamNameHtml(name) {
+  var s = String(name == null ? "" : name);
+  var out = "", last = 0, m;
+  KP_AGE_TOKEN_RE.lastIndex = 0;
+  while ((m = KP_AGE_TOKEN_RE.exec(s))) {
+    out += esc(s.slice(last, m.index));
+    if (m.index > 0 && !/\s$/.test(s.slice(0, m.index))) out += "<wbr>";
+    out += '<span class="tn-age">' + esc(m[0]) + "</span>";
+    last = m.index + m[0].length;
+  }
+  out += esc(s.slice(last));
+  return out;
+}
+/* ⑤ 390·360px 카드에서 오른쪽 배지와 나란히 두면 2~3줄로 쏠리는 긴 이름 → 모바일에서만 제목이 한 줄 전체 폭을 쓰게 한다 */
+function kpTeamNameIsLong(name) {
+  var s = String(name || "").replace(/\s+/g, "");
+  var w = 0;
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charCodeAt(i);
+    if (c >= 0xAC00 && c <= 0xD7A3) w += 1.0;
+    else if (c >= 0x3130 && c <= 0x318F) w += 1.0;
+    else if (c >= 0x4E00 && c <= 0x9FFF) w += 1.0;
+    else if (c >= 48 && c <= 57) w += 0.62;
+    else if (c >= 65 && c <= 90) w += 0.68;
+    else if (c >= 97 && c <= 122) w += 0.56;
+    else w += 0.45;
+  }
+  return w >= 9.3;
+}
+function kpTeamNameIsXLong(name) {
+  var s = String(name || "").replace(/\s+/g, "");
+  var w = 0;
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charCodeAt(i);
+    if (c >= 0xAC00 && c <= 0xD7A3) w += 1.0;
+    else if (c >= 0x3130 && c <= 0x318F) w += 1.0;
+    else if (c >= 0x4E00 && c <= 0x9FFF) w += 1.0;
+    else if (c >= 48 && c <= 57) w += 0.62;
+    else if (c >= 65 && c <= 90) w += 0.68;
+    else if (c >= 97 && c <= 122) w += 0.56;
+    else w += 0.45;
+  }
+  return w >= 14;
+}
+/* ⑥ 긴 '주요 성적'(120자 이상) 문장·연도 단위 불릿 분리 — 원본 문자열은 자르지 않고 구분 지점에서만 나눈다 */
+function kpSplitSentences(line) {
+  var parts = [], start = 0, n = line.length;
+  for (var i = 0; i < n - 1; i++) {
+    var ch = line.charAt(i);
+    if ((ch === "." || ch === "!" || ch === "?") && /\s/.test(line.charAt(i + 1))) {
+      var j = i + 1;
+      while (j < n && /\s/.test(line.charAt(j))) j++;
+      if (j < n) { parts.push(line.slice(start, i + 1)); start = j; i = j - 1; }
+    }
+  }
+  parts.push(line.slice(start));
+  return parts;
+}
+function kpSplitCommaYear(c) {
+  var out = [], start = 0, re = /,\s+(?=(?:19|20)\d\d\s*[^\d\s])/g, m;
+  while ((m = re.exec(c))) { out.push(c.slice(start, m.index)); start = m.index + m[0].length; }
+  out.push(c.slice(start));
+  return out;
+}
+function kpResultBullets(plain) {
+  var s = String(plain || "").trim();
+  if (s.length < 120) return null;
+  var chunks = [];
+  s.split(/\s+(?=※)/).forEach(function (part) {
+    kpSplitSentences(part.trim()).forEach(function (x) { if (x.trim()) chunks.push(x.trim()); });
+  });
+  var out = [];
+  chunks.forEach(function (c) {
+    var segs = kpSplitCommaYear(c);
+    (segs.length >= 2 ? segs : [c]).forEach(function (p) {
+      p = p.trim();
+      if (!p) return;
+      if (p.length >= 90 && p.indexOf(" · ") !== -1) {
+        p.split(" · ").forEach(function (q) { q = q.trim(); if (q) out.push(q); });
+      } else out.push(p);
+    });
+  });
+  return out.length >= 2 ? out : null;
+}
+function kpResultBodyHtml(plain) {
+  var b = kpResultBullets(plain);
+  if (!b) return esc(plain);
+  return '<ul class="kv-bullets">' + b.map(function (x) {
+    return '<li' + (/^※/.test(x) ? ' class="kv-b-note"' : '') + '>' + esc(x) + '</li>';
+  }).join("") + '</ul>';
+}
 function extLink(url, label) {
-  return '<a class="btn-link ext ' + extKind(url) + '" href="' + esc(String(url || "").trim()) + '" target="_blank" rel="noopener">' + esc(label) + '<span class="ext-ic" aria-hidden="true">↗</span></a>';
+  return '<a class="btn-link ext ' + extKind(url) + '" href="' + esc(kpMapUrl(String(url || "").trim())) + '" target="_blank" rel="noopener">' + esc(label) + '<span class="ext-ic" aria-hidden="true">↗</span></a>';
 }
 function telLink(phone) {
   return '<a class="btn-link tel" href="tel:' + esc(phone) + '">전화 ' + esc(phone) + "</a>";
@@ -45022,7 +45184,10 @@ function teamBadgesHtml(t, age) {
   else if (t.feePublic && fs && !/^비공개/.test(fs)) fee = '<span class="tc-badge fee public"><span class="tb-k">회비</span>' + esc(fs) + "</span>";
   else if (t.report) fee = '<span class="tc-badge fee report"><span class="tb-k">회비</span>참고 수치</span>';
   else if (fs && !/^비공개/.test(fs) && !/^미확인/.test(fs)) fee = '<span class="tc-badge fee public"><span class="tb-k">회비</span>' + esc(fs) + "</span>";
-  else fee = '<span class="tc-badge fee muted">회비 미확인</span>';
+  else {
+    const fcd = teamFeeCheckDate(t);
+    fee = '<span class="tc-badge fee muted">회비 확인 중' + (fcd ? ' · ' + esc(fcd) + ' 확인' : '') + '</span>';
+  }
   const ds = dormState(t);
   /* 2026-12-29 UX6: U-12 초등 카드에서는 '기숙사 미확인' 칸을 숨긴다(실제 기숙사 정보가 있는 예외 팀만 표시). U-15·U-18은 그대로. */
   const isU12 = age === "u12" || (age == null && !("dormKnown" in t));
@@ -45440,7 +45605,7 @@ function teamDetailHtml(items) {
     if (kvIsUnknown(raw)) { miss.push(meta.short); return; }
     const plain = it.html != null ? srcText(it.plain != null ? it.plain : raw) : srcText(raw);
     const wide = meta.wide || plain.length > 18;
-    const body = it.html != null ? it.html : esc(plain);
+    const body = it.html != null ? it.html : (it.key === "result" ? kpResultBodyHtml(plain) : esc(plain));
     cells.push('<div class="kv-item' + (wide ? " wide" : "") + '"><span class="kv-k ' + meta.cls + '">' + meta.label + '</span><div class="kv-v">' + body + "</div></div>");
   });
   let html = cells.join("");
@@ -45450,6 +45615,7 @@ function teamDetailHtml(items) {
 
 function teamBadgeHtml(t) {
   if (!t || !t.badge) return "";
+  if (teamBadgeDupFee(t)) return ""; /* 2026-12-31 UX6-5: 우상단 배지가 본문 회비 pill과 같은 뜻이면 중복 → 본문 pill만 유지 */
   var txt = String(t.badge.text || "");
   var cls = t.badge.cls;
   if (/회비 공개|전액지원|전액 무료지원/.test(txt)) cls = "indigo";
@@ -45469,8 +45635,8 @@ function teamCardU15(t, opt) {
   return '' +
     '<div class="team-card' + (isOpen ? " open" : "") + (ex ? " example" : "") + '" data-id="' + (ex ? "example-u15" : t.id) + '">' +
       '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="' + (ex ? "toggleExample('u15')" : "toggleCard('" + t.id + "')") + '">' +
-        '<span class="tc-top">' +
-          '<span class="tc-title"><span class="team-name">' + teamEmblemSvg(t) + '<span class="tn-txt">' + esc(t.name) + '</span></span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
+        '<span class="tc-top' + (kpTeamNameIsLong(t.name) ? " tc-long" : "") + (kpTeamNameIsXLong(t.name) ? " tc-xlong" : "") + '">' +
+          '<span class="tc-title"><span class="team-name">' + teamEmblemSvg(t) + '<span class="tn-txt">' + kpTeamNameHtml(t.name) + '</span></span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
           teamBadgeHtml(t) +
         "</span>" +
         '<span class="tc-badges">' + teamBadgesHtml(t) + "</span>" +
@@ -46394,8 +46560,8 @@ function teamCardU12(t, opt) {
   return '' +
     '<div class="team-card' + (isOpen ? " open" : "") + (ex ? " example" : "") + '" data-id="' + (ex ? "example-u12" : t.id) + '">' +
       '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="' + (ex ? "toggleExample('u12')" : "toggleU12Card('" + t.id + "')") + '">' +
-        '<span class="tc-top">' +
-          '<span class="tc-title"><span class="team-name">' + teamEmblemSvg(t) + '<span class="tn-txt">' + esc(t.name) + '</span></span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
+        '<span class="tc-top' + (kpTeamNameIsLong(t.name) ? " tc-long" : "") + (kpTeamNameIsXLong(t.name) ? " tc-xlong" : "") + '">' +
+          '<span class="tc-title"><span class="team-name">' + teamEmblemSvg(t) + '<span class="tn-txt">' + kpTeamNameHtml(t.name) + '</span></span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
           teamBadgeHtml(t) +
         "</span>" +
         '<span class="tc-badges">' + teamBadgesHtml(t) + "</span>" +
@@ -46512,8 +46678,8 @@ function teamCardU18(t, opt) {
   return '' +
     '<div class="team-card' + (isOpen ? " open" : "") + (ex ? " example" : "") + '" data-id="' + (ex ? "example-u18" : t.id) + '">' +
       '<button class="team-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="' + (ex ? "toggleExample('u18')" : "toggleU18Card('" + t.id + "')") + '">' +
-        '<span class="tc-top">' +
-          '<span class="tc-title"><span class="team-name">' + teamEmblemSvg(t) + '<span class="tn-txt">' + esc(t.name) + '</span></span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
+        '<span class="tc-top' + (kpTeamNameIsLong(t.name) ? " tc-long" : "") + (kpTeamNameIsXLong(t.name) ? " tc-xlong" : "") + '">' +
+          '<span class="tc-title"><span class="team-name">' + teamEmblemSvg(t) + '<span class="tn-txt">' + kpTeamNameHtml(t.name) + '</span></span><span class="team-sub">' + esc(t.region) + " · " + esc(t.type) + "</span></span>" +
           teamBadgeHtml(t) +
         "</span>" +
         '<span class="tc-badges">' + teamBadgesHtml(t) + "</span>" +
@@ -59389,6 +59555,70 @@ function renderAwayChips() {
   fitAwayChips();
 }
 
+/* ===== 2026-12-31 UX6-2: 원정 가이드 도시 ★ 즐겨찾기 (localStorage · 가입·서버비 0) ===== */
+var AWAY_FAV_KEY = "kickpick.awayFavs.v1";
+var awayFavStore = [];
+function awayFavLoad() {
+  awayFavStore = [];
+  try {
+    var raw = window.localStorage.getItem(AWAY_FAV_KEY);
+    if (!raw) return;
+    var arr = JSON.parse(raw);
+    if (Object.prototype.toString.call(arr) === "[object Array]") {
+      awayFavStore = arr.filter(function (x) { return typeof x === "string" && x.length > 0 && x.length < 80; });
+    }
+  } catch (e) {}
+}
+function awayFavSave() { try { window.localStorage.setItem(AWAY_FAV_KEY, JSON.stringify(awayFavStore)); } catch (e) {} }
+function awayFavHas(id) { return awayFavStore.indexOf(id) !== -1; }
+function awayFavCity(gid) {
+  for (var i = 0; i < AWAY_GUIDES.length; i++) if (AWAY_GUIDES[i].id === gid) return AWAY_GUIDES[i];
+  return null;
+}
+function awayFavBtnHtml(g) {
+  var on = awayFavHas(g.id);
+  return '<button class="fav-btn away-fav-btn' + (on ? " on" : "") + '" type="button" data-away-fav-id="' + esc(g.id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(g.city + (on ? " 즐겨찾기 도시에서 빼기" : " 즐겨찾기 도시로 저장")) + '" onclick="awayFavToggle(\'' + g.id + '\',event)">' + favStarSvg() + '</button>';
+}
+function awayFavToggle(id, ev) {
+  if (ev) { try { ev.stopPropagation(); } catch (e) {} try { ev.preventDefault(); } catch (e2) {} }
+  var city = awayFavCity(id);
+  if (!city) return;
+  var idx = awayFavStore.indexOf(id);
+  var on = idx === -1;
+  if (on) awayFavStore.push(id); else awayFavStore.splice(idx, 1);
+  awayFavSave();
+  var btns = document.querySelectorAll(".away-fav-btn");
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute("data-away-fav-id") !== id) continue;
+    btns[i].classList.toggle("on", on);
+    btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    btns[i].setAttribute("aria-label", city.city + (on ? " 즐겨찾기 도시에서 빼기" : " 즐겨찾기 도시로 저장"));
+  }
+  renderAwayFavBar();
+  renderHomeAwayFav();
+}
+function renderAwayFavBar() {
+  var bar = document.getElementById("awayFavBar");
+  if (!bar) return;
+  var items = awayFavStore.map(awayFavCity).filter(Boolean);
+  if (!items.length) { bar.hidden = true; bar.innerHTML = ""; return; }
+  bar.hidden = false;
+  bar.innerHTML = '<span class="away-fav-label"><span class="hmt-star" aria-hidden="true">★</span>즐겨찾기 도시</span>' + items.map(function (g) {
+    return '<button class="away-fav-chip" type="button" onclick="goAwayGuide(\'' + g.id + '\')"><span class="afs" aria-hidden="true">★</span>' + esc(g.city) + '</button>';
+  }).join("");
+}
+function renderHomeAwayFav() {
+  var box = document.getElementById("homeAwayFav");
+  if (!box) return;
+  var items = awayFavStore.map(awayFavCity).filter(Boolean);
+  if (!items.length) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = '<div class="home-fav-head"><h2 class="home-fav-title" id="homeAwayFavTitle"><span class="home-fav-star" aria-hidden="true">★</span>즐겨찾기 도시</h2><span class="home-fav-count">' + items.length + '곳</span></div>' +
+    '<div class="home-awayfav-list">' + items.map(function (g) {
+      return '<button class="away-fav-chip" type="button" onclick="goAwayGuide(\'' + g.id + '\')" aria-label="' + esc(g.city + " 원정 가이드 숙소·맛집·교통 열기") + '"><span class="afs" aria-hidden="true">★</span>' + esc(g.city) + '</button>';
+    }).join("") + "</div>";
+}
+
 /* 지역 칩 7개(전체+6지역)가 한 줄에 안 들어가면(360·390px·글씨 확대 등) 4+3 대칭 그리드로 폴백 */
 function fitAwayChips() {
   const box = document.getElementById("awayChips");
@@ -59401,7 +59631,7 @@ window.addEventListener("resize", fitAwayChips);
 
 function awayPlaceRow(p, showKind, cls) {
   var tags = (p.tags && p.tags.length) ? '<div class="pl-tags">' + p.tags.map(function (t) { return '<span class="pl-tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "";
-  var map = awayNaverUrl(p);
+  var map = kpMapUrl(awayNaverUrl(p));
   return '<div class="pl-item' + (cls ? " " + cls : "") + '">' +
     '<div class="pl-top"><span class="pl-name">' + esc(p.name) + "</span>" +
       '<span class="pl-side">' + (showKind && p.kind ? '<span class="pl-kind">' + esc(p.kind) + "</span>" : "") +
@@ -59457,8 +59687,8 @@ function awayCard(g, q) {
   var isOpen = awayOpenSet.has(g.id);
   var sights = g.sights || [];
   var nl = g.naverLinks || {};
-  var stayNaver = nl.stays || awayCityNaver(g.city, "숙소");
-  var foodNaver = nl.foods || awayCityNaver(g.city, "맛집");
+  var stayNaver = kpMapUrl(nl.stays || awayCityNaver(g.city, "숙소"));
+  var foodNaver = kpMapUrl(nl.foods || awayCityNaver(g.city, "맛집"));
   var hits = 0;
   if (q) {
     g.stays.concat(g.foods, sights).forEach(function (p) { if (awayPlaceHit(p, q)) hits++; });
@@ -59466,6 +59696,7 @@ function awayCard(g, q) {
   var line = esc(g.regionLabel) + " · " + esc(g.venue.name) + " · 숙소 " + g.stays.length + " · 맛집 " + g.foods.length +
     (sights.length ? " · 명소 " + sights.length : "") + (q ? " · 검색 일치 " + hits + "곳" : "");
   return '<div class="away-card' + (isOpen ? " open" : "") + '" data-id="' + g.id + '">' +
+    awayFavBtnHtml(g) +
     '<div class="away-head-wrap">' +
     '<button class="away-head" type="button" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleAwayCard(\'' + g.id + '\')">' +
       '<span class="away-top">' +
@@ -59513,9 +59744,11 @@ function renderAway() {
   }
   if (!filtered.length) {
     box.innerHTML = '<div class="empty">조건에 맞는 대회장이 없어요. 검색어나 지역 버튼을 바꿔 보세요.<div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetAwayFilters()">필터 초기화</button></div></div>';
+    try { renderAwayFavBar(); } catch (eF0) {}
     return;
   }
   box.innerHTML = filtered.map(function (g) { return awayCard(g, q); }).join("");
+  try { renderAwayFavBar(); } catch (eF) {}
 }
 
 function toggleAwayCard(id) {
@@ -59546,8 +59779,10 @@ document.getElementById("awayChips").addEventListener("click", function (e) {
 
 bindSearchClear("awaySearch", "awaySearchClear", onAwaySearchInput);
 bindSearchClear("rankSearch", "rankSearchClear", onRankSearchInput);
+awayFavLoad();
 renderAwayChips();
 renderAway();
+renderAwayFavBar();
 
 /* ===== 원정 가이드 상단 · 동계전지훈련 준비물 체크리스트 (2026-12-27 추가) =====
    항목 20가지(4묶음 × 5)는 인스타 카드뉴스(post4)와 같은 목록.
@@ -60599,7 +60834,7 @@ function renderHomeFavs() {
     var tm = shown[j];
     var safeId = String(tm.id).replace(/[^A-Za-z0-9_-]/g, "");
     html += '<button class="home-fav-item" type="button" onclick="goFavTeam(\'' + age + '\',\'' + safeId + '\')" aria-label="' + esc(tm.name + " 팀·클럽에서 보기") + '">' +
-      '<span class="hf-main"><span class="hf-name">' + teamEmblemSvg(tm, "sm") + '<span class="tn-txt">' + esc(tm.name) + '</span></span><span class="hf-sub">' + esc(tm.region) + " · " + esc(tm.type) + '</span></span>' +
+      '<span class="hf-main"><span class="hf-name">' + teamEmblemSvg(tm, "sm") + '<span class="tn-txt">' + kpTeamNameHtml(tm.name) + '</span></span><span class="hf-sub">' + esc(tm.region) + " · " + esc(tm.type) + '</span></span>' +
       '<span class="hf-arrow" aria-hidden="true">›</span>' +
       '</button>';
   }
@@ -60693,7 +60928,7 @@ function renderHomeMyTeam() {
   if (!lines.length) { box.hidden = true; box.innerHTML = ""; return; }
   var html = '<div class="hmt-head"><h2 class="hmt-title" id="homeMyTeamTitle"><span class="hmt-star" aria-hidden="true">★</span>우리 팀 맞춤</h2>' +
     '<span class="hmt-meta">' + esc((regLabel ? regLabel + " · " : "") + ageLabel + " · " + teams.length + "팀") + "</span></div>" +
-    '<div class="hmt-teams">' + teams.slice(0, 2).map(function (t) { return '<span class="hmt-team">' + teamEmblemSvg(t, "xs") + '<span class="tn-txt">' + esc(t.name) + "</span></span>"; }).join("") +
+    '<div class="hmt-teams">' + teams.slice(0, 2).map(function (t) { return '<span class="hmt-team">' + teamEmblemSvg(t, "xs") + '<span class="tn-txt">' + kpTeamNameHtml(t.name) + "</span></span>"; }).join("") +
     (teams.length > 2 ? '<span class="hmt-more">+' + (teams.length - 2) + "</span>" : "") + "</div>";
   if (lines.length) {
     html += '<div class="hmt-sec"><div class="hmt-sec-t">리그 편성표·소식</div>' + lines.map(function (l) {
@@ -60921,6 +61156,7 @@ function initHomeV1() {
     if (!t || (t.id !== "globalSearch" && t.id !== "homeSearch")) homeSearchRouting = false;
   }, true);
   try { renderHomeFavs(); } catch (e3) {}
+  try { renderHomeAwayFav(); } catch (e36) {}
   try { renderHomeMyTeam(); } catch (e35) {}
   try { syncHomeSearchFromGlobal(); } catch (e4) {}
 }
@@ -60957,6 +61193,7 @@ setTab = function (name, opts) {
     homeSearchRouting = false;
     try { syncHomeSearchFromGlobal(); } catch (e) {}
     try { renderHomeFavs(); } catch (e2) {}
+    try { renderHomeAwayFav(); } catch (e26) {}
     try { renderHomeMyTeam(); } catch (e25) {}
   }
 };
@@ -60995,6 +61232,123 @@ setAge = function (age) {
   try { placeTeamsCriteriaDetails(); } catch (e) {}
 };
 try { placeTeamsCriteriaDetails(); } catch (e) {}
+
+/* ===== 2026-12-31 UX6-3: 뒤로가기(브라우저·안드로이드 백) 이탈 방지 =====
+   · 보기(탭·연령)를 바꿀 때만 history.pushState (같은 보기 중복 적재 금지)
+   · 카드 펼침은 history 항목을 늘리지 않고, popstate에서 '열린 카드 닫기 → 직전 탭/연령 복귀 → 홈 → 사이트 이탈' 순서로 처리 */
+var KPH = { busy: false, timer: null, stack: [], pos: -1, sid: 0 };
+function kphKeyOf(tab, age) { return String(tab) + "|" + String(age); }
+function kphAnyCardOpen() {
+  try { return !!(openSet.size || u12OpenSet.size || u18OpenSet.size || awayOpenSet.size); } catch (e) { return false; }
+}
+function kphCloseCards() {
+  var had = false;
+  try {
+    if (u12OpenSet.size) { u12OpenSet.clear(); had = true; try { renderU12Teams(); } catch (e) {} }
+    if (openSet.size) { openSet.clear(); had = true; try { renderTeams(); } catch (e) {} }
+    if (u18OpenSet.size) { u18OpenSet.clear(); had = true; try { renderU18Teams(); } catch (e) {} }
+    if (awayOpenSet.size) { awayOpenSet.clear(); had = true; try { renderAway(); } catch (e) {} }
+  } catch (e) {}
+  if (had && typeof updateSoloLastCards === "function") { try { updateSoloLastCards(); } catch (e2) {} }
+  return had;
+}
+function kphSchedule() {
+  if (KPH.busy || KPH.timer) return;
+  KPH.timer = setTimeout(function () { KPH.timer = null; try { kphCommit(); } catch (e) {} }, 0);
+}
+function kphCommit() {
+  if (KPH.busy) return;
+  var tab = currentTab, age = activeAge;
+  var key = kphKeyOf(tab, age);
+  var cur = KPH.stack[KPH.pos];
+  if (cur && cur.key === key) return; /* 같은 보기 — 새 항목 적재 금지 */
+  var sid = ++KPH.sid;
+  KPH.stack = KPH.stack.slice(0, KPH.pos + 1);
+  KPH.stack.push({ sid: sid, tab: tab, age: age, key: key });
+  KPH.pos = KPH.stack.length - 1;
+  try { history.pushState({ kp: 1, sid: sid, tab: tab, age: age }, ""); } catch (e) {}
+}
+function kphApplyView(tab, age) {
+  KPH.busy = true;
+  try {
+    var a = AGE_KEYS.indexOf(age) !== -1 ? age : activeAge;
+    var t = (tab && document.getElementById("panel-" + tab)) ? tab : "home";
+    if (a !== activeAge) { try { setAge(a); } catch (e) {} }
+    if (t !== currentTab) { try { setTab(t, { noScroll: true }); } catch (e2) {} }
+  } finally {
+    setTimeout(function () { KPH.busy = false; }, 0);
+  }
+}
+window.addEventListener("popstate", function (ev) {
+  var st = ev.state;
+  if (!st || st.kp !== 1) return; /* 우리가 쌓지 않은 바깥 항목 → 브라우저 기본('사이트 나가기')에 맡김 */
+  var key = kphKeyOf(st.tab, st.age);
+  var curKey = kphKeyOf(currentTab, activeAge);
+  var idx = -1;
+  for (var i = 0; i < KPH.stack.length; i++) if (KPH.stack[i].sid === st.sid) { idx = i; break; }
+  if (idx === -1) { KPH.stack = [{ sid: st.sid, tab: st.tab, age: st.age, key: key }]; KPH.pos = 0; idx = 0; }
+  else KPH.pos = idx;
+  var hadCard = false;
+  try { hadCard = kphAnyCardOpen(); } catch (e) {}
+  if (hadCard) {
+    try { kphCloseCards(); } catch (e2) {}
+    if (key === curKey) return; /* 같은 보기 항목이었다면 카드만 닫고 그대로 */
+    /* 보기는 유지하고 방금 빠져나온 항목을 다시 올려 한 단계 되돌린다 (카드 닫기 우선) */
+    var nsid = ++KPH.sid;
+    var ckey = kphKeyOf(currentTab, activeAge);
+    KPH.stack = KPH.stack.slice(0, idx + 1);
+    KPH.stack.push({ sid: nsid, tab: currentTab, age: activeAge, key: ckey });
+    KPH.pos = KPH.stack.length - 1;
+    try { history.pushState({ kp: 1, sid: nsid, tab: currentTab, age: activeAge }, ""); } catch (e3) {}
+    return;
+  }
+  kphApplyView(st.tab, st.age);
+});
+var _kphOrigSetTab = setTab;
+setTab = function (name, opts) {
+  var pKey = currentTab + "|" + activeAge;
+  _kphOrigSetTab(name, opts);
+  try {
+    if (!KPH.busy && (currentTab + "|" + activeAge) !== pKey) { kphCloseCards(); }
+    kphSchedule();
+  } catch (e) {}
+};
+var _kphOrigSetAge = setAge;
+setAge = function (age) {
+  var pKey = currentTab + "|" + activeAge;
+  _kphOrigSetAge(age);
+  try {
+    if (!KPH.busy && (currentTab + "|" + activeAge) !== pKey) { kphCloseCards(); }
+    kphSchedule();
+  } catch (e) {}
+};
+/* 모바일↔PC 폭이 720px 경계를 넘나들 때 지도 링크를 다시 그린다 */
+(function initKpMapMode() {
+  var m0 = kpIsMobileMap();
+  window.addEventListener("resize", function () {
+    var m = kpIsMobileMap();
+    if (m === m0) return;
+    m0 = m;
+    try { renderAway(); } catch (e) {}
+    try { renderSchedule(); } catch (e2) {}
+  });
+})();
+(function initKph() {
+  try {
+    var age0 = AGE_KEYS.indexOf(activeAge) !== -1 ? activeAge : "u12";
+    var tab0 = currentTab || "home";
+    var s0 = ++KPH.sid;
+    KPH.stack = [{ sid: s0, tab: "home", age: age0, key: kphKeyOf("home", age0) }];
+    KPH.pos = 0;
+    try { history.replaceState({ kp: 1, sid: s0, tab: "home", age: age0 }, ""); } catch (e) {}
+    if (tab0 !== "home") {
+      var s1 = ++KPH.sid;
+      KPH.stack.push({ sid: s1, tab: tab0, age: age0, key: kphKeyOf(tab0, age0) });
+      KPH.pos = 1;
+      try { history.pushState({ kp: 1, sid: s1, tab: tab0, age: age0 }, ""); } catch (e2) {}
+    }
+  } catch (e) {}
+})();
 
 </script>
 <script data-goatcounter="https://kickpick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
