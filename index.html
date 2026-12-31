@@ -2000,6 +2000,30 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 .home-awayfav-card { margin: 0 0 10px; padding: 10px 12px 11px; background: var(--card); border: 1px solid var(--em-line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; max-width: 100%; }
 .home-awayfav-card[hidden] { display: none !important; }
 .home-awayfav-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; min-width: 0; }
+/* ---------- 2027-01-01 가독성 보정: 설명칸 글자 간격·줄바꿈 통일 ---------- */
+/* 본문·설명칸은 letter-spacing -0.01em 한 기준으로 통일(숫자 폭은 tabular-nums로 고정) */
+.detail-box, .detail-box .kv-k, .detail-box .kv-v, .detail-box .kv-miss, .detail-box .kv-label, .detail-box .info-row,
+.s-note, .s-sub, .s-addr, .s-venue-sub, .s-meta, .s-basis, .info-row, .notice, .foot-note, .guide-note, .more-body,
+.report-desc, .report-detail, .hero-desc, .search-note, .chip-hint, .criteria-text, .section-head p,
+.ls-note, .ls-src, .ls-notice, .ls-verified, .sl-meta, .sl-note, .sl-reg-meta, .away-line,
+.wc-sum, .wc-tips, .wc-foot-note, .about-sum, .age-empty-desc, .pl-meta, .pl-note,
+.hmt-meta, .sched-next-sub, .d-date, .t-note, .fee-note, .fl-sub, .m-sub, .m-desc {
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+/* 좁은 모바일 설명칸: keep-all 때문에 문장 끝·숫자 앞에 생기던 큰 빈칸 제거 */
+.detail-box, .detail-box .kv-v, .detail-box .kv-miss, .detail-box .kv-label, .detail-box .info-row,
+.s-note, .s-sub, .s-addr, .s-venue-sub, .s-meta, .s-basis, .info-row, .notice, .foot-note, .guide-note, .more-body,
+.report-desc, .report-detail, .hero-desc, .search-note, .chip-hint, .criteria-text, .section-head p,
+.ls-note, .ls-src, .sl-meta, .sl-note, .sl-reg-meta, .away-line, .wc-sum, .wc-tips, .wc-foot-note,
+.about-sum, .age-empty-desc, .pl-meta, .pl-note, .hmt-meta, .sched-next-sub, .t-note, .fee-note, .fl-sub, .m-sub, .m-desc {
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+/* 푸터: 잘못된 정보 수정 안내 1줄 */
+.site-foot .foot-fix { margin-top: 6px; }
+.site-foot .foot-fix a { color: var(--em-dark); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -2699,6 +2723,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
     <p class="foot-basis">전국 1,075팀(U-12 510 · U-15 343 · U-18 222) · 대회 78건 · 회비 · 원정 가이드 · 2026-12-30 기준</p>
     <p class="foot-copy">© 2026 킥픽 (KICKPICK) · 콘텐츠 무단 복제·재배포 금지</p>
     <p>문의·제보: <a class="btn-link ext ext-ig" href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr<span class="ext-ic" aria-hidden="true">↗</span></a> <a class="btn-link ext ext-yt" href="https://www.youtube.com/@kickpickkr" target="_blank" rel="noopener">유튜브 @kickpickkr<span class="ext-ic" aria-hidden="true">↗</span></a></p>
+    <p class="foot-fix">잘못된 정보 있으면 문의 주세요, 바로 수정합니다. <a href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">@kickpick.kr</a></p>
   </footer>
 </div>
 
@@ -18382,7 +18407,7 @@ const U12_TEAMS = [
     "regionGroup": "seoul",
     "region": "서울 은평구",
     "typeGroup": "club",
-    "type": "클럽팀 (지자체 운영)",
+    "type": "클럽팀",
     "badge": {
       "text": "화랑대기 1차 7조",
       "cls": "blue"
@@ -29928,7 +29953,7 @@ const U12_TEAMS = [
     "feeMuted": true,
     "feeTag": "",
     "detailResult": "2026 화랑대기 2차(9.6~9.12) 우승 — 결승 2-1 울산 학성초 FC U12, 4강 3-0 부산 장산초SC U12, 조별리그 4전 전승(30득점 1실점). 제55회 전국소년체육대회 남자 12세이하부 준우승(결승 1-2 대전하나시티즌 U12). 2026 예산 윤봉길배 U12 6전 전승 우승(U11도 5승 1패 우승). 2026 울산 교육감기 우승 → 소년체전 울산 대표. 6월 '2026 코파 벨마레 U11 파일럿' 일본 대회 참가. 구단 유소년 공식 인스타그램 @uhdfc_youth 운영(U-12·U-15 현대중·U-18 현대고 통합).",
-    "feeDetail": "공개된 회비 숫자 없음. 프로축구 산하 유스팀은 선수에게 회비를 받지 않는다는 언론 보도(한겨레 2024-07-04)가 있으나 울산 U12 개별 금액은 공개 확인되지 않음.",
+    "feeDetail": "공개 금액 없음.",
     "school": "울산광역시 동구 봉수로 507 (HD현대스포츠클럽) · 별도 연계 초등학교 미확인",
     "ground": "울산 동구 서부구장(인조) · 남구 달동 아카데미 실내센터",
     "contact": "울산 HD FC 유소년 담당",
