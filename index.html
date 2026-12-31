@@ -1509,12 +1509,12 @@ body.modal-open { overflow: hidden; }
 .daily-card:not(.open) .daily-row:nth-child(n+4) { display: none; }
 .daily-item { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; min-height: 34px; padding: 5px 0; border: 0; background: transparent; color: inherit; text-align: left; font-family: inherit; cursor: pointer; }
 .daily-item:active { opacity: 0.6; }
-.d-cat { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 20px; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap; }
+.d-cat { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 20px; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap; text-align: center; }
 .d-cat.c-table { background: var(--em-tint); color: var(--em-ink); }
 .d-cat.c-tour { background: var(--blue-bg); color: var(--blue); }
 .d-cat.c-recruit { background: var(--amber-bg); color: var(--amber); }
 .d-cat.c-notice { background: #F3F4F6; color: var(--quiet); }
-.d-title { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
+.d-title { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .d-date { flex: 0 0 auto; font-size: 11.5px; font-weight: 600; line-height: 1.2; color: var(--faint); white-space: nowrap; }
 .daily-more { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 30px; margin: 0; padding: 4px 0 3px; border: 0; border-top: 1px solid var(--line-soft); background: transparent; color: var(--em-dark); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; cursor: pointer; }
 .daily-chev { display: inline-block; transition: transform 160ms ease-out; }
@@ -3170,7 +3170,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "서울개원중학교 · 서울 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 제45회 서울특별시축구협회장기 축구대회 중등부(39팀) 4강 — 11.28 준결승에서 목동중에 0-4 패. 출처: https://www.dongbunews.co.kr/news/articleView.html?idxno=2530 · https://nextteamnews.com/ko-kr/articles/50",
+    "detailResult": "2026 제45회 서울특별시축구협회장기 축구대회 중등부(39팀) 4강 — 11.28 준결승에서 목동중에 패. 출처: https://www.dongbunews.co.kr/news/articleView.html?idxno=2530 · https://nextteamnews.com/ko-kr/articles/50",
     "feeDetail": "공개 금액 없음.",
     "report": "월 70만원 · 간식 포함",
     "coach": "박주원",
@@ -3787,7 +3787,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "서울문래중학교 · 서울 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(서울 권역). 11.5 64강전에서 경기염기훈주니어축구클럽 U15에 0-3 패. 2025 금강대기 전국 중학교 축구대회 우승(결승 서울 목동중). 2026 금강대기 고학년부 4조 1위(3승)로 16강 진출 — 16강에서 서울 용마중과 맞대결. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(서울 권역). 11.5 64강전에서 경기염기훈주니어축구클럽 U15에 패. 2025 금강대기 전국 중학교 축구대회 우승(결승 서울 목동중). 2026 금강대기 고학년부 4조 1위(3승)로 16강 진출 — 16강에서 서울 용마중과 맞대결. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "월 57만원",
     "coach": "김태인",
@@ -3874,7 +3874,7 @@ const TEAMS = [
     "dorm": "기숙사 운영 (보인고 인성관 기숙사 사용 · 커뮤니티 참고)",
     "school": "보인중학교 · 서울 송파구 오금로49길 18(오금동)",
     "ground": "미확인",
-    "detailResult": "제45회 서울특별시축구협회장기 중등부 우승(결승 목동중 1-0, MVP 이호연·최다득점 남성찬). 2026 서울 4권역 7승2무1패 승점 23으로 2위 → 왕중왕전 64강 울산HD U15에 0-2 패.",
+    "detailResult": "제45회 서울특별시축구협회장기 중등부 우승(결승 목동중 1-0, MVP 이호연·최다득점 남성찬). 2026 서울 4권역 7승2무1패 승점 23으로 2위 → 왕중왕전 64강 울산HD U15에 패.",
     "feeDetail": "공개 금액 없음(제보 필요). 같은 재단 보인고는 학부모 회비를 받지 않는다는 보도(경향 2025-08)가 있으나 보인중의 개별 사실로 확인된 것은 아님.",
     "report": "",
     "coach": "김희승 (코치 서상민)",
@@ -3914,7 +3914,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "서울 석관중학교 축구부 · 서울 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 3조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 의림 H조 출전. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 3조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 3조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 의림 H조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "월 52~54만원",
     "coach": "임형남",
@@ -4504,7 +4504,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "서울재현중학교 · 서울 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(서울 권역 상위 성적). 11.4 64강전에서 인천유나이티드 U15 광성중에 1-4 패. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(서울 권역 상위 성적). 11.4 64강전에서 인천유나이티드 U15 광성중에 패. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032",
     "feeDetail": "공개 금액 없음.",
     "report": "월 70만원",
     "coach": "이민석",
@@ -4618,7 +4618,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "서울천호중학교 · 서울 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 제45회 서울특별시축구협회장기 축구대회 중등부(39팀, 11.16~11.30 효창운동장·상암보조경기장) 참가. 1회전에서 보인중에 0-6 패. 출처: https://www.dongbunews.co.kr/news/articleView.html?idxno=2530",
+    "detailResult": "2026 제45회 서울특별시축구협회장기 축구대회 중등부(39팀, 11.16~11.30 효창운동장·상암보조경기장) 참가. 1회전에서 보인중에 패. 출처: https://www.dongbunews.co.kr/news/articleView.html?idxno=2530",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "신대경",
@@ -4654,7 +4654,7 @@ const TEAMS = [
     "dorm": "기숙사 운영 (월계역 근처 · 기숙사비 월 100만원선 · 커뮤니티 참고)",
     "school": "서울 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 2조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 10조 출전. 2026 금강대기 중등 U14 유스컵(7.21~8.3 평창) 9조 출전. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 2조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-Middle-School-U14-Youth-Cup-Tournament-Bracket",
+    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 2조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 10조 출전. 2026 금강대기 중등 U14 유스컵(7.21~8.3 평창) 9조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-Middle-School-U14-Youth-Cup-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "월 65만원 · 간식 3만원 · 기숙사비 약 100만원",
     "coach": "심재휘",
@@ -5255,7 +5255,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "인천서해구FC · 인천 서구 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 제46회 인천광역시 협회장기 축구대회 중등부 16강 — 3.14 인천남FC U15와 1-1 후 승부차기 0-3 패. 2026 서산해미읍성배 전국 중등 축구대회 참가(인천광역시축구협회 공지). 출처: https://www.incheonilbo.com/news/articleView.html?idxno=1318748 · http://www.icfa.or.kr/home/index.php",
+    "detailResult": "2026 제46회 인천광역시 협회장기 축구대회 중등부 16강 — 3.14 인천남FC U15와 1-1 후 승부차기 패. 2026 서산해미읍성배 전국 중등 축구대회 참가(인천광역시축구협회 공지). 출처: https://www.incheonilbo.com/news/articleView.html?idxno=1318748 · http://www.icfa.or.kr/home/index.php",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "이현규",
@@ -5343,7 +5343,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "인천연수FC · 인천 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 제46회 인천광역시 협회장기 축구대회 중등부(19팀, 3.10~3.20 송도LNG축구장) 참가. 3.10 1회전에서 인천유나이티드 U15(광성중)에 0-15 패. 출처: https://www.incheonilbo.com/news/articleView.html?idxno=1318748",
+    "detailResult": "2026 제46회 인천광역시 협회장기 축구대회 중등부(19팀, 3.10~3.20 송도LNG축구장) 참가. 3.10 1회전에서 인천유나이티드 U15(광성중)에 패. 출처: https://www.incheonilbo.com/news/articleView.html?idxno=1318748",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "안무연",
@@ -5427,7 +5427,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "인천청학중학교 · 인천 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 제46회 인천광역시 협회장기 축구대회 중등부 16강 — 3.14 인천유나이티드 U15(광성중)에 0-9 패. 2026 제천 의병 추계 중등 U15 축구대회(8.13~8.28 제천) 참가(인천광역시축구협회 공지 참가팀). 출처: https://www.incheonilbo.com/news/articleView.html?idxno=1318748 · http://www.icfa.or.kr/home/index.php",
+    "detailResult": "2026 제46회 인천광역시 협회장기 축구대회 중등부 16강 — 3.14 인천유나이티드 U15(광성중)에 패. 2026 제천 의병 추계 중등 U15 축구대회(8.13~8.28 제천) 참가(인천광역시축구협회 공지 참가팀). 출처: https://www.incheonilbo.com/news/articleView.html?idxno=1318748 · http://www.icfa.or.kr/home/index.php",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "원성혁",
@@ -5466,7 +5466,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "인천풋볼파크 · 인천 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 제46회 인천광역시 협회장기 축구대회 중등부 16강 — 3.14 부평동중에 0-4 패. 2026 제천 의병 추계 중등 U15 축구대회 참가(인천광역시축구협회 공지 참가팀). 출처: https://www.incheonilbo.com/news/articleView.html?idxno=1318748 · http://www.icfa.or.kr/home/index.php",
+    "detailResult": "2026 제46회 인천광역시 협회장기 축구대회 중등부 16강 — 3.14 부평동중에 패. 2026 제천 의병 추계 중등 U15 축구대회 참가(인천광역시축구협회 공지 참가팀). 출처: https://www.incheonilbo.com/news/articleView.html?idxno=1318748 · http://www.icfa.or.kr/home/index.php",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "박선우",
@@ -5926,7 +5926,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "경기 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전(11.4~11.15 영덕) 64강 출전. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 4조 출전. 제63회 청룡기 전국 중학교 축구대회(8.3~8.16 고성) 5조 출전. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 4조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-63rd-Blue-Dragon-National-Middle-School-Soccer-Tournament-Bracket",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전(11.4~11.15 영덕) 64강 출전. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 4조 출전. 제63회 청룡기 전국 중학교 축구대회(8.3~8.16 고성) 5조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-63rd-Blue-Dragon-National-Middle-School-Soccer-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "류우재",
@@ -6876,7 +6876,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "남양주시 진건 (상세 주소 미확인)",
     "ground": "진건 사능리족구장(풋살장)",
-    "detailResult": "왕중왕전 64강 전북현대U15 0-8 패. 경기도 꿈나무 2차 비선발부 6조, 청춘양구 중1 페스티벌 참가.",
+    "detailResult": "왕중왕전 64강 전북현대U15전 패. 경기도 꿈나무 2차 비선발부 6조, 청춘양구 중1 페스티벌 참가.",
     "feeDetail": "공개 금액 없음(제보 필요).",
     "report": "",
     "coach": "김광원",
@@ -6950,7 +6950,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "경기 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 6조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 6조 출전. 2026 금강대기 중등 U14 유스컵(7.21~8.3 평창) 1조 출전. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 6조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-Middle-School-U14-Youth-Cup-Tournament-Bracket",
+    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 6조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 6조 출전. 2026 금강대기 중등 U14 유스컵(7.21~8.3 평창) 1조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-Middle-School-U14-Youth-Cup-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "강우람",
@@ -7067,7 +7067,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "백마중학교 · 경기 고양시 일산동구 강촌로 189",
     "ground": "미확인",
-    "detailResult": "2026 울진 금강송 춘계 대게그룹 우승(결승 부산SAHA 4-1), 왕중왕전 16강(광성중 0-4 패), 영덕 추계 U15 백호그룹 준우승(결승 경주무산FC에 연장 3-4). 2025 왕중왕전 공동 3위.",
+    "detailResult": "2026 울진 금강송 춘계 대게그룹 우승(결승 부산SAHA 4-1), 왕중왕전 16강(광성중전 패), 영덕 추계 U15 백호그룹 준우승(결승 경주무산FC에 연장 3-4). 2025 왕중왕전 공동 3위.",
     "feeDetail": "2026년 12월 학교 공시 xlsx 기준 1인당 월 795,230원 (인건비 729,820 + 운영비 88,820 − 10월 정산분 23,410, 급식비 0원 · 정산분은 차감). 총원 37명, 특별장학생 5명은 인건비 50% 감면으로 430,320원(364,910 + 운영비 88,820 − 정산분 23,410). 급식 있는 달엔 일 8,000원 추가.",
     "report": "",
     "coach": "김진수 (코치 최지용)",
@@ -7357,7 +7357,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "경기 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 3조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 2조 출전. 2026 금강대기 중등 U14 유스컵(7.21~8.3 평창) 5조 출전. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 3조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-Middle-School-U14-Youth-Cup-Tournament-Bracket",
+    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 3조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 2조 출전. 2026 금강대기 중등 U14 유스컵(7.21~8.3 평창) 5조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-Middle-School-U14-Youth-Cup-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "월 65만원",
     "coach": "문주원",
@@ -7521,7 +7521,7 @@ const TEAMS = [
     "dorm": "숙소(기숙사) 운영 (숙소비 44만원·식사비 32만원 의무 · 커뮤니티 참고)",
     "school": "경기 안양중학교 축구부 · 경기 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 5조 출전. 아름드리 2026 서산해미읍성배 전국 중등 축구대회(7.26~8.7 서산) H조 출전. 아름드리 2026 서산해미읍성배 중등 U14 유스컵(7.25~8.6 서산) D조 출전. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 5조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/Areumdeuri-2026-Seosan-Haemieupseong-Cup-National-Middle-School-Soccer-Tournament-Match-Schedule · https://soccer.all-lab.kr/entry/Areumdeuri-2026-Seosan-Haemieupseong-Cup-Middle-School-U14-Youth-Cup-Tournament-Bracket",
+    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 5조 출전. 아름드리 2026 서산해미읍성배 전국 중등 축구대회(7.26~8.7 서산) H조 출전. 아름드리 2026 서산해미읍성배 중등 U14 유스컵(7.25~8.6 서산) D조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/Areumdeuri-2026-Seosan-Haemieupseong-Cup-National-Middle-School-Soccer-Tournament-Match-Schedule · https://soccer.all-lab.kr/entry/Areumdeuri-2026-Seosan-Haemieupseong-Cup-Middle-School-U14-Youth-Cup-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "교육비 50만원 · 숙소비 44만원 · 식사 32만원 · 버스 5만원",
     "coach": "송종덕",
@@ -7564,7 +7564,7 @@ const TEAMS = [
     "dorm": "비합숙 (기사 명시)",
     "school": "양주시 (협회 등록팀 · 상세 주소 미확인)",
     "ground": "고덕생활체육공원 축구장",
-    "detailResult": "경기2권역 준우승으로 양주시 사상 첫 왕중왕전 진출. 64강 전북FC해성 1-4 패. 2026 청춘양구 중1 페스티벌 참가.",
+    "detailResult": "경기2권역 준우승으로 양주시 사상 첫 왕중왕전 진출. 64강 전북FC해성전 패. 2026 청춘양구 중1 페스티벌 참가.",
     "feeDetail": "공개 금액 없음(제보 필요).",
     "report": "",
     "coach": "오세문",
@@ -7872,7 +7872,7 @@ const TEAMS = [
     "dorm": "기숙사 운영 (기숙 33만원·식비 포함 · 커뮤니티 참고)",
     "school": "경기 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 1조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 청풍 A조 출전. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 1조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 1조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 청풍 A조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "월 61만원 · 기숙 33만원 식비 포함",
     "coach": "미확인",
@@ -8192,7 +8192,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "아리FC · 경기 고양시 일산 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "왕중왕전 64강 화성시 0-3 패. 2025 제천의병 추계 U15 의림그룹 우승. 전신 대화중학교(2020년 클럽 전환).",
+    "detailResult": "왕중왕전 64강 화성시전 패. 2025 제천의병 추계 U15 의림그룹 우승. 전신 대화중학교(2020년 클럽 전환).",
     "feeDetail": "공개 금액 없음(제보 필요).",
     "report": "월 60만원",
     "coach": "김민균",
@@ -8659,7 +8659,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "화성시축구협회 · 경기 화성시 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 왕중왕전 64강 경기일산아리 3-0 승 → 16강 전북현대 U15 1-3 패. 화성시축구협회 산하 유소년팀(2022 금강대기 우승 이력, 당시 감독 곽희주).",
+    "detailResult": "2026 왕중왕전 64강 경기일산아리 3-0 승 → 16강 전북현대 U15전 패. 화성시축구협회 산하 유소년팀(2022 금강대기 우승 이력, 당시 감독 곽희주).",
     "feeDetail": "공개 금액 없음(제보 필요). ※ 프로구단 화성FC U15·화성시 U-12와는 별개 팀.",
     "report": "",
     "coach": "미확인 (2022 금강대기 당시 곽희주)",
@@ -8742,7 +8742,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "계남중학교 · 경기 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(경기 권역). 11.4 64강전에서 서울목동중에 0-2 패. 2026 제2차 경기도 꿈나무 중등부 비선발부 6조(진건FC·동탄FMA·구리부양) 참가. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-2nd-Gyeonggi-Dream-Tree-Football-Tournament-Middle-School-Division-Bracket",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(경기 권역). 11.4 64강전에서 서울목동중에 패. 2026 제2차 경기도 꿈나무 중등부 비선발부 6조(진건FC·동탄FMA·구리부양) 참가. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-2nd-Gyeonggi-Dream-Tree-Football-Tournament-Middle-School-Division-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "월 50만원",
     "coach": "제영진",
@@ -9454,7 +9454,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "강원 속초시 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 F조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 1조 출전. 2026 금강대기 전국 중학교 축구대회 고학년부 1조 참가. 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
+    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 F조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 1조 출전. 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "심민석",
@@ -9493,7 +9493,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "강원 원주시 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 1조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 6조 출전. 2026 탐라기 중등 U14 유스컵 1조 참가. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
+    "detailResult": "2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 1조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 6조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "박신경",
@@ -9637,7 +9637,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "강원 평창군 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.4 13:00 영해B 64강전 경기조안KJFC 결과: 0-3 패. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 3조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.4 13:00 영해B 64강전 경기조안KJFC 결과: 패. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 3조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "유성우",
@@ -9716,7 +9716,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "강원 홍천군 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 E조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 9조 출전. 2025 울진 금강송 춘계 송이그룹 준우승 · 2026 금강대기 고학년부 9조 · 2026 울진 금강송 대게 E조 참가. 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
+    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 E조 출전. 2026 금강대기 전국 중학교 축구대회(7.20~8.3 평창) 9조 출전. 2025 울진 금강송 춘계 송이그룹 준우승. 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Geumgang-Cup-National-Middle-School-Soccer-Tournament-Bracket",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "전병윤",
@@ -10483,7 +10483,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "충남 천안시 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 송이그룹 H조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 2조 출전. 2026 울진 금강송 춘계 송이그룹 준우승(결승 부산SDH길천FC U15에 0-2). 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 송이그룹 H조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 2조 출전. 2026 울진 금강송 춘계 송이그룹 준우승(결승 부산SDH길천FC U15에 패). 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "최서우",
@@ -10565,7 +10565,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "충북 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 10:00 영해A 64강전 인천MSFC 결과: 0-4 패. 2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 A조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 10:00 영해A 64강전 인천MSFC 결과: 패. 2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 A조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "남인용",
@@ -11528,7 +11528,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "전북 고창군 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 금석배 전국 중학생 축구대회(1.30~2.11 군산) 2조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 2조 출전. 2026 영덕 추계 U15 백호그룹 2조 참가. 출처: https://soccer.all-lab.kr/entry/2026-%EA%B8%88%EC%84%9D%EB%B0%B0-%EC%A0%84%EA%B5%AD-%EC%A4%91%ED%95%99%EC%83%9D-%EC%B6%95%EA%B5%AC%EB%8C%80%ED%9A%8C-%EB%8C%80%EC%A7%84%ED%91%9C%EC%A1%B0%ED%8E%B8%EC%84%B1-%EB%B0%8F-%EA%B2%BD%EA%B8%B0%EC%9D%BC%EC%A0%95 · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 금석배 전국 중학생 축구대회(1.30~2.11 군산) 2조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 2조 출전. 출처: https://soccer.all-lab.kr/entry/2026-%EA%B8%88%EC%84%9D%EB%B0%B0-%EC%A0%84%EA%B5%AD-%EC%A4%91%ED%95%99%EC%83%9D-%EC%B6%95%EA%B5%AC%EB%8C%80%ED%9A%8C-%EB%8C%80%EC%A7%84%ED%91%9C%EC%A1%B0%ED%8E%B8%EC%84%B1-%EB%B0%8F-%EA%B2%BD%EA%B8%B0%EC%9D%BC%EC%A0%95 · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "유동옥",
@@ -12003,7 +12003,7 @@ const TEAMS = [
     "dorm": "기숙사(기숙비 포함) 운영 (월 70만원 · 커뮤니티 참고)",
     "school": "홍제중학교 학적 · 경남 밀양시 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 왕중왕전 8강(64강 김포시FA 1-0, 16강 서울경신중 2-1, 8강 전북현대 0-2). 2026 만세보령머드 대한축구협회장배 U15·U14 유스컵 동반 우승(창단 첫 전국 우승). 2026 경남 초·중학생종합체육대회 U15 우승(2연패). 선수들은 홍제중 학적.",
+    "detailResult": "2026 왕중왕전 8강(64강 김포시FA 1-0, 16강 서울경신중 2-1, 8강 전북현대전 패). 2026 만세보령머드 대한축구협회장배 U15·U14 유스컵 동반 우승(창단 첫 전국 우승). 2026 경남 초·중학생종합체육대회 U15 우승(2연패). 선수들은 홍제중 학적.",
     "feeDetail": "공개 금액 없음(제보 필요). 밀양시 고향사랑기금으로 U-15 중등부 운영비 6,000만원 지원(2024), 2025년에도 6,000만원 추가 배정 보도.",
     "report": "",
     "coach": "이영준 (2026.02 보도)",
@@ -12423,7 +12423,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "경남 합천군 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 의림그룹 J조 출전. 2026 제천의병 추계 U15 4강 — 준결승에서 우승팀 전남장흥FC U15에 0-3 패(프레시안 보도) · 대진표 표기 경남함천FCU15 · 2025 제천의병 의림그룹 준우승. 출처: https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 의림그룹 J조 출전. 2026 제천의병 추계 U15 4강 — 준결승에서 우승팀 전남장흥FC U15에 패(프레시안 보도) · 대진표 표기 경남함천FCU15 · 2025 제천의병 의림그룹 준우승. 출처: https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "유선욱",
@@ -12509,7 +12509,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "경북 경주시 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.4 10:00 영해B 64강전 대전KSFC 결과: 64강 결과 공개 확인 필요. 2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 D조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 8조 출전. 2026 울진 금강송 대게 D조 · 2026 영덕 추계 백호 8조 참가. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.4 10:00 영해B 64강전 대전KSFC 결과: 64강 결과 공개 확인 필요. 2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 D조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 8조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "김기식",
@@ -12696,7 +12696,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "안동중학교 · 경북 안동시 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 경북권역 2리그 우승(10경기 8승1무1패, 2년 연속) → 왕중왕전 8강(16강 서울장안중 1-1 PSO 4-3, 8강 천안축구센터 0-2).",
+    "detailResult": "2026 경북권역 2리그 우승(10경기 8승1무1패, 2년 연속) → 왕중왕전 8강(16강 서울장안중 1-1 PSO 4-3, 8강 천안축구센터전 패).",
     "feeDetail": "공개 금액 없음(제보 필요).",
     "report": "월 70만원",
     "coach": "지승현",
@@ -12817,7 +12817,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "경북 울진군 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 송이그룹 F조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 4조 출전. 2026 영덕 추계 U15 백호그룹 4조 참가. 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 송이그룹 F조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 4조 출전. 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "박노화",
@@ -12926,7 +12926,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "경북 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 13:00 영해A 64강전 전남장흥FC 결과: 0-1 패. 2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 송이그룹 C조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 청풍그룹 H조 출전. 2026 제천의병 추계 U15 청풍그룹 H조 참가. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 13:00 영해A 64강전 전남장흥FC 결과: 0-1 패. 2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 송이그룹 C조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 청풍그룹 H조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "천대원",
@@ -13200,7 +13200,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "대구 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.4 10:00 강구B 64강전 인천송도FC 결과: 1-2 패. 2026 금석배 전국 중학생 축구대회(1.30~2.11 군산) 6조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 의림그룹 I조 출전. 2026 제천의병 추계 U15 의림그룹 I조 참가. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-%EA%B8%88%EC%84%9D%EB%B0%B0-%EC%A0%84%EA%B5%AD-%EC%A4%91%ED%95%99%EC%83%9D-%EC%B6%95%EA%B5%AC%EB%8C%80%ED%9A%8C-%EB%8C%80%EC%A7%84%ED%91%9C%EC%A1%B0%ED%8E%B8%EC%84%B1-%EB%B0%8F-%EA%B2%BD%EA%B8%B0%EC%9D%BC%EC%A0%95 · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.4 10:00 강구B 64강전 인천송도FC 결과: 1-2 패. 2026 금석배 전국 중학생 축구대회(1.30~2.11 군산) 6조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 의림그룹 I조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-%EA%B8%88%EC%84%9D%EB%B0%B0-%EC%A0%84%EA%B5%AD-%EC%A4%91%ED%95%99%EC%83%9D-%EC%B6%95%EA%B5%AC%EB%8C%80%ED%9A%8C-%EB%8C%80%EC%A7%84%ED%91%9C%EC%A1%B0%ED%8E%B8%EC%84%B1-%EB%B0%8F-%EA%B2%BD%EA%B8%B0%EC%9D%BC%EC%A0%95 · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "미확인",
@@ -13333,7 +13333,7 @@ const TEAMS = [
     "dorm": "숙소 운영 (숙소비 무료 · 식사는 숙소 앞 식당 별도 한 끼 7천원 · 커뮤니티 참고)",
     "school": "부산 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 13:00 강구A 64강전 경기FCKHT일동 결과: 0-3 패. 2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 E조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 청룡그룹 2조 출전. 2026 울진 금강송 춘계 대게그룹 준우승(결승 경기백마중학교에 1-4) · 2025 탐라기 중등 U14 유스컵 준우승(탐라기 대진표 2조 출전). 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 13:00 강구A 64강전 경기FCKHT일동 결과: 패. 2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 E조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 청룡그룹 2조 출전. 2026 울진 금강송 춘계 대게그룹 준우승(결승 경기백마중학교에 패) · 2025 탐라기 중등 U14 유스컵 준우승(탐라기 대진표 2조 출전). 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "월 60만원 · 간식 5만원 · 숙소비 무료 · 식비/대회비 별도",
     "coach": "김상훈",
@@ -13638,7 +13638,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "부산 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 10:00 영해B 64강전 서울경신중 결과: 0-3 패. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 10:00 영해B 64강전 서울경신중 결과: 패. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "김우정",
@@ -14023,7 +14023,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "울산 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 A조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 9조 출전. 2026 영덕 추계 U15 백호그룹 9조 참가. 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 울진 금강송 춘계 중등 U15 축구대회(1.29~2.10 울진) 대게그룹 A조 출전. 2026 영덕 추계 U15 축구대회(8.14~8.28 영덕) 백호그룹 9조 출전. 출처: https://soccer.all-lab.kr/entry/2026-Uljin-Geumgangsong-Spring-Middle-School-U15-Soccer-Tournament · https://soccer.all-lab.kr/entry/2026-Yeongdeok-Autumn-U15-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "박채현",
@@ -14345,7 +14345,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "제주 · 상세 주소 미확인",
     "ground": "미확인",
-    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 10:00 강구A 64강전 경기성남시티 결과: 0-2 패. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 4조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 의림그룹 J조 출전. 2026 탐라기 중등 U14 유스컵 4조 · 2026 제천의병 추계 U15 의림그룹 J조 참가. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
+    "detailResult": "2026 전국 중등 축구리그 왕중왕전 64강 진출(11.4~11.5 영덕). 11.5 10:00 강구A 64강전 경기성남시티 결과: 패. 2026 탐라기 중등 U14 유스컵(1.30~2.10 제주) 4조 출전. 2026 제천의병 추계 중등 U15 축구대회(8.13~8.28 제천) 의림그룹 J조 출전. 출처: https://soccer.all-lab.kr/entry/2026-National-Middle-School-Soccer-League-Championship-Tournament-Bracket · https://www.ptsn.co.kr/news/1034032 · https://soccer.all-lab.kr/entry/2026-%ED%83%90%EB%9D%BC%EA%B8%B0-%EC%A4%91%EB%93%B1-U14-%EC%9C%A0%EC%8A%A4%EC%BB%B5-%EB%8C%80%EC%A7%84%ED%91%9C · https://soccer.all-lab.kr/entry/2026-Jecheon-Righteous-Army-Autumn-U15-Middle-School-Soccer-Tournament-Match-Schedule",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "강범학",
@@ -14583,7 +14583,7 @@ const TEAMS = [
   },
   {
     "id": "jf15-003",
-    "name": "서울성동스포츠클럽U15 ",
+    "name": "서울성동스포츠클럽U15",
     "regionGroup": "seoul",
     "region": "서울",
     "typeGroup": "club",
@@ -28770,7 +28770,7 @@ const U12_TEAMS = [
     "feeShort": "비공개 (프로 유스)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "제55회 전국소년체육대회 남자 12세이하부 8강(대구 대표 · 대전하나시티즌에 1-3 패). 2026 영덕 풋볼 페스타 스프링리그 4학년부 우승(3.3 결승 1-0, 4전 전승 15득점 무실점). 2026 화랑대기 2차 10그룹 40조 참가. 2025 일본 HiFA평화기념 U-12 대회 우승(2025.8).",
+    "detailResult": "제55회 전국소년체육대회 남자 12세이하부 8강(대구 대표 · 대전하나시티즌에 패). 2026 영덕 풋볼 페스타 스프링리그 4학년부 우승(3.3 결승 1-0, 4전 전승 15득점 무실점). 2026 화랑대기 2차 10그룹 40조 참가. 2025 일본 HiFA평화기념 U-12 대회 우승(2025.8).",
     "feeDetail": "공개 금액 없음.",
     "school": "대구FC 유소년 아카데미 · 대구 (2025년부터 신흥초 협약을 떠나 구단 산하 독립 운영)",
     "ground": "미확인",
@@ -30852,7 +30852,7 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "2026 화랑대기 1차(8.28~9.3) U-12 우승 — 4강 1-0 충남 천안시 라미시아, 결승 3-0 울산 화진초. 제55회 전국소년체육대회 남자 12세이하부 공동 3위(4강 2-5 대전하나시티즌) → 2년 연속 동메달. 1차 조편성 9그룹 36조.",
+    "detailResult": "2026 화랑대기 1차(8.28~9.3) U-12 우승 — 4강 1-0 충남 천안시 라미시아, 결승 3-0 울산 화진초. 제55회 전국소년체육대회 남자 12세이하부 공동 3위(4강 대전하나시티즌에 패) → 2년 연속 동메달. 1차 조편성 9그룹 36조.",
     "feeDetail": "공개 금액 없음.",
     "school": "화북초등학교 · 제주 제주시 (교장 이맹수)",
     "ground": "미확인",
@@ -39227,7 +39227,7 @@ const U18_TEAMS = [
     "dorm": "미확인",
     "school": "지정 학교 없음(클럽·센터팀) · 경기 (상세 주소 미확인)",
     "ground": "미확인",
-    "detailResult": "2026 출전 대회: 제27회 백운기 전국 고등학교 축구대회(1.28~2.11 광양) · 제31회 무학기 전국고등학교 축구대회(5.8~5.22 통영) · 제34회 백록기 전국고등학교 축구대회(7.18~8.1 제주) · 2026 전국 고등 축구리그 왕중왕전 (겸 제81회 전국고교축구선수권대회)(8.14~8.29 안동) · 2026 제2차 경기도 꿈나무 축구대회 고등부(10.24~11.8 양평). U17 유스컵: 2026 백록기 고등학교 U17 유스컵(7.19~8.1 제주) · 2026 무학기 고등학교 축구대회 U17 유스컵(5.9~5.23 통영) 출전. 2026 경기도교육감배 고등부 4강(평택JFC 0-3) · 중부일보 2026.12.",
+    "detailResult": "2026 출전 대회: 제27회 백운기 전국 고등학교 축구대회(1.28~2.11 광양) · 제31회 무학기 전국고등학교 축구대회(5.8~5.22 통영) · 제34회 백록기 전국고등학교 축구대회(7.18~8.1 제주) · 2026 전국 고등 축구리그 왕중왕전 (겸 제81회 전국고교축구선수권대회)(8.14~8.29 안동) · 2026 제2차 경기도 꿈나무 축구대회 고등부(10.24~11.8 양평). U17 유스컵: 2026 백록기 고등학교 U17 유스컵(7.19~8.1 제주) · 2026 무학기 고등학교 축구대회 U17 유스컵(5.9~5.23 통영) 출전. 2026 경기도교육감배 고등부 4강(평택JFC전 패) · 중부일보 2026.12.",
     "feeDetail": "공개 금액 없음.",
     "report": "",
     "coach": "미확인",
@@ -45086,7 +45086,7 @@ function kpSplitCommaYear(c) {
 }
 function kpResultBullets(plain) {
   var s = String(plain || "").trim();
-  if (s.length < 120) return null;
+  if (s.length < 120 && kpSplitSentences(s).length < 3) return null;
   var chunks = [];
   s.split(/\s+(?=※)/).forEach(function (part) {
     kpSplitSentences(part.trim()).forEach(function (x) { if (x.trim()) chunks.push(x.trim()); });
@@ -45221,11 +45221,13 @@ function teamBadgesHtml(t, age) {
   const pill = teamFeePill(t);
   const fs = String(t.feeShort || "").trim();
   let fee;
+  let feeWait = false;
   if (pill) fee = '<span class="tc-badge fee free"><span class="tb-k">회비</span>' + esc(pill) + "</span>";
   else if (t.feePublic && fs && !/^비공개/.test(fs)) fee = '<span class="tc-badge fee public"><span class="tb-k">회비</span>' + esc(fs) + "</span>";
   else if (t.report) fee = '<span class="tc-badge fee report"><span class="tb-k">회비</span>참고 수치</span>';
   else if (fs && !/^비공개/.test(fs) && !/^미확인/.test(fs)) fee = '<span class="tc-badge fee public"><span class="tb-k">회비</span>' + esc(fs) + "</span>";
   else {
+    feeWait = true;
     const fcd = teamFeeCheckDate(t);
     fee = '<span class="tc-badge fee muted">회비 확인 중' + (fcd ? ' · ' + esc(fcd) + ' 확인' : '') + '</span>';
   }
@@ -45237,6 +45239,11 @@ function teamBadgesHtml(t, age) {
   else if (ds === "off") dorm = '<span class="tc-badge dorm off">비합숙</span>';
   else if (isU12) dorm = "";
   else dorm = '<span class="tc-badge dorm unknown">기숙사 미확인</span>';
+  /* 2026-12-31: 회비·기숙사가 둘 다 확인 전이면 '확인 중'·'미확인'이 겹쳐 보이지 않게 한 배지로 합친다 */
+  if (feeWait && dorm) {
+    const fcd2 = teamFeeCheckDate(t);
+    return '<span class="tc-badge fee muted">회비·기숙사 확인 중' + (fcd2 ? ' · ' + esc(fcd2) + ' 확인' : '') + '</span>';
+  }
   return fee + dorm;
 }
 
@@ -60187,7 +60194,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-31",
   "cat": "편성표",
-  "title": "2027 고등 K리그주니어 A·B·C권역 편성 (28팀)",
+  "title": "2027 고등 K리그주니어 편성 (28팀)",
   "detail": "2027 고등 K리그주니어(U-18) 각 권역 편성표 — A·B·C권역 28팀(A 9 · B 9 · C 10) · 공개 편성 정보(@risingstar_football, 2026-12-31) 기준 · 공식 대진 확정 시 업데이트 · 일정 탭 U-18 편성표 카드 · 2026-12-31 킥픽 반영",
   "go": {
    "league": "u18",
@@ -60197,7 +60204,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-30",
   "cat": "편성표",
-  "title": "2027 중등 K리그주니어 A·B·C권역 편성 (28팀)",
+  "title": "2027 중등 K리그주니어 편성 (28팀)",
   "detail": "2027 중등 K리그주니어(U-15) 각 권역 편성표 — A·B·C권역 28팀(A 9 · B 9 · C 10) · 공개 편성 정보(@risingstar_football, 2026-12-17) 기준 · K리그1(14)+K리그2(14)=28팀 대조 완료 · 일정 탭 U-15 편성표 카드 · 2026-12-30 킥픽 반영",
   "go": {
    "league": "u15",
@@ -60207,7 +60214,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-30",
   "cat": "대회",
-  "title": "제주 중등 동계스토브리그 (1.16~1.31 · 31팀)",
+  "title": "제주 중등 동계스토브리그 (1.16~1.31)",
   "detail": "2027 제주 동계 스토브리그 중등부(U-15) — 2027.01.16~01.31 · 제주시 일원 · 전국 31개 중등 축구팀 · 더유스필드(@theyouthfield) 공개 게시물(2026-12-29) 기준 · 주최 측 공식 공지 미확인(발표 기준) · 2026-12-30 킥픽 반영",
   "go": {
    "schedId": "s-jeju-winter-u15"
@@ -60216,7 +60223,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-30",
   "cat": "대회",
-  "title": "통영 동계 스토브리그 고등부 대진표 (1.4~1.10)",
+  "title": "통영 고등 동계스토브리그 (1.4~1.10)",
   "detail": "2026-27 통영시 동계 축구 스토브리그 고등부(U-18) 대진표 공개 — 고등부 대진표 1.4~1.10(공개 일정표 12.28~1.10) · 통영산양스포츠파크 등 · 고등부 6개 팀 · 공개 일정표(2026-12-25) 기준 · 기존 통영 동계 스토브리그 카드(2026.12.21~2027.02.15) 보강",
   "go": {
    "schedId": "s-tongyeong-winter"
@@ -60225,7 +60232,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-30",
   "cat": "대회",
-  "title": "경남 함안 중등 동계스토브리그 대진표 공개 (1.3~1.19)",
+  "title": "경남 함안 중등 대진표 (1.3~1.19)",
   "detail": "2027 경남 함안군 중등부 동계스토브리그 — 2027.01.03~01.19 · 함안스포츠파크(함안스포츠타운) · 중등부(U-15) 10개 팀 · 공개 일정표(2026-12-29) 기준 · 주최 측 공식 공지·정확한 경기장은 별도 확인 필요",
   "go": {
    "schedId": "s-haman-winter-u15"
@@ -60234,7 +60241,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-30",
   "cat": "대회",
-  "title": "경남 고성 중등 동계스토브리그 대진표 공개 (1.9~1.18)",
+  "title": "경남 고성 중등 대진표 (1.9~1.18)",
   "detail": "2027 경남 고성군 중등부 동계스토브리그 — 2027.01.09~01.18 · 고성스포츠파크(경남 고성) · 중등부(U-15) 13개 팀 · 공개 일정표(2026-12-30) 기준 · 주최 측 공식 공지·정확한 경기장은 별도 확인 필요",
   "go": {
    "schedId": "s-goseong-winter-u15"
@@ -60242,8 +60249,8 @@ const DAILY_NEWS = [
  },
  {
   "date": "2026-12-30",
-  "cat": "주최측 제보",
-  "title": "강원 고성 초등 동계 스토브리그 (1.25~1.30)",
+  "cat": "제보",
+  "title": "강원 고성 초등 스토브리그 (1.25~1.30)",
   "detail": "강원 고성 초등 동계 스토브리그 — 2027.01.25~01.30 · 강원도 고성군 일원 · 초등 3·4·5·6학년(2027학년도 기준) · 주최측(@m_sports_kr) 제공 정보 · 문의 @m_sports_kr DM · 첫 건 무료 공익 소개",
   "go": {
    "schedId": "s-goseong-msports-stove"
@@ -60251,8 +60258,8 @@ const DAILY_NEWS = [
  },
  {
   "date": "2026-12-30",
-  "cat": "주최측 제보",
-  "title": "제7회 천안시 전국유소년 축구대회 (2.27~3.1)",
+  "cat": "제보",
+  "title": "천안시 전국유소년대회 (2.27~3.1)",
   "detail": "제7회 천안시 전국유소년 축구대회 — 2027.02.27~03.01 (2박 3일) · 천안축구센터 · 6인제(선수반 제외) U6~U12 / 8인제(1·2종) U9·U10 · 팀당 300,000원 · 2027.02.05(금) 마감 · 주최측(@m_sports_kr) 제공 정보 · 문의 @m_sports_kr DM · 첫 건 무료 공익 소개",
   "go": {
    "schedId": "s-cheonan-msports-youth"
@@ -60261,7 +60268,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-29",
   "cat": "편성표",
-  "title": "서울 고등 권역편성표 (4권역 35팀)",
+  "title": "서울 고등 편성표 (4권역 35팀)",
   "detail": "2027 전반기 전국 고등 축구리그 [서울] 권역편성표 — 4권역 35팀(학교 21 · 클럽 14) · 2026-12-29 공개(한국축구신문 @leekidong1) · 일정 탭 U-18 편성표 카드",
   "go": {
    "league": "u18"
@@ -60270,7 +60277,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-29",
   "cat": "편성표",
-  "title": "서울 중등 권역편성표 (5권역 50팀)",
+  "title": "서울 중등 편성표 (5권역 50팀)",
   "detail": "2027 전국 중등 축구리그 [서울] 권역편성표 — 5권역 50팀(학교 28 · 클럽 22) · 2026-12-29 공개(한국축구신문 @leekidong1) · 일정 탭 U-15 편성표 카드",
   "go": {
    "league": "u15"
@@ -60279,7 +60286,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-29",
   "cat": "대회",
-  "title": "KFA 전국고교 남해 확정 (2.15~3.1)",
+  "title": "KFA 전국고교 남해 (2.15~3.1)",
   "detail": "제58회 KFA 전국고등학교 축구대회(구 부산MBC) — 2027.02.15~03.01 · 경남 남해 · 남해군 개최지 최종 확정(2026-12-03 보도) · 2026-12-29 킥픽 반영",
   "go": {
    "schedId": "s-kfa-high"
@@ -60288,7 +60295,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-26",
   "cat": "대회",
-  "title": "2027 합천 중등 동계스토브리그 대진표 공개 (1.6~1.24)",
+  "title": "합천 중등 대진표 공개 (1.6~1.24)",
   "detail": "2027 경남 합천군 중등부 동계스토브리그 — 2027.01.06~01.24 · 참가팀 대진표 공개(한국축구신문 2026-12-26) · 주최 측 공식 공지·정확한 경기장은 별도 확인 필요",
   "go": {
    "schedId": "s-hapcheon-winter-u15"
@@ -60297,7 +60304,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-09",
   "cat": "대회",
-  "title": "2027 중등 동계 전국대회 5개 일정 윤곽 (영덕·보령·울진·군산·제주)",
+  "title": "중등 동계 5개 대회 윤곽 (영덕 등)",
   "detail": "KFA 2027 중등부 전국대회 윤곽(2026-12-09 보도 · KFA 공문 2026-12-01) — 동계 5개: 영덕 춘계 2.13~26 · KFA회장배 보령 2.13~28 · 울진 금강송 2.14~28 · 금석배 군산 2.14~28 · 탐라기 제주 2.16~27",
   "go": {
    "schedIds": [
@@ -60312,7 +60319,7 @@ const DAILY_NEWS = [
  {
   "date": "2026-12-04",
   "cat": "대회",
-  "title": "문체부장관기·왕중왕전 안동 2년 연속 확정 (일정 예상)",
+  "title": "문체부장관기·왕중왕전 안동 확정",
   "detail": "제51회 문화체육관광부장관기(2027.07.14~28 예상) · 2027 전국 고등 축구리그 왕중왕전(2027.08 중순 예상) — 개최지 경북 안동 확정(안동시 발표 2026-12-04 · 2년 연속 유치) · 날짜는 KFA 일정(안) 기준 예상",
   "go": {
    "schedIds": [
@@ -60415,7 +60422,7 @@ function dailyCatClass(cat) {
   if (cat === "편성표") return "c-table";
   if (cat === "대회") return "c-tour";
   if (cat === "모집") return "c-recruit";
-  if (cat === "주최측 제보") return "c-report";
+  if (cat === "주최측 제보" || cat === "제보") return "c-report";
   return "c-notice";
 }
 function dailyStampText() {
