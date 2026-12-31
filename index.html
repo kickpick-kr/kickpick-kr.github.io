@@ -2416,7 +2416,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
           <div class="info-row"><strong>일정 확정 (초록)</strong>대한축구협회 공문(2026-12-01)·지자체 공식 공지·개최 협약·언론 공개 대진표로 날짜가 확인된 대회. 예: 2027 중등 동계 5개 대회(2.13~2.28), 남해 초등부 동계 스토브리그(1.7~1.23), 여수 초등부 동계전지훈련(1.20~1.30), 통영 동계 축구 스토브리그(12.21~2.15), 제58회 KFA 전국고등학교 축구대회(남해), 제56회 전국소년체육대회(제주), 제108회 전국체육대회(화성).</div>
           <div class="info-row"><strong>예년 기준·발표 대기 (노랑)</strong>날짜가 아직 확정 발표되지 않아 전년도(2026) 일정을 기준으로 적었거나 KFA 유스축구팀 일정(안)(2026-11-18)에 실린 대회. 주최 측 공개 게시물로 일정이 발표됐지만 공식 공지로 교차확인되지 않은 대회는 <strong>발표 기준</strong>으로 표시합니다. 고등부 5~7월 대회, 화랑대기·금석배 초등, K리그 유스 챔피언십, 중등 하계 대회 등이 여기에 해당합니다.</div>
           <div class="info-row"><strong>경기장 주소</strong>공개 지도(카카오맵·네이버 지도 검색)와 대회 보도·공지에서 확인된 도로명주소입니다. 지번만 확인된 곳은 '(지번)'으로 표시했고, 주소가 확인되지 않은 곳은 '공개 확인 필요'로 두고 지도 검색 링크만 붙였습니다.</div>
-          <div class="info-row"><strong>숙소·맛집 보기 →</strong>원정 가이드(30개 도시)와 연결된 대회 카드에 표시됩니다. 누르면 원정 가이드 탭으로 이동해 해당 도시 카드가 펼쳐지고, 숙소·맛집·명소를 바로 볼 수 있어요. 다가오는 확정 대회 목록(상단 카드)을 눌러도 같은 곳으로 이동합니다.</div>
+          <div class="info-row"><strong>숙소·맛집 보기 →</strong>원정 가이드(30개 도시)와 연결된 대회 카드에 표시됩니다. 누르면 원정 가이드 탭으로 이동해 해당 도시 카드가 펼쳐지고, 숙소·맛집·명소를 바로 볼 수 있어요. 다가오는 확정 대회 목록(상단)을 누르면 그 대회 상세 카드가 먼저 열립니다.</div>
           <div class="info-row"><strong>직접 확인하는 공식 창구</strong>대한축구협회 유스축구팀 공지 · 각 시도축구협회 게시판(예: 경기도축구협회·울산축구협회) · K리그 공식 홈페이지 유스 일정 · 주최 지자체(시·군 체육회) 공지.</div>
         </div>
       </div>
@@ -50600,7 +50600,7 @@ function schedNextHtml() {
     const dd = schedDdayText(t);
     const shortDate = String(t.date || "").replace(/\s*\(.*$/, "").trim();
     const rowId = String(t.id).replace(/[^A-Za-z0-9_-]/g, "");
-    const rowGo = schedAwayId(t) ? "숙소·맛집 보기" : "대회 카드 보기";
+    const rowGo = "대회 카드 보기";
     html += '<button class="sched-next-row" type="button" data-id="' + rowId + '" onclick="goSchedNext(\'' + rowId + '\')" aria-label="' + esc(t.name + " · " + t.region + " · " + shortDate + " — " + rowGo) + '">' +
       '<span class="dday' + (dd === "D-DAY" ? " today" : "") + '">' + esc(dd) + "</span>" +
       '<span class="sched-next-main"><span class="sched-next-name">' + esc(t.name) + '</span><span class="sched-next-sub">' + esc(t.region) + " · " + esc(shortDate) + "</span></span>" +
@@ -50641,7 +50641,7 @@ function schedCard(t) {
   const awayId = schedAwayId(t);
   const awayBtn = awayId ? '<div class="s-away-row"><button class="s-away-btn" type="button" onclick="goAwayGuide(\'' + awayId + '\')">숙소·맛집 보기 <span class="s-away-arw" aria-hidden="true">→</span></button></div>' : "";
   const ddHtml = ddText ? '<span class="dday sm' + (ddText === "D-DAY" ? " today" : "") + '">' + esc(ddText) + "</span>" : "";
-  return '<div class="s-card" data-status="' + t.status + '" data-ages="' + esc(t.ages.join(",")) + '"' + (ddText ? ' data-dday="' + esc(ddText) + '"' : "") + '>' +
+  return '<div class="s-card" data-id="' + esc(t.id) + '" data-status="' + t.status + '" data-ages="' + esc(t.ages.join(",")) + '"' + (ddText ? ' data-dday="' + esc(ddText) + '"' : "") + '>' +
     '<div class="row-top">' +
       '<div><div class="s-title">' + esc(t.name) + '</div><div class="s-sub">' + esc(t.region) + '</div></div>' +
       '<span class="row-tags"><span class="tag ' + st.cls + '">' + esc(stText) + "</span>" + ddHtml + "</span>" +
@@ -60645,10 +60645,19 @@ function goScheduleById(id) {
   var cards = document.querySelectorAll("#schedGrid .s-card");
   var hit = null;
   for (i = 0; i < cards.length; i++) {
-    var tt = cards[i].querySelector(".s-title");
-    if (tt && tt.textContent.trim() === t.name) { hit = cards[i]; break; }
+    if (cards[i].getAttribute("data-id") === t.id) { hit = cards[i]; break; }
   }
-  if (hit) { v3ScrollTo(hit); v3Flash(hit); }
+  if (!hit) {
+    for (i = 0; i < cards.length; i++) {
+      var tt = cards[i].querySelector(".s-title");
+      if (tt && tt.textContent.trim() === t.name) { hit = cards[i]; break; }
+    }
+  }
+  if (hit) {
+    var det = hit.querySelector("details.more-details");
+    if (det && !det.open) { try { det.open = true; } catch (e) {} }
+    v3ScrollTo(hit); v3Flash(hit);
+  }
 }
 function goScheduleByIds(ids) {
   if (typeof SCHEDULE === "undefined" || !ids || !ids.length) return;
@@ -60675,19 +60684,21 @@ function goScheduleByIds(ids) {
   if (typeof renderSchedMonthChips === "function") renderSchedMonthChips();
   renderSchedule();
   var want = {};
-  for (i = 0; i < targets.length; i++) want[targets[i].name] = 1;
+  for (i = 0; i < targets.length; i++) want[targets[i].id] = 1;
   var cards = document.querySelectorAll("#schedGrid .s-card");
   var hits = [];
   for (i = 0; i < cards.length; i++) {
-    var tt = cards[i].querySelector(".s-title");
-    if (tt && want[tt.textContent.trim()]) hits.push(cards[i]);
+    if (want[cards[i].getAttribute("data-id")]) hits.push(cards[i]);
   }
   if (!hits.length) return;
+  var det0 = hits[0].querySelector("details.more-details");
+  if (det0 && !det0.open) { try { det0.open = true; } catch (e) {} }
   v3ScrollTo(hits[0]);
   v3FlashAll(hits);
 }
 /* ===== 리그·대회일정 → 원정 가이드 바로가기 (2026-12-30 · 30도시) =====
-   '숙소·맛집 보기 →' 버튼 · '다가오는 확정 대회' 행 클릭 → 원정 가이드 탭으로 이동해 해당 도시 카드를 펼치고 스크롤 + 잠깐 강조 */
+   '숙소·맛집 보기 →' 버튼 · 원정 가이드 ★ 즐겨찾기 도시 칩 클릭 → 원정 가이드 탭으로 이동해 해당 도시 카드를 펼치고 스크롤 + 잠깐 강조
+   (2026-12-31: '다가오는 확정 대회' 행 클릭은 goScheduleById 로 대회 상세 카드 먼저 열기) */
 function goAwayGuide(gid) {
   if (typeof AWAY_GUIDES === "undefined" || !gid) return;
   var g = null, i;
@@ -60709,12 +60720,7 @@ function goAwayGuide(gid) {
   v3Flash(hit);
 }
 function goSchedNext(id) {
-  if (typeof SCHEDULE === "undefined") return;
-  var t = null, i;
-  for (i = 0; i < SCHEDULE.length; i++) if (SCHEDULE[i].id === id) { t = SCHEDULE[i]; break; }
-  if (!t) return;
-  var gid = (typeof schedAwayId === "function") ? schedAwayId(t) : "";
-  if (gid) { goAwayGuide(gid); return; }
+  /* 2026-12-31: '다가오는 확정 대회' 행 클릭 = 그 대회 상세 카드 먼저 열기(원정 가이드로 바로 튕기지 않음) */
   goScheduleById(id);
 }
 function goRecruitById(id) {
