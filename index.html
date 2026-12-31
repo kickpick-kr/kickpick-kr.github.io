@@ -44948,10 +44948,17 @@ function kpMobileNaverMapUrl(url) {
   if (!m) return u;
   return "https://m.map.naver.com/search?query=" + m[1];
 }
+function kpMobileKakaoMapUrl(url) {
+  var u = String(url || "");
+  var m = u.match(/^https?:\/\/map\.kakao\.com\/\?q=(.+)$/);
+  if (!m) return u;
+  return "https://m.map.kakao.com/actions/searchView?q=" + m[1];
+}
 function kpMapUrl(url) {
   var u = String(url || "");
-  if (u.indexOf("map.naver.com/p/search/") === -1) return u;
-  return kpIsMobileMap() ? kpMobileNaverMapUrl(u) : u;
+  if (u.indexOf("map.naver.com/p/search/") !== -1) return kpIsMobileMap() ? kpMobileNaverMapUrl(u) : u;
+  if (u.indexOf("map.kakao.com/?q=") !== -1) return kpIsMobileMap() ? kpMobileKakaoMapUrl(u) : u;
+  return u;
 }
 /* ④ 회비 확인 날짜: 회비 출처(feeTag)나 회비 상세(feeDetail)에 실제 확인 날짜가 명시된 데이터만 반환 — 없으면 "" (추측 금지) */
 function teamFeeCheckDate(t) {
@@ -50795,10 +50802,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1613530490"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2507505058225557022&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%EC%84%B8%EC%9D%B8%ED%8A%B8%EC%A1%B4%EC%8A%A4%ED%98%B8%ED%85%94"
@@ -50821,10 +50824,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/17439268"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1126925106382513987&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%EB%9D%BC%EC%B9%B4%EC%9D%B4%EC%83%8C%EB%93%9C%ED%8C%8C%EC%9D%B8"
@@ -50847,10 +50846,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1257777326"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10576058532442624300&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%ED%8D%BC%EB%8B%88%EB%8B%A8%EC%B2%B4%ED%8E%9C%EC%85%98"
@@ -50872,10 +50867,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/602648701"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15319709069656885683&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%EB%B6%80%EB%9D%A0%EB%81%84%ED%98%B8%ED%85%94%EB%B4%84%EB%B4%84"
@@ -50898,10 +50889,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/11524035"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5162565030327325888&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%EA%B2%BD%ED%8F%AC%EA%B7%B8%EA%B3%B3%EC%97%90%EA%B0%80%EB%A9%B4%ED%8E%9C%EC%85%98"
@@ -50940,8 +50927,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8F%85%EB%8F%84%EB%84%A4%EA%BC%AC%EB%A7%89%20%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1636573668237368018&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EB%A6%89%20%EB%8F%85%EB%8F%84%EB%84%A4%EA%BC%AC%EB%A7%89%20%EB%B3%B8%EC%A0%90"
      }
     ],
     "tags": [
@@ -51025,10 +51012,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/9673410"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2322507733112077484&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%EA%B8%88%EC%84%B1%ED%95%B4%EC%9E%A5%EA%B5%AD"
@@ -51050,10 +51033,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1277114797"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10956836400387788552&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%EA%B9%80%EB%B0%A5%20%EC%9A%A9%EC%A7%80%EA%B0%81%EB%B3%B8%EC%A0%90"
@@ -51075,10 +51054,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/10873139"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11225751879511019479&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%ED%91%B8%EC%A4%8F%EA%B4%80%20%EC%83%9D%EA%B3%A0%EA%B8%B0%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4%EC%A0%84%EB%AC%B8%EC%A0%90"
@@ -51100,10 +51075,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1492525631"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12223935375745845955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%EC%98%A4%EB%B4%89%EC%9D%B4%ED%95%B4%EB%AC%BC%EC%B9%BC%EA%B5%AD%EC%88%98"
@@ -51125,10 +51096,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/401540066"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9619769361356961865&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%EC%B9%B4%ED%8E%98%ED%88%87%EB%A7%88%EB%A3%A8"
@@ -51190,8 +51157,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%EA%B3%A0%EC%84%B1%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=6707911984754141366&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
     }
    ]
   },
@@ -51209,8 +51176,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A5%B4%EB%84%A4%EB%B8%94%EB%A3%A8%20%EB%B0%94%EC%9D%B4%20%EC%8F%A0%EB%B9%84%EC%B9%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15560656765488006704&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A5%B4%EB%84%A4%EB%B8%94%EB%A3%A8%20%EB%B0%94%EC%9D%B4%20%EC%8F%A0%EB%B9%84%EC%B9%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A5%B4%EB%84%A4%EB%B8%94%EB%A3%A8%20%EB%B0%94%EC%9D%B4%20%EC%8F%A0%EB%B9%84%EC%B9%98",
@@ -51231,8 +51198,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%8D%B8%ED%94%BC%EB%85%B8%20%EB%A6%AC%EC%A1%B0%ED%8A%B8"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6688367483045086399&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%8D%B8%ED%94%BC%EB%85%B8%20%EB%A6%AC%EC%A1%B0%ED%8A%B8"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%8D%B8%ED%94%BC%EB%85%B8%20%EB%A6%AC%EC%A1%B0%ED%8A%B8",
@@ -51253,8 +51220,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B0%95%EC%9B%90%EB%8F%84%EC%84%B8%EA%B3%84%EC%9E%BC%EB%B2%84%EB%A6%AC%EC%88%98%EB%A0%A8%EC%9E%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16525603586520692020&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B0%95%EC%9B%90%EB%8F%84%EC%84%B8%EA%B3%84%EC%9E%BC%EB%B2%84%EB%A6%AC%EC%88%98%EB%A0%A8%EC%9E%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B0%95%EC%9B%90%EB%8F%84%EC%84%B8%EA%B3%84%EC%9E%BC%EB%B2%84%EB%A6%AC%EC%88%98%EB%A0%A8%EC%9E%A5",
@@ -51275,8 +51242,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20G2002%EB%AA%A8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16121412358982996448&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20G2002%EB%AA%A8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20G2002%EB%AA%A8%ED%85%94",
@@ -51296,8 +51263,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A9%8D%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10481540926337062762&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A9%8D%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8E%9C%EC%85%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EB%A9%8D%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8E%9C%EC%85%98",
@@ -51319,8 +51286,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EC%A0%95%ED%86%A0%EC%86%8C%EB%A8%B8%EB%A6%AC%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6341876638415305220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EC%A0%95%ED%86%A0%EC%86%8C%EB%A8%B8%EB%A6%AC%EA%B5%AD%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EC%A0%95%ED%86%A0%EC%86%8C%EB%A8%B8%EB%A6%AC%EA%B5%AD%EB%B0%A5",
@@ -51340,8 +51307,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B9%80%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7569192774838454460&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B9%80%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B9%80%EB%B0%A5",
@@ -51361,8 +51328,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%B2%AD%EC%9A%B0%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5466146131716635699&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%B2%AD%EC%9A%B0%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%B2%AD%EC%9A%B0%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84",
@@ -51382,8 +51349,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B8%B8%EC%84%9C%EB%B0%A9%EB%84%A4%EC%B9%BC%EA%B5%AD%EC%88%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1186802055504397002&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B8%B8%EC%84%9C%EB%B0%A9%EB%84%A4%EC%B9%BC%EA%B5%AD%EC%88%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B8%B8%EC%84%9C%EB%B0%A9%EB%84%A4%EC%B9%BC%EA%B5%AD%EC%88%98",
@@ -51403,8 +51370,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%8A%A4%EC%9C%84%EB%B0%8D%ED%84%B0%ED%8B%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1950176779655105872&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%8A%A4%EC%9C%84%EB%B0%8D%ED%84%B0%ED%8B%80"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%8A%A4%EC%9C%84%EB%B0%8D%ED%84%B0%ED%8B%80",
@@ -51425,8 +51392,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%20%EC%99%95%EA%B3%A1%EB%A7%88%EC%9D%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2083053352464051283&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%20%EC%99%95%EA%B3%A1%EB%A7%88%EC%9D%84"
      }
     ]
    },
@@ -51441,8 +51408,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%84%9C%EB%82%AD%EB%B0%94%EC%9C%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11552750268219624278&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%20%EC%84%9C%EB%82%AD%EB%B0%94%EC%9C%84"
      }
     ]
    }
@@ -51487,8 +51454,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%A7%84%EB%8D%94%EC%9B%90%EB%B9%84%EC%A7%80%EB%8B%88%EC%8A%A4%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8448718502572043220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EA%B0%95%EC%A7%84%EB%8D%94%EC%9B%90%EB%B9%84%EC%A7%80%EB%8B%88%EC%8A%A4%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -51504,8 +51471,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%BC%80%EC%9D%B4%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EA%B4%80%EA%B4%91%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12370888484168690027&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EC%BC%80%EC%9D%B4%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EA%B4%80%EA%B4%91%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -51521,8 +51488,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%94%84%EB%A6%B0%EC%8A%A4%ED%96%89%EB%B3%B5%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9485452061403484581&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%ED%94%84%EB%A6%B0%EC%8A%A4%ED%96%89%EB%B3%B5%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -51538,8 +51505,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%A7%84%EB%8B%AC%EB%B9%9B%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84%20%EC%97%AC%EB%9D%BD%EC%9E%AC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12481452225730137984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EA%B0%95%EC%A7%84%EB%8B%AC%EB%B9%9B%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84%20%EC%97%AC%EB%9D%BD%EC%9E%AC"
      }
     ]
    },
@@ -51555,8 +51522,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%A7%84%20%EC%98%A8%EA%B8%B8%EA%B8%80%EB%9E%A8%ED%95%91%26%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16412074401376729320&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EC%98%A8%EA%B8%B8%EA%B8%80%EB%9E%A8%ED%95%91%26%ED%8E%9C%EC%85%98"
      }
     ]
    }
@@ -51574,8 +51541,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%AD%EC%9E%90%EA%B3%A8%EC%A2%85%EA%B0%80%EC%A7%91"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11106801721317549888&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EC%B2%AD%EC%9E%90%EA%B3%A8%EC%A2%85%EA%B0%80%EC%A7%91"
      }
     ]
    },
@@ -51591,8 +51558,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8B%A4%EA%B0%95%ED%95%9C%EC%A0%95%EC%8B%9D"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9504353663323060997&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EB%8B%A4%EA%B0%95%ED%95%9C%EC%A0%95%EC%8B%9D"
      }
     ]
    },
@@ -51608,8 +51575,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%95%EC%A7%84%EA%B3%A8%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10408595664074860671&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EA%B0%95%EC%A7%84%EA%B3%A8%EA%B5%AD%EB%B0%A5"
      }
     ]
    },
@@ -51625,8 +51592,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%91%EC%A7%84%EA%B0%88%EB%B9%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9998301556369316898&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EA%B0%91%EC%A7%84%EA%B0%88%EB%B9%84"
      }
     ]
    },
@@ -51642,8 +51609,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%AD%EC%95%84%EB%A6%AC%EB%B3%B4%EC%8C%88"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13798286923157243262&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%ED%95%AD%EC%95%84%EB%A6%AC%EB%B3%B4%EC%8C%88"
      }
     ]
    }
@@ -51660,8 +51627,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%80%EC%9A%B0%EB%8F%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15452785583240286215&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EA%B0%80%EC%9A%B0%EB%8F%84"
      }
     ]
    },
@@ -51676,8 +51643,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8B%A4%EC%82%B0%EC%B4%88%EB%8B%B9"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=18028938940428239260&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B0%95%EC%A7%84%20%EB%8B%A4%EC%82%B0%EC%B4%88%EB%8B%B9"
      }
     ]
    }
@@ -51704,8 +51671,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%EA%B3%A0%EC%84%B1%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=8568531373961785080&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC"
     }
    ]
   },
@@ -51723,8 +51690,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EA%B5%B0%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3733277366477511547&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EA%B5%B0%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%EA%B5%B0%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94",
@@ -51745,8 +51712,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%A4%EC%85%98%EC%8A%A4%ED%8C%8C%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15954746403146062473&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%A4%EC%85%98%EC%8A%A4%ED%8C%8C%ED%98%B8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%A4%EC%85%98%EC%8A%A4%ED%8C%8C%ED%98%B8%ED%85%94",
@@ -51767,8 +51734,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%ED%95%9C%EC%82%B0%EB%A7%88%EB%A6%AC%EB%82%98%EB%A6%AC%EC%A1%B0%ED%8A%B8"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2548930974050574081&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%ED%95%9C%EC%82%B0%EB%A7%88%EB%A6%AC%EB%82%98%EB%A6%AC%EC%A1%B0%ED%8A%B8"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%A0%EC%84%B1%ED%95%9C%EC%82%B0%EB%A7%88%EB%A6%AC%EB%82%98%EB%A6%AC%EC%A1%B0%ED%8A%B8",
@@ -51789,8 +51756,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20BB%ED%8C%8C%ED%81%AC%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13778720540273806402&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20BB%ED%8C%8C%ED%81%AC%ED%8E%9C%EC%85%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20BB%ED%8C%8C%ED%81%AC%ED%8E%9C%EC%85%98",
@@ -51810,8 +51777,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%9A%B0%EB%93%B1%EB%AA%A8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4554318482836830512&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%9A%B0%EB%93%B1%EB%AA%A8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%9A%B0%EB%93%B1%EB%AA%A8%ED%85%94",
@@ -51833,8 +51800,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%81%EC%A7%84%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11190778599429151775&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%81%EC%A7%84%EA%B5%AD%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%98%81%EC%A7%84%EA%B5%AD%EB%B0%A5",
@@ -51854,8 +51821,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B0%80%EB%AF%B8%EA%B3%A0%EB%B4%89%EA%B9%80%EB%B0%A5%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8692213586728570129&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B0%80%EB%AF%B8%EA%B3%A0%EB%B4%89%EA%B9%80%EB%B0%A5%EB%B3%B8%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B0%80%EB%AF%B8%EA%B3%A0%EB%B4%89%EA%B9%80%EB%B0%A5%EB%B3%B8%EC%A0%90",
@@ -51875,8 +51842,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%88%98%EC%A0%9C%EA%B0%88%EB%B9%84%20%EA%B3%A0%EC%84%B1%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=21639476269003041&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%88%98%EC%A0%9C%EA%B0%88%EB%B9%84%20%EA%B3%A0%EC%84%B1%EB%B3%B8%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%88%98%EC%A0%9C%EA%B0%88%EB%B9%84%20%EA%B3%A0%EC%84%B1%EB%B3%B8%EC%A0%90",
@@ -51896,8 +51863,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%ED%95%B4%EB%AC%BC%EC%82%AC%EB%9E%91"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2990728681209347823&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%ED%95%B4%EB%AC%BC%EC%82%AC%EB%9E%91"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%ED%95%B4%EB%AC%BC%EC%82%AC%EB%9E%91",
@@ -51914,14 +51881,14 @@ const AWAY_GUIDES = [
     "links": [
      {
       "label": "네이버 지도",
-      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%B9%B4%ED%8E%98%EB%B0%94%EB%8B%A4%28CAFE%20BADA%29"
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%B9%B4%ED%8E%98%EB%B0%94%EB%8B%A4%20CAFE%20BADA"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13477666266485279356&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%B9%B4%ED%8E%98%EB%B0%94%EB%8B%A4%20CAFE%20BADA"
      }
     ],
-    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%B9%B4%ED%8E%98%EB%B0%94%EB%8B%A4%28CAFE%20BADA%29",
+    "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%B9%B4%ED%8E%98%EB%B0%94%EB%8B%A4%20CAFE%20BADA",
     "tags": [
      "카페·디저트"
     ]
@@ -51939,8 +51906,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%86%A1%ED%95%99%EB%8F%99%20%EA%B3%A0%EB%B6%84%EA%B5%B0"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3385614510707089850&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EC%86%A1%ED%95%99%EB%8F%99%20%EA%B3%A0%EB%B6%84%EA%B5%B0"
      }
     ]
    },
@@ -51955,8 +51922,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%B5%EB%A3%A1%20%EC%84%B8%EA%B3%84%20%EC%97%91%EC%8A%A4%ED%8F%AC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5375309367276475288&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EC%84%B1%20%EA%B3%B5%EB%A3%A1%20%EC%84%B8%EA%B3%84%20%EC%97%91%EC%8A%A4%ED%8F%AC"
      }
     ]
    }
@@ -52236,8 +52203,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%80%EB%A6%AC%EC%82%B0%EA%B0%80%EC%A1%B1%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15933713538018235512&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EC%A7%80%EB%A6%AC%EC%82%B0%EA%B0%80%EC%A1%B1%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -52253,8 +52220,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%80%20%EC%8A%A4%EB%A9%B0%EB%93%A4397%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16286832735709312845&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EC%8A%A4%EB%A9%B0%EB%93%A4397%ED%8E%9C%EC%85%98"
      }
     ]
    },
@@ -52270,8 +52237,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%80%EC%9E%90%EC%97%B0%EB%93%9C%EB%A6%BC%20%ED%9C%B4%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1620295853459369770&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EA%B5%AC%EB%A1%80%EC%9E%90%EC%97%B0%EB%93%9C%EB%A6%BC%20%ED%9C%B4%ED%8E%9C%EC%85%98"
      }
     ]
    },
@@ -52287,8 +52254,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%80%EB%A6%AC%EC%82%B0%ED%92%8D%EA%B2%BD%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1088988488342085119&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EC%A7%80%EB%A6%AC%EC%82%B0%ED%92%8D%EA%B2%BD%ED%8E%9C%EC%85%98"
      }
     ]
    },
@@ -52304,8 +52271,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%80%ED%86%B5%EB%82%98%EB%AC%B4%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17969165493315859545&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EA%B5%AC%EB%A1%80%ED%86%B5%EB%82%98%EB%AC%B4%ED%8E%9C%EC%85%98"
      }
     ]
    }
@@ -52323,8 +52290,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%96%91%EC%A7%84%EC%8B%9D%EB%8B%B9"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7854471600733928219&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EC%96%91%EC%A7%84%EC%8B%9D%EB%8B%B9"
      }
     ]
    },
@@ -52340,8 +52307,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B0%80%EB%A7%88%EC%86%A5%EC%86%8C%EB%A8%B8%EB%A6%AC%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10878089562708835331&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EA%B0%80%EB%A7%88%EC%86%A5%EC%86%8C%EB%A8%B8%EB%A6%AC%EA%B5%AD%EB%B0%A5"
      }
     ]
    },
@@ -52357,8 +52324,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%80%EB%A6%AC%EC%82%B0%EC%98%9B%EB%82%A0%EB%8F%88%EA%B0%80%EC%8A%A4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1709460086968272421&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EC%A7%80%EB%A6%AC%EC%82%B0%EC%98%9B%EB%82%A0%EB%8F%88%EA%B0%80%EC%8A%A4"
      }
     ]
    },
@@ -52374,8 +52341,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%80%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1621693268557937266&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EA%B5%AC%EB%A1%80%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84"
      }
     ]
    },
@@ -52391,8 +52358,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%93%A4%EB%85%98%EB%B0%A5%EC%83%81"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3322532952850615995&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EB%93%A4%EB%85%98%EB%B0%A5%EC%83%81"
      }
     ]
    }
@@ -52409,8 +52376,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%97%84%EC%82%AC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2711795836712167479&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%ED%99%94%EC%97%84%EC%82%AC"
      }
     ]
    },
@@ -52425,8 +52392,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%80%20%EC%98%A4%EC%82%B0%20%EC%82%AC%EC%84%B1%EC%95%94%20%EC%9D%BC%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17218664545186878674&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%80%20%EC%98%A4%EC%82%B0%20%EC%82%AC%EC%84%B1%EC%95%94%20%EC%9D%BC%EC%9B%90"
      }
     ]
    }
@@ -52522,8 +52489,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%90%EC%9D%B4%EB%B3%B8%20%ED%98%B8%ED%85%94%20%EA%B5%B0%EC%82%B0"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17541910934040863954&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%90%EC%9D%B4%EB%B3%B8%20%ED%98%B8%ED%85%94%20%EA%B5%B0%EC%82%B0"
      }
     ]
    },
@@ -52539,8 +52506,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B5%B0%EC%82%B0%20%EB%9D%BC%EC%8B%9C%EC%97%90%EC%8A%A4%ED%83%80%20%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4842492130827379561&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%B0%EC%82%B0%20%EB%9D%BC%EC%8B%9C%EC%97%90%EC%8A%A4%ED%83%80%20%ED%98%B8%ED%85%94"
      }
     ]
    }
@@ -52609,8 +52576,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%BC%ED%9D%A5%EC%98%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3349776008029885021&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%B0%EC%82%B0%20%EC%9D%BC%ED%9D%A5%EC%98%A5"
      }
     ]
    },
@@ -52626,8 +52593,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A3%BC%EA%B3%B5%EC%88%9C%EB%8C%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2586614192946906763&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%B0%EC%82%B0%20%EC%A3%BC%EA%B3%B5%EC%88%9C%EB%8C%80"
      }
     ]
    }
@@ -52657,11 +52624,11 @@ const AWAY_GUIDES = [
     "links": [
      {
       "label": "네이버 지도",
-      "url": "https://map.naver.com/p/search/%EC%9D%80%ED%8C%8C%EC%9C%A0%EC%9B%90%EC%A7%80%20%28%EC%9D%80%ED%8C%8C%EA%B4%80%EA%B4%91%EC%A7%80%29"
+      "url": "https://map.naver.com/p/search/%EC%9D%80%ED%8C%8C%EC%9C%A0%EC%9B%90%EC%A7%80%20%EC%9D%80%ED%8C%8C%EA%B4%80%EA%B4%91%EC%A7%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10761959773493850715&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B5%B0%EC%82%B0%20%EC%9D%80%ED%8C%8C%EC%9C%A0%EC%9B%90%EC%A7%80%20%EC%9D%80%ED%8C%8C%EA%B4%80%EA%B4%91%EC%A7%80"
      }
     ]
    }
@@ -52723,8 +52690,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EA%B8%88%EC%82%B0"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9685001120955668767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EA%B8%88%EC%82%B0"
      }
     ]
    },
@@ -52757,8 +52724,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%85%BC%EC%8B%A4%20%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13913491519815635290&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B8%88%EC%82%B0%20%EB%85%BC%EC%8B%A4%20%ED%8E%9C%EC%85%98"
      }
     ]
    },
@@ -52774,8 +52741,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%98%EC%9D%B4%ED%9E%90%EB%AC%B4%EC%9D%B8%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6427281755772368584&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B8%88%EC%82%B0%20%ED%95%98%EC%9D%B4%ED%9E%90%EB%AC%B4%EC%9D%B8%ED%98%B8%ED%85%94"
      }
     ]
    }
@@ -52827,8 +52794,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%9A%B1%EB%8F%BC%EC%A7%80%EC%A3%BC%EB%A8%B9%EA%B5%AC%EC%9D%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4074286320668015366&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B8%88%EC%82%B0%20%EB%9A%B1%EB%8F%BC%EC%A7%80%EC%A3%BC%EB%A8%B9%EA%B5%AC%EC%9D%B4"
      }
     ]
    },
@@ -52844,8 +52811,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%A7%88%EB%8B%B9%EC%9E%88%EB%8A%94%EC%A7%91"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14801834267513302647&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B8%88%EC%82%B0%20%EB%A7%88%EB%8B%B9%EC%9E%88%EB%8A%94%EC%A7%91"
      }
     ]
    },
@@ -52861,8 +52828,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%EC%98%81%EB%8F%99%EC%88%9C%EB%8C%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10627283864716940912&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EA%B8%88%EC%82%B0%20%EA%B8%88%EC%82%B0%EC%98%81%EB%8F%99%EC%88%9C%EB%8C%80"
      }
     ]
    }
@@ -52962,8 +52929,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%81%EC%A0%95%EC%98%A8%EB%8F%84%20%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14489556193212459513&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%82%A8%ED%95%B4%20%EC%A0%81%EC%A0%95%EC%98%A8%EB%8F%84%20%ED%8E%9C%EC%85%98"
      }
     ],
     "tags": [
@@ -52983,8 +52950,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%95%84%EB%82%9C%ED%8B%B0%20%EB%82%A8%ED%95%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15821828436163237006&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%95%84%EB%82%9C%ED%8B%B0%20%EB%82%A8%ED%95%B4"
      }
     ],
     "tags": [
@@ -53004,8 +52971,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%98%EB%A6%BC%EB%A7%88%EB%A6%AC%EB%82%98%EC%95%A4%EB%A6%AC%EC%A1%B0%ED%8A%B8"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17506135608634823262&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%82%A8%ED%95%B4%20%EC%97%98%EB%A6%BC%EB%A7%88%EB%A6%AC%EB%82%98%EC%95%A4%EB%A6%AC%EC%A1%B0%ED%8A%B8"
      }
     ],
     "tags": [
@@ -53025,8 +52992,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%8F%A0%EB%B9%84%EC%B9%98%20%EB%82%A8%ED%95%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1272618354217548359&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%8F%A0%EB%B9%84%EC%B9%98%20%EB%82%A8%ED%95%B4"
      }
     ],
     "tags": [
@@ -53052,10 +53019,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/124672066"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2494495387892646837&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%EB%9D%BC%EC%9A%B4%EC%A7%8032%EB%A6%AC%EC%A1%B0%ED%8A%B8"
@@ -53100,10 +53063,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/26394656"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1913602218756006922&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%85%B8%EC%9D%B4%ED%95%98%EC%9A%B0%EC%8A%A4"
@@ -53125,10 +53084,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/27543247"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9794173064926417771&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90"
@@ -53168,8 +53123,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9E%A5%EB%B3%B5%EC%8B%9D%EB%8B%B9"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15568262919653945995&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%82%A8%ED%95%B4%20%EC%9E%A5%EB%B3%B5%EC%8B%9D%EB%8B%B9"
      }
     ],
     "tags": [
@@ -53188,8 +53143,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B5%EB%A1%80%EA%B0%80%EB%A7%88%EC%86%A5%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17094127784566485450&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%82%A8%ED%95%B4%20%EB%B3%B5%EB%A1%80%EA%B0%80%EB%A7%88%EC%86%A5%EA%B5%AD%EB%B0%A5"
      }
     ],
     "tags": [
@@ -53208,8 +53163,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B0%80%EC%96%91%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4356287343244619298&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%82%A8%ED%95%B4%20%EB%B0%80%EC%96%91%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5"
      }
     ],
     "tags": [
@@ -53228,8 +53183,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%95%8C%EA%B9%94%EB%A1%9C%EB%AC%B4%EC%97%AD"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10956297919367563017&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%82%A8%ED%95%B4%20%EB%95%8C%EA%B9%94%EB%A1%9C%EB%AC%B4%EC%97%AD"
      }
     ],
     "tags": [
@@ -53248,8 +53203,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8F%99%EB%84%A4%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7138720379469609807&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%82%A8%ED%95%B4%20%EB%8F%99%EB%84%A4%EA%B5%AD%EB%B0%A5"
      }
     ],
     "tags": [
@@ -53273,10 +53228,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/8702825"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16955177258913930377&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EA%B3%A1%ED%8F%AC%EC%8B%9D%EB%8B%B9"
@@ -53298,10 +53249,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/531780320"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10528103823166483201&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%ED%99%8D%EB%8C%80%EA%B9%80%EB%B0%A5"
@@ -53323,10 +53270,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1271560173"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6877806021541928407&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%8F%88%EC%A3%BC%EB%9D%BC"
@@ -53348,10 +53291,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/2082395641"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15845372320717871985&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%ED%95%B4%EB%B0%94%EB%9D%BC%EA%B8%B0%EB%A7%9B%EC%A7%91"
@@ -53373,10 +53312,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/899485506"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8296782106740021543&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%8F%8C%EC%B0%BD%EA%B3%A0%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8"
@@ -53394,8 +53329,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A6%AC%EC%95%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9746262222914858214&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%82%A8%ED%95%B4%20%EB%B3%B4%EB%A6%AC%EC%95%94"
      }
     ]
    },
@@ -53410,8 +53345,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8B%A4%EB%9E%AD%EC%9D%B4%EB%A7%88%EC%9D%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3611704429687299707&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%82%A8%ED%95%B4%20%EB%8B%A4%EB%9E%AD%EC%9D%B4%EB%A7%88%EC%9D%84"
      }
     ]
    }
@@ -53456,8 +53391,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%89%B4%EB%8F%99%ED%95%B4%EA%B4%80%EA%B4%91%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11065564792009649776&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EB%89%B4%EB%8F%99%ED%95%B4%EA%B4%80%EA%B4%91%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -53473,8 +53408,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%95%84%EC%9D%B4%EC%B2%B4%ED%81%AC%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16428507346626448215&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EC%95%84%EC%9D%B4%EC%B2%B4%ED%81%AC%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -53490,8 +53425,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8F%99%ED%95%B4%EC%98%A4%EC%85%98%EC%8B%9C%ED%8B%B0%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12463694622523278753&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EB%8F%99%ED%95%B4%EC%98%A4%EC%85%98%EC%8B%9C%ED%8B%B0%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -53507,8 +53442,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8F%99%ED%95%B4%EB%B3%B4%EC%96%91%EC%98%A8%EC%B2%9C%EC%BB%A8%EB%B2%A4%EC%85%98%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7077632730256387167&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EB%8F%99%ED%95%B4%EB%B3%B4%EC%96%91%EC%98%A8%EC%B2%9C%EC%BB%A8%EB%B2%A4%EC%85%98%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -53524,8 +53459,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B6%94%EC%95%94%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=377487660963157668&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EC%B6%94%EC%95%94%ED%8E%9C%EC%85%98"
      }
     ]
    }
@@ -53543,8 +53478,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%AC%B5%ED%98%B8%EB%AC%BC%ED%9A%8C%20%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15430471718453501347&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EB%AC%B5%ED%98%B8%EB%AC%BC%ED%9A%8C%20%EB%B3%B8%EC%A0%90"
      }
     ]
    },
@@ -53560,8 +53495,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%ED%8F%AC%20%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3393242476327945766&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%ED%99%8D%EB%8C%80%ED%8F%AC%20%EB%B3%B8%EC%A0%90"
      }
     ]
    },
@@ -53577,8 +53512,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B4%88%EB%8B%B9%EC%AB%84%EB%A9%B4%EC%88%9C%EB%91%90%EB%B6%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13044243233902565122&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EC%B4%88%EB%8B%B9%EC%AB%84%EB%A9%B4%EC%88%9C%EB%91%90%EB%B6%80"
      }
     ]
    },
@@ -53594,8 +53529,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B9%A0%ED%98%95%EC%A0%9C%EA%B3%B0%EC%B9%98%EA%B5%AD"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10210729998102569942&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EC%B9%A0%ED%98%95%EC%A0%9C%EA%B3%B0%EC%B9%98%EA%B5%AD"
      }
     ]
    },
@@ -53611,8 +53546,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EB%B2%84%EA%B5%AC%EC%9D%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5825543513103114696&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EB%8B%A4%EC%9D%B4%EB%B2%84%EA%B5%AC%EC%9D%B4"
      }
     ]
    }
@@ -53629,8 +53564,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8F%84%EC%A7%B8%EB%B9%84%EA%B3%A8%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%B0%B8%EB%A6%AC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3219618928604922392&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EB%8F%84%EC%A7%B8%EB%B9%84%EA%B3%A8%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%B0%B8%EB%A6%AC"
      }
     ]
    },
@@ -53645,8 +53580,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B6%94%EC%95%94%20%EC%B4%9B%EB%8C%80%EB%B0%94%EC%9C%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7860461698800836760&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8F%99%ED%95%B4%20%EC%B6%94%EC%95%94%20%EC%B4%9B%EB%8C%80%EB%B0%94%EC%9C%84"
      }
     ]
    }
@@ -53673,8 +53608,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=1473997195031354860&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EB%B3%B4%EB%A0%B9%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC"
     }
    ]
   },
@@ -53692,8 +53627,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%ED%95%9C%ED%99%94%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EB%8C%80%EC%B2%9C%20%ED%8C%8C%EB%A1%9C%EC%8A%A4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1742457945946718565&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%ED%95%9C%ED%99%94%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EB%8C%80%EC%B2%9C%20%ED%8C%8C%EB%A1%9C%EC%8A%A4"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%ED%95%9C%ED%99%94%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EB%8C%80%EC%B2%9C%20%ED%8C%8C%EB%A1%9C%EC%8A%A4",
@@ -53714,8 +53649,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%A8%B8%EB%93%9C%EB%B9%84%EC%B9%98%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17816463514655197582&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EB%A8%B8%EB%93%9C%EB%B9%84%EC%B9%98%ED%98%B8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%A8%B8%EB%93%9C%EB%B9%84%EC%B9%98%ED%98%B8%ED%85%94",
@@ -53735,8 +53670,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%ED%95%99%EC%83%9D%EC%9E%84%ED%95%B4%EC%88%98%EB%A0%A8%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=772097162766934528&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%ED%95%99%EC%83%9D%EC%9E%84%ED%95%B4%EC%88%98%EB%A0%A8%EC%9B%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%ED%95%99%EC%83%9D%EC%9E%84%ED%95%B4%EC%88%98%EB%A0%A8%EC%9B%90",
@@ -53756,8 +53691,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%95%98%EB%A3%A8%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5299233462006951351&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%95%98%EB%A3%A8%ED%8E%9C%EC%85%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%95%98%EB%A3%A8%ED%8E%9C%EC%85%98",
@@ -53777,8 +53712,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%93%9C%EB%9D%BC%EB%A7%88%EB%AA%A8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3666029829613348645&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EB%93%9C%EB%9D%BC%EB%A7%88%EB%AA%A8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%93%9C%EB%9D%BC%EB%A7%88%EB%AA%A8%ED%85%94",
@@ -53800,8 +53735,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EA%B0%80%EB%A7%88%EC%86%A5%20%EB%AA%85%ED%92%88%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11904486186590755251&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EA%B0%80%EB%A7%88%EC%86%A5%20%EB%AA%85%ED%92%88%EA%B5%AD%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EA%B0%80%EB%A7%88%EC%86%A5%20%EB%AA%85%ED%92%88%EA%B5%AD%EB%B0%A5",
@@ -53821,8 +53756,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%EA%B9%80%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14149053328861290038&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%EA%B9%80%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%EA%B9%80%EB%B0%A5",
@@ -53842,8 +53777,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%AA%A9%EA%B5%AC%EB%A9%8D%20%EB%B3%B4%EB%A0%B9%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7434528457170698211&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EB%AA%A9%EA%B5%AC%EB%A9%8D%20%EB%B3%B4%EB%A0%B9%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A9%EA%B5%AC%EB%A9%8D%20%EB%B3%B4%EB%A0%B9%EC%A0%90",
@@ -53863,8 +53798,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%88%98%EC%A0%95%EC%8B%9D%EB%8B%B9"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8767265270908396755&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EC%88%98%EC%A0%95%EC%8B%9D%EB%8B%B9"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%88%98%EC%A0%95%EC%8B%9D%EB%8B%B9",
@@ -53884,8 +53819,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%82%A4%EC%A1%B0%EA%B0%9C%EC%82%BC%ED%95%A9"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1256846880625932632&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%82%A4%EC%A1%B0%EA%B0%9C%EC%82%BC%ED%95%A9"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%82%A4%EC%A1%B0%EA%B0%9C%EC%82%BC%ED%95%A9",
@@ -53906,8 +53841,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%B0%94%EC%9D%B4%ED%81%AC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=18348729240481587609&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EB%8C%80%EC%B2%9C%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%B0%94%EC%9D%B4%ED%81%AC"
      }
     ]
    },
@@ -53922,8 +53857,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%20%EC%83%81%ED%99%94%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15086979604034886296&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EB%A0%B9%20%EC%83%81%ED%99%94%EC%9B%90"
      }
     ]
    }
@@ -54019,8 +53954,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%B4%EB%A6%BC%EC%9B%90%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11010266751565964610&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EC%9D%80%20%EC%97%B4%EB%A6%BC%EC%9B%90%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
      }
     ]
    },
@@ -54036,8 +53971,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%ED%81%AC%EB%A1%9C%EB%B0%94%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=18307196183432019988&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EC%9D%80%20%ED%81%AC%EB%A1%9C%EB%B0%94%ED%8E%9C%EC%85%98"
      }
     ]
    }
@@ -54106,8 +54041,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9A%B8%EC%97%84%EB%A7%88%EC%96%91%ED%8F%89%ED%95%B4%EC%9E%A5%EA%B5%AD%20%EB%B3%B4%EC%9D%80%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15254999178078099661&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EC%9D%80%20%EC%9A%B8%EC%97%84%EB%A7%88%EC%96%91%ED%8F%89%ED%95%B4%EC%9E%A5%EA%B5%AD%20%EB%B3%B4%EC%9D%80%EC%A0%90"
      }
     ]
    },
@@ -54123,8 +54058,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B3%A0%EB%B0%94%EC%9A%B0%EC%88%9C%EB%8C%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=18390105087477060583&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%B3%B4%EC%9D%80%20%EA%B3%A0%EB%B0%94%EC%9A%B0%EC%88%9C%EB%8C%80"
      }
     ]
    }
@@ -54237,8 +54172,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%84%9C%EA%B7%80%ED%8F%AC%ED%9E%90%EC%A6%88%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16277704088276102979&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%84%9C%EA%B7%80%ED%8F%AC%20%EC%84%9C%EA%B7%80%ED%8F%AC%ED%9E%90%EC%A6%88%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -54254,8 +54189,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%98%B8%ED%85%94%20%EC%84%9C%EA%B7%80%ED%8F%ACJS"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3414159666762630776&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%84%9C%EA%B7%80%ED%8F%AC%20%ED%98%B8%ED%85%94%20%EC%84%9C%EA%B7%80%ED%8F%ACJS"
      }
     ]
    },
@@ -54271,8 +54206,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%94%A8%EC%98%A4%EB%A5%B4%EB%A6%AC%EC%A1%B0%ED%8A%B8"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1115844122029321595&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%84%9C%EA%B7%80%ED%8F%AC%20%EC%94%A8%EC%98%A4%EB%A5%B4%EB%A6%AC%EC%A1%B0%ED%8A%B8"
      }
     ]
    }
@@ -54341,8 +54276,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B5%AD%EB%B0%A5%EC%83%9D%EA%B0%81%20%EC%84%9C%EA%B7%80%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17199405551609510780&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%84%9C%EA%B7%80%ED%8F%AC%20%EA%B5%AD%EB%B0%A5%EC%83%9D%EA%B0%81%20%EC%84%9C%EA%B7%80%EC%A0%90"
      }
     ]
    },
@@ -54358,8 +54293,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%98%AC%EB%A0%88%EC%A3%BC%EB%A7%89"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2124929965883704397&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%84%9C%EA%B7%80%ED%8F%AC%20%EC%98%AC%EB%A0%88%EC%A3%BC%EB%A7%89"
      }
     ]
    }
@@ -54392,8 +54327,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%84%9C%EA%B7%80%ED%8F%AC%20%EC%B9%98%EC%9C%A0%EC%9D%98%EC%88%B2"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10347891889541526285&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%84%9C%EA%B7%80%ED%8F%AC%20%EC%B9%98%EC%9C%A0%EC%9D%98%EC%88%B2"
      }
     ]
    }
@@ -54438,8 +54373,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%90%EC%BD%94%EA%B7%B8%EB%9D%BC%EB%93%9C%20%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9645693109645936871&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EC%97%90%EC%BD%94%EA%B7%B8%EB%9D%BC%EB%93%9C%20%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -54455,8 +54390,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%98%EC%9A%B4%EB%93%9C%ED%98%B8%ED%85%94%20%EC%88%9C%EC%B2%9C%EC%97%AD%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16298968826439303809&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%ED%95%98%EC%9A%B4%EB%93%9C%ED%98%B8%ED%85%94%20%EC%88%9C%EC%B2%9C%EC%97%AD%EC%A0%90"
      }
     ]
    },
@@ -54472,8 +54407,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EB%A7%8C%20%ED%9E%90%EB%A7%81%20%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=524148472939420633&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EC%88%9C%EC%B2%9C%EB%A7%8C%20%ED%9E%90%EB%A7%81%20%ED%8E%9C%EC%85%98"
      }
     ]
    },
@@ -54489,8 +54424,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EB%A7%8C%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13364539089547583632&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EC%88%9C%EC%B2%9C%EB%A7%8C%ED%8E%9C%EC%85%98"
      }
     ]
    },
@@ -54506,8 +54441,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%A6%AC%EC%A1%B0%ED%8A%B8%EB%9D%BC%EC%9B%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16512451782739679314&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EB%A6%AC%EC%A1%B0%ED%8A%B8%EB%9D%BC%EC%9B%80"
      }
     ]
    }
@@ -54525,8 +54460,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12310175334228643611&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EC%88%9C%EC%B2%9C%EA%B5%AD%EB%B0%A5"
      }
     ]
    },
@@ -54542,8 +54477,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%82%A8%EB%85%98%EB%93%A4%EB%B0%A5%EC%83%81"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14252947346079349634&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EB%82%A8%EB%85%98%EB%93%A4%EB%B0%A5%EC%83%81"
      }
     ]
    },
@@ -54559,8 +54494,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EA%B3%A0%EA%B9%83%EC%A7%91%EC%9C%A1%EC%95%88"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16491015569325001878&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EC%88%9C%EC%B2%9C%EA%B3%A0%EA%B9%83%EC%A7%91%EC%9C%A1%EC%95%88"
      }
     ]
    },
@@ -54576,8 +54511,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%95%84%EA%B5%AC%EC%9F%81%EC%9D%B4%20%EC%88%9C%EC%B2%9C%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12646876191397522523&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EC%95%84%EA%B5%AC%EC%9F%81%EC%9D%B4%20%EC%88%9C%EC%B2%9C%EC%A0%90"
      }
     ]
    },
@@ -54593,8 +54528,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8D%95%EC%88%98%ED%8C%8C%EC%8A%A4%ED%83%80%20%EC%88%9C%EC%B2%9C%20%EC%A7%81%EC%98%81%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6712811425207034594&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EB%8D%95%EC%88%98%ED%8C%8C%EC%8A%A4%ED%83%80%20%EC%88%9C%EC%B2%9C%20%EC%A7%81%EC%98%81%EC%A0%90"
      }
     ]
    }
@@ -54611,8 +54546,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EB%A7%8C%EA%B5%AD%EA%B0%80%EC%A0%95%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11782193714173155409&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EC%88%9C%EC%B2%9C%EB%A7%8C%EA%B5%AD%EA%B0%80%EC%A0%95%EC%9B%90"
      }
     ]
    },
@@ -54627,8 +54562,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%82%99%EC%95%88%EC%9D%8D%EC%84%B1"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15727360552070621522&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EB%82%99%EC%95%88%EC%9D%8D%EC%84%B1"
      }
     ]
    }
@@ -54673,8 +54608,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%8F%A0%EB%B9%84%EC%B9%98%20%EC%96%91%EC%96%91"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11694547885257348502&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%8F%A0%EB%B9%84%EC%B9%98%20%EC%96%91%EC%96%91"
      }
     ],
     "tags": [
@@ -54694,8 +54629,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%94%94%EA%B7%B8%EB%8B%88%ED%8B%B0%20%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12983552818539116422&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%EB%94%94%EA%B7%B8%EB%8B%88%ED%8B%B0%20%ED%98%B8%ED%85%94"
      }
     ],
     "tags": [
@@ -54714,8 +54649,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%EC%96%91%EC%96%91%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13887147272197744374&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%EC%96%91%EC%96%91%EC%96%91%EC%96%91%ED%8E%9C%EC%85%98"
      }
     ],
     "tags": [
@@ -54735,8 +54670,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%ED%92%80%EB%9D%BC%EC%9A%B4%EC%A7%80%20%ED%8E%9C%EC%85%98%26%EA%B8%80%EB%9E%A8%ED%95%91"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16114181287762982894&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%ED%92%80%EB%9D%BC%EC%9A%B4%EC%A7%80%20%ED%8E%9C%EC%85%98%26%EA%B8%80%EB%9E%A8%ED%95%91"
      }
     ],
     "tags": [
@@ -54756,8 +54691,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/Luminous%20Pool%20Villa"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6039539872890357872&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20Luminous%20Pool%20Villa"
      }
     ],
     "tags": [
@@ -54783,10 +54718,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1915439417"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2146693036578002449&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%ED%81%B4%EB%A6%AC%ED%94%84%EB%B9%84%EC%B9%98%20%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EC%95%A4%20%ED%92%80%EB%B9%8C%EB%9D%BC"
@@ -54809,10 +54740,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/7830617"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7531639079536753410&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EC%98%A4%EC%85%98%EB%B2%A8%EB%A6%AC%EB%A6%AC%EC%A1%B0%ED%8A%B8"
@@ -54834,10 +54761,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/2093342673"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2385081945972864423&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%84%B8%EC%9D%B8%ED%8A%B8%EB%8D%94%EC%8A%A4%EC%9C%84%ED%8A%B8%20%EC%96%91%EC%96%91"
@@ -54860,10 +54783,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1892403932"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12381777597466071487&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EB%8B%A8%EC%B2%B4%ED%8E%9C%EC%85%98%EB%8F%85%EC%B1%84%ED%8E%9C%EC%85%98%EC%84%A4%EC%95%85%EC%8A%A4%ED%85%8C%EC%9D%B4"
@@ -54885,10 +54804,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1741217409"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6563432930701986663&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%84%98%EB%B2%8425%20%EC%96%91%EC%96%91%EB%AC%BC%EC%B9%98%ED%95%B4%EB%B3%80%EC%A0%90"
@@ -54904,11 +54819,11 @@ const AWAY_GUIDES = [
     "links": [
      {
       "label": "네이버 지도",
-      "url": "https://map.naver.com/p/search/%EA%B0%90%EB%82%98%EB%AC%B4%EC%8B%9D%EB%8B%B9%28%ED%99%A9%ED%83%9C%ED%95%B4%EC%9E%A5%EA%B5%AD%29"
+      "url": "https://map.naver.com/p/search/%EA%B0%90%EB%82%98%EB%AC%B4%EC%8B%9D%EB%8B%B9%20%ED%99%A9%ED%83%9C%ED%95%B4%EC%9E%A5%EA%B5%AD"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6819683008258019553&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%EA%B0%90%EB%82%98%EB%AC%B4%EC%8B%9D%EB%8B%B9%20%ED%99%A9%ED%83%9C%ED%95%B4%EC%9E%A5%EA%B5%AD"
      }
     ],
     "tags": [
@@ -54927,8 +54842,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B4%91%ED%86%A0%EC%A2%85%EC%88%9C%EB%8C%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14236799076946418845&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%EB%8C%80%EA%B4%91%ED%86%A0%EC%A2%85%EC%88%9C%EB%8C%80"
      }
     ],
     "tags": [
@@ -54947,8 +54862,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%98%A5%EC%9D%B4%EB%84%A4%20%ED%95%9C%EC%8B%9D%EC%A0%84%EB%AC%B8"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4878441527900704329&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%EC%98%A5%EC%9D%B4%EB%84%A4%20%ED%95%9C%EC%8B%9D%EC%A0%84%EB%AC%B8"
      }
     ],
     "tags": [
@@ -54967,8 +54882,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EB%A1%9C%EC%95%A0"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5527778380368784588&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%ED%99%94%EB%A1%9C%EC%95%A0"
      }
     ],
     "tags": [
@@ -54987,8 +54902,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%94%BC%EB%85%B8%ED%82%A4%EC%98%A4%EC%88%98%EC%A0%9C%EB%8F%88%EA%B9%8C%EC%8A%A4%EC%A0%84%EB%AC%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6482178006979965002&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%ED%94%BC%EB%85%B8%ED%82%A4%EC%98%A4%EC%88%98%EC%A0%9C%EB%8F%88%EA%B9%8C%EC%8A%A4%EC%A0%84%EB%AC%B8%EC%A0%90"
      }
     ],
     "tags": [
@@ -55012,10 +54927,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1602047359"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14355293472422640819&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EC%9D%B4%EC%A7%80%EC%95%88%ED%95%B4%EC%9E%A5%EA%B5%AD"
@@ -55037,10 +54948,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/25684716"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5408971908586653062&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EB%98%90%EC%99%80%EA%B9%80%EB%B0%A5"
@@ -55062,10 +54969,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/866530499"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10564829383328632300&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EB%B9%84%EC%86%A1%ED%95%9C%EC%9A%B0%EB%8F%88%EC%9A%B0%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4"
@@ -55087,10 +54990,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1382823557"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10382534248794941480&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EC%88%98%EC%82%B0%ED%95%AD%EB%AC%BC%ED%9A%8C"
@@ -55112,10 +55011,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1616067271"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14997639309851095326&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EB%B0%94%EB%8B%A4%EB%B7%B0%EC%A0%9C%EB%B9%B5%EC%86%8C"
@@ -55133,8 +55028,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%82%99%EC%82%B0%EC%82%AC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14474098425200609668&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%EB%82%99%EC%82%B0%EC%82%AC"
      }
     ]
    },
@@ -55149,8 +55044,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%98%EC%A1%B0%EB%8C%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11833156880608591441&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%96%91%EC%96%91%20%ED%95%98%EC%A1%B0%EB%8C%80"
      }
     ]
    }
@@ -55177,8 +55072,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%EC%A7%84%EB%82%A8%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=10305801807340980293&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%EC%A7%84%EB%82%A8%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
     }
    ]
   },
@@ -55196,8 +55091,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%86%8C%EB%85%B8%EC%BA%84%20%EC%97%AC%EC%88%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6410082151503842091&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%86%8C%EB%85%B8%EC%BA%84%20%EC%97%AC%EC%88%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EB%85%B8%EC%BA%84%20%EC%97%AC%EC%88%98",
@@ -55218,8 +55113,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%97%AC%EC%88%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6325199495069989652&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%97%AC%EC%88%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%97%AC%EC%88%98",
@@ -55239,8 +55134,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%EC%8B%9C%EC%B2%AD%EC%86%8C%EB%85%84%ED%95%B4%EC%96%91%EA%B5%90%EC%9C%A1%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=18053935795823993489&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%EC%97%AC%EC%88%98%EC%8B%9C%EC%B2%AD%EC%86%8C%EB%85%84%ED%95%B4%EC%96%91%EA%B5%90%EC%9C%A1%EC%9B%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%EC%8B%9C%EC%B2%AD%EC%86%8C%EB%85%84%ED%95%B4%EC%96%91%EA%B5%90%EC%9C%A1%EC%9B%90",
@@ -55261,8 +55156,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EB%AA%A8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3252257149466075381&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EB%AA%A8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EB%AA%A8%ED%85%94",
@@ -55282,8 +55177,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%EC%95%BC%ED%98%B8%EC%8A%A4%ED%85%94%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6781422845425054970&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%EC%97%AC%EC%88%98%EC%95%BC%ED%98%B8%EC%8A%A4%ED%85%94%ED%8E%9C%EC%85%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%EC%95%BC%ED%98%B8%EC%8A%A4%ED%85%94%ED%8E%9C%EC%85%98",
@@ -55305,8 +55200,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%82%B4%EC%A1%B0%EA%B5%AD%EA%B5%AD%EB%B0%A5%20%EA%B4%80%EB%AC%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6781595857047142284&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%EB%82%B4%EC%A1%B0%EA%B5%AD%EA%B5%AD%EB%B0%A5%20%EA%B4%80%EB%AC%B8%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%82%B4%EC%A1%B0%EA%B5%AD%EA%B5%AD%EB%B0%A5%20%EA%B4%80%EB%AC%B8%EC%A0%90",
@@ -55326,8 +55221,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EA%B9%80%EB%B0%A5%20%EC%A4%91%EC%95%99%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11594954688857238694&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EA%B9%80%EB%B0%A5%20%EC%A4%91%EC%95%99%EB%B3%B8%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%B0%94%EB%8B%A4%EA%B9%80%EB%B0%A5%20%EC%A4%91%EC%95%99%EB%B3%B8%EC%A0%90",
@@ -55347,8 +55242,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B6%95%EC%82%B0%EC%9D%B4%EC%95%BC%EA%B8%B0%20%EC%97%AC%EC%88%98%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10225340822651744826&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%EC%B6%95%EC%82%B0%EC%9D%B4%EC%95%BC%EA%B8%B0%20%EC%97%AC%EC%88%98%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B6%95%EC%82%B0%EC%9D%B4%EC%95%BC%EA%B8%B0%20%EC%97%AC%EC%88%98%EC%A0%90",
@@ -55368,8 +55263,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%8B%A4%EB%8B%A4%ED%95%9C%EC%A0%95%EC%8B%9D"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8507884577412212706&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%EB%8B%A4%EB%8B%A4%ED%95%9C%EC%A0%95%EC%8B%9D"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%8B%A4%EB%8B%A4%ED%95%9C%EC%A0%95%EC%8B%9D",
@@ -55389,8 +55284,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%ED%95%B4%EB%AC%BC%EB%82%98%EB%9D%BC%EC%B0%9C%EB%A7%88%EC%9D%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=928062041283449253&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%ED%95%B4%EB%AC%BC%EB%82%98%EB%9D%BC%EC%B0%9C%EB%A7%88%EC%9D%84"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%ED%95%B4%EB%AC%BC%EB%82%98%EB%9D%BC%EC%B0%9C%EB%A7%88%EC%9D%84",
@@ -55411,8 +55306,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4%20%EB%8F%8C%EC%82%B0%EC%A0%95%EB%A5%98%EC%9E%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17557602623471264867&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4%20%EB%8F%8C%EC%82%B0%EC%A0%95%EB%A5%98%EC%9E%A5"
      }
     ]
    },
@@ -55427,8 +55322,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%ED%95%B4%EC%96%91%EA%B3%B5%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6880228642797387723&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%97%AC%EC%88%98%20%EC%97%AC%EC%88%98%ED%95%B4%EC%96%91%EA%B3%B5%EC%9B%90"
      }
     ]
    }
@@ -55594,8 +55489,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%83%9D%EC%84%A0%EA%B5%AC%EC%9D%B4%EC%A7%91"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8888237510013187159&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%98%81%EB%8D%95%20%EC%83%9D%EC%84%A0%EA%B5%AC%EC%9D%B4%EC%A7%91"
      }
     ]
    },
@@ -55708,8 +55603,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%AC%B4%EC%9D%B8%ED%98%B8%ED%85%94%209"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7448417676148608142&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9A%B8%EC%A7%84%20%EB%AC%B4%EC%9D%B8%ED%98%B8%ED%85%94%209"
      }
     ]
    },
@@ -55759,8 +55654,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%8D%94%EC%A2%8B%EC%9D%80%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17017592389932661488&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9A%B8%EC%A7%84%20%EB%8D%94%EC%A2%8B%EC%9D%80%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -55776,8 +55671,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%B4%EB%A7%9E%EC%9D%B4%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11988166032423769403&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9A%B8%EC%A7%84%20%ED%95%B4%EB%A7%9E%EC%9D%B4%ED%8E%9C%EC%85%98"
      }
     ]
    }
@@ -55829,8 +55724,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%ED%9A%8C%EC%8B%9D%EB%8B%B9"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1405972309164896167&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9A%B8%EC%A7%84%20%EC%9A%B8%EC%82%B0%ED%9A%8C%EC%8B%9D%EB%8B%B9"
      }
     ]
    },
@@ -55846,8 +55741,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/24%EC%8B%9C%EC%A0%84%EC%A3%BC%EB%AA%85%EA%B0%80%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11831890501468274982&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9A%B8%EC%A7%84%2024%EC%8B%9C%EC%A0%84%EC%A3%BC%EB%AA%85%EA%B0%80%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5"
      }
     ]
    },
@@ -55863,8 +55758,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9A%A9%EC%B6%94%EA%B3%A8%EB%AF%B8%EA%B6%81%EC%88%9C%EB%8C%80%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11606881798340794694&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9A%B8%EC%A7%84%20%EC%9A%A9%EC%B6%94%EA%B3%A8%EB%AF%B8%EA%B6%81%EC%88%9C%EB%8C%80%EA%B5%AD%EB%B0%A5"
      }
     ]
    }
@@ -55881,8 +55776,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%84%B1%EB%A5%98%EA%B5%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17062515080774133832&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9A%B8%EC%A7%84%20%EC%84%B1%EB%A5%98%EA%B5%B4"
      }
     ]
    },
@@ -55897,8 +55792,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%93%B1%EA%B8%B0%EC%82%B0%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15285620604010662198&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9A%B8%EC%A7%84%20%EB%93%B1%EA%B8%B0%EC%82%B0%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC"
      }
     ]
    }
@@ -55925,8 +55820,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%EC%B6%95%EA%B5%AC%EA%B3%B5%EC%9B%90"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=17916050183066664078&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EC%9D%B5%EC%82%B0%EC%B6%95%EA%B5%AC%EA%B3%B5%EC%9B%90"
     }
    ]
   },
@@ -55944,8 +55839,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9B%A8%EC%8A%A4%ED%84%B4%EB%9D%BC%EC%9D%B4%ED%94%84%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15546091178874683310&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EC%9B%A8%EC%8A%A4%ED%84%B4%EB%9D%BC%EC%9D%B4%ED%94%84%ED%98%B8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9B%A8%EC%8A%A4%ED%84%B4%EB%9D%BC%EC%9D%B4%ED%94%84%ED%98%B8%ED%85%94",
@@ -55966,8 +55861,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%83%91%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%ED%98%B8%ED%85%94%20%EC%9D%B5%EC%82%B0"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16348538022027115683&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%83%91%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%ED%98%B8%ED%85%94%20%EC%9D%B5%EC%82%B0"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%83%91%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%ED%98%B8%ED%85%94%20%EC%9D%B5%EC%82%B0",
@@ -55987,8 +55882,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%8C%80%EA%B3%A0%ED%95%98%EC%9A%B0%EC%8A%A4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8038420367758877846&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EB%8C%80%EA%B3%A0%ED%95%98%EC%9A%B0%EC%8A%A4"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%8C%80%EA%B3%A0%ED%95%98%EC%9A%B0%EC%8A%A4",
@@ -56009,8 +55904,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9C%A4%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17774860295306025779&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EC%9C%A4%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9C%A4%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98",
@@ -56031,8 +55926,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%ED%98%B8%ED%85%94%ED%9E%90%EB%A7%81"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8514061082354651501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%ED%98%B8%ED%85%94%ED%9E%90%EB%A7%81"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%ED%98%B8%ED%85%94%ED%9E%90%EB%A7%81",
@@ -56054,8 +55949,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%B3%84%EB%AF%B8%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=263466697603799331&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EB%B3%84%EB%AF%B8%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%B3%84%EB%AF%B8%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5",
@@ -56075,8 +55970,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EA%BC%AC%EA%BC%AC%EB%A7%88%EA%BC%AC%EB%A7%88%EA%B9%80%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12359039045433930922&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EA%BC%AC%EA%BC%AC%EB%A7%88%EA%BC%AC%EB%A7%88%EA%B9%80%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EA%BC%AC%EA%BC%AC%EB%A7%88%EA%BC%AC%EB%A7%88%EA%B9%80%EB%B0%A5",
@@ -56096,8 +55991,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9C%A1%EA%B0%9C%EC%9B%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2130138658163970575&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EC%9C%A1%EA%B0%9C%EC%9B%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%9C%A1%EA%B0%9C%EC%9B%94",
@@ -56117,8 +56012,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%98%88%EC%A7%80%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6044020346271814346&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EC%98%88%EC%A7%80%EC%9B%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%98%88%EC%A7%80%EC%9B%90",
@@ -56138,8 +56033,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%ED%95%98%EB%82%98%EB%A1%9C%EB%82%A8%EC%B4%8C%EC%B9%BC%EA%B5%AD%EC%88%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3748407484522651320&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%ED%95%98%EB%82%98%EB%A1%9C%EB%82%A8%EC%B4%8C%EC%B9%BC%EA%B5%AD%EC%88%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%ED%95%98%EB%82%98%EB%A1%9C%EB%82%A8%EC%B4%8C%EC%B9%BC%EA%B5%AD%EC%88%98",
@@ -56160,8 +56055,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EB%AF%B8%EB%A5%B5%EC%82%AC%EC%A7%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4239405624352597678&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EB%AF%B8%EB%A5%B5%EC%82%AC%EC%A7%80"
      }
     ]
    },
@@ -56176,8 +56071,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%20%EC%99%95%EA%B6%81%EB%A6%AC%20%EC%9C%A0%EC%A0%81"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1815227094270504789&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%9D%B5%EC%82%B0%20%EC%99%95%EA%B6%81%EB%A6%AC%20%EC%9C%A0%EC%A0%81"
      }
     ]
    }
@@ -56204,8 +56099,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%A2%85%ED%95%A9%EA%B2%BD%EA%B8%B0%EC%9E%A5"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=7115920804334278702&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EC%A2%85%ED%95%A9%EA%B2%BD%EA%B8%B0%EC%9E%A5"
     }
    ]
   },
@@ -56223,8 +56118,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%9D%BC%EB%A7%88%EB%8B%A4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10831378939436011166&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%9D%BC%EB%A7%88%EB%8B%A4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EB%A7%88%EB%8B%A4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94",
@@ -56244,8 +56139,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10600902688360377119&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC",
@@ -56266,8 +56161,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%B2%A4%ED%8B%B0%EB%AA%A8%20%ED%98%B8%ED%85%94%20%EC%95%A4%20%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%20%EC%A0%9C%EC%A3%BC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17641512226260917929&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%B2%A4%ED%8B%B0%EB%AA%A8%20%ED%98%B8%ED%85%94%20%EC%95%A4%20%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%20%EC%A0%9C%EC%A3%BC"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%B2%A4%ED%8B%B0%EB%AA%A8%20%ED%98%B8%ED%85%94%20%EC%95%A4%20%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%20%EC%A0%9C%EC%A3%BC",
@@ -56288,8 +56183,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%84%A0%ED%9D%98%20%EB%8F%99%EB%B0%B1%EB%8F%99%EC%82%B0%20%EC%97%90%EC%BD%94%EC%B4%8C%20%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11256562612235632765&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%84%A0%ED%9D%98%20%EB%8F%99%EB%B0%B1%EB%8F%99%EC%82%B0%20%EC%97%90%EC%BD%94%EC%B4%8C%20%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%84%A0%ED%9D%98%20%EB%8F%99%EB%B0%B1%EB%8F%99%EC%82%B0%20%EC%97%90%EC%BD%94%EC%B4%8C%20%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94",
@@ -56310,8 +56205,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EB%AF%B8%ED%97%8C%20%ED%95%9C%EC%98%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=18035781688531125923&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EB%AF%B8%ED%97%8C%20%ED%95%9C%EC%98%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EB%AF%B8%ED%97%8C%20%ED%95%9C%EC%98%A5",
@@ -56334,8 +56229,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13167774052970471099&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD",
@@ -56355,8 +56250,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EA%B9%80%EB%A7%8C%EB%B3%B5%EA%B9%80%EB%B0%A5%20%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7824493063821997616&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EA%B9%80%EB%A7%8C%EB%B3%B5%EA%B9%80%EB%B0%A5%20%EB%B3%B8%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EA%B9%80%EB%A7%8C%EB%B3%B5%EA%B9%80%EB%B0%A5%20%EB%B3%B8%EC%A0%90",
@@ -56376,8 +56271,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%99%EC%84%B1%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5854162730820845842&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%99%EC%84%B1%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EB%B3%B8%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%99%EC%84%B1%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EB%B3%B8%EC%A0%90",
@@ -56397,8 +56292,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%9C%ED%9D%AC%EB%BD%80%EA%B8%80%EC%9D%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6514917071873668985&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%9C%ED%9D%AC%EB%BD%80%EA%B8%80%EC%9D%B4"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%88%9C%ED%9D%AC%EB%BD%80%EA%B8%80%EC%9D%B4",
@@ -56418,8 +56313,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%82%BC%EC%84%B1%ED%98%88%ED%95%B4%EB%AC%BC%ED%83%95%20%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10012107660815598683&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%82%BC%EC%84%B1%ED%98%88%ED%95%B4%EB%AC%BC%ED%83%95%20%EB%B3%B8%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%82%BC%EC%84%B1%ED%98%88%ED%95%B4%EB%AC%BC%ED%83%95%20%EB%B3%B8%EC%A0%90",
@@ -56440,8 +56335,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%9A%A9%EB%91%90%EC%95%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3478115728679926704&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%9A%A9%EB%91%90%EC%95%94"
      }
     ]
    },
@@ -56456,8 +56351,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EB%AA%A9%20%EA%B4%80%EC%95%84"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1655956112734209730&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A0%9C%EC%A3%BC%EB%AA%A9%20%EA%B4%80%EC%95%84"
      }
     ]
    }
@@ -56553,8 +56448,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/JC%20HOTEL"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17825411102270745849&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%B2%9C%20JC%20HOTEL"
      }
     ]
    },
@@ -56570,8 +56465,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%20%EB%A6%AC%EC%86%9C"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=165667884123968036&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%B2%9C%20%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%20%EB%A6%AC%EC%86%9C"
      }
     ]
    }
@@ -56606,8 +56501,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%82%BC%ED%95%9C%EB%A7%89%EA%B5%AD%EC%88%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10942853469778763649&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%B2%9C%20%EC%82%BC%ED%95%9C%EB%A7%89%EA%B5%AD%EC%88%98"
      }
     ]
    },
@@ -56640,8 +56535,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B6%88%EB%82%98%EB%8A%94%20%EC%AD%88%EA%BE%B8%EB%AF%B8%20%EC%A0%9C%EC%B2%9C%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15579619976063826059&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%B2%9C%20%EB%B6%88%EB%82%98%EB%8A%94%20%EC%AD%88%EA%BE%B8%EB%AF%B8%20%EC%A0%9C%EC%B2%9C%EC%A0%90"
      }
     ]
    },
@@ -56657,8 +56552,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9A%B0%EC%84%B1%EC%88%9C%EB%8C%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9929426015259847408&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A0%9C%EC%B2%9C%20%EC%9A%B0%EC%84%B1%EC%88%9C%EB%8C%80"
      }
     ]
    }
@@ -56719,8 +56614,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=7397107688828981583&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EC%A7%84%EC%A3%BC%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC"
     }
    ]
   },
@@ -56738,8 +56633,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EB%89%B4%20%EB%9D%BC%EC%98%A8%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4791171522472037355&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EB%89%B4%20%EB%9D%BC%EC%98%A8%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%98%B8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EB%89%B4%20%EB%9D%BC%EC%98%A8%EC%8A%A4%ED%85%8C%EC%9D%B4%20%ED%98%B8%ED%85%94",
@@ -56760,8 +56655,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B3%A8%EB%93%A0%ED%8A%A4%EB%A6%BD%ED%98%B8%ED%85%94%20%EB%82%A8%EA%B0%95"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2741101587160704647&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EA%B3%A8%EB%93%A0%ED%8A%A4%EB%A6%BD%ED%98%B8%ED%85%94%20%EB%82%A8%EA%B0%95"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B3%A8%EB%93%A0%ED%8A%A4%EB%A6%BD%ED%98%B8%ED%85%94%20%EB%82%A8%EA%B0%95",
@@ -56782,8 +56677,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%95%84%EB%AA%AC%EB%93%9C%ED%98%B8%ED%85%94%20%EC%A7%84%EC%A3%BC%EC%84%B1%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7456268324350621664&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EC%95%84%EB%AA%AC%EB%93%9C%ED%98%B8%ED%85%94%20%EC%A7%84%EC%A3%BC%EC%84%B1%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EB%AA%AC%EB%93%9C%ED%98%B8%ED%85%94%20%EC%A7%84%EC%A3%BC%EC%84%B1%EC%A0%90",
@@ -56804,8 +56699,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20KSPO%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%EA%B0%80%EC%B9%98%EC%84%BC%ED%84%B0"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=107041021340623673&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20KSPO%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%EA%B0%80%EC%B9%98%EC%84%BC%ED%84%B0"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20KSPO%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%EA%B0%80%EC%B9%98%EC%84%BC%ED%84%B0",
@@ -56826,8 +56721,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EC%9B%94%EC%95%84%EC%82%B0%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13221804159839871021&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EC%9B%94%EC%95%84%EC%82%B0%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EC%9B%94%EC%95%84%EC%82%B0%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC",
@@ -56850,8 +56745,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B9%80%EA%B0%80%EB%84%A4%EA%B9%80%EB%B0%A5%EB%AC%B8%EC%82%B0%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13109985137518855991&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EA%B9%80%EA%B0%80%EB%84%A4%EA%B9%80%EB%B0%A5%EB%AC%B8%EC%82%B0%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B9%80%EA%B0%80%EB%84%A4%EA%B9%80%EB%B0%A5%EB%AC%B8%EC%82%B0%EC%A0%90",
@@ -56871,8 +56766,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%ED%97%9B%EC%A0%9C%EC%82%BF%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1518548779951244750&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EC%A7%84%EC%A3%BC%ED%97%9B%EC%A0%9C%EC%82%BF%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%ED%97%9B%EC%A0%9C%EC%82%BF%EB%B0%A5",
@@ -56892,8 +56787,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B6%8C%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8616459115592830047&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EA%B6%8C%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EA%B6%8C%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5",
@@ -56913,8 +56808,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%83%81%EA%B5%AC%EB%84%A4%20%EB%8F%BC%EC%A7%80%EA%B5%AC%EC%9D%B4%20%EC%A7%84%EC%A3%BC%EC%A4%91%EC%95%99%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17442434479660233215&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EC%83%81%EA%B5%AC%EB%84%A4%20%EB%8F%BC%EC%A7%80%EA%B5%AC%EC%9D%B4%20%EC%A7%84%EC%A3%BC%EC%A4%91%EC%95%99%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%83%81%EA%B5%AC%EB%84%A4%20%EB%8F%BC%EC%A7%80%EA%B5%AC%EC%9D%B4%20%EC%A7%84%EC%A3%BC%EC%A4%91%EC%95%99%EC%A0%90",
@@ -56934,8 +56829,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EC%9D%B8%EC%82%AC%EB%8F%99%EC%B9%BC%EA%B5%AD%EC%88%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15440477912963507171&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EC%9D%B8%EC%82%AC%EB%8F%99%EC%B9%BC%EA%B5%AD%EC%88%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EC%9D%B8%EC%82%AC%EB%8F%99%EC%B9%BC%EA%B5%AD%EC%88%98",
@@ -56956,8 +56851,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%EC%84%B1"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8999165227143163560&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EC%A7%84%EC%A3%BC%EC%84%B1"
      }
     ]
    },
@@ -56972,8 +56867,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%EB%A0%88%EC%9D%BC%EB%B0%94%EC%9D%B4%ED%81%AC%20%EB%82%A8%EA%B0%95%EB%A0%88%EC%A0%80%EC%82%B0%EC%97%85"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3650553652174209183&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EC%A7%84%EC%A3%BC%EB%A0%88%EC%9D%BC%EB%B0%94%EC%9D%B4%ED%81%AC%20%EB%82%A8%EA%B0%95%EB%A0%88%EC%A0%80%EC%82%B0%EC%97%85"
      }
     ]
    }
@@ -57018,8 +56913,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B6%80%EA%B3%A1%ED%81%AC%EB%9D%BC%EC%9A%B4%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1078259043134819307&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EB%B6%80%EA%B3%A1%ED%81%AC%EB%9D%BC%EC%9A%B4%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -57035,8 +56930,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B6%80%EA%B3%A1%EC%8A%A4%ED%8C%8C%EB%94%94%EC%9B%80%20%EB%94%B0%EC%98%A4%EA%B8%B0%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10372933993746411954&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EB%B6%80%EA%B3%A1%EC%8A%A4%ED%8C%8C%EB%94%94%EC%9B%80%20%EB%94%B0%EC%98%A4%EA%B8%B0%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -57052,8 +56947,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B6%80%EA%B3%A1%EB%A1%9C%EC%96%84%EA%B4%80%EA%B4%91%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11481586232145586263&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EB%B6%80%EA%B3%A1%EB%A1%9C%EC%96%84%EA%B4%80%EA%B4%91%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -57069,8 +56964,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EA%B7%B8%EB%9E%9C%EB%93%9C%EC%98%A8%EC%B2%9C%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16641614369987114259&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EA%B7%B8%EB%9E%9C%EB%93%9C%EC%98%A8%EC%B2%9C%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -57086,8 +56981,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B0%BD%EB%85%95%20%ED%98%B8%ED%85%94%2074st."
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=18150389139575955661&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%ED%98%B8%ED%85%94%2074st."
      }
     ]
    }
@@ -57105,8 +57000,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%86%A1%EC%9D%B4%EB%84%A4%EB%B0%A5%EC%83%81"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15335992036858293513&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EC%86%A1%EC%9D%B4%EB%84%A4%EB%B0%A5%EC%83%81"
      }
     ]
    },
@@ -57122,8 +57017,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%A7%88%EB%8B%B9%EC%87%A0%EA%BB%8D%EB%8D%B0%EA%B8%B0%EC%99%80%EC%86%8C%EA%B8%88%EA%B5%AC%EC%9D%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4858873070294420431&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EB%A7%88%EB%8B%B9%EC%87%A0%EA%BB%8D%EB%8D%B0%EA%B8%B0%EC%99%80%EC%86%8C%EA%B8%88%EA%B5%AC%EC%9D%B4"
      }
     ]
    },
@@ -57139,8 +57034,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%A7%84%EA%B9%8C%EB%A6%AC%20%EB%8F%BC%EC%A7%80%EC%A0%84%EB%B3%B5%EB%AC%B8%EC%96%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9168020586454955600&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EC%A7%84%EA%B9%8C%EB%A6%AC%20%EB%8F%BC%EC%A7%80%EC%A0%84%EB%B3%B5%EB%AC%B8%EC%96%B4"
      }
     ]
    },
@@ -57156,8 +57051,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B0%BD%EB%85%95%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16346620162593909633&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EC%B0%BD%EB%85%95%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5"
      }
     ]
    },
@@ -57173,8 +57068,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%99%95%EB%8F%88%EA%B9%8C%EC%8A%A4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10095830194285816234&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%ED%99%94%EC%99%95%EB%8F%88%EA%B9%8C%EC%8A%A4"
      }
     ]
    }
@@ -57191,8 +57086,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9A%B0%ED%8F%AC%EB%8A%AA"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12789895347784472243&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EC%9A%B0%ED%8F%AC%EB%8A%AA"
      }
     ]
    },
@@ -57207,8 +57102,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%A7%8C%EC%98%A5%EC%A0%95%EA%B3%B5%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14251817171583793747&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B0%BD%EB%85%95%20%EB%A7%8C%EC%98%A5%EC%A0%95%EA%B3%B5%EC%9B%90"
      }
     ]
    }
@@ -57235,8 +57130,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=5244861706538783929&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%EC%B2%9C%EC%95%88%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0"
     }
    ]
   },
@@ -57254,8 +57149,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%B2%9C%EC%95%88"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3544428729014722631&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%B2%9C%EC%95%88"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%8B%A0%EB%9D%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%B2%9C%EC%95%88",
@@ -57276,8 +57171,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%8A%A4%20%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2006539705489256664&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%8A%A4%20%ED%98%B8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%8A%A4%20%ED%98%B8%ED%85%94",
@@ -57298,8 +57193,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11152602440628692169&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90",
@@ -57319,8 +57214,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%86%8C%EB%85%B8%EB%B2%A8%20%EC%B2%9C%EC%95%88"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8664117821571167439&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%86%8C%EB%85%B8%EB%B2%A8%20%EC%B2%9C%EC%95%88"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EB%85%B8%EB%B2%A8%20%EC%B2%9C%EC%95%88",
@@ -57341,8 +57236,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98%20%ED%95%98%EB%A3%A8%EB%8F%85%EC%B1%84%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12078095197947537255&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%EC%B2%9C%EC%95%88%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98%20%ED%95%98%EB%A3%A8%EB%8F%85%EC%B1%84%ED%8E%9C%EC%85%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%ED%95%9C%EC%98%A5%ED%8E%9C%EC%85%98%20%ED%95%98%EB%A3%A8%EB%8F%85%EC%B1%84%ED%8E%9C%EC%85%98",
@@ -57364,8 +57259,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EC%97%84%EA%B0%80%EB%84%A4%EB%B3%B8%EA%B0%80%EC%8B%9C%EA%B3%A8%EC%A7%91"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16452753527935051721&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%EC%97%84%EA%B0%80%EB%84%A4%EB%B3%B8%EA%B0%80%EC%8B%9C%EA%B3%A8%EC%A7%91"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EC%97%84%EA%B0%80%EB%84%A4%EB%B3%B8%EA%B0%80%EC%8B%9C%EA%B3%A8%EC%A7%91",
@@ -57385,8 +57280,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EB%8B%AC%EC%9D%B8%20%EC%A6%89%EC%84%9D%20%EA%B3%84%EB%9E%80%EB%A7%90%EC%9D%B4%EA%B9%80%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5018414300628732667&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%EB%8B%AC%EC%9D%B8%20%EC%A6%89%EC%84%9D%20%EA%B3%84%EB%9E%80%EB%A7%90%EC%9D%B4%EA%B9%80%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EB%8B%AC%EC%9D%B8%20%EC%A6%89%EC%84%9D%20%EA%B3%84%EB%9E%80%EB%A7%90%EC%9D%B4%EA%B9%80%EB%B0%A5",
@@ -57406,8 +57301,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EC%86%8C%EC%82%AC%EB%B2%8C%EC%86%8C%ED%95%9C%EB%A7%88%EB%A6%AC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7961055960642290187&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%EC%86%8C%EC%82%AC%EB%B2%8C%EC%86%8C%ED%95%9C%EB%A7%88%EB%A6%AC"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EC%86%8C%EC%82%AC%EB%B2%8C%EC%86%8C%ED%95%9C%EB%A7%88%EB%A6%AC",
@@ -57427,8 +57322,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%ED%99%8D%EC%9C%A4%EC%84%A0%EA%B0%80%EC%A0%95%EC%8B%9D%EB%B0%B1%EB%B0%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9473720892491652969&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%ED%99%8D%EC%9C%A4%EC%84%A0%EA%B0%80%EC%A0%95%EC%8B%9D%EB%B0%B1%EB%B0%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%ED%99%8D%EC%9C%A4%EC%84%A0%EA%B0%80%EC%A0%95%EC%8B%9D%EB%B0%B1%EB%B0%98",
@@ -57448,8 +57343,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EB%B8%8C%EB%A3%A8%EC%96%B4%EC%8A%A4%EC%BB%A4%ED%94%BC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5365543400198179834&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%EB%B8%8C%EB%A3%A8%EC%96%B4%EC%8A%A4%EC%BB%A4%ED%94%BC"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EB%B8%8C%EB%A3%A8%EC%96%B4%EC%8A%A4%EC%BB%A4%ED%94%BC",
@@ -57470,8 +57365,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%95%84%EB%9D%BC%EB%A6%AC%EC%98%A4%EA%B0%A4%EB%9F%AC%EB%A6%AC%20%EC%B2%9C%EC%95%88"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16084343438224172732&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%95%84%EB%9D%BC%EB%A6%AC%EC%98%A4%EA%B0%A4%EB%9F%AC%EB%A6%AC%20%EC%B2%9C%EC%95%88"
      }
     ]
    },
@@ -57486,8 +57381,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%ED%83%9C%EC%A1%B0%EC%82%B0%EA%B3%B5%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8856433863375408733&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%ED%83%9C%EC%A1%B0%EC%82%B0%EA%B3%B5%EC%9B%90"
      }
     ]
    }
@@ -57538,10 +57433,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1538989515"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2534675913229797487&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%A0%ED%8F%AC%EB%93%9C%ED%98%B8%ED%85%94%EC%95%A4%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%ED%86%B5%EC%98%81"
@@ -57564,10 +57455,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/12068239"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9725920426682064400&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%88%ED%98%B8%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%ED%86%B5%EC%98%81%EB%A7%88%EB%A6%AC%EB%82%98"
@@ -57590,10 +57477,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1741976709"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=755298682093573427&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%ED%95%9C%EC%82%B0%EB%A7%88%EB%A6%AC%EB%82%98%ED%98%B8%ED%85%94%26%EB%A6%AC%EC%A1%B0%ED%8A%B8"
@@ -57615,10 +57498,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1654151160"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17099846224017744749&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%81%B4%EB%9F%BDES%ED%86%B5%EC%98%81%EB%A6%AC%EC%A1%B0%ED%8A%B8"
@@ -57640,10 +57519,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/8108626"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14118618744472923890&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%EC%8B%9C%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90"
@@ -57664,8 +57539,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EB%8F%99%EC%9B%90%EB%A6%AC%EC%A1%B0%ED%8A%B8%26%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17513864065459325302&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%86%B5%EC%98%81%20%EB%8F%99%EC%9B%90%EB%A6%AC%EC%A1%B0%ED%8A%B8%26%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EB%8F%99%EC%9B%90%EB%A6%AC%EC%A1%B0%ED%8A%B8%26%EC%9C%A0%EC%8A%A4%ED%98%B8%EC%8A%A4%ED%85%94"
@@ -57687,10 +57562,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/25599396"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4931267631977393064&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EC%95%A4%EA%B9%8C%EC%82%AC%ED%8E%9C%EC%85%98"
@@ -57713,10 +57584,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/826877821"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13948967114485174582&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81767"
@@ -57738,10 +57605,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1079674748"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1857554669651686226&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EB%AE%A4%EB%AA%A8%ED%85%94"
@@ -57765,10 +57628,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/10696544"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4998490303187551254&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EC%9B%90%EC%A1%B0%EC%8B%9C%EB%9D%BD%EA%B5%AD"
@@ -57790,10 +57649,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/9384903"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17199652182591284683&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EC%9E%A5%EB%B0%A9%EC%8B%9D%EB%8B%B9"
@@ -57815,10 +57670,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/8694850"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9434632140796558228&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EB%AA%85%EA%B0%80%EC%B6%A9%EB%AC%B4%EA%B9%80%EB%B0%A5%20%EB%B3%B8%EC%A0%90"
@@ -57840,10 +57691,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/339910744"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16609030462224801092&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EC%82%BC%EC%82%BC%EC%9C%A1"
@@ -57865,10 +57712,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/115499738"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3436212187204161011&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EB%8C%80%ED%92%8D%EA%B4%80"
@@ -57890,10 +57733,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/25101168"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11519145426539962003&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9C%A4%EA%B0%80%ED%86%B5%EC%98%81%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98"
@@ -57915,10 +57754,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/8455466"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14266014222838470546&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%EC%98%A4%EB%AF%B8%EC%82%AC%EA%BF%80%EB%B9%B5%20%EB%B3%B8%EC%A0%90"
@@ -57940,10 +57775,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1834076966"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16717088596250836506&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%86%B5%EC%98%81%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%ED%9E%90"
@@ -57990,8 +57821,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%8F%89%EC%B0%BD%20%EC%A7%84%EB%B6%80%20%EC%83%88%EC%86%94%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9642068133556101342&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%8F%89%EC%B0%BD%20%EC%A7%84%EB%B6%80%20%EC%83%88%EC%86%94%ED%8E%9C%EC%85%98"
      }
     ]
    },
@@ -58041,8 +57872,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%AA%A8%EB%82%98%EC%9A%A9%ED%8F%89"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15370040276908056187&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%8F%89%EC%B0%BD%20%EB%AA%A8%EB%82%98%EC%9A%A9%ED%8F%89"
      }
     ]
    },
@@ -58207,8 +58038,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9A%B4"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=13642183719390401436&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%ED%95%A8%EC%95%88%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9A%B4"
     }
    ]
   },
@@ -58226,8 +58057,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%ED%98%B8%ED%85%94%EB%A3%A8%ED%8C%A1"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5586539775716292519&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%ED%98%B8%ED%85%94%EB%A3%A8%ED%8C%A1"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%ED%98%B8%ED%85%94%EB%A3%A8%ED%8C%A1",
@@ -58248,8 +58079,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EA%B0%A4%EB%9F%AC%EB%A6%AC%EC%95%84%20%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10787207600691414179&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EA%B0%A4%EB%9F%AC%EB%A6%AC%EC%95%84%20%ED%98%B8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EA%B0%A4%EB%9F%AC%EB%A6%AC%EC%95%84%20%ED%98%B8%ED%85%94",
@@ -58269,8 +58100,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%95%84%EB%9D%BC%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90%20%26%20%EC%95%84%EB%9D%BC%EC%BA%A0%ED%95%91%EC%9E%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16559560802861280690&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EC%95%84%EB%9D%BC%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90%20%26%20%EC%95%84%EB%9D%BC%EC%BA%A0%ED%95%91%EC%9E%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%95%84%EB%9D%BC%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90%20%26%20%EC%95%84%EB%9D%BC%EC%BA%A0%ED%95%91%EC%9E%A5",
@@ -58291,8 +58122,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%95%A0%ED%94%8C%EB%AA%A8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16500847477852575432&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EC%95%A0%ED%94%8C%EB%AA%A8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%95%A0%ED%94%8C%EB%AA%A8%ED%85%94",
@@ -58312,8 +58143,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%97%AC%ED%95%AD%EC%82%B0%EC%A0%95%EC%9B%90%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=13163756592781340069&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EC%97%AC%ED%95%AD%EC%82%B0%EC%A0%95%EC%9B%90%ED%8E%9C%EC%85%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%97%AC%ED%95%AD%EC%82%B0%EC%A0%95%EC%9B%90%ED%8E%9C%EC%85%98",
@@ -58336,8 +58167,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EB%A7%88%EB%8B%B9%EA%B5%AD%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8430162184317538984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EB%A7%88%EB%8B%B9%EA%B5%AD%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EB%A7%88%EB%8B%B9%EA%B5%AD%EB%B0%A5",
@@ -58357,8 +58188,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%86%8C%EB%AC%B8%EB%82%9C%EA%B9%80%EB%B0%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5719503253015842955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EC%86%8C%EB%AC%B8%EB%82%9C%EA%B9%80%EB%B0%A5"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%86%8C%EB%AC%B8%EB%82%9C%EA%B9%80%EB%B0%A5",
@@ -58378,8 +58209,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84%20%ED%95%A8%EC%95%88%EA%B0%80%EC%95%BC%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3637484049899700462&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84%20%ED%95%A8%EC%95%88%EA%B0%80%EC%95%BC%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84%20%ED%95%A8%EC%95%88%EA%B0%80%EC%95%BC%EC%A0%90",
@@ -58399,8 +58230,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EA%B6%81%EC%A0%84%EC%8B%9D%EB%8B%B9"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16082292577500529011&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EA%B6%81%EC%A0%84%EC%8B%9D%EB%8B%B9"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EA%B6%81%EC%A0%84%EC%8B%9D%EB%8B%B9",
@@ -58420,8 +58251,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%BB%A4%ED%94%BC%EC%99%80%20%EC%86%8C%EB%82%98%EB%AC%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=5081795188882041521&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EC%BB%A4%ED%94%BC%EC%99%80%20%EC%86%8C%EB%82%98%EB%AC%B4"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EC%BB%A4%ED%94%BC%EC%99%80%20%EC%86%8C%EB%82%98%EB%AC%B4",
@@ -58442,8 +58273,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EB%A7%90%EC%9D%B4%EC%82%B0%20%EA%B3%A0%EB%B6%84%EA%B5%B0"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15203648542497605883&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EB%A7%90%EC%9D%B4%EC%82%B0%20%EA%B3%A0%EB%B6%84%EA%B5%B0"
      }
     ]
    },
@@ -58458,8 +58289,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EC%95%88%20%EB%AC%B4%EC%A7%84%EC%A0%95"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10475112025506762942&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A8%EC%95%88%20%EB%AC%B4%EC%A7%84%EC%A0%95"
      }
     ]
    }
@@ -58546,8 +58377,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%20%EC%9A%B0%EB%B9%84%EC%A0%95%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16387762711746857552&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A9%EC%B2%9C%20%EC%9A%B0%EB%B9%84%EC%A0%95%ED%8E%9C%EC%85%98"
      }
     ],
     "tags": [
@@ -58566,8 +58397,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9CHC%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=15971394286957622310&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A9%EC%B2%9C%20%ED%95%A9%EC%B2%9CHC%ED%98%B8%ED%85%94"
      }
     ],
     "tags": [
@@ -58586,8 +58417,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%20%ED%95%98%EB%8A%98%EC%A0%95%EC%9B%90%ED%8E%9C%EC%85%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17610494264906242973&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A9%EC%B2%9C%20%ED%95%98%EB%8A%98%EC%A0%95%EC%9B%90%ED%8E%9C%EC%85%98"
      }
     ],
     "tags": [
@@ -58612,10 +58443,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/15719091"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=14655271249813747990&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%ED%98%B8%EC%B2%AD%EC%86%8C%EB%85%84%EC%88%98%EB%A0%A8%EC%9B%90"
@@ -58638,10 +58465,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/8093891"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1948301500208476330&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%20%EB%8D%94%EC%9D%BC%EB%A6%AC%EC%9E%88%EB%8A%94%ED%92%80%EB%B9%8C%EB%9D%BC"
@@ -58663,10 +58486,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/544620829"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12972602120049370612&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%20%EC%86%8C%EB%A6%AC%EC%88%B2%ED%8E%9C%EC%85%98"
@@ -58688,10 +58507,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1895000212"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10269361769858952933&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%20%EC%A4%80%ED%98%B8%ED%85%94"
@@ -58713,10 +58528,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/26321384"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3666107321293323649&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%20J%EB%AA%A8%ED%85%94"
@@ -58775,8 +58586,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%B6%80%EC%9E%90%20%EB%8F%BC%EC%A7%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=18077558316622655891&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A9%EC%B2%9C%20%EB%B6%80%EC%9E%90%20%EB%8F%BC%EC%A7%80"
      }
     ],
     "tags": [
@@ -58795,8 +58606,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%B0%B8%EC%88%AF%EA%B3%A8"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=4247710203272697865&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A9%EC%B2%9C%20%EC%B0%B8%EC%88%AF%EA%B3%A8"
      }
     ],
     "tags": [
@@ -58815,8 +58626,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%9C%A1%EB%A9%B4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3184761289299716532&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A9%EC%B2%9C%20%EC%9C%A1%EB%A9%B4"
      }
     ],
     "tags": [
@@ -58840,10 +58651,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1955286616"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12155875271044918261&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%20%EC%B2%AD%ED%95%99%EB%8F%99%EC%8B%9D%EB%8B%B9"
@@ -58865,10 +58672,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1133769834"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17613322245589947750&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%9E%90%EC%97%B0%EB%A7%90%EC%9D%B4%EA%B9%80%EB%B0%A5%20%ED%95%A9%EC%B2%9C%EC%A0%90"
@@ -58890,10 +58693,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/26636456"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=226093700556776768&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%20%EB%B6%80%EB%9A%9C%EB%A7%89%ED%95%9C%ED%8C%90%EA%B5%AC%EC%9D%B4"
@@ -58915,10 +58714,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/13116440"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6480182346431596516&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%20%EC%88%9C%ED%95%A0%EB%A8%B8%EB%8B%88%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98"
@@ -58940,10 +58735,6 @@ const AWAY_GUIDES = [
      {
       "label": "카카오맵",
       "url": "https://place.map.kakao.com/1523461898"
-     },
-     {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10638117769427945217&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EB%AA%A8%ED%86%A0%EB%9D%BC%EB%93%9C%20%ED%95%A9%EC%B2%9C%EC%A0%90"
@@ -58977,8 +58768,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%B4%EC%9D%B8%EC%82%AC%20%EC%84%B1%EB%B3%B4%EB%B0%95%EB%AC%BC%EA%B4%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=3617860460084441979&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%95%A9%EC%B2%9C%20%ED%95%B4%EC%9D%B8%EC%82%AC%20%EC%84%B1%EB%B3%B4%EB%B0%95%EB%AC%BC%EA%B4%80"
      }
     ]
    }
@@ -59005,8 +58796,8 @@ const AWAY_GUIDES = [
      "url": "https://map.naver.com/p/search/%EB%B9%84%EB%B4%89%EC%B2%B4%EC%9C%A1%EA%B3%B5%EC%9B%90"
     },
     {
-     "label": "구글 지도",
-     "url": "https://maps.google.com/?cid=18305480980751942275&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+     "label": "카카오맵",
+     "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%B9%84%EB%B4%89%EC%B2%B4%EC%9C%A1%EA%B3%B5%EC%9B%90"
     }
    ]
   },
@@ -59024,8 +58815,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%A1%A4%EB%A7%81%ED%9E%90%EC%8A%A4"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=11409019757893622997&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%A1%A4%EB%A7%81%ED%9E%90%EC%8A%A4"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%A1%A4%EB%A7%81%ED%9E%90%EC%8A%A4",
@@ -59046,8 +58837,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%B2%A0%EB%8B%88%ED%82%A4%EC%95%84%20%EB%8D%94%20%EC%97%90%EC%9D%B4%EC%B9%98%20%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6124996988981451801&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%B2%A0%EB%8B%88%ED%82%A4%EC%95%84%20%EB%8D%94%20%EC%97%90%EC%9D%B4%EC%B9%98%20%ED%98%B8%ED%85%94"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%B2%A0%EB%8B%88%ED%82%A4%EC%95%84%20%EB%8D%94%20%EC%97%90%EC%9D%B4%EC%B9%98%20%ED%98%B8%ED%85%94",
@@ -59068,8 +58859,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EC%96%91%ED%95%9C%EC%9A%B8%EC%88%98%EB%A0%A8%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8581964314332841101&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%82%A8%EC%96%91%ED%95%9C%EC%9A%B8%EC%88%98%EB%A0%A8%EC%9B%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EC%96%91%ED%95%9C%EC%9A%B8%EC%88%98%EB%A0%A8%EC%9B%90",
@@ -59089,8 +58880,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%AA%A8%ED%85%94%EC%BA%90%EC%8A%AC"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=9478802818405326186&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%AA%A8%ED%85%94%EC%BA%90%EC%8A%AC"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%AA%A8%ED%85%94%EC%BA%90%EC%8A%AC",
@@ -59110,8 +58901,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%A7%88%EC%8B%A4%ED%9C%B4%EC%96%91%EB%86%8D%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=16791800461869221313&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%A7%88%EC%8B%A4%ED%9C%B4%EC%96%91%EB%86%8D%EC%9B%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%A7%88%EC%8B%A4%ED%9C%B4%EC%96%91%EB%86%8D%EC%9B%90",
@@ -59133,8 +58924,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%82%AC%EA%B3%A8%EC%88%9C%EB%8C%80%EA%B5%AD"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=6804810079492121996&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%82%AC%EA%B3%A8%EC%88%9C%EB%8C%80%EA%B5%AD"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EB%8F%84%EC%82%AC%EA%B3%A8%EC%88%9C%EB%8C%80%EA%B5%AD",
@@ -59154,8 +58945,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EC%86%90%EC%88%98%EB%A7%8C%EB%91%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=2153220232112569644&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EC%86%90%EC%88%98%EB%A7%8C%EB%91%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EC%86%90%EC%88%98%EB%A7%8C%EB%91%90",
@@ -59175,8 +58966,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EB%AA%A8%EB%9D%BD%EB%AA%A8%EB%9D%BD%EC%A0%95%EC%9C%A1%EC%8B%9D%EB%8B%B9%20%ED%99%94%EC%84%B1%EC%8B%9C%EC%B2%AD%EB%B3%B8%EC%A0%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12700280535822495968&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%AA%A8%EB%9D%BD%EB%AA%A8%EB%9D%BD%EC%A0%95%EC%9C%A1%EC%8B%9D%EB%8B%B9%20%ED%99%94%EC%84%B1%EC%8B%9C%EC%B2%AD%EB%B3%B8%EC%A0%90"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A8%EB%9D%BD%EB%AA%A8%EB%9D%BD%EC%A0%95%EC%9C%A1%EC%8B%9D%EB%8B%B9%20%ED%99%94%EC%84%B1%EC%8B%9C%EC%B2%AD%EB%B3%B8%EC%A0%90",
@@ -59196,8 +58987,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%8B%A4%EB%9E%8C%EC%A5%90%ED%95%A0%EB%A8%B8%EB%8B%88"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=12354612266222238118&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%8B%A4%EB%9E%8C%EC%A5%90%ED%95%A0%EB%A8%B8%EB%8B%88"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%8B%A4%EB%9E%8C%EC%A5%90%ED%95%A0%EB%A8%B8%EB%8B%88",
@@ -59217,8 +59008,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%B9%84%EB%B4%89%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=7111245704124997268&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%B9%84%EB%B4%89%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98"
      }
     ],
     "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%B9%84%EB%B4%89%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98",
@@ -59239,8 +59030,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%82%A8%EC%96%91%20%EC%84%B1%EB%AA%A8%20%EC%84%B1%EC%A7%80"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=17040200175005765380&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%82%A8%EC%96%91%20%EC%84%B1%EB%AA%A8%20%EC%84%B1%EC%A7%80"
      }
     ]
    },
@@ -59255,8 +59046,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%99%94%EC%84%B1%20%EB%AC%BC%EA%B0%80%ED%92%8D%EA%B2%BD%20%EC%9E%90%EC%97%B0%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1521927757762995326&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%20%EB%AC%BC%EA%B0%80%ED%92%8D%EA%B2%BD%20%EC%9E%90%EC%97%B0%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90"
      }
     ]
    }
@@ -59301,8 +59092,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%EC%82%AC%EC%9B%94%EC%95%A0%ED%98%B8%ED%85%94"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=1990998005769364351&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%9A%A1%EC%84%B1%20%EC%82%AC%EC%9B%94%EC%95%A0%ED%98%B8%ED%85%94"
      }
     ]
    },
@@ -59405,8 +59196,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%95%A8%EB%B0%AD%EC%8B%9D%EB%8B%B9"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=8214407166667480736&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%9A%A1%EC%84%B1%20%ED%95%A8%EB%B0%AD%EC%8B%9D%EB%8B%B9"
      }
     ]
    },
@@ -59490,8 +59281,8 @@ const AWAY_GUIDES = [
       "url": "https://map.naver.com/p/search/%ED%9A%A1%EC%84%B1%EB%A3%A8%EC%A7%80%EC%B2%B4%ED%97%98%EC%9E%A5"
      },
      {
-      "label": "구글 지도",
-      "url": "https://maps.google.com/?cid=10692701148178645828&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "label": "카카오맵",
+      "url": "https://map.kakao.com/?q=%ED%9A%A1%EC%84%B1%20%ED%9A%A1%EC%84%B1%EB%A3%A8%EC%A7%80%EC%B2%B4%ED%97%98%EC%9E%A5"
      }
     ]
    }
