@@ -342,6 +342,10 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .tab:focus-visible { color: #1E293B; }
 @media (hover: hover) { .tab:hover { color: #1E293B; } }
 .tab.active:focus-visible, .tab.active:hover { color: var(--em-dark); }
+/* 2026-12-31 원정 가이드 탭 1곳만 은은한 민트 포인트 (비활성 상태 한정 · 활성 시엔 다른 7탭과 동일한 밑줄형) */
+.tab[data-tab="away"]:not(.active) { background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 8px; box-shadow: none; color: #047857; font-weight: 700; transition: background-color 140ms ease-out, color 120ms ease-out, border-color 140ms ease-out; }
+.tab[data-tab="away"]:not(.active):focus-visible { color: #047857; }
+@media (hover: hover) { .tab[data-tab="away"]:not(.active):hover { background: #D1FAE5; border-color: #34D399; color: #047857; } }
 @media (max-width: 370px) {
   .tab { font-size: 12.5px; letter-spacing: -0.035em; }
 }
@@ -378,6 +382,9 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 @media (hover: hover) {
   .quick-card:hover { border-color: var(--em-line); box-shadow: var(--shadow-md); }
 }
+/* 2026-12-31 홈 빠른 메뉴 '원정 숙소·맛집' 1곳만 은은한 민트 포인트 (상단 원정 가이드 탭과 같은 톤) */
+.quick-card[data-quick="away"] { background: #F2FBF7; border-color: #6EE7B7; }
+@media (hover: hover) { .quick-card[data-quick="away"]:hover { border-color: #34D399; } }
 .q-ic {
   flex: 0 0 auto;
   width: 32px;
@@ -1997,11 +2004,11 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 
   <div class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="home">홈</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">리그·<wbr>대회일정</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away">원정 가이드</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">리그·<wbr>대회순위</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="teams">팀·<wbr>클럽</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비 비교</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">리그·<wbr>대회일정</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">리그·<wbr>대회순위</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away">원정 가이드</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="recruit">모집·<wbr>캠프</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="channel">유튜브·<wbr>채널</button>
   </div>
@@ -2017,14 +2024,6 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
     </div>
 
     <div class="quick-actions" role="navigation" aria-label="빠른 메뉴">
-      <button class="quick-card" type="button" data-quick="teams" onclick="quickGo('teams')">
-        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <span class="q-txt"><span class="q-title">우리 지역 팀 찾기</span><span class="q-sub">1,075팀 · 초·중·고</span></span>
-      </button>
-      <button class="quick-card" type="button" data-quick="fees" onclick="quickGo('fees')">
-        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h4"/></svg></span>
-        <span class="q-txt"><span class="q-title">회비·기숙사 비교</span><span class="q-sub">공개·참고 한눈에</span></span>
-      </button>
       <button class="quick-card" type="button" data-quick="schedule" onclick="quickGo('schedule')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
         <span class="q-txt"><span class="q-title">리그·대회일정</span><span class="q-sub" id="quickScheduleSub">78개 대회 · 일정 확정 29</span></span>
@@ -2032,6 +2031,14 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <button class="quick-card" type="button" data-quick="away" onclick="quickGo('away')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8"/><path d="M3 14h18v4"/><path d="M21 18v-5a3 3 0 0 0-3-3h-7v4"/><circle cx="7.5" cy="11.5" r="1.8"/></svg></span>
         <span class="q-txt"><span class="q-title">원정 숙소·맛집</span><span class="q-sub">30도시 · 숙소174·맛집173</span></span>
+      </button>
+      <button class="quick-card" type="button" data-quick="teams" onclick="quickGo('teams')">
+        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span class="q-txt"><span class="q-title">우리 지역 팀 찾기</span><span class="q-sub">1,075팀 · 초·중·고</span></span>
+      </button>
+      <button class="quick-card" type="button" data-quick="fees" onclick="quickGo('fees')">
+        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h4"/></svg></span>
+        <span class="q-txt"><span class="q-title">회비·기숙사 비교</span><span class="q-sub">공개·참고 한눈에</span></span>
       </button>
     </div>
 
