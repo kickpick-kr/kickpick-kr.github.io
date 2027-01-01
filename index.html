@@ -61959,6 +61959,17 @@ renderAway = function () {
 try { document.addEventListener("toggle", function () { try { if (!KPH.busy) kphSchedule(); } catch (e) {} }, true); } catch (eT) {}
 try { document.addEventListener("click", function () { try { if (!KPH.busy) kphSchedule(); } catch (e) {} }); } catch (eC) {}
 try { document.addEventListener("keydown", function () { try { if (!KPH.busy) kphSchedule(); } catch (e) {} }); } catch (eK) {}
+/* 모바일↔PC 폭이 720px 경계를 넘나들 때 지도 링크를 다시 그린다 */
+(function initKpMapMode() {
+  var m0 = kpIsMobileMap();
+  window.addEventListener("resize", function () {
+    var m = kpIsMobileMap();
+    if (m === m0) return;
+    m0 = m;
+    try { renderAway(); } catch (e) {}
+    try { renderSchedule(); } catch (e2) {}
+  });
+})();
 (function initKph() {
   try {
     var age0 = AGE_KEYS.indexOf(activeAge) !== -1 ? activeAge : "u12";
