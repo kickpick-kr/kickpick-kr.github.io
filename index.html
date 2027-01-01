@@ -2040,6 +2040,11 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 .pl-item.pl-laundry .pl-map { color: #0F766E; border-color: #5EEAD4; background: #ECFDF5; }
 @media (hover: hover) { .pl-item.pl-laundry .pl-map:hover { background: #CCFBF1; } }
 .away-laundry-note { margin-top: 7px; font-size: 12px; line-height: 1.5; color: var(--faint); }
+/* 2027-01-01: 원정 가이드 상단 2×2 요약 박스 4개 — 눌러서 바로 이동(cursor + 탭 피드백). 기본 모양은 .stat 그대로 */
+.stat-go { display: block; width: 100%; margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; color: inherit; text-align: left; cursor: pointer; appearance: none; -webkit-appearance: none; touch-action: manipulation; transition: transform 110ms ease-out, border-color 110ms ease-out, background 110ms ease-out, box-shadow 110ms ease-out; }
+.stat-go:active { transform: scale(0.98); border-color: var(--em-line); background: var(--em-tint); }
+@media (hover: hover) { .stat-go:hover { border-color: var(--em-line); box-shadow: var(--shadow-md); } }
+.stat-go:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -2575,22 +2580,22 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       </div>
     </div>
     <div class="stats stats-kpi stats-kpi-wrap">
-      <div class="stat">
+      <button class="stat stat-go" type="button" data-away-kpi="city" onclick="awayKpiGo('city')" aria-label="대표 대회 개최지 30곳 — 지역 필터를 전체로 되돌리고 도시 목록 맨 위로 이동">
         <div class="stat-num">30<span>곳</span></div>
         <div class="stat-label">대표 대회 개최지</div>
-      </div>
-      <div class="stat">
+      </button>
+      <button class="stat stat-go" type="button" data-away-kpi="stay" onclick="awayKpiGo('stay')" aria-label="가족·선수단 숙소 174곳 — 첫 도시 카드를 펼치고 숙소로 이동">
         <div class="stat-num">174<span>곳</span></div>
         <div class="stat-label">가족·선수단 숙소</div>
-      </div>
-      <div class="stat">
+      </button>
+      <button class="stat stat-go" type="button" data-away-kpi="food" onclick="awayKpiGo('food')" aria-label="맛집·명소 173곳 — 첫 도시 카드를 펼치고 맛집으로 이동">
         <div class="stat-num">173<span>곳</span></div>
         <div class="stat-label">맛집 · 명소 58 · <span class="kpi-nowrap">팁&nbsp;30</span></div>
-      </div>
-      <div class="stat">
+      </button>
+      <button class="stat stat-go" type="button" data-away-kpi="laundry" onclick="awayKpiGo('laundry')" aria-label="세탁소 60곳 — 첫 도시 카드를 펼치고 세탁소로 이동">
         <div class="stat-num">60<span>곳</span></div>
         <div class="stat-label">🧺 세탁소 · 코인세탁소·셀프빨래방</div>
-      </div>
+      </button>
     </div>
     <div class="controls">
       <div class="search-wrap">
@@ -60169,8 +60174,12 @@ function awayCard(g, q) {
   if (q) {
     g.stays.concat(g.foods, sights, laundries).forEach(function (p) { if (awayPlaceHit(p, q)) hits++; });
   }
-  var line = esc(g.regionLabel) + " · " + esc(g.venue.name) + " · 숙소 " + g.stays.length + " · 맛집 " + g.foods.length +
-    (sights.length ? " · 명소 " + sights.length : "") + (laundries.length ? '<span class="nw"> · 세탁소 ' + laundries.length + '</span>' : "") + (q ? " · 검색 일치 " + hits + "곳" : "");
+  var line = esc(g.regionLabel) + " · " + esc(g.venue.name) +
+    '<span class="nw"> · 숙소 ' + g.stays.length + '</span>' +
+    '<span class="nw"> · 맛집 ' + g.foods.length + '</span>' +
+    (sights.length ? '<span class="nw"> · 명소 ' + sights.length + '</span>' : "") +
+    (laundries.length ? '<span class="nw"> · 세탁소 ' + laundries.length + '</span>' : "") +
+    (q ? '<span class="nw"> · 검색 일치 ' + hits + '곳</span>' : "");
   return '<div class="away-card' + (isOpen ? " open" : "") + '" data-id="' + g.id + '">' +
     awayFavBtnHtml(g) +
     '<div class="away-head-wrap">' +
@@ -60234,6 +60243,40 @@ function toggleAwayCard(id) {
   renderAway();
   if (awayOpenSet.has(id)) { try { alignOpenedCard(document.querySelector('#awayGrid .away-card[data-id="' + id + '"]')); } catch (e) {} }
   try { updateSoloLastCards(); } catch (e2) {}
+}
+/* 2027-01-01 방혜진 님 확정: 원정 가이드 상단 2×2 요약 박스 4개를 누르면 바로 이동
+   · city(30곳): 지역 필터 전체로 초기화 + 도시 목록 상단으로 부드럽게 스크롤
+   · stay(174곳)·food(173곳)·laundry(60곳): 첫 표시 도시 카드를 펼치고 해당 섹션으로 부드럽게 스크롤 */
+function awayKpiScrollTo(el) {
+  if (!el) return;
+  var nav = document.getElementById("navBar");
+  var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+  var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - navH - 10;
+  if (y < 0) y = 0;
+  try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { window.scrollTo(0, y); }
+}
+function awayKpiGo(kind) {
+  if (kind === "city") {
+    activeAwayArea = "all";
+    try { renderAwayChips(); } catch (e1) {}
+    try { renderAway(); } catch (e2) {}
+    try { fitAwayChips(); } catch (e3) {}
+    awayKpiScrollTo(document.querySelector("#panel-away .controls"));
+    return;
+  }
+  var cls = kind === "stay" ? "stay" : (kind === "food" ? "food" : (kind === "laundry" ? "laundry" : ""));
+  if (!cls) return;
+  var first = document.querySelector("#awayGrid .away-card");
+  if (!first) return;
+  var id = first.getAttribute("data-id");
+  if (!id) return;
+  awayOpenSet.clear();
+  awayOpenSet.add(id);
+  try { renderAway(); } catch (e4) {}
+  var card = document.querySelector('#awayGrid .away-card[data-id="' + id + '"]');
+  if (!card) return;
+  var sec = card.querySelector(".away-sec-title." + cls);
+  awayKpiScrollTo(sec || card);
 }
 
 function onAwaySearchInput() { renderAway(); }
@@ -61740,13 +61783,33 @@ setAge = function (age) {
 };
 try { placeTeamsCriteriaDetails(); } catch (e) {}
 
-/* ===== 2026-12-31 UX6-3: 뒤로가기(브라우저·안드로이드 백) 이탈 방지 =====
-   · 보기(탭·연령)를 바꿀 때만 history.pushState (같은 보기 중복 적재 금지)
-   · 카드 펼침은 history 항목을 늘리지 않고, popstate에서 '열린 카드 닫기 → 직전 탭/연령 복귀 → 홈 → 사이트 이탈' 순서로 처리 */
-var KPH = { busy: false, timer: null, stack: [], pos: -1, sid: 0 };
+/* ===== 2026-12-31 UX6-3 → 2027-01-01 뒤로가기 v2 (방혜진 님 확정: "다 어렵고 그냥 보다가 홈에 갔을때 나가지게") =====
+   목표: ① 열린 카드(team/away)·모달·상세(details)가 있으면 뒤로가기 1번 = 그것만 닫기(지금 탭 유지)
+         ② 다른 탭(또는 다른 연령)에서 뒤로가기 1번 = 홈 탭 복귀(여러 탭을 거쳤어도 항상 1번)
+         ③ 홈 + 열린 카드 0개면 popstate에서 아무것도 막지 않고 사이트/미니앱 나가기(갇힘 0)
+   엔트리 구조: 기본 home 1칸(replaceState) 위에 view 1칸(홈→다른 탭일 때 push, 다른 탭끼리는 replace) ·
+   카드 가드 1칸(카드/모달/상세를 열 때 push, UI로 직접 닫으면 조용히 back). */
+var KPH = { busy: false, timer: null, wd: null, entry: "home", viewTab: "", viewAge: "", selfBacks: 0 };
 function kphKeyOf(tab, age) { return String(tab) + "|" + String(age); }
+function kphVisibleOpenDetails() {
+  var out = [];
+  try {
+    var d = document.querySelectorAll(".panel:not([hidden]) details[open]");
+    for (var i = 0; i < d.length; i++) {
+      var el = d[i];
+      try { var r = el.getBoundingClientRect(); if (r.width <= 0 || r.height <= 0) continue; } catch (e0) {}
+      out.push(el);
+    }
+  } catch (e) {}
+  return out;
+}
+function kphModalOpen() {
+  try { var m = document.getElementById("reportModal"); return !!(m && !m.hidden); } catch (e) { return false; }
+}
 function kphAnyCardOpen() {
-  try { return !!(openSet.size || u12OpenSet.size || u18OpenSet.size || awayOpenSet.size); } catch (e) { return false; }
+  try { if (openSet.size || u12OpenSet.size || u18OpenSet.size || awayOpenSet.size) return true; } catch (e) {}
+  if (kphModalOpen()) return true;
+  return kphVisibleOpenDetails().length > 0;
 }
 function kphCloseCards() {
   var had = false;
@@ -61756,60 +61819,100 @@ function kphCloseCards() {
     if (u18OpenSet.size) { u18OpenSet.clear(); had = true; try { renderU18Teams(); } catch (e) {} }
     if (awayOpenSet.size) { awayOpenSet.clear(); had = true; try { renderAway(); } catch (e) {} }
   } catch (e) {}
-  if (had && typeof updateSoloLastCards === "function") { try { updateSoloLastCards(); } catch (e2) {} }
+  try {
+    if (kphModalOpen()) {
+      had = true;
+      var rc = document.getElementById("reportClose");
+      if (rc && typeof rc.click === "function") rc.click();
+      else { var m = document.getElementById("reportModal"); if (m) m.hidden = true; document.body.classList.remove("modal-open"); }
+    }
+  } catch (eM) {}
+  try {
+    var dets = document.querySelectorAll("details[open]");
+    for (var i = 0; i < dets.length; i++) { try { if (dets[i].open) { dets[i].open = false; had = true; } } catch (eD) {} }
+  } catch (eD2) {}
+  if (had && typeof updateSoloLastCards === "function") { try { updateSoloLastCards(); } catch (e3) {} }
   return had;
+}
+function kphSelfBack() {
+  if (KPH.selfBacks >= 3) return;
+  KPH.selfBacks++;
+  try { history.back(); } catch (e) { KPH.selfBacks = Math.max(0, KPH.selfBacks - 1); return; }
+  try {
+    if (KPH.wd) clearTimeout(KPH.wd);
+    KPH.wd = setTimeout(function () { KPH.wd = null; KPH.selfBacks = 0; }, 1500);
+  } catch (e2) {}
+}
+function kphReconcile() {
+  if (KPH.busy) return;
+  var tab = currentTab || "home";
+  var age = activeAge;
+  var card = false;
+  try { card = kphAnyCardOpen(); } catch (e0) {}
+  if (KPH.entry === "card") {
+    if (card) return; /* 가드 위에서 카드 열림 유지 */
+    kphSelfBack(); /* UI로 카드가 직접 닫힘 → 가드 1칸 조용히 제거(유령 엔트리 0) */
+    return;
+  }
+  if (card) {
+    try { history.pushState({ kp: 1, kind: "card" }, ""); KPH.entry = "card"; } catch (e1) {}
+    return;
+  }
+  if (tab === "home") {
+    if (KPH.entry === "view") { kphSelfBack(); return; } /* 홈으로 돌아왔으면 view 1칸 제거 → 다음 뒤로가기 = 나가기 */
+    KPH.entry = "home";
+    return;
+  }
+  if (KPH.entry === "home") {
+    try {
+      history.pushState({ kp: 1, kind: "view", tab: tab, age: age }, "");
+      KPH.entry = "view"; KPH.viewTab = tab; KPH.viewAge = age;
+    } catch (e2) {}
+    return;
+  }
+  /* entry === "view": 다른 탭/연령으로 또 이동하면 같은 1칸을 replaceState로 갱신(중복 push 금지) */
+  if (KPH.viewTab !== tab || KPH.viewAge !== age) {
+    try {
+      history.replaceState({ kp: 1, kind: "view", tab: tab, age: age }, "");
+      KPH.viewTab = tab; KPH.viewAge = age;
+    } catch (e3) {}
+  }
 }
 function kphSchedule() {
   if (KPH.busy || KPH.timer) return;
-  KPH.timer = setTimeout(function () { KPH.timer = null; try { kphCommit(); } catch (e) {} }, 0);
-}
-function kphCommit() {
-  if (KPH.busy) return;
-  var tab = currentTab, age = activeAge;
-  var key = kphKeyOf(tab, age);
-  var cur = KPH.stack[KPH.pos];
-  if (cur && cur.key === key) return; /* 같은 보기 — 새 항목 적재 금지 */
-  var sid = ++KPH.sid;
-  KPH.stack = KPH.stack.slice(0, KPH.pos + 1);
-  KPH.stack.push({ sid: sid, tab: tab, age: age, key: key });
-  KPH.pos = KPH.stack.length - 1;
-  try { history.pushState({ kp: 1, sid: sid, tab: tab, age: age }, ""); } catch (e) {}
-}
-function kphApplyView(tab, age) {
-  KPH.busy = true;
-  try {
-    var a = AGE_KEYS.indexOf(age) !== -1 ? age : activeAge;
-    var t = (tab && document.getElementById("panel-" + tab)) ? tab : "home";
-    if (a !== activeAge) { try { setAge(a); } catch (e) {} }
-    if (t !== currentTab) { try { setTab(t, { noScroll: true }); } catch (e2) {} }
-  } finally {
-    setTimeout(function () { KPH.busy = false; }, 0);
-  }
+  KPH.timer = setTimeout(function () { KPH.timer = null; try { kphReconcile(); } catch (e) {} }, 0);
 }
 window.addEventListener("popstate", function (ev) {
   var st = ev.state;
-  if (!st || st.kp !== 1) return; /* 우리가 쌓지 않은 바깥 항목 → 브라우저 기본('사이트 나가기')에 맡김 */
-  var key = kphKeyOf(st.tab, st.age);
-  var curKey = kphKeyOf(currentTab, activeAge);
-  var idx = -1;
-  for (var i = 0; i < KPH.stack.length; i++) if (KPH.stack[i].sid === st.sid) { idx = i; break; }
-  if (idx === -1) { KPH.stack = [{ sid: st.sid, tab: st.tab, age: st.age, key: key }]; KPH.pos = 0; idx = 0; }
-  else KPH.pos = idx;
-  var hadCard = false;
-  try { hadCard = kphAnyCardOpen(); } catch (e) {}
-  if (hadCard) {
-    try { kphCloseCards(); } catch (e2) {}
-    if (key === curKey) return; /* 같은 보기 항목이었다면 카드만 닫고 그대로 */
-    /* 보기는 유지하고 방금 빠져나온 항목을 다시 올려 한 단계 되돌린다 (카드 닫기 우선) */
-    var nsid = ++KPH.sid;
-    var ckey = kphKeyOf(currentTab, activeAge);
-    KPH.stack = KPH.stack.slice(0, idx + 1);
-    KPH.stack.push({ sid: nsid, tab: currentTab, age: activeAge, key: ckey });
-    KPH.pos = KPH.stack.length - 1;
-    try { history.pushState({ kp: 1, sid: nsid, tab: currentTab, age: activeAge }, ""); } catch (e3) {}
+  if (!st || st.kp !== 1) return; /* 우리가 쌓지 않은 바깥 항목 → 브라우저 기본('사이트/미니앱 나가기')에 맡김 */
+  var kind = st.kind === "card" ? "card" : (st.kind === "home" ? "home" : "view");
+  if (KPH.selfBacks > 0) {
+    /* 우리가 정리하려고 부른 back — 화면은 그대로 두고 엔트리 상태만 맞춘 뒤 다시 정리 */
+    KPH.selfBacks--;
+    try { if (KPH.wd) { clearTimeout(KPH.wd); KPH.wd = null; } } catch (eW) {}
+    KPH.entry = kind;
+    if (kind === "view") { KPH.viewTab = st.tab; KPH.viewAge = st.age; }
+    try { kphReconcile(); } catch (e0) {}
     return;
   }
-  kphApplyView(st.tab, st.age);
+  if (kind === "card") { KPH.entry = "card"; return; } /* forward 등으로 카드 가드에 도착 */
+  if (kind === "view") { KPH.viewTab = st.tab; KPH.viewAge = st.age; }
+  KPH.entry = kind;
+  KPH.busy = true;
+  try {
+    var hadCard = false;
+    try { hadCard = kphAnyCardOpen(); } catch (e1) {}
+    if (hadCard) {
+      /* 열린 카드/모달/상세가 있으면: 그것만 닫고 지금 탭 유지(탭·페이지 이탈 금지) */
+      try { kphCloseCards(); } catch (e2) {}
+    } else if (kind === "view" || currentTab !== "home") {
+      /* 다른 탭(또는 다른 연령)에서 뒤로가기 → 홈 탭 복귀 · 상단으로 */
+      try { kphCloseCards(); } catch (e3) {}
+      if (currentTab !== "home") { try { setTab("home", { noScroll: false }); } catch (e4) {} }
+    }
+  } finally {
+    setTimeout(function () { KPH.busy = false; try { kphReconcile(); } catch (e5) {} }, 0);
+  }
 });
 var _kphOrigSetTab = setTab;
 setTab = function (name, opts) {
@@ -61817,7 +61920,7 @@ setTab = function (name, opts) {
   _kphOrigSetTab(name, opts);
   try {
     if (!KPH.busy && (currentTab + "|" + activeAge) !== pKey) { kphCloseCards(); }
-    kphSchedule();
+    if (!KPH.busy) kphSchedule();
   } catch (e) {}
 };
 var _kphOrigSetAge = setAge;
@@ -61826,35 +61929,50 @@ setAge = function (age) {
   _kphOrigSetAge(age);
   try {
     if (!KPH.busy && (currentTab + "|" + activeAge) !== pKey) { kphCloseCards(); }
-    kphSchedule();
+    if (!KPH.busy) kphSchedule();
   } catch (e) {}
 };
-/* 모바일↔PC 폭이 720px 경계를 넘나들 때 지도 링크를 다시 그린다 */
-(function initKpMapMode() {
-  var m0 = kpIsMobileMap();
-  window.addEventListener("resize", function () {
-    var m = kpIsMobileMap();
-    if (m === m0) return;
-    m0 = m;
-    try { renderAway(); } catch (e) {}
-    try { renderSchedule(); } catch (e2) {}
-  });
-})();
+var _kphOrigRenderTeams = renderTeams;
+renderTeams = function () {
+  var r = _kphOrigRenderTeams.apply(this, arguments);
+  try { kphSchedule(); } catch (e) {}
+  return r;
+};
+var _kphOrigRenderU12Teams = renderU12Teams;
+renderU12Teams = function () {
+  var r = _kphOrigRenderU12Teams.apply(this, arguments);
+  try { kphSchedule(); } catch (e) {}
+  return r;
+};
+var _kphOrigRenderU18Teams = renderU18Teams;
+renderU18Teams = function () {
+  var r = _kphOrigRenderU18Teams.apply(this, arguments);
+  try { kphSchedule(); } catch (e) {}
+  return r;
+};
+var _kphOrigRenderAway = renderAway;
+renderAway = function () {
+  var r = _kphOrigRenderAway.apply(this, arguments);
+  try { kphSchedule(); } catch (e) {}
+  return r;
+};
+try { document.addEventListener("toggle", function () { try { if (!KPH.busy) kphSchedule(); } catch (e) {} }, true); } catch (eT) {}
+try { document.addEventListener("click", function () { try { if (!KPH.busy) kphSchedule(); } catch (e) {} }); } catch (eC) {}
+try { document.addEventListener("keydown", function () { try { if (!KPH.busy) kphSchedule(); } catch (e) {} }); } catch (eK) {}
 (function initKph() {
   try {
     var age0 = AGE_KEYS.indexOf(activeAge) !== -1 ? activeAge : "u12";
     var tab0 = currentTab || "home";
-    var s0 = ++KPH.sid;
-    KPH.stack = [{ sid: s0, tab: "home", age: age0, key: kphKeyOf("home", age0) }];
-    KPH.pos = 0;
-    try { history.replaceState({ kp: 1, sid: s0, tab: "home", age: age0 }, ""); } catch (e) {}
+    KPH.entry = "home"; KPH.viewTab = ""; KPH.viewAge = ""; KPH.selfBacks = 0;
+    try { history.replaceState({ kp: 1, kind: "home", tab: "home", age: age0 }, ""); } catch (e) {}
     if (tab0 !== "home") {
-      var s1 = ++KPH.sid;
-      KPH.stack.push({ sid: s1, tab: tab0, age: age0, key: kphKeyOf(tab0, age0) });
-      KPH.pos = 1;
-      try { history.pushState({ kp: 1, sid: s1, tab: tab0, age: age0 }, ""); } catch (e2) {}
+      try {
+        history.pushState({ kp: 1, kind: "view", tab: tab0, age: age0 }, "");
+        KPH.entry = "view"; KPH.viewTab = tab0; KPH.viewAge = age0;
+      } catch (e2) {}
     }
-  } catch (e) {}
+    try { kphSchedule(); } catch (e3) {}
+  } catch (e4) {}
 })();
 
 </script>
