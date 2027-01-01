@@ -2024,6 +2024,9 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 /* 푸터: 잘못된 정보 수정 안내 1줄 */
 .site-foot .foot-fix { margin-top: 6px; }
 .site-foot .foot-fix a { color: var(--em-dark); font-weight: 700; }
+/* 2027-01-01: 짧은 괄호·숫자+단위가 줄바꿈으로 쪼개지지 않게 묶음 */
+.nw { white-space: nowrap; }
+.nwb { display: inline-block; max-width: 100%; }
 </style>
 </head>
 <body>
@@ -2407,21 +2410,21 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
         <div class="chips" id="schedTypeChips" role="group" aria-label="대회 유형 필터"></div>
         <div class="chips" id="schedChips" role="group" aria-label="일정 상태 필터"></div>
         <div class="chips" id="schedMonthChips" role="group" aria-label="대회 월별 보기"></div>
-        <p class="chip-hint" id="schedChipHint">유형·상태·월을 함께 누르면 교집합으로 보기 · 선택한 월을 다시 누르면 전체 월 · 검색은 전체 월에서</p>
+        <p class="chip-hint" id="schedChipHint">유형·상태·월은 함께 적용돼요. 검색은 전체 월에서 찾아요.</p>
       </div>
 
       <div class="stats">
         <div class="stat">
-          <div class="stat-num">76<span>개</span></div>
-          <div class="stat-label">2027 주요 대회<br>2026.12~<wbr>2027</div>
+          <div class="stat-num" id="schedStatTotal">78<span>개</span></div>
+          <div class="stat-label">전체 대회<br>2026.12~<wbr>2027</div>
         </div>
         <div class="stat">
-          <div class="stat-num">27<span>개</span></div>
-          <div class="stat-label">일정 확정 — 대한축구협회 공문·공식 발표</div>
+          <div class="stat-num" id="schedStatConfirmed">29<span>개</span></div>
+          <div class="stat-label">일정 확정 — 대한축구협회 <span class="nw">공문·공식 발표</span></div>
         </div>
         <div class="stat">
-          <div class="stat-num">57<span>/76</span></div>
-          <div class="stat-label">경기장 주소 공개 확인 (지도 링크 포함)</div>
+          <div class="stat-num" id="schedStatAddr">59<span>/78</span></div>
+          <div class="stat-label">경기장 주소<br>공개 확인<br><span class="nw">(지도 링크 포함)</span></div>
         </div>
       </div>
       <p class="chip-hint" id="schedMultiNote" style="margin:2px 2px 8px"></p>
@@ -44644,6 +44647,19 @@ function esc(s) {
   });
 }
 
+/* 2027-01-01: 짧은 괄호·숫자+단위가 줄바꿈으로 쪼개지지 않게 묶는 포맷터
+   - 짧은 괄호(≤16자)는 통째로 nowrap, 긴 괄호는 inline-block으로 다음 줄로 통째 이동
+   - 숫자+단위(개·건·곳·명·팀·일·분)는 nowrap */
+function schedNwHtml(s) {
+  var out = esc(s);
+  out = out.replace(/\(([^()]{1,30})\)/g, function (m, inner) {
+    var cls = inner.length <= 16 ? "nw" : "nwb";
+    return '<span class="' + cls + '">' + m + "</span>";
+  });
+  out = out.replace(/(\d[\d,]*\s?(?:여\s?)?(?:개|건|곳|명|팀|일|분))/g, '<span class="nw">$1</span>');
+  return out;
+}
+
 /* ---- 외부 링크 pill 버튼 (2026-12-27): 용도별 색상 + ↗ 아이콘 ---- */
 function extKind(url) {
   const u = String(url || "").toLowerCase();
@@ -47587,11 +47603,11 @@ const SCHEDULE = [
   "venue": "남해스포츠파크 (예년 대회 기준)",
   "address": "경남 남해군 서면 스포츠파크길 15",
   "addrKind": "road",
-  "venueNote": "중등부(U-15) 동계 스토브리그 · 전체 초·중·고 74개 팀·2,120여 명 규모 · 남해 11면 천연잔디 · 경기장은 예년 대회 기준(공식 공지 확인 필요)",
+  "venueNote": "중등부(U-15) 동계 스토브리그 · 남해 11면 천연잔디 · 경기장은 예년 대회 기준(공식 공지 확인 필요)",
   "hosts": "남해군체육회 · 남해군축구협회 (주관 보물섬남해스포츠클럽)",
-  "teams": "중등부(U-15) (전체 초·중·고 74개 팀·2,120여 명)",
+  "teams": "중등부(U-15) · 전체 초·중·고 74개 팀, 2,120여 명 (연령별 팀 수 미공개)",
   "confirmedBasis": "남해군 발표(경남신문 2026-12-30 · 뉴시스 2026-12-30)",
-  "note": "남해 동계 유소년 축구 스토브리그 중등부 — 2027.01.10~01.22 · 남해 11면 천연잔디 · 주최 남해군체육회·남해군축구협회, 주관 보물섬남해스포츠클럽. 연령부별 참가 팀 수·대진표·조편성은 미공개. 정확한 경기장은 별도 확인 필요.",
+  "note": "남해 동계 유소년 축구 스토브리그 중등부 — 2027.01.10~01.22\n연령부별 참가 팀 수·대진표·조편성 미공개\n정확한 경기장은 공식 공지로 별도 확인 필요",
   "mapQuery": "남해스포츠파크",
   "mapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%8C%8C%ED%81%AC",
   "kakaoUrl": "https://place.map.kakao.com/17384675",
@@ -47706,28 +47722,42 @@ const SCHEDULE = [
  },
  {
   "id": "s-haeundae",
-  "name": "해운대구체육회 유소년 축구 스토브리그 (제29회 예상)",
-  "ages": [
-   "U-12"
-  ],
+  "name": "제29회 부산광역시해운대구체육회장 초청 유소년축구 스토브리그",
+  "ages": [],
   "status": "expected",
-  "date": "2027.01 중순 (예상)",
-  "sort": "2027-01-14",
+  "date": "2027.01.12(화) ~ 01.16(토)",
+  "sort": "2027-01-12",
   "month": "2027-01",
   "monthLabel": "2027년 1월",
   "region": "부산 해운대",
-  "venue": "해운대 장산구장 · 해동초 (2026년 제28회 기준)",
+  "venue": "해운대 장산구장 · 해동초",
   "address": "부산광역시 해운대구 대천로67번길 48",
   "addrKind": "road",
-  "venueNote": "2026년 제28회: 1.14~1.18 · 장산구장·해동초 · 초등 8인제 · 전국 16개 팀 268명 (해운대구체육회 주최·해운대구축구협회 주관)",
-  "hosts": "해운대구체육회",
-  "teams": "초등부(U-12) 16개 팀 268명 (2026년 제28회 기준)",
-  "confirmedBasis": "",
-  "note": "2027 일정 발표 전 · 예년 기준 (2026년 제28회 1.14~1.18 · 초등 8인제 · 장산구장·해동초)",
+  "venueNote": "유소년 축구 스토브리그 · 장산구장 2027.01.12~01.16 09:30~15:30 · 해동초 2027.01.12~01.14 09:30~15:30 · 지자체 봉사공고 기준(주최 대회 공고문 미확인)",
+  "hosts": "해운대구체육회 (2026년 제28회 기준 · 2027 공식 공고 미확인)",
+  "teams": "참가팀·연령부 미확인 (2026년 제28회 초등부(U-12) 16개 팀 268명)",
+  "confirmedBasis": "행정안전부 1365 자원봉사포털 등록번호 3571321(장산구장)·3571320(해동초) · 모집기관 부산광역시 해운대구 · 주최 대회 공고문·연령부·참가팀·대진표 미확인",
+  "note": "발표 기준 · 참고 확인(지자체 봉사공고 기준 · 주최 공고문/참가팀 미확인)\n장산구장 2027.01.12~01.16 09:30~15:30 · 부산 해운대구 대천로67번길 48(양운중 뒤편 인조잔디구장)\n해동초 2027.01.12~01.14 09:30~15:30 · 부산 해운대구 우동1로 104\n연령부·참가팀·대진표는 2027 공식 공고 전이라 미확인 · 2026년 제28회는 초등 8인제·전국 16개 팀 268명",
   "mapQuery": "해운대 장산구장",
   "mapUrl": "https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EC%9E%A5%EC%82%B0%EA%B5%AC%EC%9E%A5",
   "kakaoUrl": "",
   "sources": [
+   {
+    "label": "행정안전부 1365 자원봉사포털 3571321 (장산구장)",
+    "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3571321"
+   },
+   {
+    "label": "행정안전부 1365 자원봉사포털 3571320 (해동초)",
+    "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3571320"
+   },
+   {
+    "label": "러뷰 1365 공고 3571321 (장산구장)",
+    "url": "https://www.lovu.co.kr/detail.html?id=1365_3571321"
+   },
+   {
+    "label": "러뷰 1365 공고 3571320 (해동초)",
+    "url": "https://www.lovu.co.kr/detail.html?id=1365_3571320"
+   },
    {
     "label": "부산일보 2026년 대회(필드매니저 2027 일정 정리)",
     "url": "https://fieldmanager.kr/tournaments/"
@@ -49735,7 +49765,8 @@ function schedAwayId(t) {
 const SEOUL_LEAGUE_2027 = {
   publishDate: "2026-12-29",
   sourceLabel: "서울특별시축구협회 공식 공지(2026-12-30) · 공지 원문",
-  sourceUrl: "http://www.seoulfa.or.kr/bbs/board.php?bo_table=proLeague&wr_id=58",
+  sourceUrl: "https://www.seoulfa.or.kr/bbs/board.php?bo_table=proLeague&wr_id=58",
+  confirmedBasis: "서울특별시축구협회 공식 공지(2026-12-30 · wr_id=58) · https://www.seoulfa.or.kr/bbs/board.php?bo_table=proLeague&wr_id=58 (표지 2026.12.29)",
   regions: [
     { no: 1, teams: [
       ["천호중", "학교", true],
@@ -49805,7 +49836,8 @@ const SEOUL_LEAGUE_2027 = {
 const SEOUL_U18_LEAGUE_2027 = {
   publishDate: "2026-12-29",
   sourceLabel: "서울특별시축구협회 공식 공지(2026-12-30) · 공지 원문",
-  sourceUrl: "http://www.seoulfa.or.kr/bbs/board.php?bo_table=proLeague&wr_id=59",
+  sourceUrl: "https://www.seoulfa.or.kr/bbs/board.php?bo_table=proLeague&wr_id=59",
+  confirmedBasis: "서울특별시축구협회 공식 공지(2026-12-30 · wr_id=59) · https://www.seoulfa.or.kr/bbs/board.php?bo_table=proLeague&wr_id=59 (표지 2026.12.29)",
   regions: [
     { no: 1, teams: [
       ["보인고", "학교", true],
@@ -50020,7 +50052,7 @@ function seoulLeagueRegionHtml(r) {
     '<summary class="sl-reg-sum">' +
       '<span class="sl-reg-title">서울 ' + r.no + '권역</span>' +
       '<span class="sl-chev" aria-hidden="true">▾</span>' +
-      '<span class="sl-reg-meta">' + r.teams.length + "팀 · 학교 " + school + " · 클럽 " + (r.teams.length - school) + ' · <span class="sl-nowrap">홈경기 ' + home + "</span></span>" +
+      '<span class="sl-reg-meta">' + r.teams.length + "팀 · 학교 " + school + " · 클럽 " + (r.teams.length - school) + '<span class="sl-nowrap"> · 홈경기 ' + home + "</span></span>" +
     "</summary>" +
     '<ol class="sl-teams">' + rows + "</ol>" +
   "</details>";
@@ -50032,7 +50064,7 @@ function seoulLeagueCardHtml(data, opt) {
     '<summary class="sl-sum">' +
       '<span class="sl-eyebrow">' + esc(opt.eyebrow) + '</span>' +
       '<span class="sl-title">' + opt.title + '</span>' +
-      '<span class="sl-meta">' + esc(opt.metaPrefix) + ' · ' + st.regions + "개 권역 " + st.teams + "팀 (학교 " + st.school + " · 클럽 " + st.club + ') · <span class="sl-nowrap">홈경기 ' + st.home + "팀</span></span>" +
+      '<span class="sl-meta">' + esc(opt.metaPrefix) + ' · ' + st.regions + "개 권역 " + st.teams + "팀 (학교 " + st.school + " · 클럽 " + st.club + ')<span class="sl-nowrap"> · 홈경기 ' + st.home + "팀</span></span>" +
       '<span class="sl-cta-row"><span class="sl-cta"><span class="sl-cta-closed">권역별 명단 보기</span><span class="sl-cta-open">명단 접기</span><span class="sl-chev" aria-hidden="true">▾</span></span></span>' +
     "</summary>" +
     '<div class="sl-body">' +
@@ -50331,10 +50363,10 @@ function schedCard(t) {
   if (t.mapUrl) links.push(extLink(t.mapUrl, "네이버 지도에서 열기"));
   if (t.kakaoUrl) links.push(extLink(t.kakaoUrl, "카카오맵 장소"));
   t.sources.forEach(function (s) { links.push(extLink(s.url, s.label)); });
-  const basis = t.confirmedBasis ? '<div><strong>확인 근거</strong> ' + esc(t.confirmedBasis) + "</div>" : "";
-  const meta = (t.hosts ? '<div><strong>주최·주관</strong> ' + esc(t.hosts) + "</div>" : "") +
-    (t.teams ? '<div><strong>참가 규모</strong> ' + esc(t.teams) + "</div>" : "") + basis +
-    (t.note ? '<div class="s-note">' + esc(t.note) + "</div>" : "");
+  const basis = t.confirmedBasis ? '<div><strong>확인 근거</strong> ' + schedNwHtml(t.confirmedBasis) + "</div>" : "";
+  const meta = (t.hosts ? '<div><strong>주최·주관</strong> ' + schedNwHtml(t.hosts) + "</div>" : "") +
+    (t.teams ? '<div><strong>참가 규모</strong> ' + schedNwHtml(t.teams) + "</div>" : "") + basis +
+    (t.note ? '<div class="s-note">' + schedNwHtml(t.note) + "</div>" : "");
   const ddText = t.status === "confirmed" && schedPhase(t) === "upcoming" ? schedDdayText(t) : "";
   const awayId = schedAwayId(t);
   const awayBtn = awayId ? '<div class="s-away-row"><button class="s-away-btn" type="button" onclick="goAwayGuide(\'' + awayId + '\')">숙소·맛집 보기 <span class="s-away-arw" aria-hidden="true">→</span></button></div>' : "";
@@ -50346,9 +50378,9 @@ function schedCard(t) {
     "</div>" +
     '<div class="s-tags">' + ageTags + "</div>" +
     '<div class="quick-grid">' +
-      '<div class="quick-item wide"><div class="quick-k ' + dateCls + '">일정 <span class="s-basis">' + (t.status === "confirmed" ? "확정" : (isAnnounced ? "발표 기준 · 공식 공지 미확인" : "예년 기준 · 발표 대기")) + '</span></div><div class="quick-v">' + esc(t.date) + "</div></div>" +
-      '<div class="quick-item wide"><div class="quick-k ' + venueCls + '">대회장 · 경기장</div><div class="quick-v">' + esc(t.venue) + '</div><div class="' + addrCls + '">' + esc(addrText) + "</div>" +
-        (t.venueNote ? '<div class="s-venue-sub">' + esc(t.venueNote) + "</div>" : "") + "</div>" +
+      '<div class="quick-item wide"><div class="quick-k ' + dateCls + '">일정 <span class="s-basis">' + (t.status === "confirmed" ? "확정" : (isAnnounced ? "발표 기준 · 공식 공지 미확인" : "예년 기준 · 발표 대기")) + '</span></div><div class="quick-v">' + schedNwHtml(t.date) + "</div></div>" +
+      '<div class="quick-item wide"><div class="quick-k ' + venueCls + '">대회장 · 경기장</div><div class="quick-v">' + schedNwHtml(t.venue) + '</div><div class="' + addrCls + '">' + schedNwHtml(addrText) + "</div>" +
+        (t.venueNote ? '<div class="s-venue-sub">' + schedNwHtml(t.venueNote) + "</div>" : "") + "</div>" +
     "</div>" +
     awayBtn +
     '<details class="more-details"><summary><span>주최·참가 규모·메모·지도/출처 보기</span><span class="md-chev" aria-hidden="true">▾</span></summary><div class="more-body">' +
@@ -50366,9 +50398,13 @@ function renderSchedMultiNote() {
   const sum = ages.reduce(function (n, a) { return n + scoped(a).length; }, 0);
   const conf = SCHEDULE.filter(function (t) { return t.status === "confirmed"; });
   const confSum = ages.reduce(function (n, a) { return n + scoped(a).filter(function (t) { return t.status === "confirmed"; }).length; }, 0);
-  const multi = SCHEDULE.filter(function (t) { return t.ages.length > 1; }).length;
-  const unknown = SCHEDULE.filter(function (t) { return !t.ages.length; }).length;
-  el.textContent = "전체 " + SCHEDULE.length + "개(확정 " + conf.length + "개) 기준 · 대회 1개가 여러 연령에 걸치면 연령별 합계(" + sum + "건 · 확정 " + confSum + "건)가 전체보다 커요 (다연령 " + multi + "개" + (unknown ? " · 연령 미확인 " + unknown + "개" : "") + ").";
+  /* 2027-01-01: 3칸 요약 박스 수치를 데이터에서 직접 계산해 하단 문구와 항상 일치시킴 */
+  const addr = SCHEDULE.filter(function (t) { return !!t.address; }).length;
+  const elT = document.getElementById("schedStatTotal"), elC = document.getElementById("schedStatConfirmed"), elA = document.getElementById("schedStatAddr");
+  if (elT) elT.innerHTML = SCHEDULE.length + "<span>개</span>";
+  if (elC) elC.innerHTML = conf.length + "<span>개</span>";
+  if (elA) elA.innerHTML = addr + "<span>/" + SCHEDULE.length + "</span>";
+  el.innerHTML = schedNwHtml("전체 " + SCHEDULE.length + "개(확정 " + conf.length + "개) · 연령별 합계 " + sum + "건(확정 " + confSum + "건)");
 }
 function renderSchedule() {
   renderSchedMultiNote();
@@ -50379,7 +50415,7 @@ function renderSchedule() {
   if (!searching && typeof schedReconcileMonth === "function") schedReconcileMonth();
   if (typeof renderSchedMonthChips === "function") renderSchedMonthChips();
   const filtered = SCHEDULE.filter(function (t) { return matchSched(t, q); });
-  document.getElementById("schedCountText").textContent = filtered.length + "개 대회 표시 중";
+  document.getElementById("schedCountText").innerHTML = schedNwHtml(filtered.length + "개 대회 표시 중");
   const note = document.getElementById("schedSearchNote");
   if (note) {
     if (searching && (activeSchedFilter !== "all" || activeSchedType !== "all" || activeSchedMonth !== "all")) {
@@ -59877,8 +59913,17 @@ renderTeamRegionChips = function () {
 /* ===== 2026-12-30 '매일 오는 킥픽' =====
    ① 오늘의 킥픽(DAILY_NEWS) ② 이번 주 마감 · D-Day 스트립 ③ 내 팀 즐겨찾기(localStorage)
    기존 const 데이터·디자인·탭 구조는 그대로 두고 UI만 덧붙인다. */
-const DAILY_UPDATED = "2026-12-31";
+const DAILY_UPDATED = "2027-01-01";
 const DAILY_NEWS = [
+ {
+  "date": "2027-01-01",
+  "cat": "참고",
+  "title": "해운대 스토브리그 (1.12~1.16)",
+  "detail": "제29회 부산광역시해운대구체육회장 초청 유소년축구 스토브리그 — 2027.01.12~01.16 · 장산구장(09:30~15:30) · 해동초 2027.01.12~01.14(09:30~15:30) · 행정안전부 1365 자원봉사포털(등록번호 3571321·3571320, 모집기관 부산광역시 해운대구) 기준 · 참고 확인(지자체 봉사공고 기준 · 주최 공고문/참가팀 미확인) · 2027-01-01 킥픽 반영",
+  "go": {
+   "schedId": "s-haeundae"
+  }
+ },
  {
   "date": "2026-12-31",
   "cat": "편성표",
@@ -59957,7 +60002,7 @@ const DAILY_NEWS = [
   "date": "2026-12-29",
   "cat": "편성표",
   "title": "서울 고등 편성표 (4권역 35팀)",
-  "detail": "2027 전반기 전국 고등 축구리그 [서울] 권역편성표 — 4권역 35팀(학교 21 · 클럽 14) · 2026-12-29 공개(한국축구신문 @leekidong1) · 일정 탭 U-18 편성표 카드",
+  "detail": "2027 전반기 전국 고등 축구리그 [서울] 권역편성표 — 4권역 35팀(학교 21 · 클럽 14) · 2026-12-29 공개(한국축구신문 @leekidong1) · 서울특별시축구협회 공식 공지(2026-12-30 · wr_id=59) 확인 · 일정 탭 U-18 편성표 카드",
   "go": {
    "league": "u18"
   }
@@ -59966,7 +60011,7 @@ const DAILY_NEWS = [
   "date": "2026-12-29",
   "cat": "편성표",
   "title": "서울 중등 편성표 (5권역 50팀)",
-  "detail": "2027 전국 중등 축구리그 [서울] 권역편성표 — 5권역 50팀(학교 28 · 클럽 22) · 2026-12-29 공개(한국축구신문 @leekidong1) · 일정 탭 U-15 편성표 카드",
+  "detail": "2027 전국 중등 축구리그 [서울] 권역편성표 — 5권역 50팀(학교 28 · 클럽 22) · 2026-12-29 공개(한국축구신문 @leekidong1) · 서울특별시축구협회 공식 공지(2026-12-30 · wr_id=58) 확인 · 일정 탭 U-15 편성표 카드",
   "go": {
    "league": "u15"
   }
