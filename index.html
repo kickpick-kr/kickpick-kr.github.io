@@ -4659,7 +4659,7 @@ const TEAMS = [
     "hasFeeInfo": false,
     "feePublic": false,
     "dormKnown": false,
-    "summaryResult": "2026 서울시축구협회장기 중등부 출전 (1회전 탈락)",
+    "summaryResult": "2026 서울시축구협회장기 중등부 출전 (1회전 패)",
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "dorm": "미확인",
@@ -7685,7 +7685,7 @@ const TEAMS = [
     "dorm": "미확인",
     "school": "경기 화성시 동탄 (상세 주소 미확인)",
     "ground": "미확인 (경기 동탄)",
-    "detailResult": "아름드리 2026 서산해미읍성배 전국 중등축구대회 고학년부·저학년부 석권. 2026 왕중왕전 64강 서울문래중 3-0 승 → 32강 탈락(16강 명단에 없음). 2025 왕중왕전 공동 3위.",
+    "detailResult": "아름드리 2026 서산해미읍성배 전국 중등축구대회 고학년부·저학년부 석권. 2026 왕중왕전 64강 서울문래중 3-0 승 → 32강 마감(16강 명단에 없음). 2025 왕중왕전 공동 3위.",
     "feeDetail": "공개 금액 없음(제보 필요).",
     "report": "월 70만원",
     "coach": "권혁진 (대표 염기훈)",
@@ -19561,7 +19561,7 @@ const U12_TEAMS = [
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
     "feeTag": "",
-    "detailResult": "2026 인천국제공항공사 사장배 유소년 축구대회 U12 우승(9.19 결승 연수구청유소년축구단 2-2, PSO 7-6) · 2026 인천광역시협회장기 초등부 준우승(결승 연수구청에 패) · 2026 인천 챔피언십 초등부 4강(11.19 남동구LJFC 2-3 패) · 제55회 소년체전 인천 대표선발전 16강 탈락(리틀코리아FC에 PSO 1-3).",
+    "detailResult": "2026 인천국제공항공사 사장배 유소년 축구대회 U12 우승(9.19 결승 연수구청유소년축구단 2-2, PSO 7-6) · 2026 인천광역시협회장기 초등부 준우승(결승 연수구청에 패) · 2026 인천 챔피언십 초등부 4강(11.19 남동구LJFC 2-3 패) · 제55회 소년체전 인천 대표선발전 16강 패(리틀코리아FC에 PSO 1-3).",
     "feeDetail": "공개 금액 없음.",
     "school": "인천유나이티드 구단 · U12는 클럽팀(2026년 21명, 인천유소년체육진흥원 현황)",
     "ground": "미확인",
@@ -34243,11 +34243,11 @@ const U18_TEAMS = [
     "champ": false,
     "hasFeeInfo": true,
     "feePublic": false,
-    "dormKnown": true,
+    "dormKnown": false,
     "summaryResult": "2026 문체부장관배 출전 · 2026 KFA회장배 출전 · 2026 K리그 U18 챔피언십 출전 · 2026 왕중왕전 64강",
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
-    "dorm": "기숙사(별라기숙) 운영 (커뮤니티 참고) · 2026년 언론에 합숙소·위장전입 논란, 운호고 축구부 지정종목 해지 보도",
+    "dorm": "공개 정보 없음.",
     "school": "구단 유소년 U-18 · 학적: 운호고등학교 · 충북 청주시 (상세 주소 미확인)",
     "ground": "미확인",
     "detailResult": "2026 출전 대회: 제48회 문화체육관광부장관배 전국 고등학교 축구대회(1.27~2.10 고성) · 제47회 대한축구협회장배 전국고등학교 축구대회(5.9~5.21 창녕) · 2026 K리그 U18 챔피언십(7.11~7.23 천안) · 2026 전국 고등 축구리그 왕중왕전 (겸 제81회 전국고교축구선수권대회)(8.14~8.29 안동). U17 유스컵: 2026 K리그 U17 챔피언십(7.12~7.22 천안) 출전.",
@@ -50299,12 +50299,16 @@ function schedEndStr(t) {
 function schedPhase(t) {
   const today = schedTodayStr();
   const curYear = today.slice(0, 4);
-  if (String(t.sort || "").slice(0, 4) < curYear) return "ended";
   const d = String(t.date || "");
   if (d.indexOf("미정") !== -1) return "tbd";
   if (schedIsAnnual(t)) return "annual";
+  /* 2027-01-01 수정: sort 연도만으로 지난 대회를 판정하던 버그.
+     해를 넘기는 장기대회(예: 2026.12.21 ~ 2027.02.15 통영, 2026.12.24 ~ 2027.01.21 합천 U-18, 2026.12 ~ 2027.01 창녕)가
+     새해 첫날 'ended'(종료)로 잘못 분류됐다. date의 실제 종료일(schedEndStr)을 먼저 보고,
+     종료일을 읽을 수 없을 때만 sort 연도로 판정한다. */
   const end = schedEndStr(t);
-  if (end && end < today) return "ended";
+  if (end) return end < today ? "ended" : "upcoming";
+  if (String(t.sort || "").slice(0, 4) < curYear) return "ended";
   return "upcoming";
 }
 
