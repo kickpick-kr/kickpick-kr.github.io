@@ -2176,6 +2176,15 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 /* 2027-01-02 (12:59): 일정 검색 중엔 검색과 무관한 상단 요약·칩을 접어 결과를 검색창 바로 아래로 */
 #panel-schedule.searching .stats, #panel-schedule.searching #schedMultiNote, #panel-schedule.searching #schedTypeChips, #panel-schedule.searching #schedChips, #panel-schedule.searching #schedMonthChips, #panel-schedule.searching #schedChipHint { display: none !important; }
 
+/* 2027-01-02 (13:13): 일정 요약 3박스 납작하게 + 기준은 작은 캡션으로 / 다가오는 확정 대회 행 여유·말줄임 */
+.sched-stats-slim .stat { padding: 8px 10px 9px; border-radius: 12px; }
+.sched-stats-slim .stat-num { font-size: 20px; }
+.sched-stat-note { margin: -2px 2px 12px; font-size: 11.5px; line-height: 1.45; color: var(--faint); overflow-wrap: anywhere; }
+.sched-next-row { gap: 12px; }
+.sched-next-main { padding-right: 6px; }
+.sched-next-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; overflow-wrap: anywhere; }
+.sched-next .sn-chev { flex: 0 0 auto; }
+
 </style>
 </head>
 <body>
@@ -2570,20 +2579,21 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
         <p class="chip-hint" id="schedChipHint">유형·상태·월은 함께 적용돼요. 검색은 전체 월에서 찾아요.</p>
       </div>
 
-      <div class="stats">
+      <div class="stats sched-stats-slim">
         <div class="stat">
           <div class="stat-num" id="schedStatTotal">78<span>개</span></div>
-          <div class="stat-label">전체 대회<br>2026.12~<wbr>2027</div>
+          <div class="stat-label">전체 대회</div>
         </div>
         <div class="stat">
           <div class="stat-num" id="schedStatConfirmed">29<span>개</span></div>
-          <div class="stat-label">일정 확정 — 대한축구협회 <span class="nw">공문·공식 발표</span></div>
+          <div class="stat-label">일정 확정</div>
         </div>
         <div class="stat">
           <div class="stat-num" id="schedStatAddr">59<span>/78</span></div>
-          <div class="stat-label">경기장 주소<br>공개 확인<br><span class="nw">(지도 링크 포함)</span></div>
+          <div class="stat-label">경기장 지도</div>
         </div>
       </div>
+      <p class="sched-stat-note">2026.12~2027 전체 대회 · 일정 확정 = 대한축구협회 공문·공식 발표 기준 · 경기장 지도 = 주소 공개 확인 59/78(지도 링크 포함)</p>
       <p class="chip-hint" id="schedMultiNote" style="margin:2px 2px 8px"></p>
       <p class="search-note" id="schedSearchNote" hidden></p>
       <div class="list-meta">
@@ -60987,10 +60997,10 @@ function awayCard(g, q) {
     g.stays.concat(g.foods, sights, laundries).forEach(function (p) { if (awayPlaceHit(p, q)) hits++; });
   }
   var line = esc(g.regionLabel) + " · " + esc(g.venue.name) +
-    '<span class="nw"> · 숙소 ' + g.stays.length + '</span>' +
-    (laundries.length ? '<span class="nw"> · 빨래방 ' + laundries.length + '</span>' : "") +
-    '<span class="nw"> · 맛집 ' + g.foods.length + '</span>' +
-    (sights.length ? '<span class="nw"> · 명소 ' + sights.length + '</span>' : "") +
+    '<span class="nw"> · 숙소</span>' +
+    (laundries.length ? '<span class="nw"> · 빨래방</span>' : "") +
+    '<span class="nw"> · 맛집</span>' +
+    (sights.length ? '<span class="nw"> · 명소</span>' : "") +
     (q ? '<span class="nw"> · 검색 일치 ' + hits + '곳</span>' : "");
   return '<div class="away-card' + (isOpen ? " open" : "") + '" data-id="' + g.id + '">' +
     awayFavBtnHtml(g) +
