@@ -2185,6 +2185,86 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 .sched-next-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; overflow-wrap: anywhere; }
 .sched-next .sn-chev { flex: 0 0 auto; }
 
+/* ===== 2027-01-02 (13:23~24): 컴팩트 마무리 — 리그 순위표 요약 1줄 · 전체 여백 · 팀/회비 카드 슬림 ===== */
+/* 리그 순위표 블록: 중복 제목·4줄 설명 → 1줄 요약 */
+.ls-head-lite { margin: 0 0 6px; font-size: 13px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; color: var(--em-ink); }
+.ls-ref > .ls-block { padding: 0 10px 10px; }
+.ls-ref > summary { min-height: 40px; padding: 8px 12px; }
+.ls-block .ls-notice { margin: 0 0 6px; padding: 6px 10px; font-size: 12.5px; }
+.ls-block .list-meta { margin-bottom: 5px; }
+/* 전체 탭 안내·요약 박스 여백 가볍게 */
+.section-head { margin: 0 0 7px; }
+.section-head h2 { margin-bottom: 3px; font-size: 18px; }
+.section-head p { font-size: 13px; line-height: 1.45; }
+.controls { gap: 6px; margin-bottom: 6px; }
+.chip-hint { margin: -1px 2px 4px; font-size: 12px; }
+.list-meta { margin: 0 2px 6px; font-size: 12.5px; line-height: 1.35; }
+.stats { margin-bottom: 8px; }
+.grid { gap: 8px; }
+.info-card { margin-top: 14px; padding: 12px 14px; }
+.info-card h2 { margin: 0 0 6px; font-size: 16px; }
+/* 팀·클럽 카드 슬림 (한 화면에 2.5~3개) */
+.team-head { padding: 11px 13px 9px; min-height: 0; }
+.team-name { font-size: 16.5px; line-height: 1.3; }
+.team-sub { margin-top: 2px; font-size: 13.5px; line-height: 1.4; }
+.tc-badges { margin-top: 6px; gap: 5px; }
+.tc-badge { padding: 2px 8px 3px; font-size: 12px; line-height: 1.35; }
+.tc-line { margin-top: 5px; font-size: 13.5px; line-height: 1.45; }
+.team-head > .tc-line { margin-bottom: 6px; }
+.tc-cta-row { padding-top: 7px; gap: 6px; }
+.tc-cta, .away-cta { padding: 5px 12px; font-size: 12.5px; }
+.tc-cta-chev { width: 13px; height: 13px; }
+/* 회비·기숙사 탭: 소개문 제거 + 안내 박스 2줄 컴팩트 + 회비 카드 슬림 */
+.fee-honest { margin: 2px 0 8px; padding: 9px 12px; border-radius: 12px; }
+.fee-honest .fee-honest-lead { font-size: 13.5px; line-height: 1.4; }
+.fee-honest .fee-honest-num { margin-top: 3px; font-size: 12.5px; line-height: 1.45; }
+.fee-card { padding: 12px 13px; }
+.fee-name { font-size: 16px; line-height: 1.3; }
+.fee-kind { margin-top: 2px; font-size: 13px; line-height: 1.4; }
+.fee-tag { margin-top: 5px; padding: 2px 8px 3px; font-size: 12px; }
+.fee-num { margin-top: 4px; font-size: 22px; }
+.fee-extra { margin-top: 3px; font-size: 13.5px; line-height: 1.45; }
+.fee-note { margin-top: 4px; font-size: 13px; line-height: 1.5; }
+.fee-card .links { margin-top: 6px; }
+.fee-block .sub-h, #panel-fees .sub-h { margin: 12px 0 6px; }
+.fee-criteria { margin: 0 0 6px; }
+
+/* ===== 2027-01-02 (13:24): 모집·캠프 3박스 납작 + 전 탭 카드 공통 다이어트 ===== */
+.m-card, .s-card, .t-card { padding: 12px 13px; }
+.m-title { font-size: 16px; line-height: 1.3; }
+.m-sub { margin-top: 2px; font-size: 13px; line-height: 1.4; }
+.quick-grid { margin-top: 7px; gap: 5px; }
+.quick-item { padding: 6px 9px 7px; border-radius: 9px; }
+.quick-k { font-size: 11.5px; }
+.quick-v { margin-top: 1px; font-size: 14.5px; line-height: 1.4; }
+.m-card > .quick-grid, .s-card > .quick-grid { margin-bottom: 7px; }
+.more-details { margin-top: 8px; }
+.more-details > summary { min-height: 34px; font-size: 12.5px; }
+.m-card > .more-details, .t-card > .more-details { padding-top: 7px; }
+.m-card > .more-details > summary, .t-card > .more-details > summary { min-height: 28px; padding: 4px 11px; font-size: 12.5px; }
+.s-card > .s-away-row { margin: 0 0 7px; }
+.t-card > .t-groups { margin-bottom: 7px; }
+.away-head-wrap { padding: 12px 13px 10px; }
+.away-head-wrap > .away-head { margin-bottom: 5px; }
+.away-cta-row { margin-top: 5px; padding-top: 6px; }
+.away-src-line { margin-top: 8px; padding-top: 6px; }
+.t-card .t-groups .t-group, .s-card .s-info-row { margin-top: 2px; }
+
+/* 2027-01-02 (13:24): 회비 탭 지역별 카드(fl-item)·소제목 슬림 */
+.fl-item { padding: 8px 10px; border-radius: 9px; }
+.fl-item + .fl-item { margin-top: 5px; }
+.fl-name { font-size: 14.5px; line-height: 1.35; }
+.fl-fee { font-size: 14.5px; line-height: 1.35; }
+.fl-sub { margin-top: 1px; font-size: 12.5px; line-height: 1.45; }
+#panel-fees .sub-h { font-size: 16px; margin: 10px 0 5px; line-height: 1.3; }
+#panel-fees .list-card { padding: 8px 10px; }
+
+/* 2027-01-02 (13:27): 연령 전환 바·2줄 탭 바 살짝 슬림 */
+.nav-bar { margin-bottom: 8px; padding: 5px 16px 0; }
+.age-switch { margin-bottom: 2px; padding: 2px; border-radius: 11px; }
+.age-btn { min-height: 32px; padding: 2px 4px; font-size: 13px; }
+.tab { min-height: 34px; padding: 3px 2px; font-size: 12.5px; }
+
 </style>
 </head>
 <body>
@@ -2446,18 +2526,16 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
   <section id="panel-fees" class="panel" hidden>
     <div class="section-head">
       <h2>회비·기숙사</h2>
-      <p>공개 확인된 팀부터 차곡차곡 모으는 중 — 공식 공시·공개 공고와 커뮤니티 참고를 구분한 회비·기숙사 정보</p>
     </div>
     <div class="fee-honest" id="feeHonest">
-      <p class="fee-honest-lead">공개 확인된 팀부터 모으는 중 · 우리 팀 정보 DM 제보하면 무료 반영!</p>
-      <p class="fee-honest-num"><b>공식 월 회비 공개 4곳</b> — 초등 2곳 · 중등 2곳 · 고등 0곳<br><b>회비·지원 안내 공개 12곳</b> — 초등 9곳 · 중등 3곳 · 고등 0곳<br>커뮤니티 참고 — 중등 66곳 · 고등 88곳 · 나머지는 비공개(수집 중)</p>
-      <p class="fee-honest-note">팀·클럽 탭의 <b>회비·지원 공개팀</b> 필터도 같은 기준(초등 9곳 · 중등 3곳 · 고등 0곳)이에요.</p>
+      <p class="fee-honest-lead">공개 확인된 팀부터 모으는 중 · 우리 팀 정보 DM 제보 시 무료 반영!</p>
+      <p class="fee-honest-num"><b>공식 월 회비 4곳</b> · <b>회비·지원 안내 공개 12곳</b> · 커뮤니티 참고 중등 66곳·고등 88곳 · 나머지 비공개(수집 중)</p>
     </div>
     <details class="criteria-details fee-criteria" id="feeCriteriaDetails">
       <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
       <div class="criteria-body">
         <p class="criteria-text">지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준. 집계 기준은 팀·클럽 탭과 같아요 — <b>회비 공개</b>(공식 월 회비 숫자)는 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(초등 2곳 · 중등 2곳 · 고등 0곳), <b>커뮤니티 참고</b>는 익명 제보·캡처·표 참고치가 있는 팀(중등 66곳 · 고등 88곳)이고, 맨 위 <b>공식 공시·공개 공고</b> 카드는 공개 공고 원문 4건(그중 2건은 팀·클럽 목록에 없는 팀), 아래 <b>프로유스구단</b>·<b>일반 중학교·클럽</b> 목록은 학부모 커뮤니티 참고 행 수입니다.</p>
-        <p class="criteria-text">커뮤니티 참고는 <b>실제 변동 가능 · 공식 확인 필요</b>. 공식 공시(백마중 xlsx)·공개 공고(관악FC 축고)와 섞어 읽지 마세요.</p>
+        <p class="criteria-text">커뮤니티 참고는 <b>실제 변동 가능 · 공식 확인 필요</b>. 공식 공시(백마중 xlsx)·공개 공고(관악FC 축고)와 섞어 읽지 마세요. 팀·클럽 탭의 <b>회비·지원 공개팀</b> 필터도 같은 기준(초등 9곳 · 중등 3곳 · 고등 0곳)이에요.</p>
         <p class="criteria-text">U-18 고등은 학교 공시·구단 공고로 <b>공개된 월 회비 숫자가 확인된 팀이 아직 없어(공식 공개 0곳)</b>, 팀 카드의 월 회비는 모두 '비공개 (제보 필요)'예요. 대신 아래 <b>커뮤니티 참고</b> 목록에 <b>88곳</b>(프로유스 18곳의 '월 회비 무료' 포함)이 있어요. 팀 카드의 '커뮤니티 참고' 항목과 같은 참고치이며, 공식 공시 숫자와 섞어 읽지 마세요.</p>
       </div>
     </details>
@@ -2680,10 +2758,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <details class="ls-ref" id="leagueStandingsWrap">
         <summary class="ls-ref-sum"><span aria-hidden="true">📊</span><span class="ls-ref-t">2026 리그 순위표</span><span class="ls-ref-s">(작년 참고 기록 · 전체 보기 →)</span><span class="ls-ref-chev" aria-hidden="true">▾</span></summary>
       <div id="leagueStandingsBlock" class="ls-block">
-        <div class="section-head ls-head">
-          <h2>2026 지역별 리그 최종 순위</h2>
-          <p>K리그 주니어(전국 프로유스)·조인KFA 권역 리그의 <b>초·중·고 전체 26개 순위표</b>(연령별 합산 — 초등 4개 · 중등 12개 · 고등 10개)를 공식 출처에서 확인한 그대로 모았어요. 지금 선택한 연령의 순위표만 보여 드리고, 카드를 누르면 전체 순위표가 펼쳐집니다.</p>
-        </div>
+        <div class="ls-head-lite">2026 공식 최종 순위 · 초 4 · 중 12 · 고 10 (총 26개)</div>
         <p class="ls-notice" id="lsU12Notice" hidden>조인KFA 공식 순위표는 비공개(순위 표시 제한) · 공개 보도로 확인된 4건만 수록</p>
         <div class="controls">
           <div class="chips" id="lsChips" role="group" aria-label="지역·구분 필터"></div>
@@ -2793,21 +2868,22 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
   </section>
 
   <section id="panel-recruit" class="panel" hidden>
-    <div class="stats">
+    <div class="stats sched-stats-slim">
       <div class="stat">
         <div class="stat-num">38<span>개</span></div>
-        <div class="stat-label">팀 모집·테스트 26 · 캠프·오디션 8 · 대회 접수 2 · 해외 유학 2</div>
+        <div class="stat-label">전체 공고</div>
       </div>
       <div class="stat">
         <div class="stat-num">21<span>건</span></div>
-        <div class="stat-label">지금 지원 가능 — 모집중 17 · 상시 4</div>
+        <div class="stat-label">지원 가능</div>
       </div>
       <div class="stat">
         <div class="stat-num">17<span>건</span></div>
-        <div class="stat-label">마감·종료 17 — 다음 모집 시기·조건 참고용</div>
+        <div class="stat-label">마감·종료</div>
       </div>
     </div>
-    <p class="chip-hint" id="recruitMultiNote" style="margin:2px 2px 6px"></p>
+    <p class="sched-stat-note">전체 38개 = 팀 모집·테스트 26 · 캠프·오디션 8 · 대회 접수 2 · 해외 유학 2 · 지원 가능 21건 = 모집중 17·상시 4 · 마감·종료 17건은 참고용</p>
+    <p class="chip-hint" id="recruitMultiNote" style="margin:2px 2px 5px"></p>
 
     <div class="age-summary" id="recruitAgeSummary" aria-live="polite"></div>
 
@@ -47004,7 +47080,7 @@ function renderRecruitMultiNote() {
   function cnt(age) { return all.filter(function (m) { return ageMatches(m.ages, age); }).length; }
   const a = cnt("u12"), b = cnt("u15"), c = cnt("u18");
   const multi = all.filter(function (m) { return m.ages.length !== 1; }).length;
-  el.textContent = "복수 연령 포함 전체 " + all.length + "건 (연령별 합계 " + (a + b + c) + "건 — 초등 " + a + "건 · 중등 " + b + "건 · 고등 " + c + "건) · 한 공고가 여러 연령에 걸치면 연령별 합계가 더 커요(다연령 공고 " + multi + "건 포함).";
+  el.textContent = "복수 연령 포함 전체 " + all.length + "건 (연령별 합계 " + (a + b + c) + "건 — 초등 " + a + "· 중등 " + b + "· 고등 " + c + ") · 다연령 공고 " + multi + "건 포함";
 }
 function mediaSortRank(key) {
   if (key === "ongoing") return 0;
@@ -62485,7 +62561,7 @@ function homeRouteSearch(raw) {
   if (hsc) hsc.hidden = !q.length;
   homeSearchRouting = true;
   try {
-    if (typeof kpShowHomeResults === "function") { kpShowHomeResults(q); return true; }
+    if (typeof kpShowHomeResults === "function") { try { kpHomeLastQ = q; } catch (eQ0) {} kpShowHomeResults(q); return true; }
   } catch (eR) {}
   /* fallback: 예전처럼 맞는 탭으로 이동 */
   var target = homeSearchTarget(q);
@@ -62513,7 +62589,7 @@ function onHomeSearchInput(e) {
   var hsc = document.getElementById("homeSearchClear");
   if (hsc) hsc.hidden = !v.length;
   if (e && e.isComposing) return;
-  if (!v.trim()) { if (typeof kpDebounceCancel === "function") kpDebounceCancel("home"); homeSearchRouting = false; try { if (typeof kpHideSearchJump === "function") kpHideSearchJump(); } catch (eJ0) {} try { if (typeof kpHomeResultsHide === "function") kpHomeResultsHide(); } catch (eJ0b) {} return; }
+  if (!v.trim()) { if (typeof kpDebounceCancel === "function") kpDebounceCancel("home"); homeSearchRouting = false; try { if (typeof kpHideSearchJump === "function") kpHideSearchJump(); } catch (eJ0) {} try { if (typeof kpHomeResultsHide === "function") kpHomeResultsHide(); } catch (eJ0b) {} try { kpHomeLastQ = ""; } catch (eJ0c) {} return; }
   homeSearchRouting = true;
   kpDebounced("home", function () {
     var el = document.getElementById("homeSearch");
@@ -62543,6 +62619,7 @@ function initHomeV1() {
       try { if (typeof syncGlobalSearchClear === "function") syncGlobalSearchClear(); } catch (e) {}
       try { if (typeof kpHideSearchJump === "function") kpHideSearchJump(); } catch (eJ1) {}
       try { if (typeof kpHomeResultsHide === "function") kpHomeResultsHide(); } catch (eJ1b) {}
+      try { kpHomeLastQ = ""; } catch (eJ1c) {}
       try { hs.focus(); } catch (e2) {}
     });
   }
@@ -62946,9 +63023,9 @@ function kpSearchJumpCounts(q) {
   var qq = String(q || "").trim().toLowerCase();
   if (!qq) return null;
   try {
-    var tc = U12_TEAMS.filter(function (t) { return matchTeam(t, qq); }).length +
-             TEAMS.filter(function (t) { return matchTeam(t, qq); }).length +
-             U18_TEAMS.filter(function (t) { return matchTeam(t, qq); }).length;
+    var tc = U12_TEAMS.filter(function (t) { return kpHomeTeamMatch(t, qq); }).length +
+             TEAMS.filter(function (t) { return kpHomeTeamMatch(t, qq); }).length +
+             U18_TEAMS.filter(function (t) { return kpHomeTeamMatch(t, qq); }).length;
     var sc = kpSchedQueryMatches(qq).length;
     var ac = AWAY_GUIDES.filter(function (g) { return awayMatches(g, qq); }).length;
     return { q: qq, teams: tc, sched: sc, away: ac };
@@ -63024,6 +63101,7 @@ function kpClearSearchOnTabSwitch() {
   try { homeSearchRouting = false; } catch (e) {}
   kpHideSearchJump();
   kpJumpRawQ = "";
+  try { kpHomeLastQ = ""; } catch (eQ1) {}
   try { if (typeof kpHomeResultsHide === "function") kpHomeResultsHide(); } catch (e2) {}
 }
 document.addEventListener("click", function (e) {
@@ -63046,6 +63124,19 @@ function kpTourHayCached(t) {
   if (h == null) { h = tourSearchHay(t); kpTourHayCache.set(t, h); }
   return h;
 }
+/* 2027-01-02 (13:30): 홈 통합검색 '팀'은 팀명·지역(시/도/구/군)·학교명만 매칭 — 대회 참가 이력(성적·설명)으로 팀이 쏟아지지 않게 */
+function kpHomeTeamOnlyHay(t) {
+  return [t && t.name || "", t && t.region || "", t && t.school || ""].map(function (f) { return searchHayText([f]).replace(/\s+/g, ""); }).join(" | ");
+}
+function kpHomeTeamMatch(t, q) {
+  var qq = String(q || "").toLowerCase().replace(/\s+/g, "");
+  if (!qq) return false;
+  var fields = [t && t.name, t && t.region, t && t.school];
+  for (var i = 0; i < fields.length; i++) {
+    if (searchHayText([fields[i] || ""]).replace(/\s+/g, "").indexOf(qq) !== -1) return true;
+  }
+  return false;
+}
 function kpHomeSearchData(q) {
   var raw = String(q || "").trim();
   if (!raw) return null;
@@ -63061,9 +63152,9 @@ function kpHomeSearchData(q) {
   } catch (e1) {}
   var teams = [];
   try {
-    U12_TEAMS.forEach(function (t) { if (matchTeam(t, qq)) teams.push({ age: "u12", t: t }); });
-    TEAMS.forEach(function (t) { if (matchTeam(t, qq)) teams.push({ age: "u15", t: t }); });
-    U18_TEAMS.forEach(function (t) { if (matchTeam(t, qq)) teams.push({ age: "u18", t: t }); });
+    U12_TEAMS.forEach(function (t) { if (kpHomeTeamMatch(t, qq)) teams.push({ age: "u12", t: t }); });
+    TEAMS.forEach(function (t) { if (kpHomeTeamMatch(t, qq)) teams.push({ age: "u15", t: t }); });
+    U18_TEAMS.forEach(function (t) { if (kpHomeTeamMatch(t, qq)) teams.push({ age: "u18", t: t }); });
   } catch (e2) {}
   var areas = [];
   try { areas = AWAY_GUIDES.filter(function (g) { return awayMatches(g, qq); }); } catch (e3) {}
@@ -63121,7 +63212,6 @@ function kpOpenTeamResult(age, name) {
   if (age && AGE_KEYS.indexOf(age) !== -1 && activeAge !== age) setAge(age);
   var g = document.getElementById("globalSearch");
   if (g) g.value = q;
-  var hs = document.getElementById("homeSearch"); if (hs) hs.value = "";
   setTab("teams");
   try { kpFlushKph(); } catch (eF5) {}
   try { syncGlobalSearchClear(); } catch (e) {}
@@ -63223,6 +63313,24 @@ function kpFlushKph() {
     }
   } catch (e) {}
 }
+
+/* 2027-01-02 (13:27): 홈 검색 결과로 이동했다가 뒤로가기로 홈에 돌아오면 검색어·결과 패널을 그대로 복원 */
+var kpHomeLastQ = "";
+window.addEventListener("popstate", function () {
+  setTimeout(function () {
+    try {
+      if (currentTab !== "home" || !kpHomeLastQ) return;
+      var hs = document.getElementById("homeSearch");
+      if (hs && !hs.value) hs.value = kpHomeLastQ;
+      var g = document.getElementById("globalSearch");
+      if (g) g.value = kpHomeLastQ;
+      var box = document.getElementById("homeResults");
+      if (box && (box.hidden || !box.innerHTML)) kpShowHomeResults(kpHomeLastQ);
+      var hc = document.getElementById("homeSearchClear");
+      if (hc) hc.hidden = false;
+    } catch (e) {}
+  }, 80);
+});
 
 /* 딥링크: ?tab=away&city=진주 · ?tab=sched&q=진주성 · ?tab=teams&q=강릉 · &age=u15 */
 (function initKpDeepLink() {
