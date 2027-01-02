@@ -10,7 +10,7 @@
 <meta name="robots" content="index,follow">
 <meta name="google-site-verification" content="oENG6M_eauoFMn-Q1zOplWhZLoxYUurXHH2WYHDMc9Q" />
 <meta name="naver-site-verification" content="0ba922eed1eecb311348dc7b0c30fb3395682943" />
-<meta name="theme-color" content="#0F3D2E">
+<meta name="theme-color" content="#3B1219">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="킥픽(KICKPICK)">
 <meta property="og:title" content="킥픽 — 전국 유소년 축구 팀·회비·2027 대회 일정 | KICKPICK">
@@ -32,75 +32,76 @@
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* =====================================================================
-   킥픽(KICKPICK) — 2026 A+B 클린 스포츠 허브 리디자인 시안 (LOCAL ONLY · 2026-12-29)
-   · 상단 헤더만 딥그린(#0F3D2E → #1B5E45) + 흰 로고 + 흰 검색창
-   · 아래 캔버스 #F6F8F7 · 카드 #FFFFFF + shadow 0 2px 10px rgba(15,61,46,.06)
-   · 본문 #111827 · 포인트 비비드 에메랄드 #059669 (아껴서)
+   킥픽(KICKPICK) — 딥 버건디 + 크림 아이보리 브랜드 (2027-01-02 정식 적용)
+   · 상단 헤더: 딥 버건디 그라데이션 #3B1219 → #4F1721 + 크림 제목 #F3E6CF (KICKPICK 라벨 골드 #E8B86D)
+   · 캔버스 #FAF6EF · 카드 #FFFFFF + 테두리 #E7D8C4 · 본문/먹색 #1E1B18
+   · 주요 강조·선택: 딥 버건디 #3B1219 (+ 크림 글씨 #FFF8EC)
+   · 포인트(업데이트 배지·별·그래픽): 소프트 골드 #E8B86D / 버밀리온 오렌지 #C2410C
    · 본문 최소 14.5~15px · 팀명/금액/날짜 16.5~17.5px 굵게 · 배지 카드당 2~3개
    · 125% 큰 글씨에서도 오른쪽 잘림 0: min-width:0 · overflow-wrap:anywhere · flex-wrap
    ===================================================================== */
 :root {
   color-scheme: light;
   --nav-h: 143px; /* sticky 내비 실제 높이(JS ResizeObserver가 측정해 덮어씀) */
-  --bg: #F6F8F7;
+  --bg: #FAF6EF;
   --card: #FFFFFF;
-  --text: #111827;
-  --body: #1F2937;
-  --quiet: #374151;
-  --muted: #4B5563;
-  --faint: #6B7280;
-  --line: #E5EAE7;
-  --line-soft: #EEF2F0;
-  --fill: #F0F5F2;
-  --fill-2: #F8FAF9;
-  --em: #059669;
-  --em-dark: #047857;
-  --em-ink: #065F46;
-  --em-tint: #ECFDF5;
-  --em-line: #A7F3D0;
-  --em-fill: #059669;
+  --text: #1E1B18;
+  --body: #1E1B18;
+  --quiet: #3A322B;
+  --muted: #5E5146;
+  --faint: #74655A;
+  --line: #E7D8C4;
+  --line-soft: #F0E5D4;
+  --fill: #F3EADB;
+  --fill-2: #FBF7F0;
+  --em: #3B1219;
+  --em-dark: #3B1219;
+  --em-ink: #2A0B11;
+  --em-tint: #F6EDE0;
+  --em-line: #E7D8C4;
+  --em-fill: #3B1219;
   --on-em: #FFFFFF;
-  --green: #047857;
-  --green-bg: #ECFDF5;
+  --green: #3B1219;
+  --green-bg: #F6EDE0;
   --amber: #B45309;
-  --amber-bg: #FEF3C7;
-  --blue: #1D4ED8;
-  --blue-bg: #DBEAFE;
+  --amber-bg: #FEF6E4;
+  --blue: #4F1721;
+  --blue-bg: #F4E6D4;
   --red: #B91C1C;
   --red-bg: #FEF2F2;
-  --hero-a: #0F3D2E;
-  --hero-b: #1B5E45;
-  --shadow: 0 2px 10px rgba(15, 61, 46, 0.06);
-  --shadow-sm: 0 1px 4px rgba(15, 61, 46, 0.05);
-  --shadow-md: 0 6px 18px rgba(15, 61, 46, 0.10);
+  --hero-a: #3B1219;
+  --hero-b: #4F1721;
+  --shadow: 0 2px 10px rgba(59,18,25,0.06);
+  --shadow-sm: 0 1px 4px rgba(59,18,25,0.05);
+  --shadow-md: 0 6px 18px rgba(59,18,25,0.10);
   --radius: 16px;
   --cta-bg: var(--em-tint);
-  --cta-bg-hover: #D1FAE5;
-  --cta-ink: #047857;
+  --cta-bg-hover: #EFE2CE;
+  --cta-ink: #3B1219;
   --cta-line: var(--em-line);
-  --cta-line-hover: #34D399;
+  --cta-line-hover: #D9C3A3;
   --cta-open-bg: var(--em);
   --cta-open-ink: #FFFFFF;
   --cta-open-line: var(--em);
-  --card-hover-bg: #FAFCFB;
-  --card-hover-line: #A7F3D0;
+  --card-hover-bg: #FFFDF8;
+  --card-hover-line: #E7D8C4;
   --hint-bg: var(--fill);
   --hint-line: var(--line);
   --hint-ink: var(--muted);
   --ext-ig-bg: #FDF2F8; --ext-ig-fg: #BE185D; --ext-ig-bd: #FBCFE8;
-  --ext-map-bg: #EFF6FF; --ext-map-fg: #1D4ED8; --ext-map-bd: #BFDBFE;
+  --ext-map-bg: #FBF0E3; --ext-map-fg: #4F1721; --ext-map-bd: #E7D8C4;
   --ext-yt-bg: #FEF2F2; --ext-yt-fg: #B91C1C; --ext-yt-bd: #FECACA;
-  --ext-web-bg: #FFFFFF; --ext-web-fg: #1F2937; --ext-web-bd: var(--line);
-  --ext-tel-bg: #F5F3FF; --ext-tel-fg: #6D28D9; --ext-tel-bd: #DDD6FE;
-  --kv-fee-bg: #ECFDF5;    --kv-fee-tx: #047857;    --dot-fee: #059669;
-  --kv-coach-bg: #EFF6FF;  --kv-coach-tx: #1D4ED8;  --dot-coach: #3B82F6;
-  --kv-ground-bg: #F0FDFA; --kv-ground-tx: #0F766E; --dot-ground: #14B8A6;
-  --kv-contact-bg: #F5F3FF;--kv-contact-tx: #6D28D9;--dot-contact: #8B5CF6;
-  --kv-result-bg: #FFFBEB; --kv-result-tx: #B45309; --dot-result: #F59E0B;
-  --kv-addr-bg: #F0FDF4;   --kv-addr-tx: #166534;   --dot-addr: #22C55E;
+  --ext-web-bg: #FFFFFF; --ext-web-fg: #1E1B18; --ext-web-bd: var(--line);
+  --ext-tel-bg: #F7EDE3; --ext-tel-fg: #7A3E2A; --ext-tel-bd: #E7D8C4;
+  --kv-fee-bg: #F6EDE0;    --kv-fee-tx: #3B1219;    --dot-fee: #3B1219;
+  --kv-coach-bg: #FBF0E3;  --kv-coach-tx: #4F1721;  --dot-coach: #C2410C;
+  --kv-ground-bg: #FBF3E6; --kv-ground-tx: #8A5527; --dot-ground: #C08A2E;
+  --kv-contact-bg: #F7EDE3;--kv-contact-tx: #7A3E2A;--dot-contact: #A65E3B;
+  --kv-result-bg: #FFF8EC; --kv-result-tx: #B45309; --dot-result: #D99A3C;
+  --kv-addr-bg: #FCF3E5;   --kv-addr-tx: #A3420F;   --dot-addr: #C2410C;
   --kv-alumni-bg: #FFF1F2; --kv-alumni-tx: #BE123C; --dot-alumni: #F43F5E;
-  --kv-dorm-bg: #ECFEFF;   --kv-dorm-tx: #0E7490;   --dot-dorm: #0891B2;
-  --kv-report-bg: #F3F4F6; --kv-report-tx: #374151; --dot-report: #6B7280;
+  --kv-dorm-bg: #FBF3E6;   --kv-dorm-tx: #8A5527;   --dot-dorm: #C08A2E;
+  --kv-report-bg: #F4EEE4; --kv-report-tx: #3A322B; --dot-report: #74655A;
 }
 
 /* ---------- 기본 ---------- */
@@ -180,7 +181,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255,255,255,0.14);
   color: #FFFFFF;
 }
 .hero-mark svg { width: 22px; height: 22px; }
@@ -188,7 +189,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .hero-name-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; }
 .hero .hero-sub {
   margin: 0;
-  color: #A7F3D0;
+  color: #E7D8C4;
   font-size: 12px;
   font-weight: 800;
   line-height: 1.2;
@@ -205,7 +206,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 .hero-desc {
   margin: 3px 0 0;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255,255,255,0.88);
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.4;
@@ -222,7 +223,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   border: 0;
   border-radius: 14px;
   background-color: #FFFFFF;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B1219' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 14px center;
   background-size: 20px 20px;
@@ -233,13 +234,13 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   letter-spacing: -0.01em;
   outline: none;
   appearance: none;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
   transition: box-shadow 120ms ease-out;
 }
-.hero-search .search::placeholder { color: #6B7280; opacity: 1; font-weight: 500; }
-.hero-search .search:focus { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.38), 0 4px 14px rgba(0, 0, 0, 0.16); }
+.hero-search .search::placeholder { color: #74655A; opacity: 1; font-weight: 500; }
+.hero-search .search:focus { box-shadow: 0 0 0 4px rgba(232,184,109,0.55), 0 4px 14px rgba(0,0,0,0.16); }
 .hero-search .search::-webkit-search-cancel-button { -webkit-appearance: none; }
-.hero-search .search-clear { right: 4px; color: #4B5563; }
+.hero-search .search-clear { right: 4px; color: #5E5146; }
 .hero-search .search-clear[hidden] { display: none; }
 
 /* ---------- sticky 내비 (연령 스위치 + 4+4 대칭 두 줄 그리드 탭 · 640px 이상 8×1) ---------- */
@@ -251,7 +252,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   padding: 8px 16px 0;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 2px 8px rgba(15, 61, 46, 0.05);
+  box-shadow: 0 2px 8px rgba(59,18,25,0.05);
   min-width: 0;
   width: calc(100% + 32px);
   max-width: none;
@@ -278,7 +279,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: #1E293B;
+  color: #2E2620;
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
@@ -289,7 +290,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   cursor: pointer;
   transition: background 120ms ease-out, color 120ms ease-out;
 }
-.age-btn.active { background: var(--em); color: #FFFFFF; font-weight: 800; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28); }
+.age-btn.active { background: var(--em); color: #FFFFFF; font-weight: 800; box-shadow: 0 2px 6px rgba(59,18,25,0.30); }
 .age-note { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .tabs {
   display: grid;
@@ -312,7 +313,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   padding: 4px 2px;
   border: 0;
   background: transparent;
-  color: #334155;
+  color: #443A30;
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -336,11 +337,11 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   border-radius: 999px;
   background: transparent;
 }
-/* 2026-12-30 상단 8탭 위계: 활성 탭은 딥 에메랄드+굵게, 비활성 7탭은 진한 슬레이트(#334155·600)로 또렷하게 */
+/* 2026-12-30 상단 8탭 위계: 활성 탭은 딥 에메랄드+굵게, 비활성 7탭은 진한 슬레이트(#443A30·600)로 또렷하게 */
 .tab.active { color: var(--em-dark); font-weight: 800; box-shadow: 0 1px 0 var(--em-dark); }
 .tab.active::after { background: var(--em-dark); }
-.tab:focus-visible { color: #1E293B; }
-@media (hover: hover) { .tab:hover { color: #1E293B; } }
+.tab:focus-visible { color: #2E2620; }
+@media (hover: hover) { .tab:hover { color: #2E2620; } }
 .tab.active:focus-visible, .tab.active:hover { color: var(--em-dark); }
 /* 2026-12-31 원정 가이드 탭: 민트 배경·테두리 제거(다른 7탭과 동일한 투명·슬레이트 글씨로 복귀) · 라벨 앞 작은 킥픽 축구공 엠블럼만 포인트 */
 .tab[data-tab="away"] { white-space: nowrap; padding-left: 0; padding-right: 0; }
@@ -582,8 +583,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .legend-item { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: 12px; color: var(--muted); white-space: nowrap; }
 .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
 .dot.green { background: var(--em); }
-.dot.blue { background: #2563EB; }
-.dot.amber { background: #D97706; }
+.dot.blue { background: #4F1721; }
+.dot.amber { background: #C2410C; }
 
 /* ---------- 검색(공통 · 숨김 레거시 포함) ---------- */
 .controls { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; min-width: 0; max-width: 100%; }
@@ -836,8 +837,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 /* 2026-12-30 밤: PC 카드 hover — 배경 덮기 대신 초록 테두리 + 은은한 그림자 + 1px 리프트(닫힌 카드만)로 흰/민트 교차 카드 모두 또렷하게 구분 */
 @media (hover: hover) {
   .team-card:not(.open):hover,
-  .away-card:not(.open):hover { border-color: #059669; box-shadow: 0 6px 18px rgba(4, 120, 87, 0.14); transform: translateY(-1px); }
-  #awayGrid .away-card:not(.open):hover { border-color: #059669; }
+  .away-card:not(.open):hover { border-color: #3B1219; box-shadow: 0 6px 18px rgba(59,18,25,0.16); transform: translateY(-1px); }
+  #awayGrid .away-card:not(.open):hover { border-color: #3B1219; }
 }
 .team-card:active, .away-card:active { border-color: var(--card-hover-line); background: var(--card-hover-bg); }
 .team-head {
@@ -1001,8 +1002,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   margin: 0;
   padding: 8px 11px;
   border-radius: 9px;
-  background: #F3F4F6;
-  color: #4B5563;
+  background: #F4EEE4;
+  color: #5E5146;
   font-size: 13px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -1045,7 +1046,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .info-list { display: flex; flex-direction: column; gap: 6px; }
 .info-row { min-width: 0; background: var(--fill-2); border: 1px solid var(--line-soft); border-radius: 10px; padding: 11px 12px; font-size: 14.5px; line-height: 1.6; color: var(--body); overflow-wrap: anywhere; }
 .info-row strong { display: block; margin-bottom: 3px; font-weight: 800; color: var(--text); }
-.notice { background: #FFFBEB; color: #78350F; border-left: 3px solid #D97706; border-radius: 10px; padding: 11px 13px; font-size: 14px; font-weight: 500; line-height: 1.55; margin-bottom: 4px; }
+.notice { background: #FFF8EC; color: #78350F; border-left: 3px solid #C2410C; border-radius: 10px; padding: 11px 13px; font-size: 14px; font-weight: 500; line-height: 1.55; margin-bottom: 4px; }
 .label-line { margin: 0 2px 8px; font-size: 13px; line-height: 1.5; color: var(--amber); font-weight: 700; }
 .cta-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
 .cta {
@@ -1233,7 +1234,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.dday.today { background: #111827; color: #FFFFFF; }
+.dday.today { background: #1E1B18; color: #FFFFFF; }
 .dday.sm { min-width: 48px; min-height: 24px; padding: 0 7px; font-size: 12.5px; }
 .tag {
   flex: 0 0 auto;
@@ -1250,7 +1251,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .tag.green { background: var(--green-bg); color: var(--green); }
 .tag.blue { background: var(--blue-bg); color: var(--blue); }
 .tag.amber { background: var(--amber-bg); color: var(--amber); }
-.tag.neutral { background: #F3F4F6; color: var(--quiet); }
+.tag.neutral { background: #F4EEE4; color: var(--quiet); }
 .sched-next { margin: 2px 0 14px; padding: 12px 14px 6px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--em); border-radius: 14px; box-shadow: var(--shadow); }
 .sched-next:empty { display: none; }
 .sched-next-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin-bottom: 2px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
@@ -1311,28 +1312,28 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .away-card.open { border-color: var(--em-line); box-shadow: var(--shadow-md); }
 /* 2026-12-30 원정 32도시 카드 은은한 2톤 교차 배경 — 모바일 1열 홀/짝 · PC 2열(>=720px) 체커보드, 열린 카드 가독성 유지 */
 @media (max-width: 719px) {
-  #awayGrid .away-card:nth-child(even) { background: #F4F9F6; border-color: #D8EAE0; }
+  #awayGrid .away-card:nth-child(even) { background: #FCF8F2; border-color: #EBDFCE; }
   #awayGrid .away-card:nth-child(even) .pl-item,
   #awayGrid .away-card:nth-child(even) .away-extra { background: #FFFFFF; }
   #awayGrid .away-card:nth-child(even) .away-tip { background: #FFFFFF; border: 1px solid var(--em-line); }
-  #awayGrid .away-card:nth-child(even) .away-cta-row { border-top-color: #D8EAE0; }
+  #awayGrid .away-card:nth-child(even) .away-cta-row { border-top-color: #EBDFCE; }
 }
 @media (min-width: 720px) {
-  #awayGrid .away-card:nth-child(4n+2), #awayGrid .away-card:nth-child(4n+3) { background: #F4F9F6; border-color: #D8EAE0; }
+  #awayGrid .away-card:nth-child(4n+2), #awayGrid .away-card:nth-child(4n+3) { background: #FCF8F2; border-color: #EBDFCE; }
   #awayGrid .away-card:nth-child(4n+2) .pl-item, #awayGrid .away-card:nth-child(4n+2) .away-extra,
   #awayGrid .away-card:nth-child(4n+3) .pl-item, #awayGrid .away-card:nth-child(4n+3) .away-extra { background: #FFFFFF; }
   #awayGrid .away-card:nth-child(4n+2) .away-tip, #awayGrid .away-card:nth-child(4n+3) .away-tip { background: #FFFFFF; border: 1px solid var(--em-line); }
-  #awayGrid .away-card:nth-child(4n+2) .away-cta-row, #awayGrid .away-card:nth-child(4n+3) .away-cta-row { border-top-color: #D8EAE0; }
+  #awayGrid .away-card:nth-child(4n+2) .away-cta-row, #awayGrid .away-card:nth-child(4n+3) .away-cta-row { border-top-color: #EBDFCE; }
 }
 #awayGrid .away-card.open { border-color: var(--em-line); }
 /* 2026-12-30 밤: 열린 카드(.open·.is-open·details[open])는 교차 체커 색과 무관하게 항상 순백 #FFFFFF — 내부 버튼·색 겹침 제거(닫힌 카드 체커보드는 유지) */
 #awayGrid .away-card.open, #awayGrid .away-card.is-open { background: #FFFFFF; border-color: var(--em-line); }
 #awayGrid .away-card:has(> details[open]) { background: #FFFFFF; border-color: var(--em-line); }
 #awayGrid .away-card.open .pl-item, #awayGrid .away-card.is-open .pl-item { background: var(--fill-2); }
-#awayGrid .away-card.open .pl-item.pl-stay, #awayGrid .away-card.is-open .pl-item.pl-stay { background: #FFFDF4; }
-#awayGrid .away-card.open .pl-item.pl-food, #awayGrid .away-card.is-open .pl-item.pl-food { background: #FFF8F9; }
-#awayGrid .away-card.open .pl-item.pl-sight, #awayGrid .away-card.is-open .pl-item.pl-sight { background: #F8FAFC; }
-#awayGrid .away-card.open .pl-item.pl-laundry, #awayGrid .away-card.is-open .pl-item.pl-laundry { background: #F0FDFA; }
+#awayGrid .away-card.open .pl-item.pl-stay, #awayGrid .away-card.is-open .pl-item.pl-stay { background: #FFFBF2; }
+#awayGrid .away-card.open .pl-item.pl-food, #awayGrid .away-card.is-open .pl-item.pl-food { background: #FFF9F4; }
+#awayGrid .away-card.open .pl-item.pl-sight, #awayGrid .away-card.is-open .pl-item.pl-sight { background: #FCF9F3; }
+#awayGrid .away-card.open .pl-item.pl-laundry, #awayGrid .away-card.is-open .pl-item.pl-laundry { background: #FBF3E6; }
 #awayGrid .away-card.open .pl-item.pl-venue, #awayGrid .away-card.is-open .pl-item.pl-venue { background: var(--sight-tint); }
 #awayGrid .away-card.open .away-extra, #awayGrid .away-card.is-open .away-extra { background: var(--fill-2); }
 #awayGrid .away-card.open .away-tip, #awayGrid .away-card.is-open .away-tip { background: var(--em-tint); border: 0; }
@@ -1362,20 +1363,20 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .away-tip strong { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 800; color: var(--em-dark); }
 
 /* ---------- 동계전지훈련 준비물 체크리스트 ---------- */
-.wc-card { margin-bottom: 12px; min-width: 0; max-width: 100%; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; transition: background-color 140ms ease, border-color 140ms ease; }
-.wc-card:focus-within { border-color: #6EE7B7; }
-@media (hover: hover) { .wc-card:hover { background: #D1FAE5; border-color: #6EE7B7; } }
+.wc-card { margin-bottom: 12px; min-width: 0; max-width: 100%; background: #F6EDE0; border: 1px solid #E7D8C4; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; transition: background-color 140ms ease, border-color 140ms ease; }
+.wc-card:focus-within { border-color: #E0CBA8; }
+@media (hover: hover) { .wc-card:hover { background: #EFE2CE; border-color: #E0CBA8; } }
 .wc-head { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 64px; padding: 14px 15px 13px; border: 0; background: transparent; color: inherit; text-align: left; font-family: inherit; cursor: pointer; }
 .wc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
 .wc-sum { min-width: 0; flex: 1 1 auto; font-size: 15.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
-.wc-title { color: #0F172A; }
+.wc-title { color: #241C16; }
 .wc-sep { color: var(--faint); font-weight: 600; }
 .wc-count { color: var(--em-dark); font-weight: 800; white-space: nowrap; }
 .wc-card.done .wc-count { color: var(--green); }
 .wc-toggle { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; min-height: 32px; font-size: 13.5px; font-weight: 700; color: var(--em-dark); white-space: nowrap; }
 .wc-chev { transition: transform 160ms ease-out; }
 .wc-card.open .wc-chev { transform: rotate(180deg); }
-.wc-bar { display: block; height: 6px; margin-top: 10px; border-radius: 999px; background: rgba(4, 120, 87, 0.12); overflow: hidden; }
+.wc-bar { display: block; height: 6px; margin-top: 10px; border-radius: 999px; background: rgba(59,18,25,0.12); overflow: hidden; }
 .wc-bar-fill { display: block; width: 0; height: 100%; border-radius: 999px; background: var(--em); transition: width 220ms ease-out; }
 /* 2026-12-30 밤: 준비물 체크리스트 헤더 — 모바일 360/390px 1줄 슬림 바 (열기 ▾ 오른쪽 한 줄 고정 · 진행률 바 3px) */
 .wc-title-short { display: none; }
@@ -1388,7 +1389,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   .wc-toggle { flex: 0 0 auto; min-height: 30px; font-size: 13px; }
   .wc-bar { height: 3px; margin-top: 8px; }
 }
-.wc-body { padding: 2px 12px 12px; border-top: 1px solid #A7F3D0; }
+.wc-body { padding: 2px 12px 12px; border-top: 1px solid #E7D8C4; }
 .wc-body[hidden] { display: none; }
 .wc-body:not([hidden]) { animation: detailIn 180ms ease-out; }
 .wc-groups { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -1398,8 +1399,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .wc-item { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 48px; padding: 10px 11px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--fill-2); color: var(--text); font-family: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.45; text-align: left; cursor: pointer; }
 .wc-item + .wc-item { margin-top: 6px; }
 .wc-item[aria-checked="true"] { background: var(--em-tint); border-color: var(--em-line); }
-.wc-card .wc-item[aria-checked="true"] { background: #D1FAE5; }
-.wc-box { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 2px solid #9CA3AF; border-radius: 6px; background: var(--card); color: transparent; font-size: 13px; font-weight: 800; line-height: 1; }
+.wc-card .wc-item[aria-checked="true"] { background: #EFE2CE; }
+.wc-box { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 2px solid #A09385; border-radius: 6px; background: var(--card); color: transparent; font-size: 13px; font-weight: 800; line-height: 1; }
 .wc-item[aria-checked="true"] .wc-box { border-color: var(--em); background: var(--em); color: #FFFFFF; }
 .wc-label { min-width: 0; overflow-wrap: anywhere; }
 .wc-item[aria-checked="true"] .wc-label { color: var(--faint); text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--faint); }
@@ -1459,8 +1460,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 body.modal-open { overflow: hidden; }
 .report-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 .report-modal[hidden] { display: none; }
-.report-backdrop { position: absolute; inset: 0; background: rgba(17, 24, 39, 0.55); }
-.report-sheet { position: relative; width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 16px; box-shadow: 0 18px 50px rgba(15, 61, 46, 0.28); animation: detailIn 180ms ease-out; }
+.report-backdrop { position: absolute; inset: 0; background: rgba(30,27,24,0.55); }
+.report-sheet { position: relative; width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 16px; box-shadow: 0 18px 50px rgba(59,18,25,0.28); animation: detailIn 180ms ease-out; }
 @media (min-width: 640px) { .report-modal { align-items: center; } }
 .report-badge { display: inline-block; padding: 3px 9px 4px; border-radius: 7px; background: var(--em-tint); color: var(--em-ink); font-size: 12px; font-weight: 800; }
 .report-title { margin: 8px 0 0; font-size: 19px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
@@ -1514,7 +1515,7 @@ body.modal-open { overflow: hidden; }
 .d-cat.c-table { background: var(--em-tint); color: var(--em-ink); }
 .d-cat.c-tour { background: var(--blue-bg); color: var(--blue); }
 .d-cat.c-recruit { background: var(--amber-bg); color: var(--amber); }
-.d-cat.c-notice { background: #F3F4F6; color: var(--quiet); }
+.d-cat.c-notice { background: #F4EEE4; color: var(--quiet); }
 .d-title { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .d-date { flex: 0 0 auto; font-size: 11.5px; font-weight: 600; line-height: 1.2; color: var(--faint); white-space: nowrap; }
 .daily-more { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 30px; margin: 0; padding: 4px 0 3px; border: 0; border-top: 1px solid var(--line-soft); background: transparent; color: var(--em-dark); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; cursor: pointer; }
@@ -1558,9 +1559,9 @@ body.modal-open { overflow: hidden; }
 .empty.fav-empty { padding: 22px 14px; }
 
 /* ④ 오늘의 킥픽·D-Day가 가리키는 대상으로 이동했을 때 잠깐 강조 */
-@keyframes v3flash { 0% { outline-color: rgba(5, 150, 105, 0); } 12%, 72% { outline-color: rgba(5, 150, 105, 0.9); } 100% { outline-color: rgba(5, 150, 105, 0); } }
+@keyframes v3flash { 0% { outline-color: rgba(59,18,25,0); } 12%, 72% { outline-color: rgba(194,65,12,0.9); } 100% { outline-color: rgba(59,18,25,0); } }
 .v3-flash { outline: 3px solid transparent; outline-offset: 2px; animation: v3flash 1.8s ease-out; }
-@media (prefers-reduced-motion: reduce) { .v3-flash { animation: none; outline-color: rgba(5, 150, 105, 0.9); } }
+@media (prefers-reduced-motion: reduce) { .v3-flash { animation: none; outline-color: rgba(194,65,12,0.9); } }
 
 /* ===== 2026-12-30 홈 탭 신설 · 4×4 대칭 탭 — 진짜 앱 홈 ===== */
 /* 홈에서는 헤더 검색창을 숨기고 홈 전용 통합 검색창 1개만 보여 준다(중복 검색창 제거 · 헤더 컴팩트) */
@@ -1573,7 +1574,7 @@ html[data-tab="home"] .hero-search { display: none; }
   border: 1px solid var(--line);
   border-radius: 14px;
   background-color: var(--card);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B1219' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 14px center;
   background-size: 20px 20px;
@@ -1617,66 +1618,66 @@ html[data-tab="home"] .hero-search { display: none; }
 .home-fav-empty[hidden] { display: none !important; }
 .home-fav-empty-text { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
 .home-fav-go { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 7px; padding: 0 12px; border: 1px solid var(--em-line); border-radius: 11px; background: var(--em-tint); color: var(--em-ink); font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.2; cursor: pointer; }
-.home-fav-go:active { background: #D1FAE5; }
+.home-fav-go:active { background: #EFE2CE; }
 
 
 /* ===== 2026-12-30 은은한 2026 색감 폴리싱 + 원정 가이드 접힘/태그 ===== */
 :root {
-  --stay-fg: #1D4ED8; --stay-bg: #EFF6FF; --stay-bd: #BFDBFE; --stay-tint: #F8FBFF;
+  --stay-fg: #4F1721; --stay-bg: #FBF0E3; --stay-bd: #E7D8C4; --stay-tint: #FDFAF5;
   --food-fg: #C2410C; --food-bg: #FFF7ED; --food-bd: #FED7AA; --food-tint: #FFFBF6;
-  --sight-fg: #047857; --sight-bg: #ECFDF5; --sight-bd: #A7F3D0; --sight-tint: #F7FDFA;
-  --indigo-fg: #4338CA; --indigo-bg: #EEF2FF; --indigo-bd: #C7D2FE;
-  --slate-fg: #475569; --slate-bg: #F1F5F9; --slate-bd: #CBD5E1;
+  --sight-fg: #3B1219; --sight-bg: #F6EDE0; --sight-bd: #E7D8C4; --sight-tint: #FDFAF5;
+  --indigo-fg: #7A2A1E; --indigo-bg: #F8EEE2; --indigo-bd: #E7D8C4;
+  --slate-fg: #5E5146; --slate-bg: #F5EEE3; --slate-bd: #DCCDB9;
 }
 /* 배지 톤 통일 — 회비 공개=인디고 · 기숙사=슬레이트 · 주최측 제보/예년 기준=앰버 */
 .tc-badge.fee.public, .tc-badge.fee.free { background: var(--indigo-bg); color: var(--indigo-fg); box-shadow: inset 0 0 0 1px var(--indigo-bd); }
 .fee-tag.official { background: var(--indigo-bg); color: var(--indigo-fg); box-shadow: inset 0 0 0 1px var(--indigo-bd); }
-.kv-k.k-fee { color: var(--indigo-fg); --dot-c: #6366F1; }
+.kv-k.k-fee { color: var(--indigo-fg); --dot-c: #B4532A; }
 .tc-badge.dorm.on { background: var(--slate-bg); color: var(--slate-fg); box-shadow: inset 0 0 0 1px var(--slate-bd); }
-.kv-k.k-dorm { color: var(--slate-fg); --dot-c: #64748B; }
+.kv-k.k-dorm { color: var(--slate-fg); --dot-c: #74655A; }
 .kv-v .kv-label.official { background: var(--indigo-bg); color: var(--indigo-fg); }
 .tag.green { box-shadow: inset 0 0 0 1px var(--em-line); }
 .tag.blue { background: var(--stay-bg); box-shadow: inset 0 0 0 1px var(--stay-bd); }
-.tag.amber { background: #FFFBEB; box-shadow: inset 0 0 0 1px #FDE68A; }
+.tag.amber { background: #FFF8EC; box-shadow: inset 0 0 0 1px #F0D9A6; }
 .tag.neutral { box-shadow: inset 0 0 0 1px var(--line); }
 .tag.indigo { background: var(--indigo-bg); color: var(--indigo-fg); box-shadow: inset 0 0 0 1px var(--indigo-bd); }
 .d-cat.c-tour { background: var(--stay-bg); color: var(--stay-fg); }
-.d-cat.c-report { background: #FFFBEB; color: var(--amber); box-shadow: inset 0 0 0 1px #FDE68A; }
+.d-cat.c-report { background: #FFF8EC; color: var(--amber); box-shadow: inset 0 0 0 1px #F0D9A6; }
 .d-cat.c-notice { background: var(--slate-bg); color: var(--slate-fg); }
 /* 푸터 인스타·유튜브 — 핑크/레드 → 딥그린/슬레이트 */
 .site-foot .btn-link.ext-ig { background: var(--em-tint); border-color: var(--em-line); color: var(--em-ink); }
 .site-foot .btn-link.ext-yt { background: var(--slate-bg); border-color: var(--slate-bd); color: var(--slate-fg); }
 /* 원정 가이드 소제목 색 — 경기장 딥그린 / 숙소 골드 옐로우(파랑 지도 버튼과 구분) / 맛집 베리 로즈 / 명소 슬레이트 */
 .away-sec-title { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
-.away-sec-title::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 3px; background: #047857; }
-.away-sec-title.venue { color: #047857; }
-.away-sec-title.venue::before { background: #047857; }
-.away-sec-title.stay { color: #CA8A04; }
-.away-sec-title.stay::before { background: #CA8A04; }
+.away-sec-title::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 3px; background: #3B1219; }
+.away-sec-title.venue { color: #3B1219; }
+.away-sec-title.venue::before { background: #3B1219; }
+.away-sec-title.stay { color: #A16207; }
+.away-sec-title.stay::before { background: #A16207; }
 .away-sec-title.food { color: #BE123C; }
 .away-sec-title.food::before { background: #BE123C; }
-.away-sec-title.sight { color: #475569; }
-.away-sec-title.sight::before { background: #475569; }
+.away-sec-title.sight { color: #5E5146; }
+.away-sec-title.sight::before { background: #5E5146; }
 .away-sec-title span { margin-left: 0; font-weight: 600; font-size: 13px; color: var(--faint); }
 /* 2026-12-30 밤: 원정 펼침 카드 섹션 구분선 — 2번째 섹션(가족·선수단 숙소)부터 은은한 1px 선 */
-.away-body .away-sec-title:not(.venue) { border-top: 1px solid rgba(15,23,42,0.08); padding-top: 14px; margin-top: 16px; }
+.away-body .away-sec-title:not(.venue) { border-top: 1px solid rgba(59,18,25,0.08); padding-top: 14px; margin-top: 16px; }
 /* 원정 항목 — 숙소 블루 / 맛집 오렌지 / 명소·경기장 그린(은은한 배경) */
-.pl-item.pl-stay { background: #FFFDF4; border-color: #FDE68A; }
-.pl-item.pl-food { background: #FFF8F9; border-color: #FECDD3; }
-.pl-item.pl-sight { background: #F8FAFC; border-color: #CBD5E1; }
-.pl-item.pl-venue { background: var(--sight-tint); border-color: #DDF3E8; }
-.pl-item.pl-stay .pl-kind { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+.pl-item.pl-stay { background: #FFFBF2; border-color: #F0D9A6; }
+.pl-item.pl-food { background: #FFF9F4; border-color: #FECDD3; }
+.pl-item.pl-sight { background: #FCF9F3; border-color: #DCCDB9; }
+.pl-item.pl-venue { background: var(--sight-tint); border-color: #EFE2CF; }
+.pl-item.pl-stay .pl-kind { background: #FEF6E4; border-color: #F3D08A; color: #92400E; }
 .pl-item.pl-food .pl-kind { background: #FFE4E6; border-color: #FDA4AF; color: #9F1239; }
-.pl-item.pl-sight .pl-kind { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
+.pl-item.pl-sight .pl-kind { background: #F5EEE3; border-color: #DCCDB9; color: #443A30; }
 .pl-item.pl-venue .pl-kind { background: var(--sight-bg); border-color: var(--sight-bd); color: var(--sight-fg); }
 .pl-side { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex: 0 1 auto; max-width: 100%; }
 .pl-map { display: inline-flex; align-items: center; gap: 2px; padding: 1px 7px 2px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
-.pl-item.pl-stay .pl-map { color: #92400E; border-color: #FCD34D; background: #FFFBEB; }
+.pl-item.pl-stay .pl-map { color: #92400E; border-color: #F3D08A; background: #FFF8EC; }
 .pl-item.pl-food .pl-map { color: #9F1239; border-color: #FDA4AF; background: #FFF1F2; }
-.pl-item.pl-sight .pl-map { color: #334155; border-color: #CBD5E1; background: #F1F5F9; }
+.pl-item.pl-sight .pl-map { color: #443A30; border-color: #DCCDB9; background: #F5EEE3; }
 .pl-item.pl-venue .pl-map { color: var(--sight-fg); border-color: var(--sight-bd); }
 .pl-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.pl-tag { display: inline-block; padding: 1px 6px 2px; border-radius: 6px; background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line-soft); color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
+.pl-tag { display: inline-block; padding: 1px 6px 2px; border-radius: 6px; background: rgba(255,255,255,0.8); border: 1px solid var(--line-soft); color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
 /* 더 보기 아코디언 */
 .away-more { margin-top: 6px; }
 .away-more > summary { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 38px; padding: 5px 10px; border: 1px dashed var(--line); border-radius: 10px; background: #FFFFFF; color: var(--muted); font-size: 12.5px; font-weight: 700; line-height: 1.2; list-style: none; cursor: pointer; }
@@ -1684,34 +1685,34 @@ html[data-tab="home"] .hero-search { display: none; }
 .away-more > summary .am-n { font-weight: 600; color: var(--faint); }
 .away-more > summary .am-chev { display: inline-block; font-size: 11px; line-height: 1; transition: transform 160ms ease-out; }
 .away-more[open] > summary .am-chev { transform: rotate(180deg); }
-.away-more.stay > summary { color: #A16207; border-color: #FDE68A; background: #FFFBEB; }
+.away-more.stay > summary { color: #A16207; border-color: #F0D9A6; background: #FFF8EC; }
 .away-more.food > summary { color: #BE123C; border-color: #FECDD3; background: #FFF1F2; }
-.away-more.sight > summary { color: #334155; border-color: #CBD5E1; background: #F1F5F9; }
+.away-more.sight > summary { color: #443A30; border-color: #DCCDB9; background: #F5EEE3; }
 .away-more-list { margin-top: 6px; }
 /* 도시 맨 아래 슬림 보조 버튼 */
 .away-naver-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .away-naver-btn { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 38px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.25; text-decoration: none; text-align: center; }
-.away-naver-btn.stay { color: #92400E; border-color: #FCD34D; background: #FFFBEB; }
+.away-naver-btn.stay { color: #92400E; border-color: #F3D08A; background: #FFF8EC; }
 .away-naver-btn.food { color: #9F1239; border-color: #FDA4AF; background: #FFF1F2; }
 .away-naver-btn:active, .pl-map:active { transform: scale(0.97); }
 /* 2026-12-30 밤: 원정 펼침 카드 내부 4색 톤 통일 — 숙소 골드 앰버 · 맛집 베리 로즈 · 명소 슬레이트 · 경기장 딥그린 (파란 계열 0%) */
-.pl-item.pl-venue .btn-link.ext-map { background: #ECFDF5; border-color: #047857; color: #047857; }
+.pl-item.pl-venue .btn-link.ext-map { background: #F6EDE0; border-color: #3B1219; color: #3B1219; }
 @media (hover: hover) {
-  .away-more.stay > summary:hover { background: #FEF3C7; }
+  .away-more.stay > summary:hover { background: #FEF6E4; }
   .away-more.food > summary:hover { background: #FFE4E6; }
-  .away-more.sight > summary:hover { background: #E2E8F0; }
-  .away-naver-btn.stay:hover { background: #FEF3C7; }
+  .away-more.sight > summary:hover { background: #EBDFCE; }
+  .away-naver-btn.stay:hover { background: #FEF6E4; }
   .away-naver-btn.food:hover { background: #FFE4E6; }
-  .pl-item.pl-stay .pl-map:hover { background: #FEF3C7; }
+  .pl-item.pl-stay .pl-map:hover { background: #FEF6E4; }
   .pl-item.pl-food .pl-map:hover { background: #FFE4E6; }
-  .pl-item.pl-sight .pl-map:hover { background: #E2E8F0; }
-  .pl-item.pl-venue .btn-link.ext-map:hover { background: #D1FAE5; }
+  .pl-item.pl-sight .pl-map:hover { background: #EBDFCE; }
+  .pl-item.pl-venue .btn-link.ext-map:hover { background: #EFE2CE; }
 }
 /* 도시 카드 상단 행(접기/상세 보기 왼쪽) 교통 예매 바로가기 (2026-12-30 상단 이동) */
 .away-transport-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
 /* 2026-12-30 밤: 원정 가이드 교통 예매(코레일 KTX·고속버스·제주 항공권) 버튼 — 선명한 초록 테두리 + 딥 에메랄드 글씨 + 연한 민트 배경 (닫힘·열림 모두) */
-.away-transport-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 30px; padding: 0 10px; border: 1px solid #10B981; border-radius: 999px; background: #ECFDF5; color: #047857; font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; text-align: center; white-space: nowrap; }
-.away-transport-btn:active { transform: scale(0.97); background: #D1FAE5; }
+.away-transport-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 30px; padding: 0 10px; border: 1px solid #C2410C; border-radius: 999px; background: #F6EDE0; color: #3B1219; font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; text-align: center; white-space: nowrap; }
+.away-transport-btn:active { transform: scale(0.97); background: #EFE2CE; }
 .away-cta-btn { margin-left: auto; font-family: inherit; cursor: pointer; }
 /* ★ 우리 팀 맞춤 홈 (2026-12-30): 찜한 팀 연령·지역 기준 편성표/소식 + 다가오는 확정 대회 */
 .home-myteam-card { margin: 0 0 10px; padding: 10px 12px 11px; background: var(--card); border: 1px solid var(--em-line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; max-width: 100%; }
@@ -1745,7 +1746,7 @@ html[data-tab="home"] .hero-search { display: none; }
 .hmt-tour-name { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; }
 .hmt-tour-sub { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: var(--faint); overflow-wrap: anywhere; }
 .hmt-away { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 4px 10px; border: 1px solid var(--em-line); border-radius: 9px; background: var(--em-tint); color: var(--em-ink); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; cursor: pointer; }
-.hmt-away:active { background: #D1FAE5; }
+.hmt-away:active { background: #EFE2CE; }
 
 /* ===== 2026-12-30 저녁: 같은 행 닫힌 카드 높이·하단 버튼 밑선 칼각 통일 =====
    PC 2열 .grid 는 align-items:stretch(위 .grid 규칙)이고, 펼친 카드는 한 행 전체(.open 등)라
@@ -1782,7 +1783,7 @@ html[data-tab="home"] .hero-search { display: none; }
 
 /* ===== 2026-12-30 밤: 2026 지역별 리그 최종 순위 (K리그 주니어·조인KFA·공개 보도 26개 표) ===== */
 .ls-block { margin: 0 0 16px; min-width: 0; max-width: 100%; }
-.ls-notice { margin: 0 0 10px; padding: 9px 12px; border: 1px solid #FDE68A; border-radius: 11px; background: var(--amber-bg); color: var(--amber); font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+.ls-notice { margin: 0 0 10px; padding: 9px 12px; border: 1px solid #F0D9A6; border-radius: 11px; background: var(--amber-bg); color: var(--amber); font-size: 13.5px; font-weight: 700; line-height: 1.5; }
 #lsChips .chip { border-color: var(--em-line); font-weight: 800; }
 #lsChips .chip.zero { opacity: 0.42; }
 /* 2026-12-30 밤: 360px대 리그·대회순위 지역 칩 꼬리 1칩 줄바꿈 방지 (U-15 3+4+1 → 3+5) */
@@ -1955,7 +1956,7 @@ html[data-tab="home"] .hero-search { display: none; }
 .quick-item { padding: 8px 10px; }
 /* 2026-12-30: 검색 결과 개수가 바뀌며 스크롤바가 생겼다·없어졌다 해도 화면 좌우 흔들림(layout shift) 0px */
 html { scrollbar-gutter: stable; overflow-y: scroll; }
-/* 2026-12-30 밤: 전 탭 카드 토글 pill 통일 — 팀·클럽/원정 '상세 보기' 기준 (딥 에메랄드 #047857 글씨 · #ECFDF5 배경 · #A7F3D0 1px 테두리 · 같은 굵기 700·여백 7px 13px·SVG 꺾쇠) */
+/* 2026-12-30 밤: 전 탭 카드 토글 pill 통일 — 팀·클럽/원정 '상세 보기' 기준 (딥 에메랄드 #3B1219 글씨 · #F6EDE0 배경 · #E7D8C4 1px 테두리 · 같은 굵기 700·여백 7px 13px·SVG 꺾쇠) */
 .m-card > .more-details[open] > summary,
 .s-card > .more-details[open] > summary,
 .t-card > .more-details[open] > summary { background: var(--cta-open-bg); border-color: var(--cta-open-line); color: var(--cta-open-ink); }
@@ -1984,9 +1985,9 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 @media (max-width: 380px) { .tc-top.tc-xlong .team-name { font-size: 15px; letter-spacing: -0.03em; } }
 .kv-bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
 .kv-bullets li { position: relative; margin: 0; padding: 0 0 0 12px; font-size: 14.5px; line-height: 1.52; color: var(--body); overflow-wrap: anywhere; }
-.kv-bullets li::before { content: ""; position: absolute; left: 1px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--dot-result, #F59E0B); }
+.kv-bullets li::before { content: ""; position: absolute; left: 1px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--dot-result, #D99A3C); }
 .kv-bullets li.kv-b-note { color: var(--muted); }
-.kv-bullets li.kv-b-note::before { background: var(--faint, #94A3B8); }
+.kv-bullets li.kv-b-note::before { background: var(--faint, #A89A8B); }
 .away-card { position: relative; }
 .away-card .away-top { padding-right: 32px; }
 .away-fav-btn { z-index: 3; }
@@ -2031,20 +2032,53 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 /* 2027-01-01: 원정 가이드 🧺 세탁소(코인세탁소·셀프빨래방) — 숙소·맛집·명소와 같은 .pl-item·.pl-map 구조, 틸(청록) 톤 */
 .stats.stats-kpi-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 640px) { .stats.stats-kpi-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.away-sec-title.laundry { color: #0E7490; }
-.away-sec-title.laundry::before { background: #0E7490; }
-.pl-item.pl-laundry { background: #F0FDFA; border-color: #99F6E4; }
-.pl-item.pl-laundry .pl-kind { background: #CCFBF1; border-color: #5EEAD4; color: #0F766E; }
-.pl-item.pl-laundry .pl-kind.pl-24 { background: #0F766E; border-color: #0F766E; color: #FFFFFF; font-weight: 800; }
-.pl-item.pl-laundry .pl-kind.pl-hrs-unknown { background: #FFFFFF; border-color: #CBD5E1; color: #475569; }
-.pl-item.pl-laundry .pl-map { color: #0F766E; border-color: #5EEAD4; background: #ECFDF5; }
-@media (hover: hover) { .pl-item.pl-laundry .pl-map:hover { background: #CCFBF1; } }
+.away-sec-title.laundry { color: #8A5527; }
+.away-sec-title.laundry::before { background: #8A5527; }
+.pl-item.pl-laundry { background: #FBF3E6; border-color: #E8B86D; }
+.pl-item.pl-laundry .pl-kind { background: #F8EBD5; border-color: #E8B86D; color: #8A5527; }
+.pl-item.pl-laundry .pl-kind.pl-24 { background: #8A5527; border-color: #8A5527; color: #FFFFFF; font-weight: 800; }
+.pl-item.pl-laundry .pl-kind.pl-hrs-unknown { background: #FFFFFF; border-color: #DCCDB9; color: #5E5146; }
+.pl-item.pl-laundry .pl-map { color: #8A5527; border-color: #E8B86D; background: #F6EDE0; }
+@media (hover: hover) { .pl-item.pl-laundry .pl-map:hover { background: #F8EBD5; } }
 .away-laundry-note { margin-top: 7px; font-size: 12px; line-height: 1.5; color: var(--faint); }
 /* 2027-01-01: 원정 가이드 상단 2×2 요약 박스 4개 — 눌러서 바로 이동(cursor + 탭 피드백). 기본 모양은 .stat 그대로 */
 .stat-go { display: block; width: 100%; margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; color: inherit; text-align: left; cursor: pointer; appearance: none; -webkit-appearance: none; touch-action: manipulation; transition: transform 110ms ease-out, border-color 110ms ease-out, background 110ms ease-out, box-shadow 110ms ease-out; }
 .stat-go:active { transform: scale(0.98); border-color: var(--em-line); background: var(--em-tint); }
 @media (hover: hover) { .stat-go:hover { border-color: var(--em-line); box-shadow: var(--shadow-md); } }
 .stat-go:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
+
+/* =====================================================================
+   브랜드 팔레트 역할 규칙 — 딥 버건디 + 크림 아이보리 + 버밀리온 오렌지/크림 골드 (2027-01-02)
+   (work/kickpick-brand-preview-2027-01-02/evidence/override.css 검증본 그대로)
+   ===================================================================== */
+/* 1) 상단 헤더 — 딥 버건디 그라데이션(#3B1219 → #4F1721) + 크림 로고/제목 (#F3E6CF) */
+.hero { color: #F3E6CF; }
+.hero h1 { color: #F3E6CF; }
+.hero .hero-sub { color: #E8B86D; }
+.hero-desc { color: rgba(243, 230, 207, 0.90); }
+.hero-desc b { color: #FFF8EC; }
+.hero-mark { background: rgba(243, 230, 207, 0.13); color: #F3E6CF; }
+/* 2) 선택 연령 탭(U-12 초등) — 딥 버건디 바탕 + 크림 글씨 */
+.age-btn.active { background: #3B1219; color: #FFF8EC; box-shadow: 0 2px 6px rgba(59, 18, 25, 0.30); }
+/* 3) 탭 원정가이드 미니 엠블럼(인라인 SVG fill) — 딥 버건디 */
+.tab-emblem rect { fill: #3B1219; }
+/* 4) 업데이트 배지 — 소프트 골드(#E8B86D) + 딥 버건디 글씨 */
+.daily-stamp { background: #E8B86D; border-color: #E8B86D; color: #3B1219; }
+/* 5) 오늘의 킥픽 라이브 점·포인트 태그(참고/편성표) — 버밀리온 오렌지(#C2410C) */
+.daily-live { background: #C2410C; box-shadow: 0 0 0 3px #FBEADB; }
+.d-cat.c-table { background: #FDF1E4; color: #C2410C; }
+.d-cat.c-tour { background: #FDF1E4; color: #C2410C; }
+.d-cat.c-recruit { background: #FBF0D8; color: #A8460B; }
+.d-cat.c-report { background: #FFF8EC; color: #A8460B; box-shadow: inset 0 0 0 1px #F0D9A6; }
+/* 6) 다가오는 D-Day — 왼쪽 바·배지(버밀리온 오렌지) + 제목(딥 버건디) */
+.dday-strip { border-left-color: #C2410C; }
+.dday-ttl { color: #3B1219; }
+.dd-badge, .dday, .hmt-dd { background: #C2410C; color: #FFFFFF; }
+.dd-cell.kind-recruit .dd-badge { background: #B45309; }
+.dday.today { background: #3B1219; color: #FFF8EC; }
+/* 7) 내 팀 바로가기 별 — 버밀리온 포인트 */
+.home-fav-star { color: #C2410C; }
+
 </style>
 </head>
 <body>
@@ -2076,7 +2110,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
   <div class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="home">홈</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="schedule">리그·<wbr>대회일정</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away"><svg class="tab-emblem" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="23" height="23" rx="6.5" fill="#047857"/><g fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.65"/><path d="M12 7.75l2.72 1.95-1.02 3.15h-3.4L9.28 9.7z"/><path d="M12 4.35v3.4M5.37 9.96l3.91-.26M18.63 9.96l-3.91-.26M7.58 17.61l2.72-4.76M16.42 17.61l-2.72-4.76"/></g></svg>원정 가이드</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away"><svg class="tab-emblem" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="23" height="23" rx="6.5" fill="#3B1219"/><g fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.65"/><path d="M12 7.75l2.72 1.95-1.02 3.15h-3.4L9.28 9.7z"/><path d="M12 4.35v3.4M5.37 9.96l3.91-.26M18.63 9.96l-3.91-.26M7.58 17.61l2.72-4.76M16.42 17.61l-2.72-4.76"/></g></svg>원정 가이드</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">리그·<wbr>대회순위</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="teams">팀·<wbr>클럽</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비 비교</button>
@@ -2096,19 +2130,19 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 
     <div class="quick-actions" role="navigation" aria-label="빠른 메뉴">
       <button class="quick-card" type="button" data-quick="schedule" onclick="quickGo('schedule')">
-        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
         <span class="q-txt"><span class="q-title">리그·대회일정</span><span class="q-sub" id="quickScheduleSub">78개 대회 · 일정 확정 29</span></span>
       </button>
       <button class="quick-card" type="button" data-quick="away" onclick="quickGo('away')">
-        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8"/><path d="M3 14h18v4"/><path d="M21 18v-5a3 3 0 0 0-3-3h-7v4"/><circle cx="7.5" cy="11.5" r="1.8"/></svg></span>
+        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8"/><path d="M3 14h18v4"/><path d="M21 18v-5a3 3 0 0 0-3-3h-7v4"/><circle cx="7.5" cy="11.5" r="1.8"/></svg></span>
         <span class="q-txt"><span class="q-title">원정 숙소·맛집</span><span class="q-sub q-sub-split"><span class="qs-l1">32도시</span><span class="qs-d1"> · </span><br class="qs-br1"><span class="qs-l2">숙소 184</span><span class="qs-d2"> · </span><br class="qs-br2"><span class="qs-l3">맛집 183</span></span></span>
       </button>
       <button class="quick-card" type="button" data-quick="teams" onclick="quickGo('teams')">
-        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
         <span class="q-txt"><span class="q-title">우리 지역 팀 찾기</span><span class="q-sub">1,075팀 · 초·중·고</span></span>
       </button>
       <button class="quick-card" type="button" data-quick="fees" onclick="quickGo('fees')">
-        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h4"/></svg></span>
+        <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h4"/></svg></span>
         <span class="q-txt"><span class="q-title">회비·기숙사 비교</span><span class="q-sub">공개·참고 한눈에</span></span>
       </button>
     </div>
@@ -45171,7 +45205,7 @@ function sortTeamsByRegion(list) {
 }
 
 /* 2026-12-30: 킥픽 3색 K⚽ 원형 미니 엠블럼 — 100% 자체 제작 인라인 SVG (외부 구단 로고 0%).
-   프로 유스=딥네이비(#0F172A)+샴페인 골드(#D4AF37) / 학교·학원=슬레이트 블루(#1E3A8A) / 클럽=딥 에메랄드(#047857) */
+   2027-01-02 브랜드 리뉴얼: 프로 유스=딥 버건디(#3B1219)+크림 골드(#E8B86D) / 학교·학원=버밀리온(#C2410C) / 클럽=웜 브론즈(#8A5527) */
 var TEAM_EMBLEM_SHIELD = "M12 4.55 L17.9 6.5 C18.2 6.6 18.35 6.85 18.35 7.15 V11.5 C18.35 15.35 15.65 18.05 12 19.65 C8.35 18.05 5.65 15.35 5.65 11.5 V7.15 C5.65 6.85 5.8 6.6 6.1 6.5 Z";
 var TEAM_EMBLEM_K = "M9.55 7.7 V16.45 M15.05 7.7 L10.2 12.3 L15.4 16.45";
 var TEAM_EMBLEM_PENTA = "M15.90 5.92 L16.83 6.60 L16.48 7.69 L15.32 7.69 L14.97 6.60 Z";
@@ -45183,12 +45217,12 @@ function teamEmblemKind(t) {
 }
 function teamEmblemSvg(t, sizeClass) {
   var kind = teamEmblemKind(t);
-  var c = "#047857", ring = "", ball = "#FFFFFF";
+  var c = "#8A5527", ring = "", ball = "#FFFFFF";
   if (kind === "pro") {
-    c = "#0F172A"; ball = "#D4AF37";
-    ring = '<circle cx="12" cy="12" r="10.45" fill="none" stroke="#D4AF37" stroke-width="0.85"/>';
+    c = "#3B1219"; ball = "#E8B86D";
+    ring = '<circle cx="12" cy="12" r="10.45" fill="none" stroke="#E8B86D" stroke-width="0.85"/>';
   } else if (kind === "school") {
-    c = "#1E3A8A";
+    c = "#C2410C";
   }
   return '<svg class="team-emblem' + (sizeClass ? " " + sizeClass : "") + '" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<circle cx="12" cy="12" r="11.7" fill="' + c + '"/>' + ring +
@@ -60226,7 +60260,7 @@ const AWAY_GUIDES = [
  "laundries": [
   {
    "name": "아쿠아워시셀프빨래방 목포용해연산점",
-   "address": "전남광주통합특별시 목포시 연산백련로1번길 2-4 1층 102호",
+   "address": "전남 목포시 연산백련로1번길 2-4 1층 102호",
    "hours": "24시간",
    "open24h": true,
    "distanceKm": 1.4,
@@ -60237,7 +60271,7 @@ const AWAY_GUIDES = [
   },
   {
    "name": "워시엔조이 목포연산포미점",
-   "address": "전남광주통합특별시 목포시 연산백련로1번길 8-3 1층",
+   "address": "전남 목포시 연산백련로1번길 8-3 1층",
    "hours": "24시간",
    "open24h": true,
    "distanceKm": 1.4,
