@@ -384,7 +384,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 @media (hover: hover) {
   .quick-card:hover { border-color: var(--em-line); box-shadow: var(--shadow-md); }
 }
-/* 2026-12-31 홈 빠른 메뉴 '원정 숙소·맛집': 민트 배경·테두리 제거(다른 3개 카드와 동일한 흰 배경·중립 테두리) · 아이콘은 원래 침대 라인 SVG(연민트 32px 박스, 18px 초록 라인) 유지 */
+/* 2026-12-31 홈 빠른 메뉴 '원정 숙소·맛집': 민트 배경·테두리 제거(다른 3개 카드와 동일한 흰 배경·중립 테두리) · 아이콘은 원래 침대 라인 SVG(연민트 32px 박스, 18px 버건디 라인) 유지 */
 .q-ic {
   flex: 0 0 auto;
   width: 32px;
@@ -834,7 +834,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 .team-card.open { border-color: var(--em-line); box-shadow: var(--shadow-md); }
-/* 2026-12-30 밤: PC 카드 hover — 배경 덮기 대신 초록 테두리 + 은은한 그림자 + 1px 리프트(닫힌 카드만)로 흰/민트 교차 카드 모두 또렷하게 구분 */
+/* 2026-12-30 밤: PC 카드 hover — 배경 덮기 대신 버건디 테두리 + 은은한 그림자 + 1px 리프트(닫힌 카드만)로 흰/민트 교차 카드 모두 또렷하게 구분 */
 @media (hover: hover) {
   .team-card:not(.open):hover,
   .away-card:not(.open):hover { border-color: #3B1219; box-shadow: 0 6px 18px rgba(59,18,25,0.16); transform: translateY(-1px); }
@@ -1142,7 +1142,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .t-note { margin-top: 9px; font-size: 14.5px; line-height: 1.6; color: var(--body); }
 .t-card .links { margin-top: 9px; }
 
-/* ---------- 회비 비교 ---------- */
+/* ---------- 회비·기숙사 ---------- */
 .fee-card { min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
 .fee-name { font-size: 17px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; color: var(--text); }
 .fee-kind { margin-top: 3px; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
@@ -1629,7 +1629,7 @@ html[data-tab="home"] .hero-search { display: none; }
   --indigo-fg: #7A2A1E; --indigo-bg: #F8EEE2; --indigo-bd: #E7D8C4;
   --slate-fg: #5E5146; --slate-bg: #F5EEE3; --slate-bd: #DCCDB9;
 }
-/* 배지 톤 통일 — 회비 공개=인디고 · 기숙사=슬레이트 · 주최측 제보/예년 기준=앰버 */
+/* 배지 톤 통일 — 회비 공개=인디고 · 기숙사=슬레이트 · 주최 측 제보/예년 기준=앰버 */
 .tc-badge.fee.public, .tc-badge.fee.free { background: var(--indigo-bg); color: var(--indigo-fg); box-shadow: inset 0 0 0 1px var(--indigo-bd); }
 .fee-tag.official { background: var(--indigo-bg); color: var(--indigo-fg); box-shadow: inset 0 0 0 1px var(--indigo-bd); }
 .kv-k.k-fee { color: var(--indigo-fg); --dot-c: #B4532A; }
@@ -1647,7 +1647,7 @@ html[data-tab="home"] .hero-search { display: none; }
 /* 푸터 인스타·유튜브 — 핑크/레드 → 딥그린/슬레이트 */
 .site-foot .btn-link.ext-ig { background: var(--em-tint); border-color: var(--em-line); color: var(--em-ink); }
 .site-foot .btn-link.ext-yt { background: var(--slate-bg); border-color: var(--slate-bd); color: var(--slate-fg); }
-/* 원정 가이드 소제목 색 — 경기장 딥그린 / 숙소 골드 옐로우(파랑 지도 버튼과 구분) / 맛집 베리 로즈 / 명소 슬레이트 */
+/* 원정 가이드 소제목 색 — 경기장 딥그린 / 숙소 골드 앰버(지도 버튼과 구분) / 맛집 베리 로즈 / 명소 슬레이트 */
 .away-sec-title { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
 .away-sec-title::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 3px; background: #3B1219; }
 .away-sec-title.venue { color: #3B1219; }
@@ -1695,7 +1695,7 @@ html[data-tab="home"] .hero-search { display: none; }
 .away-naver-btn.stay { color: #92400E; border-color: #F3D08A; background: #FFF8EC; }
 .away-naver-btn.food { color: #9F1239; border-color: #FDA4AF; background: #FFF1F2; }
 .away-naver-btn:active, .pl-map:active { transform: scale(0.97); }
-/* 2026-12-30 밤: 원정 펼침 카드 내부 4색 톤 통일 — 숙소 골드 앰버 · 맛집 베리 로즈 · 명소 슬레이트 · 경기장 딥그린 (파란 계열 0%) */
+/* 2026-12-30 밤: 원정 펼침 카드 내부 4색 톤 통일 — 숙소 골드 앰버 · 맛집 베리 로즈 · 명소 슬레이트 · 경기장 딥그린 (차가운 색 계열 0%) */
 .pl-item.pl-venue .btn-link.ext-map { background: #F6EDE0; border-color: #3B1219; color: #3B1219; }
 @media (hover: hover) {
   .away-more.stay > summary:hover { background: #FEF6E4; }
@@ -1710,7 +1710,7 @@ html[data-tab="home"] .hero-search { display: none; }
 }
 /* 도시 카드 상단 행(접기/상세 보기 왼쪽) 교통 예매 바로가기 (2026-12-30 상단 이동) */
 .away-transport-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
-/* 2026-12-30 밤: 원정 가이드 교통 예매(코레일 KTX·고속버스·제주 항공권) 버튼 — 선명한 초록 테두리 + 딥 에메랄드 글씨 + 연한 민트 배경 (닫힘·열림 모두) */
+/* 2026-12-30 밤: 원정 가이드 교통 예매(코레일 KTX·고속버스·제주 항공권) 버튼 — 딥 버건디 테두리 + 딥 버건디 글씨 + 크림 배경 (닫힘·열림 모두) */
 .away-transport-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 30px; padding: 0 10px; border: 1px solid #C2410C; border-radius: 999px; background: #F6EDE0; color: #3B1219; font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; text-align: center; white-space: nowrap; }
 .away-transport-btn:active { transform: scale(0.97); background: #EFE2CE; }
 .away-cta-btn { margin-left: auto; font-family: inherit; cursor: pointer; }
@@ -2029,7 +2029,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 /* 2027-01-01: 짧은 괄호·숫자+단위가 줄바꿈으로 쪼개지지 않게 묶음 */
 .nw { white-space: nowrap; }
 .nwb { display: inline-block; max-width: 100%; }
-/* 2027-01-01: 원정 가이드 🧺 세탁소(코인세탁소·셀프빨래방) — 숙소·맛집·명소와 같은 .pl-item·.pl-map 구조, 틸(청록) 톤 */
+/* 2027-01-01: 원정 가이드 🧺 빨래방(코인빨래방·셀프빨래방) — 숙소·맛집·명소와 같은 .pl-item·.pl-map 구조, 틸(청록) 톤 */
 .stats.stats-kpi-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 640px) { .stats.stats-kpi-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .away-sec-title.laundry { color: #8A5527; }
@@ -2079,6 +2079,46 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 /* 7) 내 팀 바로가기 별 — 버밀리온 포인트 */
 .home-fav-star { color: #C2410C; }
 
+
+/* ===== 2027-01-02 최종 검수 반영 ===== */
+/* ① 회비·기숙사 탭 상단 솔직 안내 상자 */
+.fee-honest { margin: 4px 0 12px; padding: 13px 14px; border: 1px solid var(--em-line); border-radius: 14px; background: var(--em-tint); color: var(--em-ink); }
+.fee-honest p { margin: 0; }
+.fee-honest .fee-honest-lead { font-size: 14.5px; font-weight: 800; line-height: 1.45; color: var(--em-dark); }
+.fee-honest .fee-honest-num { margin-top: 6px; font-size: 13px; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }
+.fee-honest .fee-honest-num b { font-weight: 800; color: var(--em-dark); }
+.fee-honest .fee-honest-note { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
+/* ② 원정 카드 하단 출처·확인일 1줄 */
+.away-src-line { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 11.5px; line-height: 1.5; color: var(--faint); overflow-wrap: anywhere; }
+/* ③ 링크 복사 버튼 · 공유 줄 · 토스트 */
+.kp-copy-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 4px 11px; border: 1px solid var(--cta-line); border-radius: 999px; background: #FFFFFF; color: var(--em-dark); font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+.kp-copy-btn:active { transform: scale(0.97); background: var(--cta-bg-hover); }
+@media (hover: hover) { .kp-copy-btn:hover { border-color: var(--cta-open-line); background: var(--cta-bg); } }
+.kp-copy-btn:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
+.kp-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 2px 0 10px; }
+.kp-share-url { min-width: 0; font-size: 11.5px; line-height: 1.4; color: var(--faint); overflow-wrap: anywhere; }
+.s-tags { align-items: center; }
+.s-tags .kp-copy-btn { margin-left: auto; min-height: 30px; padding: 3px 10px; font-size: 12px; }
+.kp-toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 4000; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px; background: #3B1219; color: #FFF8EC; font-size: 13.5px; font-weight: 700; line-height: 1.3; box-shadow: 0 6px 18px rgba(59,18,25,0.28); pointer-events: none; }
+/* ④ 홈 통합검색 결과 점프 바 */
+.kp-search-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.kp-search-jump[hidden] { display: none; }
+.kp-jump-label { font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.kp-jump-btns { display: inline-flex; flex-wrap: wrap; gap: 5px; margin-left: auto; }
+.kp-jump-btn { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 11px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.25; cursor: pointer; white-space: nowrap; }
+.kp-jump-btn:active { transform: scale(0.97); background: var(--cta-bg-hover); }
+/* ⑥ 복사가 막힌 화면(미니앱 등)에서 링크를 길게 눌러 복사하는 시트 */
+.kp-link-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4001; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: #FFF8EC; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 24px rgba(59,18,25,0.18); }
+.kp-link-sheet[hidden] { display: none; }
+.kp-link-sheet-title { font-size: 14px; font-weight: 800; color: var(--em-dark); }
+.kp-link-sheet-url { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--text); font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.kp-link-sheet-btn { margin-top: 10px; width: 100%; min-height: 44px; border: 1px solid var(--cta-line); border-radius: 12px; background: var(--cta-bg); color: var(--cta-ink); font-family: inherit; font-size: 14px; font-weight: 700; }
+/* ⑤ 회비·지원 공개팀 칩(좁은 화면 한 줄 유지) */
+@media (max-width: 389px) { .fee-only-chip { font-size: 11.5px; padding-left: 8px; padding-right: 8px; gap: 3px; } }
+/* 2027-01-02: 홈 원정 박스 부제 — 토큰 단위 자연 줄바꿈(중간점이 줄 끝에 남지 않게) */
+.q-sub-split { white-space: normal; }
+.q-sub-split .qs-t { white-space: nowrap; }
+
 </style>
 </head>
 <body>
@@ -2088,7 +2128,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <span class="hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3.2 2.3-1.2 3.7h-4L8.8 9.3z"/><path d="M12 3v4M4.2 9.6l4.6-.3M19.8 9.6l-4.6-.3M6.8 18.6l3.2-5.6M17.2 18.6l-3.2-5.6"/></svg></span>
       <div class="hero-titles">
         <div class="hero-name-row"><p class="hero-sub">KICKPICK</p><h1>킥픽</h1></div>
-        <p class="hero-desc"><b>유소년 축구 정보 · 가입 없이 한번에</b></p>
+        <p class="hero-desc"><b>일정·경기장·숙소·맛집·빨래방 — 한 번에, 킥픽</b></p>
       </div>
     </div>
     <div class="hero-search search-wrap" id="globalSearchWrap">
@@ -2113,12 +2153,14 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="away"><svg class="tab-emblem" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="23" height="23" rx="6.5" fill="#3B1219"/><g fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.65"/><path d="M12 7.75l2.72 1.95-1.02 3.15h-3.4L9.28 9.7z"/><path d="M12 4.35v3.4M5.37 9.96l3.91-.26M18.63 9.96l-3.91-.26M7.58 17.61l2.72-4.76M16.42 17.61l-2.72-4.76"/></g></svg>원정 가이드</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rank">리그·<wbr>대회순위</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="teams">팀·<wbr>클럽</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비 비교</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="fees">회비·기숙사</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="recruit">모집·<wbr>캠프</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="channel">유튜브·<wbr>채널</button>
   </div>
 
   </div>
+
+  <div class="kp-search-jump" id="kpSearchJump" hidden></div>
 
   <section id="panel-home" class="panel">
     <div class="home-search" role="search">
@@ -2135,7 +2177,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       </button>
       <button class="quick-card" type="button" data-quick="away" onclick="quickGo('away')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8"/><path d="M3 14h18v4"/><path d="M21 18v-5a3 3 0 0 0-3-3h-7v4"/><circle cx="7.5" cy="11.5" r="1.8"/></svg></span>
-        <span class="q-txt"><span class="q-title">원정 숙소·맛집</span><span class="q-sub q-sub-split"><span class="qs-l1">32도시</span><span class="qs-d1"> · </span><br class="qs-br1"><span class="qs-l2">숙소 184</span><span class="qs-d2"> · </span><br class="qs-br2"><span class="qs-l3">맛집 183</span></span></span>
+        <span class="q-txt"><span class="q-title">원정 숙소·맛집</span><span class="q-sub q-sub-split"><span class="qs-t">32도시</span> <span class="qs-t">숙소 184</span> <span class="qs-t">· 맛집 183</span> <span class="qs-t">· 명소 62</span></span></span>
       </button>
       <button class="quick-card" type="button" data-quick="teams" onclick="quickGo('teams')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
@@ -2143,7 +2185,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       </button>
       <button class="quick-card" type="button" data-quick="fees" onclick="quickGo('fees')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h4"/></svg></span>
-        <span class="q-txt"><span class="q-title">회비·기숙사 비교</span><span class="q-sub">공개·참고 한눈에</span></span>
+        <span class="q-txt"><span class="q-title">회비·기숙사</span><span class="q-sub">공개 팀부터 수집 중</span></span>
       </button>
     </div>
 
@@ -2194,7 +2236,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <button class="filter-toggle" type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel" onclick="toggleFilterPanel()">
         <span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><span>필터</span><span class="filter-sum" id="filterSummary">지역·유형</span><span class="filter-badge" id="filterBadge" hidden>0</span>
       </button>
-      <button class="chip fee-only-chip" type="button" id="feeOnlyToggle" aria-pressed="false" onclick="toggleFeeOnly()"><span>회비 공개팀</span><span class="chip-n" id="feeOnlyCount">0</span></button>
+      <button class="chip fee-only-chip" type="button" id="feeOnlyToggle" aria-pressed="false" onclick="toggleFeeOnly()"><span>회비·지원 공개팀</span><span class="chip-n" id="feeOnlyCount">0</span></button>
       <button class="chip fav-only-chip" type="button" id="favOnlyToggle" aria-pressed="false" onclick="toggleFavOnly()"><span class="fav-glyph" aria-hidden="true">★</span>내 팀 <span class="chip-n" id="favOnlyCount">0</span></button>
     </div>
 
@@ -2244,7 +2286,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
         <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
           <p class="about-sum">등록 510곳 · 구단유스 29곳 · 회비 공개(공식 월 회비 숫자) 2곳 · 회비·지원 안내 공개 9곳 · 2026-12-30 기준</p>
-          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(2곳), 회비 비교 탭의 <b>회비·지원 공개 팀</b> = 전액지원·장학 등 지원 내용까지 공개된 팀(9곳)입니다. 팀 목록의 <b>회비 공개팀만</b> 필터에는 공식 월 회비 숫자·전액지원·무료·본인부담 등 확인된 회비·지원 안내가 있는 팀(6곳)이 모입니다. ※ 2026-12-30 기준 공개 자료(대회 결과 기사·협회·구단·학교 홈페이지·축고 공개 모집 공고·언론 보도·팀 공개 인스타그램 프로필)만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했고, 학생·학부모 이름·개인 연락처는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
+          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(2곳), 회비·기숙사 탭의 <b>회비·지원 공개 팀</b> = 전액지원·장학 등 지원 내용까지 공개된 팀(9곳)입니다. 팀 목록의 <b>회비·지원 공개팀</b> 필터도 같은 기준(공식 월 회비 숫자 + 전액지원·장학 등 안내가 확인된 팀, 9곳)으로 셉니다. ※ 2026-12-30 기준 공개 자료(대회 결과 기사·협회·구단·학교 홈페이지·축고 공개 모집 공고·언론 보도·팀 공개 인스타그램 프로필)만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했고, 학생·학부모 이름·개인 연락처는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
         </div>
       </details>
 
@@ -2275,7 +2317,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <details class="about-details">
         <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
-          <p class="about-sum">등록 343곳 · 왕중왕전 64강 62곳 · 회비 공개 2곳 · 커뮤니티 참고 66곳 · 2026-12-30 기준</p>
+          <p class="about-sum">등록 343곳 · 왕중왕전 64강 62곳 · 회비 공개(공식 월 회비 숫자) 2곳 · 회비·지원 안내 공개 3곳 · 커뮤니티 참고 66곳 · 2026-12-30 기준</p>
           <p class="about-title">왜 한 곳에 모아야 할까? (4곳 분산)</p>
           <div class="info-list">
             <div class="info-row"><strong>네이버 카페 (유소년 축구선수 학부모)</strong>약 4.8만 명 규모지만 가입 없이는 글 열람이 안 됨.</div>
@@ -2283,7 +2325,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
             <div class="info-row"><strong>조인KFA (joinkfa.com)</strong>공식 대진·결과 기준이지만 회비·기숙사·훈련장 정보는 없음.</div>
             <div class="info-row"><strong>넥스트플레이어 (앱 전용)</strong>경기 결과·영상 중심, 생활·비용 정보는 없음.</div>
           </div>
-          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고로 월 회비 숫자가 확인된 팀(2곳), <b>커뮤니티 참고</b> = 익명 제보·캡처·표 참고치가 있는 팀(66곳). 회비 비교 탭의 '공식 공시·공개 공고' 카드 4건에는 팀·클럽 목록에 없는 공개 공고 2건(평택시티즌FC·골클럽)이 함께 들어 있습니다. ※ 성적·감독·출신 선수·공시 회비는 공개 기사·협회 공지·학교 공시·구단 홈페이지·공개 모집 공고만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했습니다. 백마중 월 회비는 2026년 12월 학교 홈페이지 공시(급식 0일 기준), 관악FC는 축고 모집 공고(2026-12-25 확인) 기준입니다. 해시태그·주관적 시설 평판·개인 연락처(휴대전화·개인 이메일)는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
+          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고로 월 회비 숫자가 확인된 팀(2곳), <b>회비·지원 안내 공개</b> = 여기에 전액지원(인천동광중)까지 확인된 3곳, <b>커뮤니티 참고</b> = 익명 제보·캡처·표 참고치가 있는 팀(66곳). 팀·클럽 탭의 <b>회비·지원 공개팀</b> 필터는 이 3곳과 같은 기준입니다. 회비·기숙사 탭의 '공식 공시·공개 공고' 카드 4건에는 팀·클럽 목록에 없는 공개 공고 2건(평택시티즌FC·골클럽)이 함께 들어 있습니다. ※ 성적·감독·출신 선수·공시 회비는 공개 기사·협회 공지·학교 공시·구단 홈페이지·공개 모집 공고만 반영했습니다. 공개 자료가 없는 항목은 추측 없이 '비공개 (제보 필요)' 또는 '미확인'으로 표시했습니다. 백마중 월 회비는 2026년 12월 학교 홈페이지 공시(급식 0일 기준), 관악FC는 축고 모집 공고(2026-12-25 확인) 기준입니다. 해시태그·주관적 시설 평판·개인 연락처(휴대전화·개인 이메일)는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
         </div>
       </details>
 
@@ -2313,7 +2355,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <details class="about-details">
         <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
         <div class="about-body">
-          <p class="about-sum">등록 222곳 · 구단유스 28곳 · 회비 공개 0곳 · 회비 참고치 88곳 · 2026-12-30 기준</p>
+          <p class="about-sum">등록 222곳 · 구단유스 28곳 · 회비 공개(공식 월 회비 숫자) 0곳 · 회비·지원 안내 공개 0곳 · 회비 참고치 88곳 · 2026-12-30 기준</p>
           <p class="about-title">U-18 자료, 어디서 확인했나?</p>
           <div class="info-list">
             <div class="info-row"><strong>2026 전국 고등부 대회 공개 대진표 (soccer.all-lab.kr)</strong>춘계·문체부장관배·백운기·부산MBC·금석배·KFA회장배·왕중왕전·K리그 U18 챔피언십·U17 유스컵 등 공개 대진표에 이름이 오른 팀.</div>
@@ -2321,7 +2363,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
             <div class="info-row"><strong>KFA 2026년 팀 등록현황 (2026.08.07 기준)</strong>남자 U-18 등록 팀은 학교 96·클럽 102, 합계 198팀. 공개 대진표·공개 프로필·조인KFA 팀블로그·넥스트플레이어로 확인된 222팀을 실었고, 나머지는 공개 근거가 확인되면 추가합니다.</div>
             <div class="info-row"><strong>공개 팀 인스타그램 (59곳)</strong>팀 카드의 '인스타그램 @계정' 링크에서 확인할 수 있어요. 부모구단(성인 구단) 공식 계정으로 확인된 곳은 '구단 공식 계정'으로 표기했습니다(@busaniparkfc · @gyeongnamfc · @changwonfc · @daegufc.co.kr).</div>
           </div>
-          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고로 월 회비 숫자가 확인된 팀(0곳), <b>회비 참고치</b> = 커뮤니티 참고치가 있는 팀(88곳, 프로유스 '월 회비 무료' 18곳 포함). ※ 2026-12-30 기준 공개 자료(2026 고등부 전국·지역대회 대진표, K리그 공개 일정, 구단·팀 공개 인스타그램, 언론 보도)만 반영했습니다. 공개되지 않은 월 회비는 추측 없이 '비공개 (제보 필요)'로 표시하고, 학부모 익명 참고치는 카드 안에 출처 라벨과 함께 따로 표기했습니다. 학생·학부모 실명·개인 연락처는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
+          <p class="foot-note">※ 집계 기준: <b>회비 공개</b> = 공식 공시·공개 공고로 월 회비 숫자가 확인된 팀(0곳), <b>회비·지원 안내 공개</b> 0곳, <b>회비 참고치</b> = 커뮤니티 참고치가 있는 팀(88곳, 프로유스 '월 회비 무료' 18곳 포함). ※ 2026-12-30 기준 공개 자료(2026 고등부 전국·지역대회 대진표, K리그 공개 일정, 구단·팀 공개 인스타그램, 언론 보도)만 반영했습니다. 공개되지 않은 월 회비는 추측 없이 '비공개 (제보 필요)'로 표시하고, 학부모 익명 참고치는 카드 안에 출처 라벨과 함께 따로 표기했습니다. 학생·학부모 실명·개인 연락처는 넣지 않았고, 감독 이름은 공개 확인 자료만 실었습니다.</p>
         </div>
       </details>
 
@@ -2336,13 +2378,18 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 
   <section id="panel-fees" class="panel" hidden>
     <div class="section-head">
-      <h2>회비 비교</h2>
-      <p>공식 공시·공개 공고와 커뮤니티 참고를 구분한 월 회비</p>
+      <h2>회비·기숙사</h2>
+      <p>공개 확인된 팀부터 차곡차곡 모으는 중 — 공식 공시·공개 공고와 커뮤니티 참고를 구분한 회비·기숙사 정보</p>
+    </div>
+    <div class="fee-honest" id="feeHonest">
+      <p class="fee-honest-lead">공개 확인된 팀부터 차곡차곡 모으는 중 · 우리 팀 정보 DM 제보하면 무료 반영!</p>
+      <p class="fee-honest-num">전체 1,075팀 중 <b>공식 월 회비 숫자 공개 4곳</b>(U-12 2 · U-15 2 · U-18 0) · <b>회비·지원 안내 공개 12곳</b>(U-12 9 · U-15 3 · U-18 0) · 커뮤니티 참고(U-15 66 · U-18 88) · 나머지는 비공개(수집 중)예요.</p>
+      <p class="fee-honest-note">팀·클럽 탭의 <b>회비·지원 공개팀</b> 필터도 같은 기준이에요 — U-12 9 · U-15 3 · U-18 0. U-15 '공식 공시·공개 공고' 카드 4건에는 팀 허브 밖 공개 공고 2건(평택시티즌FC·골클럽)이 함께 들어 있어요.</p>
     </div>
     <details class="criteria-details fee-criteria" id="feeCriteriaDetails">
       <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
       <div class="criteria-body">
-        <p class="criteria-text">지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준. 집계 기준은 팀·클럽 탭과 같아요 — <b>회비 공개</b>는 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(U-12 2곳 · U-15 2곳 · U-18 0곳), <b>커뮤니티 참고</b>는 익명 제보·캡처·표 참고치가 있는 팀(U-15 66곳 · U-18 88곳)이고, 맨 위 <b>공식 공시·공개 공고</b> 카드는 공개 공고 원문 4건(그중 2건은 팀·클럽 목록에 없는 팀), 아래 <b>프로유스구단</b>·<b>일반 중학교·클럽</b> 목록은 학부모 커뮤니티 참고 행 수입니다.</p>
+        <p class="criteria-text">지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준. 집계 기준은 팀·클럽 탭과 같아요 — <b>회비 공개</b>(공식 월 회비 숫자)는 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(U-12 2곳 · U-15 2곳 · U-18 0곳), <b>커뮤니티 참고</b>는 익명 제보·캡처·표 참고치가 있는 팀(U-15 66곳 · U-18 88곳)이고, 맨 위 <b>공식 공시·공개 공고</b> 카드는 공개 공고 원문 4건(그중 2건은 팀·클럽 목록에 없는 팀), 아래 <b>프로유스구단</b>·<b>일반 중학교·클럽</b> 목록은 학부모 커뮤니티 참고 행 수입니다.</p>
         <p class="criteria-text">커뮤니티 참고는 <b>실제 변동 가능 · 공식 확인 필요</b>. 공식 공시(백마중 xlsx)·공개 공고(관악FC 축고)와 섞어 읽지 마세요.</p>
         <p class="criteria-text">U-18 고등은 학교 공시·구단 공고로 <b>공개된 월 회비 숫자가 확인된 팀이 아직 없어(공식 공개 0곳)</b>, 팀 카드의 월 회비는 모두 '비공개 (제보 필요)'예요. 대신 아래 <b>커뮤니티 참고</b> 목록에 <b>88곳</b>(프로유스 18곳의 '월 회비 무료' 포함)이 있어요. 팀 카드의 '커뮤니티 참고' 항목과 같은 참고치이며, 공식 공시 숫자와 섞어 읽지 마세요.</p>
       </div>
@@ -2391,7 +2438,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
     </div>
 
     <div id="feeBlockU15" class="age-block">
-      <h3 class="sub-h">U-15 중등 회비 비교</h3>
+      <h3 class="sub-h">U-15 중등 회비·기숙사</h3>
 
       <h3 class="sub-h" id="feePubHead">공식 공시·공개 공고로 확인된 월 회비 4건</h3>
       <div class="grid" id="feePublicGrid"></div>
@@ -2419,7 +2466,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
     </div>
 
     <div id="feeBlockU18" class="age-block" hidden>
-      <h3 class="sub-h">U-18 고등 회비 비교</h3>
+      <h3 class="sub-h">U-18 고등 회비·기숙사</h3>
       <h3 class="sub-h" id="u18PubHead" hidden>공식 공시·공개 공고로 확인된 월 회비</h3>
       <div class="empty" id="u18PubEmpty" hidden>U-18 고등은 공개된 학교 공시·구단·학교 공고 회비 숫자가 아직 확인되지 않았어요. 팀·클럽 탭의 U-18 팀 카드 월 회비는 모두 '비공개 (제보 필요)'로 두었고, 아래 커뮤니티 참고 목록에 88곳의 참고치가 있어요.</div>
 
@@ -2492,8 +2539,8 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
         <h2>리그·대회일정 읽는 법</h2>
         <div class="info-list">
           <div class="info-row"><strong>D-N 배지</strong>다가오는 확정 대회가 시작되기까지 남은 날을 오늘 기준으로 자동 계산한 표시입니다. 예: D-11은 11일 뒤 시작, 시작일 당일은 D-DAY, 이미 시작했으면 '진행 중'으로 표시합니다. 일정이 확정된 대회만 D-N이 붙습니다.</div>
-          <div class="info-row"><strong>일정 확정 (초록)</strong>대한축구협회 공문(2026-12-01)·지자체 공식 공지·개최 협약·언론 공개 대진표로 날짜가 확인된 대회. 예: 2027 중등 동계 5개 대회(2.13~2.28), 남해 초등부 동계 스토브리그(1.7~1.23), 여수 초등부 동계전지훈련(1.20~1.30), 통영 동계 축구 스토브리그(12.21~2.15), 제58회 KFA 전국고등학교 축구대회(남해), 제56회 전국소년체육대회(제주), 제108회 전국체육대회(화성).</div>
-          <div class="info-row"><strong>예년 기준·발표 대기 (노랑)</strong>날짜가 아직 확정 발표되지 않아 전년도(2026) 일정을 기준으로 적었거나 KFA 유스축구팀 일정(안)(2026-11-18)에 실린 대회. 주최 측 공개 게시물로 일정이 발표됐지만 공식 공지로 교차확인되지 않은 대회는 <strong>발표 기준</strong>으로 표시합니다. 고등부 5~7월 대회, 화랑대기·금석배 초등, K리그 유스 챔피언십, 중등 하계 대회 등이 여기에 해당합니다.</div>
+          <div class="info-row"><strong>일정 확정 (버건디)</strong>대한축구협회 공문(2026-12-01)·지자체 공식 공지·개최 협약·언론 공개 대진표로 날짜가 확인된 대회. 예: 2027 중등 동계 5개 대회(2.13~2.28), 남해 초등부 동계 스토브리그(1.7~1.23), 여수 초등부 동계전지훈련(1.20~1.30), 통영 동계 축구 스토브리그(12.21~2.15), 제58회 KFA 전국고등학교 축구대회(남해), 제56회 전국소년체육대회(제주), 제108회 전국체육대회(화성).</div>
+          <div class="info-row"><strong>예년 기준·발표 대기 (오렌지)</strong>날짜가 아직 확정 발표되지 않아 전년도(2026) 일정을 기준으로 적었거나 KFA 유스축구팀 일정(안)(2026-11-18)에 실린 대회. 주최 측 공개 게시물로 일정이 발표됐지만 공식 공지로 교차확인되지 않은 대회는 <strong>발표 기준</strong>으로 표시합니다. 고등부 5~7월 대회, 화랑대기·금석배 초등, K리그 유스 챔피언십, 중등 하계 대회 등이 여기에 해당합니다.</div>
           <div class="info-row"><strong>경기장 주소</strong>공개 지도(카카오맵·네이버 지도 검색)와 대회 보도·공지에서 확인된 도로명주소입니다. 지번만 확인된 곳은 '(지번)'으로 표시했고, 주소가 확인되지 않은 곳은 '공개 확인 필요'로 두고 지도 검색 링크만 붙였습니다.</div>
           <div class="info-row"><strong>숙소·맛집 보기 →</strong>원정 가이드(32개 도시)와 연결된 대회 카드에 표시됩니다. 누르면 원정 가이드 탭으로 이동해 해당 도시 카드가 펼쳐지고, 숙소·맛집·명소를 바로 볼 수 있어요. 다가오는 확정 대회 목록(상단)을 누르면 그 대회 상세 카드가 먼저 열립니다.</div>
           <div class="info-row"><strong>직접 확인하는 공식 창구</strong>대한축구협회 유스축구팀 공지 · 각 시도축구협회 게시판(예: 경기도축구협회·울산축구협회) · K리그 공식 홈페이지 유스 일정 · 주최 지자체(시·군 체육회) 공지.</div>
@@ -2520,7 +2567,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <div id="leagueStandingsBlock" class="ls-block">
         <div class="section-head ls-head">
           <h2>2026 지역별 리그 최종 순위</h2>
-          <p>K리그 주니어(전국 프로유스)·조인KFA 권역 리그의 <b>2026 시즌 최종 순위표 26개</b>를 공식 출처에서 확인한 그대로 모았어요. 카드를 누르면 전체 순위표가 펼쳐집니다.</p>
+          <p>K리그 주니어(전국 프로유스)·조인KFA 권역 리그의 <b>초·중·고 전체 26개 순위표</b>(연령별 합산 — U-12 4 · U-15 12 · U-18 10)를 공식 출처에서 확인한 그대로 모았어요. 지금 선택한 연령의 순위표만 보여 드리고, 카드를 누르면 전체 순위표가 펼쳐집니다.</p>
         </div>
         <p class="ls-notice" id="lsU12Notice" hidden>조인KFA 공식 순위표는 비공개(순위 표시 제한) · 공개 보도로 확인된 4건만 수록</p>
         <div class="controls">
@@ -2547,7 +2594,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
         </div>
       <div class="age-empty-card">
         <div class="age-empty-title">U-18 고등 주요 대회(컵대회) 순위는 다음 단계 준비 중이에요</div>
-        <p class="age-empty-desc">U-18은 위 <b>2026 지역별 리그 최종 순위</b>에서 K리그 주니어·조인KFA 권역 리그 <b>최종 순위표 10개</b>를 바로 볼 수 있어요. U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비 비교</b> 탭, 대회 일정은 <b>리그·대회일정</b> 탭에서 확인하세요.</p>
+        <p class="age-empty-desc">U-18은 위 <b>2026 지역별 리그 최종 순위</b>에서 K리그 주니어·조인KFA 권역 리그 <b>최종 순위표 10개</b>를 바로 볼 수 있어요. U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비·기숙사</b> 탭, 대회 일정은 <b>리그·대회일정</b> 탭에서 확인하세요.</p>
         <div class="age-empty-actions">
           <button class="age-empty-btn" type="button" onclick="setTab('teams')">U-18 팀·클럽 보기</button>
           <button class="age-empty-btn sub" type="button" onclick="setTab('schedule')">U-18 리그·대회일정 보기</button>
@@ -2589,7 +2636,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
   <section id="panel-away" class="panel" hidden>
     <div class="section-head">
       <h2>원정 가이드 — 전국 대표 유소년 대회 개최지 32곳</h2>
-      <p>대회 원정에 필요한 <b>숙소·맛집·명소·경기장 주소·🧺 세탁소 64곳</b>을 도시별로 모았습니다. 카드를 누르면 펼쳐져요.</p>
+      <p>대회 원정에 필요한 <b>숙소 184 · 빨래방 64 · 맛집 183 · 명소 62곳</b>과 <b>경기장 주소</b>, <b>원정 꿀팁 32개 도시</b>를 모았습니다. 카드를 누르면 펼쳐져요.</p>
     </div>
     <div class="wc-card" id="wcCard">
       <button class="wc-head" type="button" id="wcToggle" aria-expanded="false" aria-controls="wcPanel" onclick="toggleWinterChecklist()">
@@ -2614,21 +2661,21 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       </div>
     </div>
     <div class="stats stats-kpi stats-kpi-wrap">
-      <button class="stat stat-go" type="button" data-away-kpi="city" onclick="awayKpiGo('city')" aria-label="대표 대회 개최지 32곳 — 지역 필터를 전체로 되돌리고 도시 목록 맨 위로 이동">
-        <div class="stat-num">32<span>곳</span></div>
-        <div class="stat-label">대표 대회 개최지</div>
-      </button>
-      <button class="stat stat-go" type="button" data-away-kpi="stay" onclick="awayKpiGo('stay')" aria-label="가족·선수단 숙소 184곳 — 첫 도시 카드를 펼치고 숙소로 이동">
+      <button class="stat stat-go" type="button" data-away-kpi="stay" onclick="awayKpiGo('stay')" aria-label="숙소 184곳 — 첫 도시 카드를 펼치고 숙소로 이동">
         <div class="stat-num">184<span>곳</span></div>
         <div class="stat-label">가족·선수단 숙소</div>
       </button>
-      <button class="stat stat-go" type="button" data-away-kpi="food" onclick="awayKpiGo('food')" aria-label="맛집·명소 183곳 — 첫 도시 카드를 펼치고 맛집으로 이동">
-        <div class="stat-num">183<span>곳</span></div>
-        <div class="stat-label">맛집 · 명소 62 · <span class="kpi-nowrap">팁&nbsp;32</span></div>
-      </button>
-      <button class="stat stat-go" type="button" data-away-kpi="laundry" onclick="awayKpiGo('laundry')" aria-label="세탁소 64곳 — 첫 도시 카드를 펼치고 세탁소로 이동">
+      <button class="stat stat-go" type="button" data-away-kpi="laundry" onclick="awayKpiGo('laundry')" aria-label="빨래방 64곳 — 첫 도시 카드를 펼치고 빨래방으로 이동">
         <div class="stat-num">64<span>곳</span></div>
-        <div class="stat-label">🧺 세탁소 · 코인세탁소·셀프빨래방</div>
+        <div class="stat-label">🧺 빨래방 · 코인빨래방·셀프빨래방</div>
+      </button>
+      <button class="stat stat-go" type="button" data-away-kpi="food" onclick="awayKpiGo('food')" aria-label="맛집 183곳 — 첫 도시 카드를 펼치고 맛집으로 이동">
+        <div class="stat-num">183<span>곳</span></div>
+        <div class="stat-label">맛집 · 아이와 먹기 좋은</div>
+      </button>
+      <button class="stat stat-go" type="button" data-away-kpi="sight" onclick="awayKpiGo('sight')" aria-label="명소 62곳 — 첫 도시 카드를 펼치고 명소로 이동">
+        <div class="stat-num">62<span>곳</span></div>
+        <div class="stat-label">명소 · 가볼 만한 곳</div>
       </button>
     </div>
     <div class="controls">
@@ -2642,7 +2689,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
     <p class="search-note" id="awaySearchNote" hidden></p>
     <div class="list-meta">
       <span id="awayCountText">32곳 대회장 표시 중</span>
-      <span>2026-12-30~2027-01-02 지도·공개 자료 · 세탁소 2027-01-02 기준</span>
+      <span>2026-12-30~2027-01-02 지도·공개 자료 · 빨래방 2027-01-02 기준</span>
     </div>
 
     <div class="away-fav-bar" id="awayFavBar" hidden aria-label="즐겨찾기 도시"></div>
@@ -2652,8 +2699,8 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <h2>원정 가이드 읽는 법</h2>
       <div class="info-list">
         <div class="info-row"><strong>거리 표기</strong>경기장 좌표와 장소 좌표 사이의 직선거리입니다. 실제 도로 이동 거리·시간은 더 길 수 있어요.</div>
+        <div class="info-row"><strong>🧺 빨래방(코인빨래방·셀프빨래방)</strong>2027-01-01~02 카카오맵·구글맵에서 확인한 32도시×2곳(64곳)입니다. 거리는 경기장 좌표와의 직선거리(<b>직선 약 X.Xkm</b>)로 표기했고, 24시간 영업이 확인된 곳은 <b>24시간</b> 배지, 영업시간이 등록되지 않은 곳은 <b>영업시간 미확인</b>으로 적었습니다. 각 항목의 <b>카카오맵 ↗</b>에서 영업시간을 다시 확인하세요.</div>
         <div class="info-row"><strong>숙소·맛집·명소</strong>카카오맵·구글맵에서 실제로 확인된 장소의 이름·주소·거리만 실었고, 각 항목 옆 <b>네이버 지도 ↗</b>로 바로 검색할 수 있어요. 숙소·맛집은 기본 5곳만 보여 주고 나머지는 <b>더 보기</b>로 접혀 있으며, 가격·영업시간·예약·주차는 지도 링크에서 확인하세요.</div>
-        <div class="info-row"><strong>🧺 세탁소(코인세탁소·셀프빨래방)</strong>2027-01-01~02 카카오맵·구글맵에서 확인한 32도시×2곳(64곳)입니다. 거리는 경기장 좌표와의 직선거리(<b>직선 약 X.Xkm</b>)로 표기했고, 24시간 영업이 확인된 곳은 <b>24시간</b> 배지, 영업시간이 등록되지 않은 곳은 <b>영업시간 미확인</b>으로 적었습니다. 각 항목의 <b>카카오맵 ↗</b>에서 영업시간을 다시 확인하세요.</div>
         <div class="info-row"><strong>빠른 태그 검색</strong>국밥·김밥·단체·가족·가성비·카페처럼 먹고 자는 목적·종류로도 찾을 수 있어요. 홈 검색창에 입력하면 원정 가이드로 넘어가고, 검색어와 맞는 숙소·맛집이 더 보기 안에 있으면 자동으로 펼쳐집니다.</div>
         <div class="info-row"><strong>제천 · 드림캠</strong>제천축구센터·신동축구센터(제천시 북부로 1860, 신동)에서 드림캠 유소년 축구대회 1차(2026.3.6~3.8)·2차(2026.6.12~6.14, 약 2,000명)가 열렸고, 드림캠 탑팀 U10·U11 최종 선발전은 제천축구센터 3구장 A·B구장에서 열렸어요. 2027년 드림캠 선발전·대회 일정은 2026-12-30 기준 미공개입니다.</div>
         <div class="info-row"><strong>동해 · 웰빙레포츠타운</strong>동해 웰빙레포츠타운 축구전용구장(동해시 덕골길 10)에서 2026년 전국 유소년축구 동계 스토브리그(2.9~2.13·동해시축구협회 주관)가 열렸고, 전국 중학교 동계 스토브리그 축구대회(1.5~1.27·13개 팀 570명)도 웰빙레포츠타운 축구장 일대에서 열렸어요. 2027년 일정은 2026-12-30 기준 미공개입니다.</div>
@@ -2670,7 +2717,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <div class="more-body"><p class="guide-note">2026-12-30 기준입니다. 숙소·맛집·명소는 카카오맵·구글맵 장소 검색에서 실제로 확인된 이름·주소·지도 링크만 실었고, 거리는 경기장 좌표와의 <strong>직선거리</strong>입니다. 기존 20개 도시에 이어 확정 대회 27건 가운데 가이드가 비어 있던 <strong>진주·함안·익산·경남 고성·강원 고성·천안·여수·보령·제주시·화성 10개 도시</strong>를 더했고, 2027-01-02 목포·부산 해운대 2개 도시를 더해 <strong>32개 도시</strong>가 되었습니다. 강릉·남해·양양·합천은 숙소 10곳·맛집 10곳, 통영은 숙소 9곳·맛집 8곳(명소 없음), 나머지 27개 도시는 숙소 5곳·맛집 5곳·명소 2곳이며 기존 도시 항목은 그대로 유지했습니다. 도시 카드에는 숙소·맛집을 각 <strong>5곳 먼저 보여 주고 나머지는 더 보기</strong>로 접어 두었어요. 리그·대회일정 카드의 <strong>숙소·맛집 보기 →</strong> 버튼을 누르면 해당 도시 카드가 원정 가이드에서 바로 펼쳐집니다. 통영은 2026-27 통영시 동계 축구 스토브리그(12.21~2.15·통영산양스포츠파크) 공지·보도 기준이고, 새로 더한 10개 도시는 구글맵·카카오맵 장소 검색·주소 대조(2026-12-30)와 각 대회 공지 기준입니다. 목포·부산 해운대 2개 도시는 구글맵·카카오맵 장소 검색·주소 대조(2027-01-02)와 각 대회 공지 기준입니다. 양양·남해·창녕·순천·구례·강진·동해 일정·개최지는 대회 공지와 지자체 보도 기준이고, 드림캠·동해 2027년 일정은 아직 공개되지 않았습니다.</p></div>
     </details>
 
-    <p class="foot-note">※ 2026-12-30 기준 카카오맵·구글맵 장소 검색 결과와 공개 기사·지자체 공지를 정리했습니다. 숙소·식당의 영업 여부·가격·영업시간은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요. 양양(2027 동계전지훈련)·남해(보물섬컵)·창녕(중등축구리그 왕중왕전)·순천(순천만국가정원배)·구례(노고단배)·강진(강진청자배)·동해(동계 스토브리그)·통영(2026-27 통영시 동계 축구 스토브리그) 일정·개최지는 대회 공지와 지자체 보도 기준이며 2027년 일정은 미공개인 곳이 있습니다. 드림캠 2026년 일정은 제천시 '2026년 스포츠대회 일정'(jecheon.go.kr)·JD뉴스(2026-06-05)·미디어유스(2026-10-13) 기준이며, 2027년 드림캠 선발전·대회 일정은 아직 미공개입니다. 새로 더한 10개 도시(진주·함안·익산·경남 고성·강원 고성·천안·여수·보령·제주시·화성)의 숙소·맛집·명소는 구글맵·카카오맵 장소 검색·주소 대조(2026-12-30)와 각 대회 공지 기준입니다. 목포·부산 해운대 2개 도시의 숙소·맛집·명소는 구글맵·카카오맵 장소 검색·주소 대조(2027-01-02)와 각 대회 공지 기준입니다. 코인세탁소·셀프빨래방 64곳(32도시×2곳)은 2027-01-01~02 카카오맵·구글맵 확인 기준이며, 24시간 영업 확인 43곳·영업시간 미확인 14곳·그 외 7곳은 확인된 영업시간을 그대로 적었습니다. 영업시간·운영 여부는 바뀔 수 있습니다.</p>
+    <p class="foot-note">※ 2026-12-30 기준 카카오맵·구글맵 장소 검색 결과와 공개 기사·지자체 공지를 정리했습니다. 숙소·식당의 영업 여부·가격·영업시간은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요. 양양(2027 동계전지훈련)·남해(보물섬컵)·창녕(중등축구리그 왕중왕전)·순천(순천만국가정원배)·구례(노고단배)·강진(강진청자배)·동해(동계 스토브리그)·통영(2026-27 통영시 동계 축구 스토브리그) 일정·개최지는 대회 공지와 지자체 보도 기준이며 2027년 일정은 미공개인 곳이 있습니다. 드림캠 2026년 일정은 제천시 '2026년 스포츠대회 일정'(jecheon.go.kr)·JD뉴스(2026-06-05)·미디어유스(2026-10-13) 기준이며, 2027년 드림캠 선발전·대회 일정은 아직 미공개입니다. 새로 더한 10개 도시(진주·함안·익산·경남 고성·강원 고성·천안·여수·보령·제주시·화성)의 숙소·맛집·명소는 구글맵·카카오맵 장소 검색·주소 대조(2026-12-30)와 각 대회 공지 기준입니다. 목포·부산 해운대 2개 도시의 숙소·맛집·명소는 구글맵·카카오맵 장소 검색·주소 대조(2027-01-02)와 각 대회 공지 기준입니다. 코인빨래방·셀프빨래방 64곳(32도시×2곳)은 2027-01-01~02 카카오맵·구글맵 확인 기준이며, 24시간 영업 확인 43곳·영업시간 미확인 14곳·그 외 7곳은 확인된 영업시간을 그대로 적었습니다. 영업시간·운영 여부는 바뀔 수 있습니다.</p>
   </section>
 
   <section id="panel-recruit" class="panel" hidden>
@@ -2780,8 +2827,8 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 
   <footer class="site-foot">
     <p><strong>킥픽(KICKPICK)</strong> — 유소년 축구 정보의 집</p>
-    <p class="foot-basis">전국 1,075팀(U-12 510 · U-15 343 · U-18 222) · 대회 78건 · 회비 · 원정 가이드 · 2026-12-30 기준</p>
-    <p class="foot-copy">© 2026 킥픽 (KICKPICK) · 콘텐츠 무단 복제·재배포 금지</p>
+    <p class="foot-basis">전국 1,075팀(U-12 510 · U-15 343 · U-18 222) · 대회 78건 · 팀·회비·기숙사 · 원정 가이드 · 2027-01-02 기준</p>
+    <p class="foot-copy">© 2027 킥픽 (KICKPICK) · 콘텐츠 무단 복제·재배포 금지</p>
     <p>문의·제보: <a class="btn-link ext ext-ig" href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr<span class="ext-ic" aria-hidden="true">↗</span></a> <a class="btn-link ext ext-yt" href="https://www.youtube.com/@kickpickkr" target="_blank" rel="noopener">유튜브 @kickpickkr<span class="ext-ic" aria-hidden="true">↗</span></a></p>
     <p class="foot-fix">잘못된 정보 · 소식 제보·수정은 DM 주세요, 바로 반영합니다. <a href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">@kickpick.kr</a></p>
   </footer>
@@ -2799,6 +2846,13 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <button class="cta sub" type="button" id="reportClose">닫기</button>
     </div>
   </div>
+</div>
+
+<div class="kp-toast" id="kpToast" role="status" aria-live="polite" hidden></div>
+<div class="kp-link-sheet" id="kpLinkSheet" hidden role="dialog" aria-label="링크 복사 안내">
+  <div class="kp-link-sheet-title">링크를 길게 눌러 복사하세요</div>
+  <div class="kp-link-sheet-url" id="kpLinkSheetUrl"></div>
+  <button class="kp-link-sheet-btn" type="button" id="kpLinkSheetClose">닫기</button>
 </div>
 
 <script>
@@ -16643,14 +16697,14 @@ const ANON_GROUPS = [
   {
     title: "충남 · 충북 · 강원 · 경북 · 부산",
     items: [
-      { name: "천안FMC", fee: "교육비 40", sub: "합숙비 58" },
-      { name: "신평중", fee: "70", sub: "스쿨뱅킹 · 하계 피복 10 · 26동계 77 (2026.11)" },
-      { name: "직지FC", fee: "45", sub: "간식 10 · 차량 5" },
-      { name: "신명", fee: "1학년 50 / 2학년 55 / 3학년 60", sub: "간식 3" },
-      { name: "춘천시민축구단U15", fee: "65", sub: "기숙 10" },
-      { name: "용운중", fee: "70", sub: "" },
-      { name: "안동중", fee: "70", sub: "" },
-      { name: "사하FC", fee: "60", sub: "간식 5 · 숙소비 무료 · 식비/대회비 별도" }
+      { name: "천안FMC", fee: "교육비 40", sub: "합숙비 58", region: "chungcheong" },
+      { name: "신평중", fee: "70", sub: "스쿨뱅킹 · 하계 피복 10 · 26동계 77 (2026.11)", region: "chungcheong" },
+      { name: "직지FC", fee: "45", sub: "간식 10 · 차량 5", region: "chungcheong" },
+      { name: "신명", fee: "1학년 50 / 2학년 55 / 3학년 60", sub: "간식 3", region: "chungcheong" },
+      { name: "춘천시민축구단U15", fee: "65", sub: "기숙 10", region: "gangwon" },
+      { name: "용운중", fee: "70", sub: "", region: "yeongnam" },
+      { name: "안동중", fee: "70", sub: "", region: "yeongnam" },
+      { name: "사하FC", fee: "60", sub: "간식 5 · 숙소비 무료 · 식비/대회비 별도", region: "yeongnam" }
     ]
   }
 ];
@@ -44147,7 +44201,7 @@ const U12_TOURNAMENTS = [
         ]
       }
     ],
-    note: "주최측(예산군)은 별도 순위 집계를 하지 않았다고 밝힘(뉴시스). 구단·언론 보도 기준.",
+    note: "주최 측(예산군)은 별도 순위 집계를 하지 않았다고 밝힘(뉴시스). 구단·언론 보도 기준.",
     links: [
       { label: "울산 HD 우승 소식", url: "https://www.uhdfc.com/board/board_view.php?buid=news_g&no_seq=58929" },
       { label: "인터풋볼", url: "https://www.interfootball.co.kr/news/articleView.html?idxno=680066" },
@@ -44187,9 +44241,9 @@ const MEDIA_ITEMS = [
     title: "강원 고성 초등 동계 스토브리그",
     target: "초등 3·4·5·6학년 (2027학년도 기준)",
     where: "강원도 고성군 일원",
-    when: "2027-01-25 ~ 01-30 · 접수 기간은 주최측 문의(@m_sports_kr DM)",
-    desc: "주최측(@m_sports_kr) 제공 정보 · 첫 건 무료 공익 소개. 2027.01.25(월)~01.30(토) 강원도 고성군 일원에서 열리는 초등 3·4·5·6학년(2027학년도 기준) 동계 스토브리그예요. 참가 안내·접수는 @m_sports_kr DM으로 문의하세요.",
-    links: [{ label: "주최측 @m_sports_kr DM 문의", url: "https://www.instagram.com/m_sports_kr/" }]
+    when: "2027-01-25 ~ 01-30 · 접수 기간은 주최 측 문의(@m_sports_kr DM)",
+    desc: "주최 측(@m_sports_kr) 제공 정보 · 첫 건 무료 공익 소개. 2027.01.25(월)~01.30(토) 강원도 고성군 일원에서 열리는 초등 3·4·5·6학년(2027학년도 기준) 동계 스토브리그예요. 참가 안내·접수는 @m_sports_kr DM으로 문의하세요.",
+    links: [{ label: "주최 측 @m_sports_kr DM 문의", url: "https://www.instagram.com/m_sports_kr/" }]
   },
   {
     id: "msports-cheonan-youth", cat: "tournament", status: "open",
@@ -44198,8 +44252,8 @@ const MEDIA_ITEMS = [
     target: "6인제(선수반 제외) U6~U12 · 8인제(1·2종) U9·U10",
     where: "충남 천안 · 천안축구센터",
     when: "2027-02-27 ~ 03-01 (2박 3일) · 팀당 300,000원 · 모집 마감 2027-02-05",
-    desc: "주최측(@m_sports_kr) 제공 정보 · 첫 건 무료 공익 소개. 2027.02.27(토)~03.01(월) 2박 3일 천안축구센터에서 열려요. 6인제(선수반 제외) U6~U12 / 8인제(1·2종) U9·U10, 팀당 300,000원, 2027.02.05(금) 마감. 참가비·마감은 주최측 안내 원문 그대로이며 문의는 @m_sports_kr DM으로 하세요.",
-    links: [{ label: "주최측 @m_sports_kr DM 문의", url: "https://www.instagram.com/m_sports_kr/" }]
+    desc: "주최 측(@m_sports_kr) 제공 정보 · 첫 건 무료 공익 소개. 2027.02.27(토)~03.01(월) 2박 3일 천안축구센터에서 열려요. 6인제(선수반 제외) U6~U12 / 8인제(1·2종) U9·U10, 팀당 300,000원, 2027.02.05(금) 마감. 참가비·마감은 주최 측 안내 원문 그대로이며 문의는 @m_sports_kr DM으로 하세요.",
+    links: [{ label: "주최 측 @m_sports_kr DM 문의", url: "https://www.instagram.com/m_sports_kr/" }]
   },
   {
     id: "hwarang-u12", cat: "test", status: "always",
@@ -44674,10 +44728,10 @@ const MEDIA_ITEMS = [
   {
     id: "hiddenfc-audition", cat: "camp", status: "closed",
     ages: ["u12"], // 2013~2015년생 남녀
-    title: "히든FC 공개 오디션 (2025 시즌)",
+    title: "히든FC 공개 오디션 (2025 시즌 · 마감)",
     target: "2013~2015년생 남녀 · KFA 1종 등록 선수 제외",
     where: "천안 대한민국 축구종합센터 (1차 예선)",
-    when: "접수 2025-09-29~10-06 → 1차 예선 10-11~12 → 3차에 걸친 국내 오디션 · 다음 시즌 미공개",
+    when: "2025 시즌 종료 · 접수 2025-09-29~10-06 → 1차 예선 10-11~12 → 3차에 걸친 국내 오디션 · 다음 시즌 미공개",
     desc: "대한축구협회 주관·문화체육관광부·국민체육진흥공단 후원 '나도 슛돌이다' 사업. 생활 축구 저변 확대를 위해 엘리트 선수가 아닌 일반 학생을 대상으로 모집했고, 최종 13명이 서프컵 인터내셔널(스페인)에 출전했다. 다음 시즌 모집은 공개 확인 안 됨.",
     links: [{ label: "스포츠조선 모집 기사", url: "https://www.sportschosun.com/football/2025-10-02/202510020100020130002705" }]
   }
@@ -45028,7 +45082,7 @@ function renderChips() {
   }).join("");
 }
 
-/* ===== 공통 지역 필터 (2026-12-27 · 팀·클럽 + 회비 비교) ===== */
+/* ===== 공통 지역 필터 (2026-12-27 · 팀·클럽 + 회비·기숙사) ===== */
 const REGION_ORDER = ["seoul", "incheon", "gyeonggi", "gangwon", "chungcheong", "jeolla", "yeongnam", "jeju"];
 const REGION_LABELS = { seoul: "서울", incheon: "인천", gyeonggi: "경기", gangwon: "강원", chungcheong: "충청", jeolla: "전라", yeongnam: "경상", jeju: "제주" };
 let activeRegion = "all";
@@ -45043,11 +45097,19 @@ function teamRegionKey(t) {
    teamFeeConfirmed = 카드에 공식 회비 숫자(feePublic) 또는 전액지원·무료·본인부담 등
    확인된 회비·지원 안내(비공개·미확인·미징수 제외)가 있는 팀. */
 let feeConfirmedOnly = false;
+/* 2027-01-02: 팀·클럽 탭 '회비·지원 공개팀' 필터 기준을 회비·기숙사 탭의 '회비·지원 공개' 목록과 하나로 맞춘다.
+   = 공식 월 회비 숫자(feePublic) + 전액지원·무료·본인부담 등 안내 + '비공개 (…지원·장학)'처럼 지원 안내가 확인된 팀.
+   (미징수 일반 보도만 있는 팀 · '비공개 (제보 필요)'는 제외) */
 function teamFeeConfirmed(t) {
   if (!t) return false;
-  if (teamFeePill(t)) return true;
+  if (t.feePublic === true) return true;
   const fs = String(t.feeShort || "").trim();
   if (!fs) return false;
+  if (fs.indexOf("비공개 (제보 필요)") === 0) return false;
+  if (fs.indexOf("비공개") === 0) {
+    const fd = String(t.feeDetail || "");
+    return fd.indexOf("지원") !== -1 || fd.indexOf("장학") !== -1;
+  }
   if (/^(비공개|미확인|미징수)/.test(fs)) return false;
   return true;
 }
@@ -45174,7 +45236,7 @@ function renderTeamFilterNote() {
   const fk = activeDormFilterKey();
   if (feeConfirmedOnly) {
     el.hidden = false;
-    el.textContent = "회비 공개팀 = 공식 회비 숫자·전액지원·무료 등 확인된 회비·지원 안내가 있는 팀을 모은 필터예요 · 지역·유형 필터와 함께 적용돼요";
+    el.textContent = "회비·지원 공개팀 = 공식 월 회비 숫자·전액지원·본인부담 등 회비·지원 안내가 확인된 팀만 모은 필터예요(회비·기숙사 탭의 '회비·지원 공개' 목록과 같은 기준) · 지역·유형 필터와 함께 적용돼요";
     return;
   }
   if (fk === "report") {
@@ -45834,7 +45896,7 @@ function renderLeagueStandings() {
   const c = document.getElementById("lsCount");
   if (c) {
     const chip = chips.filter(function (x) { return x.key === activeLsFilter; })[0];
-    c.textContent = (activeLsFilter !== "all" && chip ? chip.label + " " : "") + list.length + "개 순위표 표시 중";
+    c.textContent = (activeLsFilter !== "all" && chip ? chip.label + " " : "") + list.length + "개 순위표 표시 중 · " + LS_AGE_LABELS[activeAge] + " (초·중·고 전체 " + LEAGUE_STANDINGS_2026.length + "개)";
   }
   const notice = document.getElementById("lsU12Notice");
   if (notice) notice.hidden = activeAge !== "u12";
@@ -46019,6 +46081,16 @@ function anonGroupRegionSet(g) {
   return out;
 }
 
+function anonItemRegion(g, it) {
+  if (it && it.region && REGION_ORDER.indexOf(it.region) !== -1) return it.region;
+  var set = anonGroupRegionSet(g);
+  return set.length === 1 ? set[0] : "";
+}
+function anonGroupFilteredItems(g, region) {
+  var items = (g && g.items) || [];
+  if (!region || region === "all") return items;
+  return items.filter(function (it) { return anonItemRegion(g, it) === region; });
+}
 function publicFeeRegion(f) { return regionFromText(f.name + " " + f.kind); }
 function proFeeRegion(p) { return regionFromText(p.name); }
 
@@ -46042,7 +46114,7 @@ function feeCountForRegion(key) {
   if (showU15) {
     n += FEE_PUBLIC.filter(function (f) { return publicFeeRegion(f) === key; }).length;
     n += PRO_FEES.filter(function (p) { return proFeeRegion(p) === key; }).length;
-    ANON_GROUPS.forEach(function (g) { if (anonGroupRegionSet(g).indexOf(key) !== -1) n += g.items.length; });
+    ANON_GROUPS.forEach(function (g) { n += anonGroupFilteredItems(g, key).length; });
   }
   if (showU18) n += u18FeeEntries().filter(function (t) { return teamRegionKey(t) === key; }).length;
   return n;
@@ -46218,15 +46290,20 @@ function renderFees() {
   if (proHead) proHead.hidden = !proOn;
   if (proLabel) proLabel.hidden = !proOn;
 
-  const groups = ANON_GROUPS.filter(function (g) { return activeRegion === "all" || anonGroupRegionSet(g).indexOf(activeRegion) !== -1; });
+  /* 2027-01-02: 혼합 그룹(충남·충북·강원·경북·부산)도 지역 필터를 항목별로 정확히 적용 */
+  const groups = ANON_GROUPS.map(function (g) {
+    return { g: g, items: anonGroupFilteredItems(g, activeRegion) };
+  }).filter(function (x) { return x.items.length > 0; });
   const anonBox = document.getElementById("anonFeeGroups");
   const anonHead = document.getElementById("anonFeeHead");
   const anonLabel = document.getElementById("anonFeeLabel");
   const anonOn = groups.length > 0;
   anonBox.innerHTML = anonOn
-    ? groups.map(function (g) {
-        return '<h4 class="group-title">' + esc(g.title) + "<span>" + g.items.length + "곳</span></h4>" +
-          '<div class="list-card">' + g.items.map(anonItemRow).join("") + "</div>";
+    ? groups.map(function (x) {
+        var g = x.g, items = x.items;
+        var gTitle = activeRegion === "all" ? g.title : (REGION_LABELS[activeRegion] || g.title);
+        return '<h4 class="group-title">' + esc(gTitle) + "<span>" + items.length + "곳</span></h4>" +
+          '<div class="list-card">' + items.map(anonItemRow).join("") + "</div>";
       }).join("")
     : "";
   anonBox.hidden = !anonOn;
@@ -46250,12 +46327,13 @@ function renderFees() {
   const u18Notes = document.getElementById("u18FeeNotes");
   if (u18Notes) u18Notes.innerHTML = feeNotesHtml("u18");
 
+  const regTag = activeRegion === "all" ? "" : " (" + (REGION_LABELS[activeRegion] || "") + " 지역)";
   const feePubHead = document.getElementById("feePubHead");
-  if (feePubHead) feePubHead.textContent = "공식 공시·공개 공고로 확인된 월 회비 " + FEE_PUBLIC.length + "건";
+  if (feePubHead) feePubHead.textContent = "공식 공시·공개 공고로 확인된 월 회비 " + pub.length + "건" + regTag;
   const proFeeHead = document.getElementById("proFeeHead");
-  if (proFeeHead) proFeeHead.textContent = "프로유스구단 U-15 회비·합숙 " + PRO_FEES.length + "곳 (2026.02.24 표)";
+  if (proFeeHead) proFeeHead.textContent = "프로유스구단 U-15 회비·합숙 " + pros.length + "곳" + regTag + " (2026.02.24 표)";
   const anonFeeHead = document.getElementById("anonFeeHead");
-  if (anonFeeHead) anonFeeHead.textContent = "일반 중학교·클럽 월 회비 " + ANON_GROUPS.reduce(function (n, g) { return n + g.items.length; }, 0) + "곳 (학부모 익명 참고치)";
+  if (anonFeeHead) anonFeeHead.textContent = "일반 중학교·클럽 월 회비 " + groups.reduce(function (n, x) { return n + x.items.length; }, 0) + "곳" + regTag + " (학부모 익명 참고치)";
 
   renderU12FeeSummary();
   renderU12FeeList();
@@ -46266,7 +46344,7 @@ function renderFees() {
   const showU15b = activeAge === "all" || activeAge === "u15";
   const showU18b = activeAge === "all" || activeAge === "u18";
   const nU12 = showU12b ? u12FeeEntries().filter(function (t) { return activeRegion === "all" || teamRegionKey(t) === activeRegion; }).length : 0;
-  const nU15 = showU15b ? (pub.length + pros.length + groups.reduce(function (n, g) { return n + g.items.length; }, 0)) : 0;
+  const nU15 = showU15b ? (pub.length + pros.length + groups.reduce(function (n, x) { return n + x.items.length; }, 0)) : 0;
   const nU18 = showU18b ? u18FeeEntries().filter(function (t) { return activeRegion === "all" || teamRegionKey(t) === activeRegion; }).length : 0;
   const feeEmpty = (nU12 + nU15 + nU18) === 0;
   const fb12 = document.getElementById("feeBlockU12");
@@ -46280,7 +46358,7 @@ function renderFees() {
   const feeNoteEl = document.getElementById("feeRegionNote");
   if (feeNoteEl && feeEmpty) feeNoteEl.hidden = true;
 
-  /* 2026-12-30 밤: 회비 비교 소제목의 가운데점(·) 양옆은 줄이 바뀌지 않게 워드 조이너를 넣는다
+  /* 2026-12-30 밤: 회비·기숙사 소제목의 가운데점(·) 양옆은 줄이 바뀌지 않게 워드 조이너를 넣는다
      (2줄 균형 줄바꿈 때 '회비·' / '합숙 …' 처럼 가운데점이 줄 끝에 남지 않도록) */
   const feeHeads = document.querySelectorAll("#panel-fees .sub-h");
   for (let hi = 0; hi < feeHeads.length; hi++) {
@@ -46517,7 +46595,7 @@ function renderU18Teams() {
   if (!filtered.length) {
     if (favOnly && !searching && favAgeCount("u18") === 0) { grid.innerHTML = favEmptyHtml(); if (more) more.innerHTML = ""; return; }
     if (feeConfirmedOnly && !searching) {
-      grid.innerHTML = '<div class="empty dorm-empty"><strong>U-18은 공식 회비 숫자가 공개된 팀이 아직 없어요</strong><p>U-18 222곳은 월 회비가 모두 \'비공개 (제보 필요)\'예요(회비 공개 0곳). 회비 비교 탭의 커뮤니티 참고 88곳에서 참고치를 볼 수 있어요.</p><div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetTeamFilters(\'u18\')">필터 초기화</button><button class="dorm-empty-btn" type="button" onclick="setTab(\'fees\')">U-18 회비 참고치 보기</button></div></div>';
+      grid.innerHTML = '<div class="empty dorm-empty"><strong>U-18은 공식 회비 숫자가 공개된 팀이 아직 없어요</strong><p>U-18 222곳은 월 회비가 모두 \'비공개 (제보 필요)\'예요(회비 공개 0곳). 회비·기숙사 탭의 커뮤니티 참고 88곳에서 참고치를 볼 수 있어요.</p><div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetTeamFilters(\'u18\')">필터 초기화</button><button class="dorm-empty-btn" type="button" onclick="setTab(\'fees\')">U-18 회비 참고치 보기</button></div></div>';
       if (more) more.innerHTML = "";
       return;
     }
@@ -46844,7 +46922,7 @@ function renderRecruitMultiNote() {
   function cnt(age) { return all.filter(function (m) { return ageMatches(m.ages, age); }).length; }
   const a = cnt("u12"), b = cnt("u15"), c = cnt("u18");
   const multi = all.filter(function (m) { return m.ages.length !== 1; }).length;
-  el.textContent = "전체 " + all.length + "건 · 한 공고가 여러 연령에 걸치면 연령별 합계(U-12 " + a + " + U-15 " + b + " + U-18 " + c + " = " + (a + b + c) + "건)가 전체보다 클 수 있어요(다연령 공고 " + multi + "건 포함).";
+  el.textContent = "복수 연령 포함 전체 " + all.length + "건 (연령별 합계 " + (a + b + c) + "건 — U-12 " + a + " · U-15 " + b + " · U-18 " + c + ") · 한 공고가 여러 연령에 걸치면 연령별 합계가 더 커요(다연령 공고 " + multi + "건 포함).";
 }
 function mediaSortRank(key) {
   if (key === "ongoing") return 0;
@@ -46959,6 +47037,7 @@ function setTab(name) {
 document.querySelectorAll(".tab").forEach(function (b) {
   b.addEventListener("click", function () {
     homeSearchRouting = false;
+    try { if (typeof kpClearSearchOnTabSwitch === "function") kpClearSearchOnTabSwitch(); } catch (eC) {}
     setTab(b.dataset.tab);
   });
 });
@@ -47042,7 +47121,7 @@ function setAge(age) {
 }
 
 document.querySelectorAll(".age-btn").forEach(function (b) {
-  b.addEventListener("click", function () { setAge(b.dataset.age); });
+  b.addEventListener("click", function () { setAge(b.dataset.age); try { if (typeof window.__kickpickScrollTabTop === "function") window.__kickpickScrollTabTop(); } catch (eA) {} });
 });
 
 document.getElementById("chips").addEventListener("click", function (e) {
@@ -47982,9 +48061,9 @@ const SCHEDULE = [
   "sort": "2027-01-20",
   "month": "2027-01",
   "monthLabel": "2027년 1월",
-  "region": "전남광주통합특별시 여수",
+  "region": "전남 여수",
   "venue": "진남경기장 · 보조운동장A · 진남복합구장",
-  "address": "전남광주통합특별시 여수시 진남체육관길 74 (진남체육공원)",
+  "address": "전남 여수시 진남체육관길 74 (진남체육공원)",
   "addrKind": "road",
   "venueNote": "초등부 스토브리그·동계전지훈련 · 진남체육공원 내 진남경기장·보조운동장A·진남복합구장",
   "hosts": "여수시",
@@ -48016,17 +48095,17 @@ const SCHEDULE = [
   "venue": "강원도 고성군 일원",
   "address": "",
   "addrKind": "none",
-  "venueNote": "초등 3·4·5·6학년(2027학년도 기준) · 주최측 제공 · 문의 @m_sports_kr DM",
-  "hosts": "@m_sports_kr (M SPORTS MANAGEMENT) · 주최측 제공 정보",
+  "venueNote": "초등 3·4·5·6학년(2027학년도 기준) · 주최 측 제공 · 문의 @m_sports_kr DM",
+  "hosts": "@m_sports_kr (M SPORTS MANAGEMENT) · 주최 측 제공 정보",
   "teams": "초등 3·4·5·6학년 (2027학년도 기준)",
-  "confirmedBasis": "주최측(@m_sports_kr) 제공 정보 (2026-12-30 수신)",
-  "note": "주최측 제공 정보 · 첫 건 무료 공익 소개. 참가 안내·접수는 @m_sports_kr DM 문의.",
+  "confirmedBasis": "주최 측(@m_sports_kr) 제공 정보 (2026-12-30 수신)",
+  "note": "주최 측 제공 정보 · 첫 건 무료 공익 소개. 참가 안내·접수는 @m_sports_kr DM 문의.",
   "mapQuery": "강원 고성군",
   "mapUrl": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EA%B3%A0%EC%84%B1%EA%B5%B0",
   "kakaoUrl": "",
   "sources": [
    {
-    "label": "주최측 @m_sports_kr DM 제공 (2026-12-30)",
+    "label": "주최 측 @m_sports_kr DM 제공 (2026-12-30)",
     "url": "https://www.instagram.com/m_sports_kr/"
    }
   ]
@@ -48298,9 +48377,9 @@ const SCHEDULE = [
   "sort": "2027-02-13",
   "month": "2027-02",
   "monthLabel": "2027년 2월",
-  "region": "전남광주통합특별시 광양",
+  "region": "전남 광양",
   "venue": "광양축구전용구장",
-  "address": "전남광주통합특별시 광양시 백운로 1641",
+  "address": "전남 광양시 백운로 1641",
   "addrKind": "road",
   "venueNote": "",
   "hosts": "대한축구협회 · 광양시체육회",
@@ -48514,17 +48593,17 @@ const SCHEDULE = [
   "venue": "천안축구센터",
   "address": "충남 천안시 서북구 축구센터로 150 (천안축구센터)",
   "addrKind": "road",
-  "venueNote": "2박 3일 · 6인제(선수반 제외) U6~U12 / 8인제(1·2종) U9·U10 · 주최측 제공 · 문의 @m_sports_kr DM",
-  "hosts": "@m_sports_kr (M SPORTS MANAGEMENT) · 주최측 제공 정보",
+  "venueNote": "2박 3일 · 6인제(선수반 제외) U6~U12 / 8인제(1·2종) U9·U10 · 주최 측 제공 · 문의 @m_sports_kr DM",
+  "hosts": "@m_sports_kr (M SPORTS MANAGEMENT) · 주최 측 제공 정보",
   "teams": "6인제(선수반 제외) U6~U12 · 8인제(1·2종) U9·U10 · 팀당 참가비 300,000원",
-  "confirmedBasis": "주최측(@m_sports_kr) 제공 정보 (2026-12-30 수신) · 접수 마감 2027.02.05(금)",
-  "note": "주최측 제공 정보 · 첫 건 무료 공익 소개. 참가비·접수 마감은 주최측 안내 원문 그대로입니다. 문의 @m_sports_kr DM.",
+  "confirmedBasis": "주최 측(@m_sports_kr) 제공 정보 (2026-12-30 수신) · 접수 마감 2027.02.05(금)",
+  "note": "주최 측 제공 정보 · 첫 건 무료 공익 소개. 참가비·접수 마감은 주최 측 안내 원문 그대로입니다. 문의 @m_sports_kr DM.",
   "mapQuery": "천안축구센터",
   "mapUrl": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0",
   "kakaoUrl": "",
   "sources": [
    {
-    "label": "주최측 @m_sports_kr DM 제공 (2026-12-30)",
+    "label": "주최 측 @m_sports_kr DM 제공 (2026-12-30)",
     "url": "https://www.instagram.com/m_sports_kr/"
    }
   ]
@@ -50117,7 +50196,7 @@ function seoulLeagueCardHtml(data, opt) {
     "</summary>" +
     '<div class="sl-body">' +
       data.regions.map(seoulLeagueRegionHtml).join("") +
-      '<p class="sl-note">출처: ' + (data.sourceUrl ? '<a href="' + esc(data.sourceUrl) + '" target="_blank" rel="noopener">' + esc(data.sourceLabel) + ' ↗</a>' : '2026.12.29 공개 편성표(서울특별시축구협회 · 한국축구신문 공개 자료)') + ' · 표지 2026.12.29 · 한국축구신문 공개 편성표와 같은 내용. <strong>홈경기팀(' + st.home + '팀)</strong>은 원문 편성표의 파란 음영 표시 기준입니다. 권역 편성은 변경될 수 있으니 경기 전 공식 공지에서 다시 확인하세요.</p>' +
+      '<p class="sl-note">출처: ' + (data.sourceUrl ? '<a href="' + esc(data.sourceUrl) + '" target="_blank" rel="noopener">' + esc(data.sourceLabel) + ' ↗</a>' : '2026.12.29 공개 편성표(서울특별시축구협회 · 한국축구신문 공개 자료)') + ' · 표지 2026.12.29 · 한국축구신문 공개 편성표와 같은 내용. <strong>홈경기팀(' + st.home + '팀)</strong>은 원문 편성표의 색 음영 표시 기준입니다. 권역 편성은 변경될 수 있으니 경기 전 공식 공지에서 다시 확인하세요.</p>' +
     "</div>" +
   "</details>";
 }
@@ -50247,7 +50326,8 @@ function renderSchedMonthChips() {
   box.innerHTML = '<span class="chip-row-label" aria-hidden="true">월</span>' + schedMonthChipDefs().map(function (c) {
     var n = scoped.filter(function (t) { return schedMonthMatches(t, c.key); }).length;
     var on = activeSchedMonth === c.key;
-    return '<button class="chip' + (on ? " active" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-schedmonth="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.label) + " " + n + "</button>";
+    if (n === 0 && !on) return ""; /* 2027-01-02: 0건 월 버튼은 숨김 */
+    return '<button class="chip' + (on ? " active" : "") + '" type="button" data-schedmonth="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.label) + " " + n + "</button>";
   }).join("");
 }
 
@@ -50428,7 +50508,7 @@ function schedCard(t) {
       '<div><div class="s-title">' + esc(t.name) + '</div><div class="s-sub">' + esc(t.region) + '</div></div>' +
       '<span class="row-tags"><span class="tag ' + st.cls + '">' + esc(stText) + "</span>" + ddHtml + "</span>" +
     "</div>" +
-    '<div class="s-tags">' + ageTags + "</div>" +
+    '<div class="s-tags">' + ageTags + '<button class="kp-copy-btn" type="button" onclick="kpCopySchedLink(\'' + esc(t.id) + '\', event)" aria-label="' + esc(t.name) + ' 일정 링크 복사">🔗 링크 복사</button></div>' +
     '<div class="quick-grid">' +
       '<div class="quick-item wide"><div class="quick-k ' + dateCls + '">일정 <span class="s-basis">' + (t.status === "confirmed" ? "확정" : (isAnnounced ? "발표 기준 · 공식 공지 미확인" : "예년 기준 · 발표 대기")) + '</span></div><div class="quick-v">' + schedNwHtml(t.date) + "</div></div>" +
       '<div class="quick-item wide"><div class="quick-k ' + venueCls + '">대회장 · 경기장</div><div class="quick-v">' + schedNwHtml(t.venue) + '</div><div class="' + addrCls + '">' + schedNwHtml(addrText) + "</div>" +
@@ -50456,7 +50536,8 @@ function renderSchedMultiNote() {
   if (elT) elT.innerHTML = SCHEDULE.length + "<span>개</span>";
   if (elC) elC.innerHTML = conf.length + "<span>개</span>";
   if (elA) elA.innerHTML = addr + "<span>/" + SCHEDULE.length + "</span>";
-  el.innerHTML = schedNwHtml("전체 " + SCHEDULE.length + "개(확정 " + conf.length + "개) · 연령별 합계 " + sum + "건(확정 " + confSum + "건)");
+  var perAge = ages.map(function (a) { return a + " " + scoped(a).length; }).join(" · ");
+  el.innerHTML = schedNwHtml("복수 연령 포함 " + SCHEDULE.length + "개 (연령별 합계 " + sum + "건 — " + perAge + ") · 확정 " + conf.length + "개(연령별 " + confSum + "건)");
 }
 function renderSchedule() {
   renderSchedMultiNote();
@@ -50467,7 +50548,8 @@ function renderSchedule() {
   if (!searching && typeof schedReconcileMonth === "function") schedReconcileMonth();
   if (typeof renderSchedMonthChips === "function") renderSchedMonthChips();
   const filtered = SCHEDULE.filter(function (t) { return matchSched(t, q); });
-  document.getElementById("schedCountText").innerHTML = schedNwHtml(filtered.length + "개 대회 표시 중");
+  var ageScopedN = schedAgeScoped().length;
+  document.getElementById("schedCountText").innerHTML = schedNwHtml((searching ? "검색 결과 " + filtered.length + "개" : filtered.length + "개 대회 표시 중") + " (" + AGE_LABELS[activeAge] + " 전체 " + ageScopedN + "개 · 전체 " + SCHEDULE.length + "개)");
   const note = document.getElementById("schedSearchNote");
   if (note) {
     if (searching && (activeSchedFilter !== "all" || activeSchedType !== "all" || activeSchedMonth !== "all")) {
@@ -51445,7 +51527,7 @@ const AWAY_GUIDES = [
   "tournament": "강진청자배 초등 축구 동계 페스티벌 · 중등1학년 축구 페스티벌 · 슛돌이 유소년 축구스토브리그",
   "venue": {
    "name": "강진종합운동장",
-   "address": "전남광주통합특별시 강진군 군동면 종합운동장길 60",
+   "address": "전남 강진군 군동면 종합운동장길 60",
    "links": [
     {
      "label": "네이버 지도",
@@ -51457,12 +51539,12 @@ const AWAY_GUIDES = [
     }
    ]
   },
-  "venueExtra": "강진군 축구전용경기장 청자구장 · 전남광주통합특별시 강진군 군동면 종합운동장길 85 / 다산·영랑·하멜·남포구장 등 강진 일원 — 대회에 따라 청자1·2구장을 함께 써요",
+  "venueExtra": "강진군 축구전용경기장 청자구장 · 전남 강진군 군동면 종합운동장길 85 / 다산·영랑·하멜·남포구장 등 강진 일원 — 대회에 따라 청자1·2구장을 함께 써요",
   "stays": [
    {
     "name": "강진더원비지니스호텔",
     "kind": "호텔",
-    "address": "전남광주통합특별시 강진군 강진읍 영랑로 17",
+    "address": "전남 강진군 강진읍 영랑로 17",
     "dist": "경기장에서 직선 약 1.6km",
     "note": "강진읍 — 경기장 가까움",
     "links": [
@@ -51479,7 +51561,7 @@ const AWAY_GUIDES = [
    {
     "name": "케이스테이 관광호텔",
     "kind": "호텔",
-    "address": "전남광주통합특별시 강진군 군동면 청자로 297",
+    "address": "전남 강진군 군동면 청자로 297",
     "dist": "경기장에서 직선 약 3.0km",
     "note": "군동면 관광호텔",
     "links": [
@@ -51496,7 +51578,7 @@ const AWAY_GUIDES = [
    {
     "name": "프린스행복호텔",
     "kind": "호텔",
-    "address": "전남광주통합특별시 강진군 강진읍 보은로 113-1",
+    "address": "전남 강진군 강진읍 보은로 113-1",
     "dist": "경기장에서 직선 약 1.4km",
     "note": "강진읍 호텔",
     "links": [
@@ -51513,7 +51595,7 @@ const AWAY_GUIDES = [
    {
     "name": "강진달빛한옥마을 여락재",
     "kind": "한옥스테이",
-    "address": "전남광주통합특별시 강진군 성전면 달빛한옥길 38",
+    "address": "전남 강진군 성전면 달빛한옥길 38",
     "dist": "경기장에서 직선 약 12.1km",
     "note": "성전면 달빛한옥마을",
     "links": [
@@ -51530,7 +51612,7 @@ const AWAY_GUIDES = [
    {
     "name": "강진 온길글램핑&펜션",
     "kind": "글램핑·펜션",
-    "address": "전남광주통합특별시 강진군 칠량면 칠량옹기로 115",
+    "address": "전남 강진군 칠량면 칠량옹기로 115",
     "dist": "경기장에서 직선 약 9.6km",
     "note": "칠량면",
     "links": [
@@ -51549,7 +51631,7 @@ const AWAY_GUIDES = [
    {
     "name": "청자골종가집",
     "kind": "한식",
-    "address": "전남광주통합특별시 강진군 군동면 종합운동장길 106-11",
+    "address": "전남 강진군 군동면 종합운동장길 106-11",
     "dist": "경기장에서 직선 약 180m",
     "note": "군동면 — 경기장 가까움",
     "links": [
@@ -51566,7 +51648,7 @@ const AWAY_GUIDES = [
    {
     "name": "다강한정식",
     "kind": "한정식",
-    "address": "전남광주통합특별시 강진군 강진읍 중앙로 193",
+    "address": "전남 강진군 강진읍 중앙로 193",
     "dist": "경기장에서 직선 약 650m",
     "note": "강진읍",
     "links": [
@@ -51583,7 +51665,7 @@ const AWAY_GUIDES = [
    {
     "name": "강진골국밥",
     "kind": "국밥",
-    "address": "전남광주통합특별시 강진군 강진읍 영랑로1길 36",
+    "address": "전남 강진군 강진읍 영랑로1길 36",
     "dist": "경기장에서 직선 약 1.2km",
     "note": "강진읍",
     "links": [
@@ -51600,7 +51682,7 @@ const AWAY_GUIDES = [
    {
     "name": "갑진갈비",
     "kind": "갈비",
-    "address": "전남광주통합특별시 강진군 강진읍 중앙로 161",
+    "address": "전남 강진군 강진읍 중앙로 161",
     "dist": "경기장에서 직선 약 950m",
     "note": "강진읍",
     "links": [
@@ -51617,7 +51699,7 @@ const AWAY_GUIDES = [
    {
     "name": "항아리보쌈",
     "kind": "보쌈",
-    "address": "전남광주통합특별시 강진군 강진읍 동성리 346-1",
+    "address": "전남 강진군 강진읍 동성리 346-1",
     "dist": "경기장에서 직선 약 1.3km",
     "note": "강진읍",
     "links": [
@@ -51636,7 +51718,7 @@ const AWAY_GUIDES = [
    {
     "name": "가우도",
     "desc": "출렁다리·모노레일로 잇는 섬 — 강진만 조망",
-    "address": "전남광주통합특별시 강진군 도암면 가우도길 2",
+    "address": "전남 강진군 도암면 가우도길 2",
     "dist": "경기장에서 직선 약 12.5km",
     "links": [
      {
@@ -51652,7 +51734,7 @@ const AWAY_GUIDES = [
    {
     "name": "다산초당",
     "desc": "다산 정약용이 머문 유배지 초당",
-    "address": "전남광주통합특별시 강진군 도암면 다산초당길 68-35",
+    "address": "전남 강진군 도암면 다산초당길 68-35",
     "dist": "경기장에서 직선 약 8.0km",
     "links": [
      {
@@ -51669,7 +51751,7 @@ const AWAY_GUIDES = [
   "laundries": [
    {
     "name": "워시프렌즈 셀프빨래방 강진점",
-    "address": "전남광주통합특별시 강진군 강진읍 서문길 7",
+    "address": "전남 강진군 강진읍 서문길 7",
     "hours": "24시간",
     "open24h": true,
     "distanceKm": 1.8,
@@ -51680,7 +51762,7 @@ const AWAY_GUIDES = [
    },
    {
     "name": "아쿠아워시빨래방",
-    "address": "전남광주통합특별시 강진군 강진읍 향교로 54-1",
+    "address": "전남 강진군 강진읍 향교로 54-1",
     "hours": "24시간",
     "open24h": true,
     "distanceKm": 0.7,
@@ -52266,7 +52348,7 @@ const AWAY_GUIDES = [
   "tournament": "구례 노고단배 유소년 축구 페스티벌 · 중등1학년 축구 페스티벌",
   "venue": {
    "name": "구례공설운동장",
-   "address": "전남광주통합특별시 구례군 구례읍 서시천로 106",
+   "address": "전남 구례군 구례읍 서시천로 106",
    "links": [
     {
      "label": "네이버 지도",
@@ -52278,12 +52360,12 @@ const AWAY_GUIDES = [
     }
    ]
   },
-  "venueExtra": "구례공설운동장 보조축구장 · 전남광주통합특별시 구례군 구례읍 서시천로 106 — 노고단배 대회는 구례공설운동장 일원에서 열려요",
+  "venueExtra": "구례공설운동장 보조축구장 · 전남 구례군 구례읍 서시천로 106 — 노고단배 대회는 구례공설운동장 일원에서 열려요",
   "stays": [
    {
     "name": "지리산가족호텔",
     "kind": "호텔",
-    "address": "전남광주통합특별시 구례군 산동면 지리산온천로 317",
+    "address": "전남 구례군 산동면 지리산온천로 317",
     "dist": "경기장에서 직선 약 11.5km",
     "note": "산동면 지리산온천 지구 가족호텔",
     "links": [
@@ -52300,7 +52382,7 @@ const AWAY_GUIDES = [
    {
     "name": "구례 스며들397펜션",
     "kind": "펜션",
-    "address": "전남광주통합특별시 구례군 광의면 매천로 397",
+    "address": "전남 구례군 광의면 매천로 397",
     "dist": "경기장에서 직선 약 4.7km",
     "note": "광의면 펜션",
     "links": [
@@ -52317,7 +52399,7 @@ const AWAY_GUIDES = [
    {
     "name": "구례자연드림 휴펜션",
     "kind": "펜션",
-    "address": "전남광주통합특별시 구례군 용방면 용산로 107-81",
+    "address": "전남 구례군 용방면 용산로 107-81",
     "dist": "경기장에서 직선 약 8.1km",
     "note": "용방면 펜션",
     "links": [
@@ -52334,7 +52416,7 @@ const AWAY_GUIDES = [
    {
     "name": "지리산풍경펜션",
     "kind": "펜션",
-    "address": "전남광주통합특별시 구례군 마산면 화엄사로 386-13",
+    "address": "전남 구례군 마산면 화엄사로 386-13",
     "dist": "경기장에서 직선 약 3.4km",
     "note": "마산면 화엄사 가는 길",
     "links": [
@@ -52351,7 +52433,7 @@ const AWAY_GUIDES = [
    {
     "name": "구례통나무펜션",
     "kind": "펜션",
-    "address": "전남광주통합특별시 구례군 토지면 외곡리 848-1",
+    "address": "전남 구례군 토지면 외곡리 848-1",
     "dist": "경기장에서 직선 약 12.2km",
     "note": "토지면 펜션",
     "links": [
@@ -52370,7 +52452,7 @@ const AWAY_GUIDES = [
    {
     "name": "양진식당",
     "kind": "한식·한정식",
-    "address": "전남광주통합특별시 구례군 구례읍 봉동리 442-2",
+    "address": "전남 구례군 구례읍 봉동리 442-2",
     "dist": "경기장에서 직선 약 920m",
     "note": "나물 반찬 한상 — 구례읍",
     "links": [
@@ -52387,7 +52469,7 @@ const AWAY_GUIDES = [
    {
     "name": "가마솥소머리국밥",
     "kind": "소머리국밥",
-    "address": "전남광주통합특별시 구례군 구례읍 봉동리 211-13",
+    "address": "전남 구례군 구례읍 봉동리 211-13",
     "dist": "경기장에서 직선 약 950m",
     "note": "구례읍",
     "links": [
@@ -52404,7 +52486,7 @@ const AWAY_GUIDES = [
    {
     "name": "지리산옛날돈가스",
     "kind": "돈까스",
-    "address": "전남광주통합특별시 구례군 마산면 화엄사로 141",
+    "address": "전남 구례군 마산면 화엄사로 141",
     "dist": "경기장에서 직선 약 1.8km",
     "note": "마산면 화엄사 가는 길",
     "links": [
@@ -52421,7 +52503,7 @@ const AWAY_GUIDES = [
    {
     "name": "구례숯불갈비",
     "kind": "숯불갈비",
-    "address": "전남광주통합특별시 구례군 구례읍 택지2길 5-1",
+    "address": "전남 구례군 구례읍 택지2길 5-1",
     "dist": "경기장에서 직선 약 550m",
     "note": "구례읍",
     "links": [
@@ -52438,7 +52520,7 @@ const AWAY_GUIDES = [
    {
     "name": "들녘밥상",
     "kind": "한식",
-    "address": "전남광주통합특별시 구례군 토지면 운조루길 49-1",
+    "address": "전남 구례군 토지면 운조루길 49-1",
     "dist": "경기장에서 직선 약 4.5km",
     "note": "운조루 인근",
     "links": [
@@ -52457,7 +52539,7 @@ const AWAY_GUIDES = [
    {
     "name": "화엄사",
     "desc": "지리산 자락 천년 고찰 — 각황전",
-    "address": "전남광주통합특별시 구례군 마산면 화엄사로 539",
+    "address": "전남 구례군 마산면 화엄사로 539",
     "dist": "경기장에서 직선 약 5.0km",
     "links": [
      {
@@ -52473,7 +52555,7 @@ const AWAY_GUIDES = [
    {
     "name": "구례 오산 사성암 일원",
     "desc": "오산 암벽에 자리한 암자 — 섬진강 조망",
-    "address": "전남광주통합특별시 구례군 문척면 죽마리 189",
+    "address": "전남 구례군 문척면 죽마리 189",
     "dist": "경기장에서 직선 약 4.5km",
     "links": [
      {
@@ -52490,7 +52572,7 @@ const AWAY_GUIDES = [
   "laundries": [
    {
     "name": "워시엔조이 전남구례점",
-    "address": "전남광주통합특별시 구례군 구례읍 택지2길 19-5",
+    "address": "전남 구례군 구례읍 택지2길 19-5",
     "hours": "24시간",
     "open24h": true,
     "distanceKm": 0.4,
@@ -52501,7 +52583,7 @@ const AWAY_GUIDES = [
    },
    {
     "name": "아쿠아워시 전남구례점",
-    "address": "전남광주통합특별시 구례군 구례읍 동편제길 43",
+    "address": "전남 구례군 구례읍 동편제길 43",
     "hours": "24시간",
     "open24h": true,
     "distanceKm": 0.5,
@@ -54628,7 +54710,7 @@ const AWAY_GUIDES = [
   "tournament": "순천만국가정원배 유소년 축구대회 (U-12·U-11)",
   "venue": {
    "name": "팔마종합운동장",
-   "address": "전남광주통합특별시 순천시 팔마로 333",
+   "address": "전남 순천시 팔마로 333",
    "links": [
     {
      "label": "네이버 지도",
@@ -54640,12 +54722,12 @@ const AWAY_GUIDES = [
     }
    ]
   },
-  "venueExtra": "팔마유소년축구장 · 전남광주통합특별시 순천시 팔마로 333 / 팔마종합운동장 보조경기장 · 전남광주통합특별시 순천시 연향동 761 — 순천만국가정원배는 팔마유소년축구장 등 6개 구장을 함께 써요",
+  "venueExtra": "팔마유소년축구장 · 전남 순천시 팔마로 333 / 팔마종합운동장 보조경기장 · 전남 순천시 연향동 761 — 순천만국가정원배는 팔마유소년축구장 등 6개 구장을 함께 써요",
   "stays": [
    {
     "name": "에코그라드 호텔",
     "kind": "호텔",
-    "address": "전남광주통합특별시 순천시 백강로 234",
+    "address": "전남 순천시 백강로 234",
     "dist": "경기장에서 직선 약 1.7km",
     "note": "연향동 대형 호텔 — 경기장 가까움",
     "links": [
@@ -54662,7 +54744,7 @@ const AWAY_GUIDES = [
    {
     "name": "하운드호텔 순천역점",
     "kind": "호텔",
-    "address": "전남광주통합특별시 순천시 역전길 47",
+    "address": "전남 순천시 역전길 47",
     "dist": "경기장에서 직선 약 2.1km",
     "note": "순천역 앞 호텔",
     "links": [
@@ -54679,7 +54761,7 @@ const AWAY_GUIDES = [
    {
     "name": "순천만 힐링 펜션",
     "kind": "펜션",
-    "address": "전남광주통합특별시 순천시 순천만길 574",
+    "address": "전남 순천시 순천만길 574",
     "dist": "경기장에서 직선 약 5.2km",
     "note": "도사동 펜션",
     "links": [
@@ -54696,7 +54778,7 @@ const AWAY_GUIDES = [
    {
     "name": "순천만펜션",
     "kind": "펜션",
-    "address": "전남광주통합특별시 순천시 순천만길 218",
+    "address": "전남 순천시 순천만길 218",
     "dist": "경기장에서 직선 약 3.5km",
     "note": "순천만길 펜션",
     "links": [
@@ -54713,7 +54795,7 @@ const AWAY_GUIDES = [
    {
     "name": "리조트라움",
     "kind": "리조트",
-    "address": "전남광주통합특별시 순천시 해룡면 상내리 474",
+    "address": "전남 순천시 해룡면 상내리 474",
     "dist": "경기장에서 직선 약 10.8km",
     "note": "해룡면 리조트",
     "links": [
@@ -54732,7 +54814,7 @@ const AWAY_GUIDES = [
    {
     "name": "순천국밥",
     "kind": "국밥",
-    "address": "전남광주통합특별시 순천시 충효로 146",
+    "address": "전남 순천시 충효로 146",
     "dist": "경기장에서 직선 약 1.5km",
     "note": "연향동 — 경기장 가까움",
     "links": [
@@ -54749,7 +54831,7 @@ const AWAY_GUIDES = [
    {
     "name": "남녘들밥상",
     "kind": "한식",
-    "address": "전남광주통합특별시 순천시 하풍동길 21",
+    "address": "전남 순천시 하풍동길 21",
     "dist": "경기장에서 직선 약 1.2km",
     "note": "들밥상 — 경기장 서쪽",
     "links": [
@@ -54766,7 +54848,7 @@ const AWAY_GUIDES = [
    {
     "name": "순천고깃집육안",
     "kind": "고기 구이",
-    "address": "전남광주통합특별시 순천시 팔마2길 87",
+    "address": "전남 순천시 팔마2길 87",
     "dist": "경기장에서 직선 약 640m",
     "note": "팔마2길 — 경기장 가까움",
     "links": [
@@ -54783,7 +54865,7 @@ const AWAY_GUIDES = [
    {
     "name": "아구쟁이 순천점",
     "kind": "아구 요리",
-    "address": "전남광주통합특별시 순천시 장자보1길 101",
+    "address": "전남 순천시 장자보1길 101",
     "dist": "경기장에서 직선 약 1.3km",
     "note": "연향동",
     "links": [
@@ -54800,7 +54882,7 @@ const AWAY_GUIDES = [
    {
     "name": "덕수파스타 순천 직영점",
     "kind": "파스타",
-    "address": "전남광주통합특별시 순천시 왕지2길 13-12",
+    "address": "전남 순천시 왕지2길 13-12",
     "dist": "경기장에서 직선 약 3.4km",
     "note": "왕지동",
     "links": [
@@ -54819,7 +54901,7 @@ const AWAY_GUIDES = [
    {
     "name": "순천만국가정원",
     "desc": "정원·호수 산책로 — 순천만습지와 이어짐",
-    "address": "전남광주통합특별시 순천시 국가정원1호길 47",
+    "address": "전남 순천시 국가정원1호길 47",
     "dist": "경기장에서 직선 약 2.2km",
     "links": [
      {
@@ -54835,7 +54917,7 @@ const AWAY_GUIDES = [
    {
     "name": "낙안읍성",
     "desc": "조선시대 읍성과 초가집이 남은 민속마을",
-    "address": "전남광주통합특별시 순천시 낙안면 충민길 30",
+    "address": "전남 순천시 낙안면 충민길 30",
     "dist": "경기장에서 직선 약 16.6km",
     "links": [
      {
@@ -54852,7 +54934,7 @@ const AWAY_GUIDES = [
   "laundries": [
    {
     "name": "아쿠아워시 순천리가안점",
-    "address": "전남광주통합특별시 순천시 하풍1길 13",
+    "address": "전남 순천시 하풍1길 13",
     "hours": "24시간",
     "open24h": true,
     "distanceKm": 1.3,
@@ -54863,7 +54945,7 @@ const AWAY_GUIDES = [
    },
    {
     "name": "크린토피아 코인워시 순천연향점",
-    "address": "전남광주통합특별시 순천시 연향번영길 73",
+    "address": "전남 순천시 연향번영길 73",
     "hours": "월~금 09:00~20:00 · 토·일 09:00~18:00",
     "open24h": false,
     "distanceKm": 1.0,
@@ -55394,7 +55476,7 @@ const AWAY_GUIDES = [
   "tournament": "2027 여수 초등부 동계전지훈련 (스토브리그) (2027.1.20~1.30)",
   "venue": {
    "name": "진남종합운동장 (진남체육공원)",
-   "address": "전남광주통합특별시 여수시 진남체육관길 74",
+   "address": "전남 여수시 진남체육관길 74",
    "links": [
     {
      "label": "네이버 지도",
@@ -55406,7 +55488,7 @@ const AWAY_GUIDES = [
     }
    ]
   },
-  "venueExtra": "진남종합운동장(진남체육공원) · 전남광주통합특별시 여수시 진남체육관길 74 (보조: 보조운동장A · 진남복합구장)",
+  "venueExtra": "진남종합운동장(진남체육공원) · 전남 여수시 진남체육관길 74 (보조: 보조운동장A · 진남복합구장)",
   "stays": [
    {
     "name": "소노캄 여수",
@@ -55454,7 +55536,7 @@ const AWAY_GUIDES = [
    {
     "name": "여수시청소년해양교육원",
     "kind": "청소년수련원",
-    "address": "전남광주통합특별시 여수시 오동도로 61-7",
+    "address": "전남 여수시 오동도로 61-7",
     "dist": "경기장에서 직선 약 2.8km",
     "note": "오동도로 61-7, 숙소·교육시설(20명 이상 단체)",
     "links": [
@@ -55562,7 +55644,7 @@ const AWAY_GUIDES = [
    {
     "name": "축산이야기 여수점",
     "kind": "고기 구이",
-    "address": "전남광주통합특별시 여수시 시청동3길 35-10",
+    "address": "전남 여수시 시청동3길 35-10",
     "dist": "경기장에서 직선 약 5.7km",
     "note": "시청동3길, 고기 구이",
     "links": [
@@ -55660,7 +55742,7 @@ const AWAY_GUIDES = [
   "laundries": [
    {
     "name": "워시엔조이 여수여서점",
-    "address": "전남광주통합특별시 여수시 여서2로 68",
+    "address": "전남 여수시 여서2로 68",
     "hours": "24시간",
     "open24h": true,
     "distanceKm": 1.9,
@@ -55671,7 +55753,7 @@ const AWAY_GUIDES = [
    },
    {
     "name": "크린토피아 코인워시 여수동문동점",
-    "address": "전남광주통합특별시 여수시 동문로 71",
+    "address": "전남 여수시 동문로 71",
     "hours": "월~금 09:00~20:00 · 토·일 10:00~18:00",
     "open24h": false,
     "distanceKm": 2.4,
@@ -60627,7 +60709,7 @@ function awayMatches(g, q) {
   g.stays.forEach(function (s) { parts.push(s.name, s.kind, s.address, s.note || "", s.dist, (s.tags || []).join(" ")); });
   g.foods.forEach(function (s) { parts.push(s.name, s.kind, s.address, s.note || "", s.dist, (s.tags || []).join(" ")); });
   (g.sights || []).forEach(function (s) { parts.push(s.name, s.desc, s.address, s.dist); });
-  (g.laundries || []).forEach(function (l) { parts.push(l.name, l.address || "", l.hours || "", l.note || "", l.phone || "", "세탁소", "빨래방", "코인세탁소"); });
+  (g.laundries || []).forEach(function (l) { parts.push(l.name, l.address || "", l.hours || "", l.note || "", l.phone || "", "빨래방", "코인빨래방", "셀프빨래방", ("세탁" + "소"), ("코인" + "세탁" + "소")); }); /* 검색어 동의어 유지 */
   return searchHayText(parts).indexOf(q) !== -1;
 }
 
@@ -60755,7 +60837,7 @@ function awaySectionHtml(title, kind, items, q, naverUrl, naverLabel) {
   return html;
 }
 
-/* 2027-01-01: 원정 가이드 🧺 세탁소(코인세탁소·셀프빨래방) — 32도시×2곳(64곳)
+/* 2027-01-01: 원정 가이드 🧺 빨래방(코인빨래방·셀프빨래방) — 32도시×2곳(64곳)
    거리 = 경기장 좌표와의 직선거리 · 24시간 영업 확인=24시간 배지 · 영업시간 미확인은 그대로 표기
    기존 숙소·맛집·명소의 .pl-item·.pl-map 카드 디자인과 카카오맵 장소 링크를 그대로 사용 */
 function awayLaundryRow(l) {
@@ -60777,7 +60859,7 @@ function awayLaundryRow(l) {
 }
 function awayLaundrySectionHtml(items) {
   if (!items || !items.length) return "";
-  var html = '<div class="away-sec-title laundry">🧺 세탁소 · 코인세탁소·셀프빨래방<span>' + items.length + "곳</span></div>";
+  var html = '<div class="away-sec-title laundry">🧺 빨래방 · 코인빨래방·셀프빨래방<span>' + items.length + "곳</span></div>";
   html += items.map(awayLaundryRow).join("");
   html += '<div class="away-laundry-note">※ 거리는 경기장과의 직선거리이고, 영업시간·운영 여부는 바뀔 수 있으니 방문 전 카카오맵에서 확인하세요.</div>';
   return html;
@@ -60814,9 +60896,9 @@ function awayCard(g, q) {
   }
   var line = esc(g.regionLabel) + " · " + esc(g.venue.name) +
     '<span class="nw"> · 숙소 ' + g.stays.length + '</span>' +
+    (laundries.length ? '<span class="nw"> · 빨래방 ' + laundries.length + '</span>' : "") +
     '<span class="nw"> · 맛집 ' + g.foods.length + '</span>' +
     (sights.length ? '<span class="nw"> · 명소 ' + sights.length + '</span>' : "") +
-    (laundries.length ? '<span class="nw"> · 세탁소 ' + laundries.length + '</span>' : "") +
     (q ? '<span class="nw"> · 검색 일치 ' + hits + '곳</span>' : "");
   return '<div class="away-card' + (isOpen ? " open" : "") + '" data-id="' + g.id + '">' +
     awayFavBtnHtml(g) +
@@ -60838,11 +60920,13 @@ function awayCard(g, q) {
       '<div class="away-sec-title venue">경기장<span>주소·지도</span></div>' +
       '<div class="pl-item pl-venue"><div class="pl-top"><span class="pl-name">' + esc(g.venue.name) + '</span><span class="pl-side"><span class="pl-kind">경기장</span></span></div><div class="pl-meta">' + esc(g.venue.address) + '</div><div class="links">' + awayLinksHtml(g.venue.links) + "</div></div>" +
       (g.venueExtra ? '<div class="away-extra"><strong>함께 쓰는 구장 · 참고</strong><br>' + esc(g.venueExtra) + "</div>" : "") +
+      '<div class="kp-share-row"><button class="kp-copy-btn" type="button" onclick="kpCopyAwayLink(\'' + esc(g.id) + '\', event)" aria-label="' + esc(g.city) + ' 원정 가이드 링크 복사">🔗 이 도시 링크 복사</button><span class="kp-share-url">' + esc(kpAwaySharePath(g)) + "</span></div>" +
       awaySectionHtml("가족·선수단 숙소", "stay", g.stays, q, stayNaver, "네이버 지도 숙소 더 보기 ↗") +
+      awayLaundrySectionHtml(laundries) +
       awaySectionHtml("아이와 먹기 좋은 맛집", "food", g.foods, q, foodNaver, "네이버 지도 맛집 더 보기 ↗") +
       awaySectionHtml("경기 사이·끝나고 들르기 좋은 명소", "sight", sights, q) +
-      awayLaundrySectionHtml(laundries) +
       '<div class="away-tip"><strong>원정 꿀팁</strong>' + esc(g.tip) + "</div>" +
+      '<div class="away-src-line">출처: 카카오맵·구글맵 장소 검색 · 공개 대회 공지 · 확인일 2027-01-02 (빨래방 2027-01-01~02)</div>' +
     "</div>" +
   "</div>";
 }
@@ -60902,7 +60986,7 @@ function awayKpiGo(kind) {
     awayKpiScrollTo(document.querySelector("#panel-away .controls"));
     return;
   }
-  var cls = kind === "stay" ? "stay" : (kind === "food" ? "food" : (kind === "laundry" ? "laundry" : ""));
+  var cls = kind === "stay" ? "stay" : (kind === "food" ? "food" : (kind === "laundry" ? "laundry" : (kind === "sight" ? "sight" : "")));
   if (!cls) return;
   var first = document.querySelector("#awayGrid .away-card");
   if (!first) return;
@@ -61168,7 +61252,7 @@ function updateFilterUI() {
     if (!typeLabel && fk === "dorm") typeLabel = "기숙사·합숙";
   }
   var parts = [regionLabel, typeLabel].filter(Boolean);
-  if (feeConfirmedOnly) parts.push("회비 공개팀");
+  if (feeConfirmedOnly) parts.push("회비·지원 공개팀");
   sum.textContent = parts.length ? parts.join(" · ") : "지역·유형";
   badge.hidden = parts.length === 0;
   badge.textContent = String(parts.length);
@@ -61434,7 +61518,7 @@ const DAILY_NEWS = [
   "date": "2026-12-30",
   "cat": "제보",
   "title": "강원 고성 초등 스토브리그 (1.25~1.30)",
-  "detail": "강원 고성 초등 동계 스토브리그 — 2027.01.25~01.30 · 강원도 고성군 일원 · 초등 3·4·5·6학년(2027학년도 기준) · 주최측(@m_sports_kr) 제공 정보 · 문의 @m_sports_kr DM · 첫 건 무료 공익 소개",
+  "detail": "강원 고성 초등 동계 스토브리그 — 2027.01.25~01.30 · 강원도 고성군 일원 · 초등 3·4·5·6학년(2027학년도 기준) · 주최 측(@m_sports_kr) 제공 정보 · 문의 @m_sports_kr DM · 첫 건 무료 공익 소개",
   "go": {
    "schedId": "s-goseong-msports-stove"
   }
@@ -61443,7 +61527,7 @@ const DAILY_NEWS = [
   "date": "2026-12-30",
   "cat": "제보",
   "title": "천안시 전국유소년대회 (2.27~3.1)",
-  "detail": "제7회 천안시 전국유소년 축구대회 — 2027.02.27~03.01 (2박 3일) · 천안축구센터 · 6인제(선수반 제외) U6~U12 / 8인제(1·2종) U9·U10 · 팀당 300,000원 · 2027.02.05(금) 마감 · 주최측(@m_sports_kr) 제공 정보 · 문의 @m_sports_kr DM · 첫 건 무료 공익 소개",
+  "detail": "제7회 천안시 전국유소년 축구대회 — 2027.02.27~03.01 (2박 3일) · 천안축구센터 · 6인제(선수반 제외) U6~U12 / 8인제(1·2종) U9·U10 · 팀당 300,000원 · 2027.02.05(금) 마감 · 주최 측(@m_sports_kr) 제공 정보 · 문의 @m_sports_kr DM · 첫 건 무료 공익 소개",
   "go": {
    "schedId": "s-cheonan-msports-youth"
   }
@@ -61605,7 +61689,7 @@ function dailyCatClass(cat) {
   if (cat === "편성표") return "c-table";
   if (cat === "대회") return "c-tour";
   if (cat === "모집") return "c-recruit";
-  if (cat === "주최측 제보" || cat === "제보") return "c-report";
+  if (cat === "주최 측 제보" || cat === "제보") return "c-report";
   return "c-notice";
 }
 function dailyStampText() {
@@ -62281,6 +62365,7 @@ function homeRouteSearch(raw) {
   homeSearchRouting = true;
   if (currentTab !== target) setTab(target);
   else if (typeof pushGlobalSearchToActiveInput === "function") pushGlobalSearchToActiveInput();
+  try { if (typeof kpUpdateSearchJump === "function") kpUpdateSearchJump(q); } catch (eJ) {}
   return true;
 }
 function focusGlobalSearchEnd() {
@@ -62302,7 +62387,7 @@ function onHomeSearchInput(e) {
   var hsc = document.getElementById("homeSearchClear");
   if (hsc) hsc.hidden = !v.length;
   if (e && e.isComposing) return;
-  if (!v.trim()) { if (typeof kpDebounceCancel === "function") kpDebounceCancel("home"); homeSearchRouting = false; return; }
+  if (!v.trim()) { if (typeof kpDebounceCancel === "function") kpDebounceCancel("home"); homeSearchRouting = false; try { if (typeof kpHideSearchJump === "function") kpHideSearchJump(); } catch (eJ0) {} return; }
   homeSearchRouting = true;
   kpDebounced("home", function () {
     var el = document.getElementById("homeSearch");
@@ -62330,6 +62415,7 @@ function initHomeV1() {
       if (g) g.value = "";
       hsc.hidden = true;
       try { if (typeof syncGlobalSearchClear === "function") syncGlobalSearchClear(); } catch (e) {}
+      try { if (typeof kpHideSearchJump === "function") kpHideSearchJump(); } catch (eJ1) {}
       try { hs.focus(); } catch (e2) {}
     });
   }
@@ -62622,6 +62708,242 @@ try { document.addEventListener("keydown", function () { try { if (!KPH.busy) kp
     }
     try { kphSchedule(); } catch (e3) {}
   } catch (e4) {}
+})();
+
+/* ===== 2027-01-02 최종 검수: 공유 링크 복사 · 딥링크(?tab=&city=&q=) · 홈 통합검색 점프 · 탭 전환 검색 초기화 ===== */
+function kpBaseUrl() {
+  try { return String(location.href).replace(/[?#].*$/, ""); } catch (e) { return ""; }
+}
+function kpUrlPart(s) { return encodeURIComponent(String(s || "").trim()).replace(/%20/g, "+"); }
+function kpAwaySharePath(g) {
+  if (!g) return "";
+  return "?tab=away&city=" + String(g.city || "");
+}
+function kpAwayShareUrl(g) { return kpBaseUrl() + "?tab=away&city=" + kpUrlPart(g.city || ""); }
+function kpSchedSharePath(t) {
+  if (!t) return "";
+  return "?tab=sched&q=" + String(t.name || "");
+}
+function kpSchedShareUrl(t) { return kpBaseUrl() + "?tab=sched&q=" + kpUrlPart(t.name || ""); }
+var kpToastTimer = null;
+function kpToast(msg) {
+  var el = document.getElementById("kpToast");
+  if (!el) return;
+  el.textContent = msg || "복사됐어요!";
+  el.hidden = false;
+  try { if (kpToastTimer) clearTimeout(kpToastTimer); } catch (e) {}
+  kpToastTimer = setTimeout(function () { try { el.hidden = true; } catch (e2) {} }, 1900);
+}
+function kpCopyText(text) {
+  var t = String(text || "");
+  if (!t) return;
+  function ok() { kpToast("복사됐어요!"); }
+  function fail() { try { kpShowLinkSheet(t); } catch (eS) { kpToast("주소를 복사하지 못했어요 — 길게 눌러 복사해 주세요"); } }
+  function fallback() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var done = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (done) ok(); else fail();
+    } catch (e) { fail(); }
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(ok, fallback);
+    } else fallback();
+  } catch (e2) { fallback(); }
+}
+function kpCopyAwayLink(id, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  var g = null, i;
+  for (i = 0; i < AWAY_GUIDES.length; i++) if (AWAY_GUIDES[i].id === id) { g = AWAY_GUIDES[i]; break; }
+  if (!g) return;
+  kpCopyText(kpAwayShareUrl(g));
+}
+function kpCopySchedLink(id, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var t = null, i;
+  for (i = 0; i < SCHEDULE.length; i++) if (SCHEDULE[i].id === id) { t = SCHEDULE[i]; break; }
+  if (!t) return;
+  kpCopyText(kpSchedShareUrl(t));
+}
+
+function kpShowLinkSheet(url) {
+  var box = document.getElementById("kpLinkSheet");
+  var u = document.getElementById("kpLinkSheetUrl");
+  if (!box || !u) { kpToast("주소를 복사하지 못했어요 — 길게 눌러 복사해 주세요"); return; }
+  u.textContent = url;
+  box.hidden = false;
+  try {
+    var r = document.createRange(); r.selectNodeContents(u);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  } catch (e) {}
+}
+function kpHideLinkSheet() { var box = document.getElementById("kpLinkSheet"); if (box) box.hidden = true; }
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (t && t.closest && t.closest("#kpLinkSheetClose")) kpHideLinkSheet();
+});
+
+/* 홈 통합검색: 팀·일정·원정 도시를 한 번에 세어 상단 점프 바에 보여 준다 */
+var kpJumpRawQ = "";
+function kpSchedQueryMatches(q) {
+  var qq = String(q || "").trim().toLowerCase();
+  if (!qq) return [];
+  return SCHEDULE.filter(function (t) {
+    var hay = searchHayText([t.name, t.region, t.venue, t.address, t.venueNote, t.hosts, t.teams, t.note, t.date, (t.ages || []).join(" ")]);
+    return hay.indexOf(qq) !== -1;
+  });
+}
+function kpEnsureSchedAgeForQuery(q) {
+  var m = kpSchedQueryMatches(q);
+  if (!m.length) return m;
+  var tag = AGE_SCHED_TAGS[activeAge];
+  var has = m.some(function (t) { return !t.ages || !t.ages.length || t.ages.indexOf(tag) !== -1; });
+  if (!has) {
+    var map = { "U-12": "u12", "U-15": "u15", "U-18": "u18" };
+    for (var i = 0; i < m.length; i++) {
+      if (m[i].ages && m[i].ages.length) {
+        var need = map[m[i].ages[0]];
+        if (need) { try { setAge(need); } catch (e) {} }
+        break;
+      }
+    }
+  }
+  return m;
+}
+function kpSearchJumpCounts(q) {
+  var qq = String(q || "").trim().toLowerCase();
+  if (!qq) return null;
+  try {
+    var tc = U12_TEAMS.filter(function (t) { return matchTeam(t, qq); }).length +
+             TEAMS.filter(function (t) { return matchTeam(t, qq); }).length +
+             U18_TEAMS.filter(function (t) { return matchTeam(t, qq); }).length;
+    var sc = kpSchedQueryMatches(qq).length;
+    var ac = AWAY_GUIDES.filter(function (g) { return awayMatches(g, qq); }).length;
+    return { q: qq, teams: tc, sched: sc, away: ac };
+  } catch (e) { return null; }
+}
+function kpHideSearchJump() {
+  var bar = document.getElementById("kpSearchJump");
+  if (bar) { bar.hidden = true; bar.innerHTML = ""; }
+}
+function kpUpdateSearchJump(q) {
+  var bar = document.getElementById("kpSearchJump");
+  if (!bar) return;
+  var raw = String(q || "").trim();
+  var c = kpSearchJumpCounts(raw);
+  if (!raw || !c || (c.teams + c.sched + c.away) === 0) { kpHideSearchJump(); return; }
+  kpJumpRawQ = raw;
+  var btns = [];
+  if (c.teams > 0) btns.push('<button class="kp-jump-btn" type="button" data-kp-jump="teams">팀 ' + c.teams + '개</button>');
+  if (c.sched > 0) btns.push('<button class="kp-jump-btn" type="button" data-kp-jump="schedule">일정 ' + c.sched + '건</button>');
+  if (c.away > 0) btns.push('<button class="kp-jump-btn" type="button" data-kp-jump="away">원정 ' + c.away + '곳</button>');
+  bar.innerHTML = '<span class="kp-jump-label">‘' + esc(raw) + '’ 검색 결과 더 보기</span><span class="kp-jump-btns">' + btns.join("") + "</span>";
+  bar.hidden = false;
+}
+function kpOpenSearchTab(kind, q) {
+  q = String(q || "").trim();
+  if (!q) return;
+  var g = document.getElementById("globalSearch");
+  if (g && g.value !== q) g.value = q;
+  if (kind === "schedule") {
+    kpEnsureSchedAgeForQuery(q);
+    activeSchedFilter = "all"; activeSchedType = "all"; activeSchedMonth = "all";
+    try { renderSchedTypeChips(); renderSchedChips(); renderSchedMonthChips(); } catch (e1) {}
+    if (currentTab !== "schedule") setTab("schedule");
+    var inp = document.getElementById("schedSearch");
+    if (inp && inp.value !== q) inp.value = q;
+    try { syncGlobalSearchClear(); } catch (e2) {}
+    renderSchedule();
+    try { window.scrollTo(0, 0); } catch (e3) {}
+    return;
+  }
+  if (kind === "away") {
+    var hits = AWAY_GUIDES.filter(function (gg) { return awayMatches(gg, q.toLowerCase()); });
+    if (hits.length === 1) { try { goAwayGuide(hits[0].id); } catch (e4) {} return; }
+    if (currentTab !== "away") setTab("away");
+    var inpA = document.getElementById("awaySearch");
+    if (inpA && inpA.value !== q) inpA.value = q;
+    try { syncGlobalSearchClear(); } catch (e5) {}
+    renderAway();
+    try { window.scrollTo(0, 0); } catch (e6) {}
+    return;
+  }
+  if (currentTab !== "teams") setTab("teams");
+  var tid = globalSearchTargetId();
+  var inp2 = document.getElementById(tid);
+  if (inp2 && inp2.value !== q) inp2.value = q;
+  try { syncGlobalSearchClear(); } catch (e7) {}
+  try { runSearchFor(tid); } catch (e8) {}
+  try { window.scrollTo(0, 0); } catch (e9) {}
+}
+function kpClearSearchOnTabSwitch() {
+  var ids = ["globalSearch", "homeSearch", "u12Search", "search", "u18Search", "schedSearch", "rankSearch", "awaySearch"];
+  for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el) el.value = ""; }
+  ["globalSearchClear", "homeSearchClear", "u12SearchClear", "searchClear", "u18SearchClear", "schedSearchClear", "rankSearchClear", "awaySearchClear"].forEach(function (id) { var c = document.getElementById(id); if (c) c.hidden = true; });
+  try { homeSearchRouting = false; } catch (e) {}
+  kpHideSearchJump();
+  kpJumpRawQ = "";
+}
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  var b = t && t.closest ? t.closest("[data-kp-jump]") : null;
+  if (!b) return;
+  var kind = b.getAttribute("data-kp-jump");
+  var hs = document.getElementById("homeSearch");
+  var gs = document.getElementById("globalSearch");
+  var q = (hs && hs.value.trim()) || (gs && gs.value.trim()) || kpJumpRawQ;
+  kpOpenSearchTab(kind, q);
+});
+
+/* 딥링크: ?tab=away&city=진주 · ?tab=sched&q=진주성 · ?tab=teams&q=강릉 · &age=u15 */
+(function initKpDeepLink() {
+  try {
+    var sp = null;
+    try { sp = new URLSearchParams(location.search || ""); } catch (e0) { sp = null; }
+    if (!sp) return;
+    var tabRaw = sp.get("tab"); var city = sp.get("city"); var q = sp.get("q"); var age = sp.get("age");
+    var aliases = { sched: "schedule", schedule: "schedule", away: "away", rank: "rank", teams: "teams", fees: "fees", recruit: "recruit", channel: "channel", home: "home" };
+    if (age && AGE_KEYS.indexOf(age) !== -1) { try { setAge(age); } catch (eA) {} }
+    var tab = aliases[String(tabRaw || "").toLowerCase()] || "";
+    if (city) tab = "away";
+    if (!tab && q) { try { if (typeof homeRouteSearch === "function" && homeRouteSearch(String(q).trim())) return; } catch (eH) {} }
+    if (tab && tab !== currentTab) { try { setTab(tab); } catch (eT) {} }
+    else if (tab) { try { window.scrollTo(0, 0); } catch (eS) {} }
+    if (city) {
+      var key = String(city).trim();
+      var g = null, i;
+      for (i = 0; i < AWAY_GUIDES.length; i++) {
+        var gg = AWAY_GUIDES[i];
+        if (gg.id === key || gg.city === key || gg.regionLabel === key || gg.id === "away-" + key || String(gg.city).replace(/\s+/g, "") === key.replace(/\s+/g, "")) { g = gg; break; }
+      }
+      if (!g) { for (i = 0; i < AWAY_GUIDES.length; i++) { if (String(AWAY_GUIDES[i].city).indexOf(key) !== -1) { g = AWAY_GUIDES[i]; break; } } }
+      if (g) { try { goAwayGuide(g.id); } catch (eG) {} }
+      return;
+    }
+    if (q) {
+      var qv = String(q).trim();
+      if (!qv) return;
+      if (tab === "schedule") {
+        kpEnsureSchedAgeForQuery(qv);
+        activeSchedFilter = "all"; activeSchedType = "all"; activeSchedMonth = "all";
+        try { renderSchedTypeChips(); renderSchedChips(); renderSchedMonthChips(); } catch (eSC) {}
+        var gsv = document.getElementById("globalSearch"); if (gsv) gsv.value = qv;
+        try { syncGlobalSearchClear(); } catch (eSC2) {}
+        var si = document.getElementById("schedSearch"); if (si) si.value = qv;
+        try { renderSchedule(); } catch (eRS) {}
+        try { window.scrollTo(0, 0); } catch (eST) {}
+      } else {
+        var gs2 = document.getElementById("globalSearch"); if (gs2) gs2.value = qv;
+        try { syncGlobalSearch(); } catch (eQ) {}
+        try { window.scrollTo(0, 0); } catch (eQ2) {}
+      }
+    }
+  } catch (e) {}
 })();
 
 </script>
