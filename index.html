@@ -2150,6 +2150,32 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 .ls-ref > .ls-block { padding: 0 12px 12px; margin: 0; }
 #leagueViewRank.rankcat-tour > #leagueStandingsWrap { display: none !important; }
 
+/* ===== 2027-01-02 (12:59): 권역편성표 카드 슬림 컴팩트 ===== */
+.sl-wrap { margin: 2px 0 8px; }
+.sl-sum { padding: 8px 12px 9px; }
+.sl-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.sl-eyebrow { padding: 1px 7px 2px; font-size: 10.5px; line-height: 1.35; }
+.sl-title { margin-top: 4px; font-size: 15.5px; line-height: 1.3; }
+.sl-meta { margin-top: 2px; font-size: 12.5px; line-height: 1.4; }
+.sl-sum .sl-cta { min-height: 28px; padding: 3px 10px 4px; font-size: 12px; flex: 0 0 auto; }
+.sl-sum .sl-cta-row { display: none; }
+.sl-btn { display: inline-flex; align-items: center; gap: 2px; min-height: 28px; padding: 3px 10px 4px; border: 1px solid var(--cta-line); border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink); font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.sl-card[open] .sl-btn { background: var(--cta-open-bg); border-color: var(--cta-open-line); color: var(--cta-open-ink); }
+.sl-btn .sl-cta-open { display: none; }
+.sl-card[open] .sl-btn .sl-cta-closed { display: none; }
+.sl-card[open] .sl-btn .sl-cta-open { display: inline; }
+.sl-btn .sl-chev { font-size: 11px; line-height: 1; transition: transform 160ms ease-out; }
+.sl-card[open] > .sl-sum .sl-btn .sl-chev { transform: rotate(180deg); }
+/* ===== 2027-01-02 (13:00): 원정 가이드 상단 4박스 — 납작 1줄(4칸) ===== */
+.stats.stats-kpi-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.stats-kpi-wrap .stat { padding: 7px 4px 8px; border-radius: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.kpi-mini-k { font-size: 11.5px; font-weight: 700; line-height: 1.25; color: var(--muted); white-space: nowrap; }
+.kpi-mini-v { font-size: 17px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+.kpi-mini-v span { margin-left: 1px; font-size: 11px; font-weight: 700; letter-spacing: 0; color: var(--faint); }
+
+/* 2027-01-02 (12:59): 일정 검색 중엔 검색과 무관한 상단 요약·칩을 접어 결과를 검색창 바로 아래로 */
+#panel-schedule.searching .stats, #panel-schedule.searching #schedMultiNote, #panel-schedule.searching #schedTypeChips, #panel-schedule.searching #schedChips, #panel-schedule.searching #schedMonthChips, #panel-schedule.searching #schedChipHint { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -2698,20 +2724,20 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
     </div>
     <div class="stats stats-kpi stats-kpi-wrap">
       <button class="stat stat-go" type="button" data-away-kpi="stay" onclick="awayKpiGo('stay')" aria-label="숙소 184곳 — 첫 도시 카드를 펼치고 숙소로 이동">
-        <div class="stat-num">184<span>곳</span></div>
-        <div class="stat-label">가족·선수단 숙소</div>
+        <span class="kpi-mini-k">숙소</span>
+        <span class="kpi-mini-v">184<span>곳</span></span>
       </button>
       <button class="stat stat-go" type="button" data-away-kpi="laundry" onclick="awayKpiGo('laundry')" aria-label="빨래방 64곳 — 첫 도시 카드를 펼치고 빨래방으로 이동">
-        <div class="stat-num">64<span>곳</span></div>
-        <div class="stat-label">🧺 빨래방 · 코인빨래방·셀프빨래방</div>
+        <span class="kpi-mini-k">🧺 빨래방</span>
+        <span class="kpi-mini-v">64<span>곳</span></span>
       </button>
       <button class="stat stat-go" type="button" data-away-kpi="food" onclick="awayKpiGo('food')" aria-label="맛집 183곳 — 첫 도시 카드를 펼치고 맛집으로 이동">
-        <div class="stat-num">183<span>곳</span></div>
-        <div class="stat-label">맛집 · 아이와 먹기 좋은</div>
+        <span class="kpi-mini-k">맛집</span>
+        <span class="kpi-mini-v">183<span>곳</span></span>
       </button>
       <button class="stat stat-go" type="button" data-away-kpi="sight" onclick="awayKpiGo('sight')" aria-label="명소 62곳 — 첫 도시 카드를 펼치고 명소로 이동">
-        <div class="stat-num">62<span>곳</span></div>
-        <div class="stat-label">명소 · 가볼 만한 곳</div>
+        <span class="kpi-mini-k">명소</span>
+        <span class="kpi-mini-v">62<span>곳</span></span>
       </button>
     </div>
     <div class="controls">
@@ -4030,11 +4056,11 @@ const TEAMS = [
     "champ": true,
     "hasFeeInfo": false,
     "feePublic": false,
-    "dormKnown": true,
+    "dormKnown": false,
     "summaryResult": "서울시협회장기 우승 · 왕중왕전 64강",
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
-    "dorm": "기숙사 운영 (보인고 인성관 기숙사 사용 · 커뮤니티 참고)",
+    "dorm": "미확인 (2026 서울시교육청 기숙사 명단에 보인고만 등록 · 보인중 미확인)",
     "school": "보인중학교 · 서울 송파구 오금로49길 18(오금동)",
     "ground": "미확인",
     "detailResult": "제45회 서울특별시축구협회장기 중등부 우승(결승 목동중 1-0, MVP 이호연·최다득점 남성찬). 2026 서울 4권역 7승2무1패 승점 23으로 2위 → 왕중왕전 64강 울산HD U15에 패.",
@@ -7638,7 +7664,7 @@ const TEAMS = [
     "summaryResult": "2026 K리그 U14 3조 · 2026 K리그 U15 6조",
     "feeShort": "비공개 (제보 필요)",
     "feeMuted": true,
-    "dorm": "합숙 25만원 / 비합숙 15만원 (프로유스 U15 표) · 2026년 U15 합숙 9명 운영 → 2027년 폐지 방침(안산시의회 2026-10)",
+    "dorm": "합숙 25만원 / 비합숙 15만원 (참고 표) · 2026년 합숙 9명 운영 → 2027년 합숙소(숙소)만 폐지 방침 (팀 운영 유지 · 안산시의회 회의록 2026-10-16)",
     "school": "경기 · 상세 주소 미확인",
     "ground": "미확인",
     "detailResult": "2026 K리그 U14 챔피언십(8.8~8.20 천안) 3조 출전. 2026 K리그 U15 챔피언십(8.8~8.20 천안) 6조 출전. 출처: https://soccer.all-lab.kr/entry/2026-K-League-U14-Championship-Match-Schedule · https://soccer.all-lab.kr/entry/2026-K-League-U15-Championship-Bracket",
@@ -50183,10 +50209,10 @@ function klJuniorCardHtml() {
   const split = regs.map(function (r) { return r.key + " " + r.teams.length; }).join(" · ");
   return '<details class="sl-card">' +
     '<summary class="sl-sum">' +
-      '<span class="sl-eyebrow">공개 편성 정보 · 2026.12.17</span>' +
-      '<span class="sl-title">2027 중등 K리그주니어 <span class="sl-brk">권역 편성표</span> (U-15 · 28팀)</span>' +
-      '<span class="sl-meta">U-15 중등 · A·B·C권역 ' + regs.length + "개 권역 " + total + '팀 <span class="sl-nowrap">(' + esc(split) + ')</span></span>' +
-      '<span class="sl-cta-row"><span class="sl-cta"><span class="sl-cta-closed">권역별 명단 보기</span><span class="sl-cta-open">명단 접기</span><span class="sl-chev" aria-hidden="true">▾</span></span></span>' +
+      '<span class="sl-top"><span class="sl-eyebrow">공개 편성 정보 · 2026.12.17</span>' +
+      '<span class="sl-btn"><span class="sl-cta-closed">권역별 명단 보기</span><span class="sl-cta-open">명단 접기</span><span class="sl-chev" aria-hidden="true">▾</span></span></span>' +
+      '<span class="sl-title">2027 중등 K리그주니어 <span class="sl-brk">권역 편성표</span></span>' +
+      '<span class="sl-meta">U-15 중등 · 28팀 · ' + regs.length + "개 권역 <span class=\"sl-nowrap\">(" + esc(split) + ')</span></span>' +
     "</summary>" +
     '<div class="sl-body">' +
       regs.map(klJuniorRegionHtml).join("") +
@@ -50202,10 +50228,10 @@ function klJuniorU18CardHtml() {
   const split = regs.map(function (r) { return r.key + " " + r.teams.length; }).join(" · ");
   return '<details class="sl-card">' +
     '<summary class="sl-sum">' +
-      '<span class="sl-eyebrow">공개 편성 정보 · 2026.12.31</span>' +
-      '<span class="sl-title">2027 고등 K리그주니어 <span class="sl-brk">권역 편성표</span> (U-18 · 28팀)</span>' +
-      '<span class="sl-meta">U-18 고등 · A·B·C권역 ' + regs.length + "개 권역 " + total + '팀 <span class="sl-nowrap">(' + esc(split) + ')</span></span>' +
-      '<span class="sl-cta-row"><span class="sl-cta"><span class="sl-cta-closed">권역별 명단 보기</span><span class="sl-cta-open">명단 접기</span><span class="sl-chev" aria-hidden="true">▾</span></span></span>' +
+      '<span class="sl-top"><span class="sl-eyebrow">공개 편성 정보 · 2026.12.31</span>' +
+      '<span class="sl-btn"><span class="sl-cta-closed">권역별 명단 보기</span><span class="sl-cta-open">명단 접기</span><span class="sl-chev" aria-hidden="true">▾</span></span></span>' +
+      '<span class="sl-title">2027 고등 K리그주니어 <span class="sl-brk">권역 편성표</span></span>' +
+      '<span class="sl-meta">U-18 고등 · 28팀 · ' + regs.length + "개 권역 <span class=\"sl-nowrap\">(" + esc(split) + ')</span></span>' +
     "</summary>" +
     '<div class="sl-body">' +
       regs.map(klJuniorRegionHtml).join("") +
@@ -50249,10 +50275,10 @@ function seoulLeagueCardHtml(data, opt) {
   const st = seoulLeagueTotals(data);
   return '<details class="sl-card">' +
     '<summary class="sl-sum">' +
-      '<span class="sl-eyebrow">' + esc(opt.eyebrow) + '</span>' +
+      '<span class="sl-top"><span class="sl-eyebrow">' + esc(opt.eyebrow) + '</span>' +
+      '<span class="sl-btn"><span class="sl-cta-closed">권역별 명단 보기</span><span class="sl-cta-open">명단 접기</span><span class="sl-chev" aria-hidden="true">▾</span></span></span>' +
       '<span class="sl-title">' + opt.title + '</span>' +
       '<span class="sl-meta">' + esc(opt.metaPrefix) + ' · ' + st.regions + "개 권역 " + st.teams + "팀 (학교 " + st.school + " · 클럽 " + st.club + ')<span class="sl-nowrap"> · 홈경기 ' + st.home + "팀</span></span>" +
-      '<span class="sl-cta-row"><span class="sl-cta"><span class="sl-cta-closed">권역별 명단 보기</span><span class="sl-cta-open">명단 접기</span><span class="sl-chev" aria-hidden="true">▾</span></span></span>' +
     "</summary>" +
     '<div class="sl-body">' +
       data.regions.map(seoulLeagueRegionHtml).join("") +
@@ -50607,6 +50633,7 @@ function renderSchedule() {
   if (typeof applySchedTypeVisibility === "function") applySchedTypeVisibility();
   const q = String(document.getElementById("schedSearch").value || "").trim().toLowerCase();
   const searching = q.length > 0;
+  try { var sp = document.getElementById("panel-schedule"); if (sp) sp.classList.toggle("searching", searching); } catch (eSP) {}
   /* 선택한 월에 유형·상태 결과가 0건이면 자동으로 '전체' 월로 (검색 중엔 월 필터를 쓰지 않는다) */
   if (!searching && typeof schedReconcileMonth === "function") schedReconcileMonth();
   if (typeof renderSchedMonthChips === "function") renderSchedMonthChips();
