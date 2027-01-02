@@ -19,13 +19,13 @@
 <meta property="og:url" content="https://kickpick.kr/">
 <link rel="canonical" href="https://kickpick.kr/">
 <!-- 2026-12-27 공식 인스타그램 보강: U-12 +14 · U-15 +6 · U-18 +8 = 28팀 -->
-<meta property="og:image" content="https://kickpick.kr/og-image.png">
+<meta property="og:image" content="https://kickpick.kr/og-image.png?v=20270102_v2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="킥픽 — 전국 유소년 축구 팀·회비·2027 대회 일정 | KICKPICK">
 <meta name="twitter:description" content="전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 78건, 32개 도시 원정 숙소·맛집·교통까지 한곳에서 무료로 확인하세요.">
-<meta name="twitter:image" content="https://kickpick.kr/og-image.png">
+<meta name="twitter:image" content="https://kickpick.kr/og-image.png?v=20270102_v2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"킥픽","alternateName":"KICKPICK","url":"https://kickpick.kr/","description":"전국 유소년 축구 1,075팀의 지역·회비·감독·기숙사와 2027 대회 일정 78건, 32개 도시 원정 숙소·맛집·교통까지 한곳에서 무료로 확인하세요.","inLanguage":"ko-KR"}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2119,6 +2119,37 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 .q-sub-split { white-space: normal; }
 .q-sub-split .qs-t { white-space: nowrap; }
 
+/* 2027-01-02: 유튜브·채널 연령 배지 */
+.ch-age-tag { display: inline-block; margin-right: 5px; padding: 1px 7px 2px; border-radius: 999px; background: var(--em-tint); border: 1px solid var(--em-line); color: var(--em-dark); font-size: 11px; font-weight: 800; line-height: 1.4; vertical-align: 1px; }
+
+/* ===== 2027-01-02 (12:32): 홈 검색 결과 최상단 패널 ===== */
+.kp-home-results { margin: 4px 2px 10px; padding: 10px 10px 10px; border: 1px solid var(--em-line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow-sm); }
+.kp-home-results[hidden] { display: none; }
+.kp-hr-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 2px 6px; }
+.kp-hr-q { font-size: 14px; font-weight: 800; color: var(--em-dark); }
+.kp-hr-sum { font-size: 12px; font-weight: 600; color: var(--muted); }
+.kp-hr-empty { padding: 10px 4px 6px; font-size: 13px; color: var(--muted); }
+.kp-hr-list { display: flex; flex-direction: column; gap: 4px; }
+.kp-hr-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 7px 8px; border: 1px solid var(--line-soft); border-radius: 10px; background: #FFFDF8; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+.kp-hr-row:active { transform: scale(0.99); background: var(--em-tint); }
+.kp-hr-k { flex: 0 0 auto; padding: 2px 6px; border-radius: 6px; background: var(--em-tint); color: var(--em-dark); font-size: 11px; font-weight: 800; white-space: nowrap; }
+.kp-hr-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.kp-hr-t { font-size: 13.5px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.kp-hr-s { font-size: 11.5px; color: var(--faint); line-height: 1.35; overflow-wrap: anywhere; }
+.kp-hr-go { flex: 0 0 auto; color: var(--muted); font-size: 16px; font-weight: 800; }
+.kp-hr-jumps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+/* 원정 가이드 검색 중엔 상단 준비물·요약 박스를 접어 결과를 먼저 */
+#panel-away.searching .wc-card, #panel-away.searching .stats-kpi-wrap { display: none; }
+/* ===== 2027-01-02 (12:32): 2026 리그 순위표 — 아래쪽 1줄 참고 배너(접힘) ===== */
+.ls-ref { margin: 16px 0 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--fill-2); }
+.ls-ref > summary { list-style: none; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 10px 13px; cursor: pointer; font-size: 13.5px; font-weight: 800; line-height: 1.35; color: var(--em-dark); }
+.ls-ref > summary::-webkit-details-marker { display: none; }
+.ls-ref-sum .ls-ref-s { font-weight: 600; color: var(--muted); font-size: 12.5px; }
+.ls-ref-sum .ls-ref-chev { margin-left: auto; flex: 0 0 auto; color: var(--muted); transition: transform 160ms ease-out; }
+.ls-ref[open] > summary .ls-ref-chev { transform: rotate(180deg); }
+.ls-ref > .ls-block { padding: 0 12px 12px; margin: 0; }
+#leagueViewRank.rankcat-tour > #leagueStandingsWrap { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -2165,19 +2196,20 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
   <section id="panel-home" class="panel">
     <div class="home-search" role="search">
       <div class="search-wrap" id="homeSearchWrap">
-        <input id="homeSearch" class="search" type="search" placeholder="팀·지역·대회 검색 (예: 금강대기)" aria-label="킥픽 통합 검색" autocomplete="off" enterkeyhint="search">
+        <input id="homeSearch" class="search" type="search" placeholder="팀·지역·대회 검색 (예: 화랑대기)" aria-label="킥픽 통합 검색" autocomplete="off" enterkeyhint="search">
         <button class="search-clear" type="button" id="homeSearchClear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
     </div>
+    <div class="kp-home-results" id="homeResults" hidden aria-live="polite"></div>
 
     <div class="quick-actions" role="navigation" aria-label="빠른 메뉴">
       <button class="quick-card" type="button" data-quick="schedule" onclick="quickGo('schedule')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
-        <span class="q-txt"><span class="q-title">리그·대회일정</span><span class="q-sub" id="quickScheduleSub">78개 대회 · 일정 확정 29</span></span>
+        <span class="q-txt"><span class="q-title">2027 일정·대회</span><span class="q-sub" id="quickScheduleSub">78개 대회 · 일정 확정 29</span></span>
       </button>
       <button class="quick-card" type="button" data-quick="away" onclick="quickGo('away')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8"/><path d="M3 14h18v4"/><path d="M21 18v-5a3 3 0 0 0-3-3h-7v4"/><circle cx="7.5" cy="11.5" r="1.8"/></svg></span>
-        <span class="q-txt"><span class="q-title">원정 숙소·맛집</span><span class="q-sub q-sub-split"><span class="qs-t">32도시</span> <span class="qs-t">숙소 184</span> <span class="qs-t">· 맛집 183</span> <span class="qs-t">· 명소 62</span></span></span>
+        <span class="q-txt"><span class="q-title">원정 가이드</span><span class="q-sub">32도시 · 숙소·빨래방</span></span>
       </button>
       <button class="quick-card" type="button" data-quick="teams" onclick="quickGo('teams')">
         <span class="q-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3B1219" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
@@ -2255,7 +2287,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <p class="search-note" id="u12SearchNote" hidden></p>
       <div class="example-wrap" id="u12Example"></div>
       <div class="list-meta">
-        <span id="u12CountText">U-12 510개 팀 · 지역순 10개씩</span>
+        <span id="u12CountText">초등 510개 팀 · 지역순 10개씩</span>
         <span>개인 연락처 제외 · 공개 확인 자료만</span>
       <details class="criteria-details" id="criteriaDetails">
         <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
@@ -2302,7 +2334,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <p class="search-note" id="u15SearchNote" hidden></p>
       <div class="example-wrap" id="u15Example"></div>
       <div class="list-meta">
-        <span id="countText">U-15 343개 팀 · 지역순 10개씩</span>
+        <span id="countText">중등 343개 팀 · 지역순 10개씩</span>
         <span>공개 확인 + 참고치 구분</span>
       </div>
       <div class="grid" id="grid"></div>
@@ -2340,7 +2372,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <p class="search-note" id="u18SearchNote" hidden></p>
       <div class="example-wrap" id="u18Example"></div>
       <div class="list-meta">
-        <span id="u18CountText">U-18 222개 팀 · 지역순 10개씩</span>
+        <span id="u18CountText">고등 222개 팀 · 지역순 10개씩</span>
         <span>개인 연락처 제외 · 공개 확인 자료만</span>
       </div>
       <div class="grid" id="u18Grid"></div>
@@ -2382,14 +2414,14 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       <p>공개 확인된 팀부터 차곡차곡 모으는 중 — 공식 공시·공개 공고와 커뮤니티 참고를 구분한 회비·기숙사 정보</p>
     </div>
     <div class="fee-honest" id="feeHonest">
-      <p class="fee-honest-lead">공개 확인된 팀부터 차곡차곡 모으는 중 · 우리 팀 정보 DM 제보하면 무료 반영!</p>
-      <p class="fee-honest-num">전체 1,075팀 중 <b>공식 월 회비 숫자 공개 4곳</b>(U-12 2 · U-15 2 · U-18 0) · <b>회비·지원 안내 공개 12곳</b>(U-12 9 · U-15 3 · U-18 0) · 커뮤니티 참고(U-15 66 · U-18 88) · 나머지는 비공개(수집 중)예요.</p>
-      <p class="fee-honest-note">팀·클럽 탭의 <b>회비·지원 공개팀</b> 필터도 같은 기준이에요 — U-12 9 · U-15 3 · U-18 0. U-15 '공식 공시·공개 공고' 카드 4건에는 팀 허브 밖 공개 공고 2건(평택시티즌FC·골클럽)이 함께 들어 있어요.</p>
+      <p class="fee-honest-lead">공개 확인된 팀부터 모으는 중 · 우리 팀 정보 DM 제보하면 무료 반영!</p>
+      <p class="fee-honest-num"><b>공식 월 회비 공개 4곳</b> — 초등 2곳 · 중등 2곳 · 고등 0곳<br><b>회비·지원 안내 공개 12곳</b> — 초등 9곳 · 중등 3곳 · 고등 0곳<br>커뮤니티 참고 — 중등 66곳 · 고등 88곳 · 나머지는 비공개(수집 중)</p>
+      <p class="fee-honest-note">팀·클럽 탭의 <b>회비·지원 공개팀</b> 필터도 같은 기준(초등 9곳 · 중등 3곳 · 고등 0곳)이에요.</p>
     </div>
     <details class="criteria-details fee-criteria" id="feeCriteriaDetails">
       <summary><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</summary>
       <div class="criteria-body">
-        <p class="criteria-text">지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준. 집계 기준은 팀·클럽 탭과 같아요 — <b>회비 공개</b>(공식 월 회비 숫자)는 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(U-12 2곳 · U-15 2곳 · U-18 0곳), <b>커뮤니티 참고</b>는 익명 제보·캡처·표 참고치가 있는 팀(U-15 66곳 · U-18 88곳)이고, 맨 위 <b>공식 공시·공개 공고</b> 카드는 공개 공고 원문 4건(그중 2건은 팀·클럽 목록에 없는 팀), 아래 <b>프로유스구단</b>·<b>일반 중학교·클럽</b> 목록은 학부모 커뮤니티 참고 행 수입니다.</p>
+        <p class="criteria-text">지역별 팀 회비를 공식 공시·공개 공고와 커뮤니티 참고 라벨로 구분해 보여 드립니다. 단위는 월 기준. 집계 기준은 팀·클럽 탭과 같아요 — <b>회비 공개</b>(공식 월 회비 숫자)는 공시·공개 공고·보도로 월 회비 숫자가 확인된 팀(초등 2곳 · 중등 2곳 · 고등 0곳), <b>커뮤니티 참고</b>는 익명 제보·캡처·표 참고치가 있는 팀(중등 66곳 · 고등 88곳)이고, 맨 위 <b>공식 공시·공개 공고</b> 카드는 공개 공고 원문 4건(그중 2건은 팀·클럽 목록에 없는 팀), 아래 <b>프로유스구단</b>·<b>일반 중학교·클럽</b> 목록은 학부모 커뮤니티 참고 행 수입니다.</p>
         <p class="criteria-text">커뮤니티 참고는 <b>실제 변동 가능 · 공식 확인 필요</b>. 공식 공시(백마중 xlsx)·공개 공고(관악FC 축고)와 섞어 읽지 마세요.</p>
         <p class="criteria-text">U-18 고등은 학교 공시·구단 공고로 <b>공개된 월 회비 숫자가 확인된 팀이 아직 없어(공식 공개 0곳)</b>, 팀 카드의 월 회비는 모두 '비공개 (제보 필요)'예요. 대신 아래 <b>커뮤니티 참고</b> 목록에 <b>88곳</b>(프로유스 18곳의 '월 회비 무료' 포함)이 있어요. 팀 카드의 '커뮤니티 참고' 항목과 같은 참고치이며, 공식 공시 숫자와 섞어 읽지 마세요.</p>
       </div>
@@ -2564,26 +2596,9 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
   <section id="panel-rank" class="panel" hidden>
     <div id="leagueViewRank" class="subview">
       <div class="chips rank-cat-chips" id="rankCatChips" role="group" aria-label="리그·대회 순위 카테고리 전환"></div>
-      <div id="leagueStandingsBlock" class="ls-block">
-        <div class="section-head ls-head">
-          <h2>2026 지역별 리그 최종 순위</h2>
-          <p>K리그 주니어(전국 프로유스)·조인KFA 권역 리그의 <b>초·중·고 전체 26개 순위표</b>(연령별 합산 — U-12 4 · U-15 12 · U-18 10)를 공식 출처에서 확인한 그대로 모았어요. 지금 선택한 연령의 순위표만 보여 드리고, 카드를 누르면 전체 순위표가 펼쳐집니다.</p>
-        </div>
-        <p class="ls-notice" id="lsU12Notice" hidden>조인KFA 공식 순위표는 비공개(순위 표시 제한) · 공개 보도로 확인된 4건만 수록</p>
-        <div class="controls">
-          <div class="chips" id="lsChips" role="group" aria-label="지역·구분 필터"></div>
-          <p class="chip-hint" id="lsChipHint">지역·구분을 누르면 그 권역만 보기 · 다시 누르면 전체</p>
-        </div>
-        <div class="list-meta">
-          <span id="lsCount">순위표 표시 중</span>
-          <span>2026 시즌 최종 · 공식 순위표 기준 (2026-12-30 확인)</span>
-        </div>
-        <div class="grid" id="lsGrid"></div>
-        <div class="ls-sep" aria-hidden="true"></div>
-      </div>
       <div class="controls">
         <div class="search-wrap">
-          <input id="rankSearch" class="search" type="search" placeholder="대회명·팀·지역 검색 (예: 금강대기)" aria-label="리그·대회순위 검색" autocomplete="off" enterkeyhint="search">
+          <input id="rankSearch" class="search" type="search" placeholder="대회명·팀·지역 검색 (예: 화랑대기)" aria-label="리그·대회순위 검색" autocomplete="off" enterkeyhint="search">
           <button class="search-clear" type="button" id="rankSearchClear" aria-label="리그·대회순위 검색어 지우기" hidden>✕</button>
         </div>
       </div>
@@ -2594,7 +2609,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
         </div>
       <div class="age-empty-card">
         <div class="age-empty-title">U-18 고등 주요 대회(컵대회) 순위는 다음 단계 준비 중이에요</div>
-        <p class="age-empty-desc">U-18은 위 <b>2026 지역별 리그 최종 순위</b>에서 K리그 주니어·조인KFA 권역 리그 <b>최종 순위표 10개</b>를 바로 볼 수 있어요. U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비·기숙사</b> 탭, 대회 일정은 <b>리그·대회일정</b> 탭에서 확인하세요.</p>
+        <p class="age-empty-desc">U-18은 아래 <b>2026 리그 순위표</b>에서 K리그 주니어·조인KFA 권역 리그 <b>최종 순위표 10개</b>를 바로 볼 수 있어요. U-18 <b>팀·클럽 222곳</b>과 <b>회비 참고치</b>는 <b>팀·클럽</b>·<b>회비·기숙사</b> 탭, 대회 일정은 <b>리그·대회일정</b> 탭에서 확인하세요.</p>
         <div class="age-empty-actions">
           <button class="age-empty-btn" type="button" onclick="setTab('teams')">U-18 팀·클럽 보기</button>
           <button class="age-empty-btn sub" type="button" onclick="setTab('schedule')">U-18 리그·대회일정 보기</button>
@@ -2625,6 +2640,27 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
         </div>
         <div class="grid" id="tourGrid"></div>
       </div>
+
+      <details class="ls-ref" id="leagueStandingsWrap">
+        <summary class="ls-ref-sum"><span aria-hidden="true">📊</span><span class="ls-ref-t">2026 리그 순위표</span><span class="ls-ref-s">(작년 참고 기록 · 전체 보기 →)</span><span class="ls-ref-chev" aria-hidden="true">▾</span></summary>
+      <div id="leagueStandingsBlock" class="ls-block">
+        <div class="section-head ls-head">
+          <h2>2026 지역별 리그 최종 순위</h2>
+          <p>K리그 주니어(전국 프로유스)·조인KFA 권역 리그의 <b>초·중·고 전체 26개 순위표</b>(연령별 합산 — 초등 4개 · 중등 12개 · 고등 10개)를 공식 출처에서 확인한 그대로 모았어요. 지금 선택한 연령의 순위표만 보여 드리고, 카드를 누르면 전체 순위표가 펼쳐집니다.</p>
+        </div>
+        <p class="ls-notice" id="lsU12Notice" hidden>조인KFA 공식 순위표는 비공개(순위 표시 제한) · 공개 보도로 확인된 4건만 수록</p>
+        <div class="controls">
+          <div class="chips" id="lsChips" role="group" aria-label="지역·구분 필터"></div>
+          <p class="chip-hint" id="lsChipHint">지역·구분을 누르면 그 권역만 보기 · 다시 누르면 전체</p>
+        </div>
+        <div class="list-meta">
+          <span id="lsCount">순위표 표시 중</span>
+          <span>2026 시즌 최종 · 공식 순위표 기준 (2026-12-30 확인)</span>
+        </div>
+        <div class="grid" id="lsGrid"></div>
+        <div class="ls-sep" aria-hidden="true"></div>
+      </div>
+      </details>
 
       <details class="more-details guide-details">
         <summary><span class="md-ttl"><svg class="info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.6"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg>정보 출처</span><span class="md-chev" aria-hidden="true">▾</span></summary>
@@ -2798,7 +2834,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
       </div>
     <div class="list-meta">
       <span id="channelCountText">10건 표시 중</span>
-      <span>공개 확인 자료만 · 연령 스위치에 맞춰 표시</span>
+      <span>공개 확인 자료만 · 선택 연령 전용 채널 먼저</span>
     </div>
 
     <div class="grid" id="channelGrid"></div>
@@ -2827,7 +2863,7 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 
   <footer class="site-foot">
     <p><strong>킥픽(KICKPICK)</strong> — 유소년 축구 정보의 집</p>
-    <p class="foot-basis">전국 1,075팀(U-12 510 · U-15 343 · U-18 222) · 대회 78건 · 팀·회비·기숙사 · 원정 가이드 · 2027-01-02 기준</p>
+    <p class="foot-basis">전국 1,075팀(초등 510 · 중등 343 · 고등 222) · 대회 78건 · 팀·회비·기숙사 · 원정 가이드 · 2027-01-02 기준</p>
     <p class="foot-copy">© 2027 킥픽 (KICKPICK) · 콘텐츠 무단 복제·재배포 금지</p>
     <p>문의·제보: <a class="btn-link ext ext-ig" href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">인스타그램 @kickpick.kr<span class="ext-ic" aria-hidden="true">↗</span></a> <a class="btn-link ext ext-yt" href="https://www.youtube.com/@kickpickkr" target="_blank" rel="noopener">유튜브 @kickpickkr<span class="ext-ic" aria-hidden="true">↗</span></a></p>
     <p class="foot-fix">잘못된 정보 · 소식 제보·수정은 DM 주세요, 바로 반영합니다. <a href="https://www.instagram.com/kickpick.kr/" target="_blank" rel="noopener">@kickpick.kr</a></p>
@@ -45539,7 +45575,7 @@ function renderTeams() {
   const searching = q.length > 0;
   const filtered = sortTeamList(TEAMS.filter(function (t) { return matchTeam(t, q); }));
   const shown = filtered.slice(0, u15Limit);
-  applyTeamCountText(document.getElementById("countText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, TEAMS.length, "U-15", favOnly);
+  applyTeamCountText(document.getElementById("countText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, TEAMS.length, "중등", favOnly);
   renderSearchNote("u15SearchNote", searching, activeRegion, activeFilter, "U-15");
   const exBox = document.getElementById("u15Example");
   if (exBox) exBox.innerHTML = exampleVisibleFor("u15", q, activeRegion, activeFilter) ? exampleCardHtml("u15") : "";
@@ -45680,6 +45716,7 @@ function rankCountText(n, q) {
 function renderTournaments() {
   if (typeof syncRankCatForSearch === "function") syncRankCatForSearch();
   const q = rankSearchQuery();
+  try { var lsW1 = document.getElementById("leagueStandingsWrap"); if (lsW1) lsW1.hidden = !!q; } catch (eLW1) {}
   const list = TOURNAMENTS.filter(function (t) { return matchTour(t, q); });
   const grid = document.getElementById("tourGrid");
   if (grid) grid.innerHTML = list.length ? list.map(function (t) { return tourCard(t, TOUR_AGE_TAG_U15); }).join("") : rankEmptyHtml(q);
@@ -45690,6 +45727,7 @@ function renderTournaments() {
 function renderU12Tournaments() {
   if (typeof syncRankCatForSearch === "function") syncRankCatForSearch();
   const q = rankSearchQuery();
+  try { var lsW2 = document.getElementById("leagueStandingsWrap"); if (lsW2) lsW2.hidden = !!q; } catch (eLW2) {}
   const list = U12_TOURNAMENTS.filter(function (t) { return matchTour(t, q); });
   const grid = document.getElementById("u12TourGrid");
   if (grid) grid.innerHTML = list.length ? list.map(function (t) { return tourCard(t, TOUR_AGE_TAG_U12); }).join("") : rankEmptyHtml(q);
@@ -45726,6 +45764,10 @@ function applyRankCat() {
   if (!view) return;
   view.classList.toggle("rankcat-league", activeRankCat === "league");
   view.classList.toggle("rankcat-tour", activeRankCat === "tour");
+  try {
+    var lsW = document.getElementById("leagueStandingsWrap");
+    if (lsW && activeRankCat === "league") lsW.open = true;
+  } catch (e0) {}
 }
 function syncRankCatForSearch() {
   if (activeRankCat !== "league") return;
@@ -46029,13 +46071,15 @@ function renderSchedTypeChips() {
   }).join("");
 }
 function applySchedTypeVisibility() {
+  var searching = false;
+  try { var si = document.getElementById("schedSearch"); searching = !!(si && String(si.value || "").trim()); } catch (e0) {}
   var stack = document.getElementById("seoulLeagueStack");
   if (stack) {
     var showLeague = activeSchedType === "all" || activeSchedType === "league";
-    stack.hidden = !showLeague;
+    stack.hidden = !showLeague || searching; /* 2027-01-02: 검색 중엔 결과를 먼저 */
   }
   var nextEl = document.getElementById("schedNext");
-  if (nextEl) nextEl.hidden = activeSchedType !== "all";
+  if (nextEl) nextEl.hidden = activeSchedType !== "all" || searching;
 }
 
 /* ===== 2026-12-30 밤: 검색 입력 120ms 디바운스 (한글 자모 조합·타이핑 중 깜빡임 방지, 지우기 ×는 즉시) ===== */
@@ -46464,7 +46508,7 @@ function renderU12Teams() {
   const searching = q.length > 0;
   const filtered = sortTeamList(U12_TEAMS.filter(function (t) { return matchU12Team(t, q); }));
   const shown = filtered.slice(0, u12Limit);
-  applyTeamCountText(document.getElementById("u12CountText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U12_TEAMS.length, "U-12", favOnly);
+  applyTeamCountText(document.getElementById("u12CountText"), activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U12_TEAMS.length, "초등", favOnly);
   renderSearchNote("u12SearchNote", searching, activeRegion, activeU12Filter, "U-12");
   const exBox = document.getElementById("u12Example");
   if (exBox) exBox.innerHTML = exampleVisibleFor("u12", q, activeRegion, activeU12Filter) ? exampleCardHtml("u12") : "";
@@ -46585,7 +46629,7 @@ function renderU18Teams() {
   const filtered = sortTeamList(U18_TEAMS.filter(function (t) { return matchU18Team(t, q); }));
   const shown = filtered.slice(0, u18Limit);
   const countEl = document.getElementById("u18CountText");
-  applyTeamCountText(countEl, activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U18_TEAMS.length, "U-18", favOnly);
+  applyTeamCountText(countEl, activeRegion, activeRegion === "all" ? 0 : teamRegionCount(activeRegion), filtered.length, shown.length, searching, U18_TEAMS.length, "고등", favOnly);
   renderSearchNote("u18SearchNote", searching, activeRegion, activeU18Filter, "U-18");
   const exBox = document.getElementById("u18Example");
   if (exBox) exBox.innerHTML = exampleVisibleFor("u18", q, activeRegion, activeU18Filter) ? exampleCardHtml("u18") : "";
@@ -46595,7 +46639,7 @@ function renderU18Teams() {
   if (!filtered.length) {
     if (favOnly && !searching && favAgeCount("u18") === 0) { grid.innerHTML = favEmptyHtml(); if (more) more.innerHTML = ""; return; }
     if (feeConfirmedOnly && !searching) {
-      grid.innerHTML = '<div class="empty dorm-empty"><strong>U-18은 공식 회비 숫자가 공개된 팀이 아직 없어요</strong><p>U-18 222곳은 월 회비가 모두 \'비공개 (제보 필요)\'예요(회비 공개 0곳). 회비·기숙사 탭의 커뮤니티 참고 88곳에서 참고치를 볼 수 있어요.</p><div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetTeamFilters(\'u18\')">필터 초기화</button><button class="dorm-empty-btn" type="button" onclick="setTab(\'fees\')">U-18 회비 참고치 보기</button></div></div>';
+      grid.innerHTML = '<div class="empty dorm-empty"><strong>U-18은 공식 회비 숫자가 공개된 팀이 아직 없어요</strong><p>고등 222곳은 월 회비가 모두 \'비공개 (제보 필요)\'예요(회비 공개 0곳). 회비·기숙사 탭의 커뮤니티 참고 88곳에서 참고치를 볼 수 있어요.</p><div class="dorm-empty-actions"><button class="dorm-empty-btn" type="button" onclick="resetTeamFilters(\'u18\')">필터 초기화</button><button class="dorm-empty-btn" type="button" onclick="setTab(\'fees\')">U-18 회비 참고치 보기</button></div></div>';
       if (more) more.innerHTML = "";
       return;
     }
@@ -46873,7 +46917,9 @@ function mediaCard(m) {
     ? '<div class="m-sub m-sub-grade"><span class="m-grade"><span class="m-grade-k">대상</span>' + esc(gr.grade) + "</span>" +
       (gr.tail ? '<span class="m-tail">' + esc(gr.tail) + "</span>" : "") +
       (m.where ? '<span class="m-where">' + esc(m.where) + "</span>" : "") + "</div>"
-    : '<div class="m-sub">' + esc(m.target) + " · " + esc(m.where) + "</div>";
+    : (m.cat === "media"
+      ? '<div class="m-sub ch-sub"><span class="ch-age-tag">' + esc(channelAgeLabel(m)) + "</span>" + esc(m.target) + " · " + esc(m.where) + "</div>"
+      : '<div class="m-sub">' + esc(m.target) + " · " + esc(m.where) + "</div>");
   return '<div class="m-card" data-cat="' + m.cat + '" data-status="' + m.status + '"' + (m.cat !== "media" ? ' data-rtype="' + recruitTypeOf(m) + '"' : "") + '>' +
     '<div class="row-top m-top">' +
       '<div class="m-head-main"><div class="m-title">' + esc(m.title) + '</div>' + subHtml + '</div>' +
@@ -46922,7 +46968,7 @@ function renderRecruitMultiNote() {
   function cnt(age) { return all.filter(function (m) { return ageMatches(m.ages, age); }).length; }
   const a = cnt("u12"), b = cnt("u15"), c = cnt("u18");
   const multi = all.filter(function (m) { return m.ages.length !== 1; }).length;
-  el.textContent = "복수 연령 포함 전체 " + all.length + "건 (연령별 합계 " + (a + b + c) + "건 — U-12 " + a + " · U-15 " + b + " · U-18 " + c + ") · 한 공고가 여러 연령에 걸치면 연령별 합계가 더 커요(다연령 공고 " + multi + "건 포함).";
+  el.textContent = "복수 연령 포함 전체 " + all.length + "건 (연령별 합계 " + (a + b + c) + "건 — 초등 " + a + "건 · 중등 " + b + "건 · 고등 " + c + "건) · 한 공고가 여러 연령에 걸치면 연령별 합계가 더 커요(다연령 공고 " + multi + "건 포함).";
 }
 function mediaSortRank(key) {
   if (key === "ongoing") return 0;
@@ -47004,19 +47050,33 @@ function renderRecruit() {
   grid.innerHTML = live.map(mediaCard).join("");
 }
 
+function channelAgeLabel(m) {
+  var a = (m && m.ages) || [];
+  if (a.indexOf("all") !== -1) return "전 연령";
+  var map = { u12: "U-12", u15: "U-15", u18: "U-18" };
+  var out = [];
+  ["u12", "u15", "u18"].forEach(function (k) { if (a.indexOf(k) !== -1) out.push(map[k]); });
+  return out.length ? out.join("·") + " 전용" : "전 연령";
+}
 function renderChannel() {
   const scoped = channelAgeScoped();
+  /* 2027-01-02: 선택 연령 전용 채널을 먼저, 전 연령 공통 채널은 그 뒤(원래 순서 유지) */
+  const sorted = scoped.slice().sort(function (a, b) {
+    var aa = (a.ages || []).indexOf("all") !== -1 ? 1 : 0;
+    var bb = (b.ages || []).indexOf("all") !== -1 ? 1 : 0;
+    return aa - bb;
+  });
   const cnt = document.getElementById("channelCountText");
-  if (cnt) cnt.textContent = scoped.length + "건 표시 중";
+  if (cnt) cnt.textContent = sorted.length + "건 표시 중 · " + AGE_LABELS[activeAge] + " 전용 먼저";
   const sum = document.getElementById("channelAgeSummary");
-  if (sum) sum.innerHTML = "<strong>" + esc(AGE_LABELS[activeAge]) + "</strong> 유튜브·방송 " + scoped.length + "건 · 공개 확인 자료만";
+  if (sum) sum.innerHTML = "<strong>" + esc(AGE_LABELS[activeAge]) + "</strong> 유튜브·방송 " + sorted.length + "건 · 공개 확인 자료만";
   const grid = document.getElementById("channelGrid");
   if (!grid) return;
-  if (!scoped.length) {
+  if (!sorted.length) {
     grid.innerHTML = '<div class="empty">이 연령에 해당하는 유튜브·방송 채널이 없어요. 연령 스위치를 바꿔 보세요.</div>';
     return;
   }
-  grid.innerHTML = scoped.map(mediaCard).join("");
+  grid.innerHTML = sorted.map(mediaCard).join("");
 }
 
 function setTab(name) {
@@ -50448,6 +50508,8 @@ function schedNextList() {
   return schedAgeScoped().filter(function (t) {
     return t.status === "confirmed" && schedPhase(t) === "upcoming" && schedDaysTo(t) !== null && (schedDaysTo(t) >= 0 || schedIsOngoing(t));
   }).sort(function (a, b) {
+    const ua = (a.ages && a.ages.length) ? 0 : 1, ub = (b.ages && b.ages.length) ? 0 : 1;
+    if (ua !== ub) return ua - ub;
     const oa = schedIsOngoing(a) ? 0 : 1, ob = schedIsOngoing(b) ? 0 : 1;
     if (oa !== ob) return oa - ob;
     return a.sort < b.sort ? -1 : (a.sort > b.sort ? 1 : 0);
@@ -50536,7 +50598,8 @@ function renderSchedMultiNote() {
   if (elT) elT.innerHTML = SCHEDULE.length + "<span>개</span>";
   if (elC) elC.innerHTML = conf.length + "<span>개</span>";
   if (elA) elA.innerHTML = addr + "<span>/" + SCHEDULE.length + "</span>";
-  var perAge = ages.map(function (a) { return a + " " + scoped(a).length; }).join(" · ");
+  var ageKo = { "U-12": "초등", "U-15": "중등", "U-18": "고등" };
+  var perAge = ages.map(function (a) { return ageKo[a] + " " + scoped(a).length + "개"; }).join(" · ");
   el.innerHTML = schedNwHtml("복수 연령 포함 " + SCHEDULE.length + "개 (연령별 합계 " + sum + "건 — " + perAge + ") · 확정 " + conf.length + "개(연령별 " + confSum + "건)");
 }
 function renderSchedule() {
@@ -50570,6 +50633,8 @@ function renderSchedule() {
   const order = {};
   filtered.forEach(function (t, i) { order[t.id] = i; });
   function bySoonest(a, b) {
+    const ua = (a.ages && a.ages.length) ? 0 : 1, ub = (b.ages && b.ages.length) ? 0 : 1;
+    if (ua !== ub) return ua - ub;
     if (a.sort !== b.sort) return a.sort < b.sort ? -1 : 1;
     const sa = a.status === "confirmed" ? 0 : 1, sb = b.status === "confirmed" ? 0 : 1;
     if (sa !== sb) return sa - sb;
@@ -60931,13 +60996,46 @@ function awayCard(g, q) {
   "</div>";
 }
 
+/* 2027-01-02: 선택한 연령의 대회가 열리는 도시를 먼저 보여 준다 (SCHEDULE_AWAY 연결 + 대회명 키워드 보조) */
+function awayGuideAges(g) {
+  if (!g) return [];
+  var out = [];
+  function addAges(arr) { (arr || []).forEach(function (a) { if (out.indexOf(a) === -1) out.push(a); }); }
+  try {
+    if (g.tournamentId) {
+      for (var i = 0; i < SCHEDULE.length; i++) if (SCHEDULE[i].id === g.tournamentId) { addAges(SCHEDULE[i].ages); break; }
+    }
+    for (var sid in SCHEDULE_AWAY) {
+      if (SCHEDULE_AWAY[sid] !== g.id) continue;
+      for (var j = 0; j < SCHEDULE.length; j++) if (SCHEDULE[j].id === sid) { addAges(SCHEDULE[j].ages); break; }
+    }
+  } catch (e) {}
+  if (!out.length) {
+    var tx = String(g.tournament || "");
+    if (/초등|U-?12|U-11/.test(tx)) out.push("U-12");
+    if (/중등|U-?15/.test(tx)) out.push("U-15");
+    if (/고등|U-?18/.test(tx)) out.push("U-18");
+  }
+  return out;
+}
+function awayAgeRank(g, tag) {
+  var a = awayGuideAges(g);
+  if (!a.length) return 1;
+  return a.indexOf(tag) !== -1 ? 0 : 2;
+}
 function renderAway() {
   const box = document.getElementById("awayGrid");
   if (!box) return;
   const input = document.getElementById("awaySearch");
   const q = String((input && input.value) || "").trim().toLowerCase();
   const searching = q.length > 0;
-  const filtered = AWAY_GUIDES.filter(function (g) { return awayMatches(g, q); }).sort(function (a, b) { return a.city.localeCompare(b.city, "ko"); });
+  try { var aPanel = document.getElementById("panel-away"); if (aPanel) aPanel.classList.toggle("searching", searching); } catch (eAS) {}
+  const ageTagNow = AGE_SCHED_TAGS[activeAge];
+  const filtered = AWAY_GUIDES.filter(function (g) { return awayMatches(g, q); }).sort(function (a, b) {
+    var ra = awayAgeRank(a, ageTagNow), rb = awayAgeRank(b, ageTagNow);
+    if (ra !== rb) return ra - rb;
+    return a.city.localeCompare(b.city, "ko");
+  });
   const cnt = document.getElementById("awayCountText");
   if (cnt) cnt.textContent = filtered.length + "곳 대회장 표시 중";
   const note = document.getElementById("awaySearchNote");
@@ -61233,7 +61331,7 @@ var filterPanelOpen = false;
 var GLOBAL_SEARCH_PLACEHOLDERS = {
   teams: "팀명·지역(예: 서울, 양양) 검색",
   schedule: "대회명·지역·경기장 검색",
-  rank: "대회명·팀·지역 검색 (예: 금강대기)",
+  rank: "대회명·팀·지역 검색 (예: 화랑대기)",
   recruit: "모집·캠프명·팀·지역 검색",
   away: "도시·대회·숙소·맛집 검색"
 };
@@ -61314,7 +61412,7 @@ function syncGlobalSearchClear() {
   if (g && c) c.hidden = !String(g.value || "").length;
 }
 function globalSearchPlaceholder() {
-  if (currentTab === "home") return "팀·지역·대회 검색 (예: 금강대기)";
+  if (currentTab === "home") return "팀·지역·대회 검색 (예: 화랑대기)";
   if (currentTab === "schedule") return GLOBAL_SEARCH_PLACEHOLDERS.schedule;
   if (currentTab === "rank") return GLOBAL_SEARCH_PLACEHOLDERS.rank;
   if (currentTab === "away") return GLOBAL_SEARCH_PLACEHOLDERS.away;
@@ -61447,7 +61545,7 @@ renderTeamRegionChips = function () {
 /* ===== 2026-12-30 '매일 오는 킥픽' =====
    ① 오늘의 킥픽(DAILY_NEWS) ② 이번 주 마감 · D-Day 스트립 ③ 내 팀 즐겨찾기(localStorage)
    기존 const 데이터·디자인·탭 구조는 그대로 두고 UI만 덧붙인다. */
-const DAILY_UPDATED = "2027-01-01";
+const DAILY_UPDATED = "2027-01-02";
 const DAILY_NEWS = [
  {
   "date": "2027-01-01",
@@ -61905,7 +62003,7 @@ function goScheduleById(id) {
   var t = null, i;
   for (i = 0; i < SCHEDULE.length; i++) if (SCHEDULE[i].id === id) { t = SCHEDULE[i]; break; }
   if (!t) return;
-  if (currentTab !== "schedule") setTab("schedule", { noScroll: true });
+  if (currentTab !== "schedule") { setTab("schedule", { noScroll: true }); try { if (typeof kpFlushKph === "function") kpFlushKph(); } catch (eKS) {} }
   resetSearchInput("schedSearch");
   var ageMap = { "U-12": "u12", "U-15": "u15", "U-18": "u18" };
   if (t.ages && t.ages.length && t.ages.indexOf(AGE_SCHED_TAGS[activeAge]) === -1) {
@@ -61981,7 +62079,7 @@ function goAwayGuide(gid) {
   var g = null, i;
   for (i = 0; i < AWAY_GUIDES.length; i++) if (AWAY_GUIDES[i].id === gid) { g = AWAY_GUIDES[i]; break; }
   if (!g) return;
-  if (currentTab !== "away") setTab("away", { noScroll: true });
+  if (currentTab !== "away") { setTab("away", { noScroll: true }); try { if (typeof kpFlushKph === "function") kpFlushKph(); } catch (eKF) {} }
   activeAwayArea = "all";
   resetSearchInput("awaySearch");
   renderAwayChips();
@@ -62340,8 +62438,7 @@ function syncHomeSearchFromGlobal() {
 /* 홈 검색어를 헤더 통합검색과 동기화한 뒤, 맞는 탭(팀·클럽 / 대회 순위)으로 즉시 전환 */
 function homeRouteSearch(raw) {
   var q = String(raw || "").trim();
-  if (!q) return false;
-  var target = homeSearchTarget(q);
+  if (!q) { try { if (typeof kpHomeResultsHide === "function") kpHomeResultsHide(); } catch (e0) {} return false; }
   var g = document.getElementById("globalSearch");
   if (g && g.value !== q) g.value = q;
   try { if (typeof syncGlobalSearchClear === "function") syncGlobalSearchClear(); } catch (e) {}
@@ -62349,25 +62446,17 @@ function homeRouteSearch(raw) {
   if (hs && hs.value !== q) hs.value = q;
   var hsc = document.getElementById("homeSearchClear");
   if (hsc) hsc.hidden = !q.length;
-  /* 대회 순위로 보낼 때는 그 대회가 있는 연령(초등/중등)으로 자동 맞춤 */
-  if (target === "rank") {
-    try {
-      var qn = homeSearchNormQ(q).replace(/\s+/g, "");
-      var h12 = (typeof U12_TOURNAMENTS !== "undefined" && typeof matchTour === "function") ? U12_TOURNAMENTS.filter(function (t) { return matchTour(t, qn); }).length : 0;
-      var h15 = (typeof TOURNAMENTS !== "undefined" && typeof matchTour === "function") ? TOURNAMENTS.filter(function (t) { return matchTour(t, qn); }).length : 0;
-      var wantAge = "";
-      if (h12 > 0 && h15 === 0) wantAge = "u12";
-      else if (h15 > 0 && h12 === 0) wantAge = "u15";
-      else if (h15 > 0 && h12 > 0 && activeAge === "u18") wantAge = "u15";
-      if (wantAge && activeAge !== wantAge) setAge(wantAge);
-    } catch (eAge) {}
-  }
   homeSearchRouting = true;
+  try {
+    if (typeof kpShowHomeResults === "function") { kpShowHomeResults(q); return true; }
+  } catch (eR) {}
+  /* fallback: 예전처럼 맞는 탭으로 이동 */
+  var target = homeSearchTarget(q);
   if (currentTab !== target) setTab(target);
   else if (typeof pushGlobalSearchToActiveInput === "function") pushGlobalSearchToActiveInput();
-  try { if (typeof kpUpdateSearchJump === "function") kpUpdateSearchJump(q); } catch (eJ) {}
   return true;
 }
+
 function focusGlobalSearchEnd() {
   var g = document.getElementById("globalSearch");
   if (!g) return;
@@ -62387,7 +62476,7 @@ function onHomeSearchInput(e) {
   var hsc = document.getElementById("homeSearchClear");
   if (hsc) hsc.hidden = !v.length;
   if (e && e.isComposing) return;
-  if (!v.trim()) { if (typeof kpDebounceCancel === "function") kpDebounceCancel("home"); homeSearchRouting = false; try { if (typeof kpHideSearchJump === "function") kpHideSearchJump(); } catch (eJ0) {} return; }
+  if (!v.trim()) { if (typeof kpDebounceCancel === "function") kpDebounceCancel("home"); homeSearchRouting = false; try { if (typeof kpHideSearchJump === "function") kpHideSearchJump(); } catch (eJ0) {} try { if (typeof kpHomeResultsHide === "function") kpHomeResultsHide(); } catch (eJ0b) {} return; }
   homeSearchRouting = true;
   kpDebounced("home", function () {
     var el = document.getElementById("homeSearch");
@@ -62416,6 +62505,7 @@ function initHomeV1() {
       hsc.hidden = true;
       try { if (typeof syncGlobalSearchClear === "function") syncGlobalSearchClear(); } catch (e) {}
       try { if (typeof kpHideSearchJump === "function") kpHideSearchJump(); } catch (eJ1) {}
+      try { if (typeof kpHomeResultsHide === "function") kpHomeResultsHide(); } catch (eJ1b) {}
       try { hs.focus(); } catch (e2) {}
     });
   }
@@ -62854,7 +62944,7 @@ function kpOpenSearchTab(kind, q) {
     kpEnsureSchedAgeForQuery(q);
     activeSchedFilter = "all"; activeSchedType = "all"; activeSchedMonth = "all";
     try { renderSchedTypeChips(); renderSchedChips(); renderSchedMonthChips(); } catch (e1) {}
-    if (currentTab !== "schedule") setTab("schedule");
+    if (currentTab !== "schedule") { setTab("schedule"); try { kpFlushKph(); } catch (eF1) {} }
     var inp = document.getElementById("schedSearch");
     if (inp && inp.value !== q) inp.value = q;
     try { syncGlobalSearchClear(); } catch (e2) {}
@@ -62862,10 +62952,19 @@ function kpOpenSearchTab(kind, q) {
     try { window.scrollTo(0, 0); } catch (e3) {}
     return;
   }
+  if (kind === "rank") {
+    if (currentTab !== "rank") { setTab("rank"); try { kpFlushKph(); } catch (eF2) {} }
+    var ri = document.getElementById("rankSearch");
+    if (ri && ri.value !== q) ri.value = q;
+    try { syncGlobalSearchClear(); } catch (eR1) {}
+    try { renderTournaments(); renderU12Tournaments(); } catch (eR2) {}
+    try { window.scrollTo(0, 0); } catch (eR3) {}
+    return;
+  }
   if (kind === "away") {
     var hits = AWAY_GUIDES.filter(function (gg) { return awayMatches(gg, q.toLowerCase()); });
     if (hits.length === 1) { try { goAwayGuide(hits[0].id); } catch (e4) {} return; }
-    if (currentTab !== "away") setTab("away");
+    if (currentTab !== "away") { setTab("away"); try { kpFlushKph(); } catch (eF3) {} }
     var inpA = document.getElementById("awaySearch");
     if (inpA && inpA.value !== q) inpA.value = q;
     try { syncGlobalSearchClear(); } catch (e5) {}
@@ -62873,7 +62972,7 @@ function kpOpenSearchTab(kind, q) {
     try { window.scrollTo(0, 0); } catch (e6) {}
     return;
   }
-  if (currentTab !== "teams") setTab("teams");
+  if (currentTab !== "teams") { setTab("teams"); try { kpFlushKph(); } catch (eF4) {} }
   var tid = globalSearchTargetId();
   var inp2 = document.getElementById(tid);
   if (inp2 && inp2.value !== q) inp2.value = q;
@@ -62888,6 +62987,7 @@ function kpClearSearchOnTabSwitch() {
   try { homeSearchRouting = false; } catch (e) {}
   kpHideSearchJump();
   kpJumpRawQ = "";
+  try { if (typeof kpHomeResultsHide === "function") kpHomeResultsHide(); } catch (e2) {}
 }
 document.addEventListener("click", function (e) {
   var t = e.target;
@@ -62899,6 +62999,193 @@ document.addEventListener("click", function (e) {
   var q = (hs && hs.value.trim()) || (gs && gs.value.trim()) || kpJumpRawQ;
   kpOpenSearchTab(kind, q);
 });
+
+
+/* ===== 2027-01-02 (12:32): 홈 검색 결과를 검색창 바로 아래 최상단에 즉시 표시 ===== */
+var kpTourHayCache = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
+function kpTourHayCached(t) {
+  if (!kpTourHayCache) return tourSearchHay(t);
+  var h = kpTourHayCache.get(t);
+  if (h == null) { h = tourSearchHay(t); kpTourHayCache.set(t, h); }
+  return h;
+}
+function kpHomeSearchData(q) {
+  var raw = String(q || "").trim();
+  if (!raw) return null;
+  var qq = raw.toLowerCase();
+  var qn = qq.replace(/\s+/g, "");
+  var sched = kpSchedQueryMatches(raw);
+  var tours = [];
+  try {
+    if (qn) {
+      U12_TOURNAMENTS.forEach(function (t) { if (kpTourHayCached(t).indexOf(qn) !== -1) tours.push({ age: "u12", t: t }); });
+      TOURNAMENTS.forEach(function (t) { if (kpTourHayCached(t).indexOf(qn) !== -1) tours.push({ age: "u15", t: t }); });
+    }
+  } catch (e1) {}
+  var teams = [];
+  try {
+    U12_TEAMS.forEach(function (t) { if (matchTeam(t, qq)) teams.push({ age: "u12", t: t }); });
+    TEAMS.forEach(function (t) { if (matchTeam(t, qq)) teams.push({ age: "u15", t: t }); });
+    U18_TEAMS.forEach(function (t) { if (matchTeam(t, qq)) teams.push({ age: "u18", t: t }); });
+  } catch (e2) {}
+  var areas = [];
+  try { areas = AWAY_GUIDES.filter(function (g) { return awayMatches(g, qq); }); } catch (e3) {}
+  return { q: raw, sched: sched, tours: tours, teams: teams, areas: areas };
+}
+function kpHomeResultsHide() {
+  var box = document.getElementById("homeResults");
+  if (box) { box.hidden = true; box.innerHTML = ""; }
+}
+function kpShowHomeResults(q) {
+  var box = document.getElementById("homeResults");
+  if (!box) return;
+  var d = kpHomeSearchData(q);
+  if (!d) { kpHomeResultsHide(); return; }
+  var html = '<div class="kp-hr-head"><span class="kp-hr-q">‘' + esc(d.q) + '’ 검색 결과</span>' +
+    '<span class="kp-hr-sum">일정 ' + d.sched.length + ' · 대회 순위 ' + d.tours.length + ' · 팀 ' + d.teams.length + ' · 원정 ' + d.areas.length + '</span></div>';
+  if (!d.sched.length && !d.tours.length && !d.teams.length && !d.areas.length) {
+    html += '<div class="kp-hr-empty">‘' + esc(d.q) + '’ 검색 결과가 없어요. 다른 검색어로 찾아보세요.</div>';
+    box.innerHTML = html; box.hidden = false; return;
+  }
+  html += '<div class="kp-hr-list">';
+  d.sched.slice(0, 3).forEach(function (t) {
+    html += '<button class="kp-hr-row" type="button" data-kp-res="sched" data-id="' + esc(t.id) + '">' +
+      '<span class="kp-hr-k">일정</span><span class="kp-hr-main"><span class="kp-hr-t">' + esc(t.name) + '</span>' +
+      '<span class="kp-hr-s">' + esc(t.region || '') + (t.date ? ' · ' + esc(String(t.date).split('(')[0].trim()) : '') + '</span></span><span class="kp-hr-go" aria-hidden="true">›</span></button>';
+  });
+  d.tours.slice(0, 3).forEach(function (x) {
+    html += '<button class="kp-hr-row" type="button" data-kp-res="tour" data-age="' + x.age + '">' +
+      '<span class="kp-hr-k">대회 순위</span><span class="kp-hr-main"><span class="kp-hr-t">' + esc(x.t.name) + '</span>' +
+      '<span class="kp-hr-s">' + (x.age === 'u12' ? 'U-12 초등' : 'U-15 중등') + ' 대회 결과</span></span><span class="kp-hr-go" aria-hidden="true">›</span></button>';
+  });
+  d.teams.slice(0, 4).forEach(function (x) {
+    html += '<button class="kp-hr-row" type="button" data-kp-res="team" data-age="' + x.age + '" data-name="' + esc(x.t.name) + '">' +
+      '<span class="kp-hr-k">팀</span><span class="kp-hr-main"><span class="kp-hr-t">' + esc(x.t.name) + '</span>' +
+      '<span class="kp-hr-s">' + esc(x.t.region || '') + ' · ' + (x.age === 'u12' ? 'U-12 초등' : (x.age === 'u15' ? 'U-15 중등' : 'U-18 고등')) + '</span></span><span class="kp-hr-go" aria-hidden="true">›</span></button>';
+  });
+  d.areas.slice(0, 3).forEach(function (g) {
+    html += '<button class="kp-hr-row" type="button" data-kp-res="away" data-id="' + esc(g.id) + '">' +
+      '<span class="kp-hr-k">원정</span><span class="kp-hr-main"><span class="kp-hr-t">' + esc(g.city) + ' 원정 가이드</span>' +
+      '<span class="kp-hr-s">' + esc(g.regionLabel || '') + ' · 숙소 ' + g.stays.length + ' · 빨래방 ' + (g.laundries || []).length + ' · 맛집 ' + g.foods.length + '</span></span><span class="kp-hr-go" aria-hidden="true">›</span></button>';
+  });
+  html += '</div>';
+  var jumps = [];
+  if (d.sched.length) jumps.push('<button class="kp-jump-btn" type="button" data-kp-jump="schedule">일정 ' + d.sched.length + '건 전체 보기</button>');
+  if (d.tours.length) jumps.push('<button class="kp-jump-btn" type="button" data-kp-jump="rank">대회 순위 ' + d.tours.length + '건 전체 보기</button>');
+  if (d.teams.length) jumps.push('<button class="kp-jump-btn" type="button" data-kp-jump="teams">팀 ' + d.teams.length + '곳 전체 보기</button>');
+  if (d.areas.length) jumps.push('<button class="kp-jump-btn" type="button" data-kp-jump="away">원정 ' + d.areas.length + '곳 전체 보기</button>');
+  if (jumps.length) html += '<div class="kp-hr-jumps">' + jumps.join("") + '</div>';
+  box.innerHTML = html;
+  box.hidden = false;
+}
+function kpOpenTeamResult(age, name) {
+  var q = String(name || "").trim();
+  if (!q) return;
+  if (age && AGE_KEYS.indexOf(age) !== -1 && activeAge !== age) setAge(age);
+  var g = document.getElementById("globalSearch");
+  if (g) g.value = q;
+  var hs = document.getElementById("homeSearch"); if (hs) hs.value = "";
+  setTab("teams");
+  try { kpFlushKph(); } catch (eF5) {}
+  try { syncGlobalSearchClear(); } catch (e) {}
+  var tid = globalSearchTargetId();
+  var inp = document.getElementById(tid);
+  if (inp && inp.value !== q) inp.value = q;
+  try { runSearchFor(tid); } catch (e2) {}
+  try { window.scrollTo(0, 0); } catch (e3) {}
+}
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  var b = t && t.closest ? t.closest("[data-kp-res]") : null;
+  if (!b) return;
+  var kind = b.getAttribute("data-kp-res");
+  var hs = document.getElementById("homeSearch");
+  var gs = document.getElementById("globalSearch");
+  var q = (hs && hs.value.trim()) || (gs && gs.value.trim()) || "";
+  if (kind === "sched") {
+    var id = b.getAttribute("data-id");
+    if (id && typeof goScheduleById === "function") { try { goScheduleById(id); } catch (e1) {} }
+    return;
+  }
+  if (kind === "away") {
+    var gid = b.getAttribute("data-id");
+    if (gid && typeof goAwayGuide === "function") { try { goAwayGuide(gid); } catch (e2) {} }
+    return;
+  }
+  if (kind === "tour") {
+    var ag = b.getAttribute("data-age");
+    if (ag && AGE_KEYS.indexOf(ag) !== -1 && activeAge !== ag) { try { setAge(ag); } catch (e3) {} }
+    kpOpenSearchTab("rank", q);
+    return;
+  }
+  if (kind === "team") {
+    kpOpenTeamResult(b.getAttribute("data-age"), b.getAttribute("data-name"));
+    return;
+  }
+});
+
+
+/* ===== 2027-01-02 (12:38): 가운데점(·)이 줄 맨 앞에 혼자 떨어지지 않게 — 점 앞에 줄바꿈 금지(NBSP+WJ) ===== */
+(function initMidDotFix() {
+  var WJ = "\u2060";
+  function fixValue(v) {
+    if (!v || v.indexOf("·") === -1) return v;
+    var out = "";
+    for (var i = 0; i < v.length; i++) {
+      var ch = v.charAt(i);
+      if (ch === "·") {
+        var prev = out.length ? out.charAt(out.length - 1) : "";
+        if (prev === " " || prev === "\t") out = out.slice(0, -1) + "\u00A0" + WJ;
+        else if (prev && prev !== WJ && prev !== "\n") out += WJ;
+        out += "·";
+      } else out += ch;
+    }
+    return out;
+  }
+  function fixTextNode(node) {
+    var v = node && node.nodeValue;
+    if (!v || v.indexOf("·") === -1) return;
+    var nv = fixValue(v);
+    if (nv !== v) node.nodeValue = nv;
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { fixTextNode(root); return; }
+    if (root.nodeType !== 1) return;
+    var tag = root.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "NOSCRIPT" || tag === "OPTION") return;
+    try {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+        var p = n.parentNode, t = p && p.nodeName;
+        if (t === "SCRIPT" || t === "STYLE" || t === "TEXTAREA" || t === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }});
+      var n, prev = null; while ((n = w.nextNode())) { fixTextNode(n); prev = n; }
+    } catch (e) {}
+  }
+  try {
+    if (document.body) walk(document.body);
+    var mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.type === "childList") { for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]); }
+        else if (m.type === "characterData") fixTextNode(m.target);
+      }
+    });
+    mo.observe(document.body || document.documentElement, { childList: true, subtree: true, characterData: true });
+  } catch (e2) {}
+})();
+
+
+/* 2027-01-02: 탭을 바꾼 직후 KPH 히스토리(view 1칸)를 바로 커밋해 카드 열림(card)과 순서가 꼬이지 않게 */
+function kpFlushKph() {
+  try {
+    if (typeof KPH !== "undefined" && !KPH.busy) {
+      if (KPH.timer) { clearTimeout(KPH.timer); KPH.timer = null; }
+      if (typeof kphReconcile === "function") kphReconcile();
+    }
+  } catch (e) {}
+}
 
 /* 딥링크: ?tab=away&city=진주 · ?tab=sched&q=진주성 · ?tab=teams&q=강릉 · &age=u15 */
 (function initKpDeepLink() {
@@ -62912,7 +63199,7 @@ document.addEventListener("click", function (e) {
     var tab = aliases[String(tabRaw || "").toLowerCase()] || "";
     if (city) tab = "away";
     if (!tab && q) { try { if (typeof homeRouteSearch === "function" && homeRouteSearch(String(q).trim())) return; } catch (eH) {} }
-    if (tab && tab !== currentTab) { try { setTab(tab); } catch (eT) {} }
+    if (tab && tab !== currentTab) { try { setTab(tab); } catch (eT) {} try { kpFlushKph(); } catch (eFT) {} }
     else if (tab) { try { window.scrollTo(0, 0); } catch (eS) {} }
     if (city) {
       var key = String(city).trim();
